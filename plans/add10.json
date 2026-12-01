@@ -1,0 +1,54 @@
+[
+ {
+  "t": "codes",
+  "key": "crocs",
+  "rx": "/p/[^/]+/(\\d{5,6})\\.html$",
+  "base": "KR",
+  "show": 150,
+  "max_maps": 25,
+  "per_host": 160,
+  "sites": {
+   "KR": {
+    "host": "www.crocs.co.kr"
+   },
+   "US": {
+    "host": "www.crocs.com"
+   },
+   "GB": {
+    "host": "www.crocs.co.uk"
+   },
+   "DE": {
+    "host": "www.crocs.de"
+   },
+   "JP": {
+    "host": "www.crocs.co.jp"
+   }
+  }
+ },
+ {
+  "t": "codes",
+  "key": "bbr",
+  "rx": "-p(\\d{8})$",
+  "base": "KR",
+  "show": 120,
+  "max_maps": 25,
+  "per_host": 160,
+  "sites": {
+   "KR": {
+    "host": "kr.burberry.com"
+   },
+   "US": {
+    "host": "us.burberry.com"
+   },
+   "GB": {
+    "host": "uk.burberry.com"
+   },
+   "DE": {
+    "host": "de.burberry.com"
+   },
+   "JP": {
+    "host": "jp.burberry.com"
+   }
+  }
+ }
+]
