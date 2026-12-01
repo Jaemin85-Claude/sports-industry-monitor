@@ -59,6 +59,7 @@ def codes(j):   # 나라별 사이트맵 → {품번: 주소}, 겹치는 품번
     out("INTERSECT", key=key, base=len(base), all=sum(1 for r in rows if r[0] == len(others)))
     for t in j.get("targets", []):
         out("TARGET", key=key, code=t, where={cc: urllib.parse.unquote(cs[cc].get(t) or "")[-120:] for cc in cs})
+    if j.get("row_rx"): rows = [r for r in rows if re.search(j["row_rx"], urllib.parse.unquote(base[r[1]]), re.I)]
     for n, c in rows[: j.get("show", 0)]:
         print("ROW", json.dumps({"code": c, "n": n, "kr": urllib.parse.unquote(base[c])[-90:],
                                  "miss": [cc for cc in others if c not in cs[cc]]}, ensure_ascii=False), flush=True)
@@ -421,7 +422,8 @@ def shopprod(j):   # 쇼피파이 상품 .json — 변형 품번·바코드·가
 
 def paused(j):   # 수집 멈춘 사이트 다시 열렸는지 — 지금 이름 + (접속 막음이면) 11-23 전 이름 둘 다 · robots.txt·상품 페이지 한 번씩 · 봇 확인 화면이면 막힘 그대로(우회 없음)
     import urllib.parse as up
-    for h, info in pf.PAUSED.items():
+    for h, info in list(pf.PAUSED.items()):
+        if j.get("hosts") and h not in j["hosts"]: continue
         xs = [(p, cc, u) for p in pf.PRODUCTS for cc, u in (p.get("urls") or {}).items() if up.urlsplit(u).netloc == h]
         if not xs:
             out("PAUSED", host=h, err="상품 주소 없음"); continue

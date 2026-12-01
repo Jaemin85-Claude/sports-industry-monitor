@@ -1,6 +1,9 @@
 [
  {
-  "t": "paused"
+  "t": "paused",
+  "hosts": [
+   "jp.puma.com"
+  ]
  },
  {
   "t": "tryp",
