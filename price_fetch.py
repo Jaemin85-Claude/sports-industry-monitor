@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.48: (정기 SKU 10차 12/01 — 대표 상시 지시 '브랜드 별 주요 SKU는 계속 늘려주세요') 못 받던 값 정리 + 버버리·크록스 늘림 — 접속 막힌 사이트(PAUSED) 다시 확인: 언더아머 한국·영국·독일 봇 확인 화면 · 푸마 일본 403 · 브룩스 한국 연결 안 됨(지금 이름·OLD_UA 둘 다) → 그대로 멈춤 · 고침: 브룩스 일본 고스트 18·고스트 맥스 4 새 주소(같은 품번) · 일본 몰에서 빠진 브룩스 3개(글리세린 맥스 2·아드레날린 GTS 25·캐스캐디아 20)·온러닝 클라우드붐 맥스 일본·우포스 OOriginal Sport 미국·써코니 옴니 ST 23 영국·독일·나이키 에어맥스 97 영국·독일 뺌 · 써코니 엔돌핀 스피드 5 상품째 뺌(한국 품절·미국 404) · 아크테릭스 아톰 재킷 한국 2026 가을·겨울 페이지(686749 · AJQFM09561) · 늘림: 버버리 +3(셔츠·폴로·스니커즈 → 20) + 가방·재킷 4개 독일 칸 · 크록스 +4(에코 II·멜로우 2 리커버리 클로그·인모션 라이트라이드·라이트라이드 360 → 19) + 멜로우 리커버리 슬라이드 영국·독일 — 모두 GitHub 서버 정가 읽기 확인 · 블프 검사(브랜드 나라별 가운데값의 1.25배 안) · 상품 279개
 v1.47: (대표 결정 2026-11-25 '가' — 정가 수집 주기) 대표 상품 한국 값은 매일, 해외 값은 주 1회(DAYS 7 전체 받기) 그대로 — KR_DAILY(False면 예전처럼 주 1회만):
     전체 받기·다시 받기가 아닌 날은 'kr' 모드(로그 '해외 정가: 한국 값만 매일 — 해외는 주 1회(마지막 …, 다음 …)') — 묶음마다 한국 값만 받고(묶음 로그 '해외 정가 한국 묶음 n개' · 값 수·예상 시간은
     한국 값만 build_lanes only — 한국 몰 간격 KR_GAP은 PRODUCTS 전체로 그대로) 해외 값은 손대지 않음(시간 초과로 보지 않음 · 값 없음·host_try 기록 그대로) · 다시 받기 날도 한국 값은 모두 받음 ·
@@ -505,7 +506,7 @@ PRODUCTS = [
      "urls": {"AE": "https://www.nike.ae/en/victori-one-mens-slides/NKCN9675-002.html"}},   # Black/White-Black
     {"id": "nike-blazerlo77", "cat": "shoe", "brand": "나이키", "name": "블레이저 로우 77 빈티지", "code": "DA6364-101", "src": "nike", "cc": ["KR", "US", "GB", "DE", "JP", "MX"]},   # 11/20 멕시코 빼고 할인 중(정가 fullPrice)
     {"id": "nike-v2krun", "cat": "shoe", "brand": "나이키", "name": "V2K 런", "code": "FD0736-100", "src": "nike", "cc": ["KR", "US", "GB", "DE", "JP", "MX"]},
-    {"id": "nike-airmax97", "cat": "shoe", "brand": "나이키", "name": "에어맥스 97", "code": "921826-101", "src": "nike", "cc": ["KR", "US", "GB", "DE", "JP", "MX"],
+    {"id": "nike-airmax97", "cat": "shoe", "brand": "나이키", "name": "에어맥스 97", "code": "921826-101", "src": "nike", "cc": ["KR", "US", "JP", "MX"],   # v1.48 GB·DE 뺌: 영국·독일 나이키에서 팔지 않음(11/20부터 상품 정보에 이 색상 없음)
      "urls": {"AE": "https://www.nike.ae/en/air-max-97-mens-shoes/NK921826-101.html"}},
     {"id": "nike-airmaxsc", "cat": "shoe", "brand": "나이키", "name": "에어맥스 SC", "code": "CW4555-002", "src": "nike", "cc": ["KR", "GB", "DE", "JP", "MX"],
      "urls": {"AE": "https://www.nike.ae/en/air-max-sc-mens-shoes/NKCW4555-002.html"}},   # 미국 나이키에서 팔지 않음(11/20)
@@ -677,7 +678,7 @@ PRODUCTS = [
     {"id": "on-cloudzone", "cat": "shoe", "brand": "온러닝", "name": "클라우드존", "code": "3MF10080106", "src": "page", "hint": "cloudzone", "urls": _on("cloudzone-3mf1008/mens/black-eclipse-shoes-3MF10080106", "cloudzone")},
     {"id": "on-cloudrocklowwp", "cat": "shoe", "brand": "온러닝", "name": "클라우드록 로우 워터프루프", "code": "3MF10251043", "src": "page", "hint": "cloudrock", "urls": _on("cloudrock-low-wp-3mf1025/mens/black-black-shoes-3MF10251043", "cloudrock-low-waterproof")},
     {"id": "on-cloudultra3", "cat": "shoe", "brand": "온러닝", "name": "클라우드울트라 3", "code": "3MF30231043", "src": "page", "hint": "cloudultra", "urls": _on("cloudultra-3-m-3mf3023/mens/black-black-shoes-3MF30231043", "cloudultra-3")},
-    {"id": "on-cloudboommax", "cat": "shoe", "brand": "온러닝", "name": "클라우드붐 맥스", "code": "3MF30310462", "src": "page", "hint": "cloudboom", "urls": _on("cloudboom-max-m-3mf3031/mens/white-black-shoes-3MF30310462")},
+    {"id": "on-cloudboommax", "cat": "shoe", "brand": "온러닝", "name": "클라우드붐 맥스", "code": "3MF30310462", "src": "page", "hint": "cloudboom", "urls": {cc: u for cc, u in _on("cloudboom-max-m-3mf3031/mens/white-black-shoes-3MF30310462").items() if cc != "JP"}},   # v1.48 JP 뺌: 일본 몰에서 빠짐(12/01)
     {"id": "on-cloudsurfernext", "cat": "shoe", "brand": "온러닝", "name": "클라우드서퍼 넥스트", "code": "3ME30021200", "src": "page", "hint": "cloudsurfer", "urls": _on("cloudsurfer-next-3me3002/mens/white-white-shoes-3ME30021200", "cloudsurfer-next")},
     {"id": "on-cloudsurfermax", "cat": "shoe", "brand": "온러닝", "name": "클라우드서퍼 맥스", "code": "3MF30431200", "src": "page", "hint": "cloudsurfer max", "urls": _on("cloudsurfer-max-m-3mf3043/mens/white-white-shoes-3MF30431200", "cloudsurfer-max")},
     {"id": "on-cloud6w", "cat": "shoe", "brand": "온러닝", "name": "클라우드 6(여성)", "code": "3WF10061043", "src": "page", "hint": "cloud 6", "urls": _on("cloud-6-3wf1006/womens/black-black-shoes-3WF10061043", "cloud-6")},
@@ -938,11 +939,7 @@ PRODUCTS = [
         "US": "https://www.saucony.com/en/ride-19/60823M.html",
         "GB": "https://www.saucony.com/UK/en_GB/ride-19/60823M.html",
         "DE": "https://www.saucony.com/DE/de_DE/ride-19/60823M.html"}},   # 해마다 새 모델(라이드 20 등)이 나오면 품번·주소를 바꿈
-    {"id": "saucony-endspeed5", "cat": "shoe", "brand": "써코니", "name": "엔돌핀 스피드 5(남성)", "code": "S21007", "src": "page", "hint": "엔돌핀 스피드 5", "code_in_page": True, "urls": {
-        "KR": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%97%94%EB%8F%8C%ED%95%80-%EC%8A%A4%ED%94%BC%EB%93%9C-5-whitecrimson/220/",   # v1.18 화이트/검(164)은 전 사이즈 품절로 JSON-LD 가격 없음
-        "US": "https://www.saucony.com/en/endorphin-speed-5/60307M.html",
-        "GB": "https://www.saucony.com/UK/en_GB/endorphin-speed-5/60307M.html",   # 영국·독일 몰은 10/30~11/10 404였다가 11/21 다시 열림(같은 품번 · 정가 £180·€200 · 재고 정리 −40% 중 — 정가는 '원래 가격' 칸)
-        "DE": "https://www.saucony.com/DE/de_DE/endorphin-speed-5/60307M.html"}},   # 유럽은 엔돌핀 스피드 6 S101825 — 한국 몰에 6이 들어오면 품번·주소를 6으로(다시 404가 되면 영국·독일 뺌)
+    # v1.48 뺌: 엔돌핀 스피드 5(S21007) — 한국 몰 전 사이즈 품절로 정가 없음 · 미국 404(12/01) · 한국에 엔돌핀 스피드 6이 들어오면 6으로 다음 차례에
     {"id": "saucony-endpro5", "cat": "shoe", "brand": "써코니", "name": "엔돌핀 프로 5(남성)", "code": "S21064", "src": "page", "hint": "엔돌핀 프로 5", "code_in_page": True, "urls": {
         "KR": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%97%94%EB%8F%8C%ED%95%80-%ED%94%84%EB%A1%9C-5-whiteblack/302/",
         "US": "https://www.saucony.com/en/endorphin-pro-5/60803M.html?dwvar_60803M_color=S21064-100",   # 색상 없는 주소는 10/23부터 JSON-LD 없는 페이지
@@ -986,16 +983,14 @@ PRODUCTS = [
         "DE": "https://www.saucony.com/DE/de_DE/endorphin-pro-5/60804W.html?dwvar_60804W_color=S11064-101"}},   # 색상 없는 주소는 미국·영국·독일 모두 JSON-LD 없는 페이지(11/21) — 세 나라 모두 색상 지정 주소
     {"id": "saucony-omnist23", "cat": "shoe", "brand": "써코니", "name": "옴니 ST 23(남성)", "code": "S21072", "src": "page", "hint": "옴니 st 23", "code_in_page": True, "urls": {
         "KR": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%98%B4%EB%8B%88-st-23-triple-black/289/",
-        "US": "https://www.saucony.com/en/omni-st-23/60844M.html",
-        "GB": "https://www.saucony.com/UK/en_GB/omni-st-23/60844M.html",
-        "DE": "https://www.saucony.com/DE/de_DE/omni-st-23/60844M.html"}},
+        "US": "https://www.saucony.com/en/omni-st-23/60844M.html"}},   # v1.48 GB·DE 뺌: 영국·독일 페이지에 가격 없음(12/01 · 그 나라 몰에서 안 팖)
     {"id": "saucony-trainer80", "cat": "shoe", "brand": "써코니", "name": "트레이너 80(공용)", "code": "S70884", "src": "page", "hint": "트레이너 80", "code_in_page": True, "urls": {
         "KR": "https://saucony.co.kr/product/%EA%B3%B5%EC%9A%A9-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%84%88-80-blackwhite/222/",
         "US": "https://www.saucony.com/en/trainer-80/59999U.html?dwvar_59999U_color=S70884-2",
         "GB": "https://www.saucony.com/UK/en_GB/trainer-80/59999U.html",
         "DE": "https://www.saucony.com/DE/de_DE/trainer-80/59999U.html"}},   # 미국 색상 없는 주소는 JSON-LD 없는 페이지(11/21) · 11/21 영국·독일 할인 중(£85 → £68 · €100 → €80 — 정가는 원래 가격 칸)
     {"id": "saucony-peregrine16", "cat": "shoe", "brand": "써코니", "name": "페레그린 16 와이드(남성)", "code": "S21067", "src": "page", "hint": "페레그린 16", "code_in_page": True, "urls": {
-        "KR": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%ED%8E%98%EB%A0%88%EA%B7%B8%EB%A6%B0-16-%EC%99%80%EC%9D%B4%EB%93%9C-carbonblack/211/",
+        "KR": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%ED%8E%98%EB%A0%88%EA%B7%B8%EB%A6%B0-16-%EC%99%80%EC%9D%B4%EB%93%9C-carbonblack/211/",   # 12/01 전 사이즈 품절로 JSON-LD 가격 없음(11/30부터) — 다시 들어오는지 다음 차례(12/08)에 보고 그때도 없으면 뺌
         "US": "https://www.saucony.com/en/peregrine-16-wide/60849M.html"}},   # 한국 몰은 와이드(S21067) — 보통 폭 주소(60848M)는 미국 JSON-LD 없음·영국·독일 페이지에 S21067 없음(11/21)이라 미국 와이드 몰만
     {"id": "saucony-recoveryhoody", "cat": "wear", "brand": "써코니", "name": "리커버리 후디(공용)", "code": "SAU800047", "src": "page", "hint": "리커버리 후디", "code_in_page": True, "urls": {
         "KR": "https://saucony.co.kr/product/%EA%B3%B5%EC%9A%A9-%EB%A6%AC%EC%BB%A4%EB%B2%84%EB%A6%AC-%ED%9B%84%EB%94%94-light-grey-heather/275/",
@@ -1039,23 +1034,21 @@ PRODUCTS = [
     # 뺌(11/21 검증): 엔돌핀 싱글렛(SAM800382)·엔돌핀 쇼트 슬리브(SAM800394) — 영국·독일 값의 한국 정가 비율이 써코니 가운데값의 1.6~1.8배(블프 할인가가 정가로 읽힌 것으로 봄) · 빼면 한국만 남아 상품째 뺌
     {"id": "brooks-ghost18", "cat": "shoe", "brand": "브룩스", "name": "고스트 18(남성)", "code": "1104931D", "cc_code": {"JP": "BRM4933"}, "src": "page", "hint": "고스트 18", "code_in_page": True, "urls": {
         "KR": "https://brooksrunning.co.kr/product/%EB%82%A8%EC%84%B1-%EA%B3%A0%EC%8A%A4%ED%8A%B8-18-%EB%B8%94%EB%9E%99-medium/852/",   # 품번은 prd_model 칸(1104931D020)
-        "JP": "https://brooksrunning.co.jp/products/brm4933-b-b.json"}},   # 일본 수입사 품번 BRM4933 = 고스트 18 남성 보통 폭 · 미국·유럽 몰은 403(넣지 않음)
+        "JP": "https://brooksrunning.co.jp/products/brm4933-blk.json"}},   # 일본 수입사 품번 BRM4933 = 고스트 18 남성 보통 폭 · 미국·유럽 몰은 403(넣지 않음) · v1.48 옛 주소 brm4933-b-b가 빠져 같은 품번 검정(12/01)
     {"id": "brooks-ghost18w", "cat": "shoe", "brand": "브룩스", "name": "고스트 18(여성)", "code": "1204821B", "cc_code": {"JP": "BRW4822"}, "src": "page", "hint": "고스트 18", "code_in_page": True, "urls": {
         "KR": "https://brooksrunning.co.kr/product/%EC%97%AC%EC%84%B1-%EA%B3%A0%EC%8A%A4%ED%8A%B8-18-%ED%99%94%EC%9D%B4%ED%8A%B8-medium/864/",
         "JP": "https://brooksrunning.co.jp/products/brw4822-blk.json"}},
     {"id": "brooks-glycgts23", "cat": "shoe", "brand": "브룩스", "name": "글리세린 GTS 23(남성)", "code": "1105031D", "cc_code": {"JP": "BRM5033"}, "src": "page", "hint": "글리세린 gts 23", "code_in_page": True, "urls": {
         "KR": "https://brooksrunning.co.kr/product/%EB%82%A8%EC%84%B1-%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0-gts-23%ED%8E%84-medium/799/",
         "JP": "https://brooksrunning.co.jp/products/brm5033-blk-w.json"}},
-    {"id": "brooks-glycmax2", "cat": "shoe", "brand": "브룩스", "name": "글리세린 맥스 2(남성)", "code": "1104791D", "cc_code": {"JP": "BRM4793"}, "src": "page", "hint": "글리세린 맥스 2", "code_in_page": True, "urls": {
-        "KR": "https://brooksrunning.co.kr/product/%EB%82%A8%EC%84%B1-%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0-%EB%A7%A5%EC%8A%A4-2%ED%8C%AC%ED%85%80-medium/697/",
-        "JP": "https://brooksrunning.co.jp/products/brm4793-b-b.json"}},
+    {"id": "brooks-glycmax2", "cat": "shoe", "brand": "브룩스", "name": "글리세린 맥스 2(남성)", "code": "1104791D", "src": "page", "hint": "글리세린 맥스 2", "code_in_page": True, "urls": {
+        "KR": "https://brooksrunning.co.kr/product/%EB%82%A8%EC%84%B1-%EA%B8%80%EB%A6%AC%EC%84%B8%EB%A6%B0-%EB%A7%A5%EC%8A%A4-2%ED%8C%AC%ED%85%80-medium/697/"}},   # v1.48 JP 뺌: 일본 몰에서 빠짐(brm4793-b-b · 같은 품번 상품 없음 — 12/01)
     {"id": "brooks-ghostamp", "cat": "shoe", "brand": "브룩스", "name": "고스트 AMP(남성)", "code": "1104971D", "cc_code": {"JP": "BRM4973"}, "src": "page", "hint": "고스트 amp", "code_in_page": True, "urls": {
         "KR": "https://brooksrunning.co.kr/product/%EB%82%A8%EC%84%B1-%EA%B3%A0%EC%8A%A4%ED%8A%B8-amp%ED%94%84%EB%9D%BC%EC%9D%B4%EB%A8%B8medium/947/",
         "JP": "https://brooksrunning.co.jp/products/brm4973-blu.json"}},
     # v1.13 SKU 4차 — 한국 몰이 블랙프라이데이 할인 중(10/28)이라 JSON-LD에는 판매가만 → 소비자가 칸(price_custom, CAFE24_LIST)으로 정가 · 일본은 한국과 같은 색이 없어 다른 색(같은 품번 · 색과 상관없이 같은 값)
-    {"id": "brooks-gts25", "cat": "shoe", "brand": "브룩스", "name": "아드레날린 GTS 25(남성)", "code": "1104541D", "cc_code": {"JP": "BRM4543"}, "src": "page", "hint": "아드레날린gts 25", "code_in_page": True, "urls": {
-        "KR": "https://brooksrunning.co.kr/product/%EB%82%A8%EC%84%B1-%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0gts-25%EB%B8%94%EB%9E%99medium/664/",
-        "JP": "https://brooksrunning.co.jp/products/brm4543-dgry.json"}},
+    {"id": "brooks-gts25", "cat": "shoe", "brand": "브룩스", "name": "아드레날린 GTS 25(남성)", "code": "1104541D", "src": "page", "hint": "아드레날린gts 25", "code_in_page": True, "urls": {
+        "KR": "https://brooksrunning.co.kr/product/%EB%82%A8%EC%84%B1-%EC%95%84%EB%93%9C%EB%A0%88%EB%82%A0%EB%A6%B0gts-25%EB%B8%94%EB%9E%99medium/664/"}},   # v1.48 JP 뺌: 일본 몰에서 빠짐(brm4543-dgry · 같은 품번 상품 없음 — 12/01)
     {"id": "brooks-hyperion3", "cat": "shoe", "brand": "브룩스", "name": "하이페리온 3(남성)", "code": "1104651D", "cc_code": {"JP": "BRM4653"}, "src": "page", "hint": "하이페리온 3", "code_in_page": True, "urls": {
         "KR": "https://brooksrunning.co.kr/product/%EB%82%A8%EC%84%B1-%ED%95%98%EC%9D%B4%ED%8E%98%EB%A6%AC%EC%98%A8-3%EC%98%A4%EC%9D%B4%EC%8A%A4%ED%84%B0-medium/583/",
         "JP": "https://brooksrunning.co.jp/products/brm4653-gry.json"}},
@@ -1065,15 +1058,14 @@ PRODUCTS = [
         "JP": "https://brooksrunning.co.jp/products/brm4763-blk.json"}},
     {"id": "brooks-ghostmax4", "cat": "shoe", "brand": "브룩스", "name": "고스트 맥스 4(남성)", "code": "1104961D", "cc_code": {"JP": "BRM4963"}, "src": "page", "hint": "고스트 맥스 4", "code_in_page": True, "urls": {
         "KR": "https://brooksrunning.co.kr/product/%EB%82%A8%EC%84%B1-%EA%B3%A0%EC%8A%A4%ED%8A%B8-%EB%A7%A5%EC%8A%A4-4%EA%B7%B8%EB%A0%88%EC%9D%B4-medium/962/",   # 남성 보통 폭 검정이 없어 그레이(1104961D015 · 같은 품번 · 색과 상관없이 같은 값)
-        "JP": "https://brooksrunning.co.jp/products/brm4963-blk.json"}},
-    {"id": "brooks-cascadia20", "cat": "shoe", "brand": "브룩스", "name": "캐스캐디아 20(남성)", "code": "1104891D", "cc_code": {"JP": "BMM4893"}, "src": "page", "hint": "캐스캐디아 20", "code_in_page": True, "urls": {
-        "KR": "https://brooksrunning.co.kr/product/%EB%82%A8%EC%84%B1-%EC%BA%90%EC%8A%A4%EC%BA%90%EB%94%94%EC%95%84-20%EB%B8%94%EB%9E%99-medium/973/",   # prd_model 1104891D027
-        "JP": "https://brooksrunning.co.jp/products/bmm4893-gry.json"}},   # 일본 트레일 모델 품번은 BMM…(로드 BRM…) · 일본은 검정이 없어 그레이
+        "JP": "https://brooksrunning.co.jp/products/brm4963-b-blu.json"}},   # v1.48 옛 주소 brm4963-blk가 빠져 같은 품번 다른 색(12/01)
+    {"id": "brooks-cascadia20", "cat": "shoe", "brand": "브룩스", "name": "캐스캐디아 20(남성)", "code": "1104891D", "src": "page", "hint": "캐스캐디아 20", "code_in_page": True, "urls": {
+        "KR": "https://brooksrunning.co.kr/product/%EB%82%A8%EC%84%B1-%EC%BA%90%EC%8A%A4%EC%BA%90%EB%94%94%EC%95%84-20%EB%B8%94%EB%9E%99-medium/973/"}},   # prd_model 1104891D027 · v1.48 JP 뺌: 일본 몰에서 빠짐(bmm4893-gry · 같은 품번 상품 없음 — 12/01)
     # v1.4 아크테릭스 — 한국은 시즌 상품 페이지마다 한국 품번(cc_code KR, 페이지 Model(KR))이 따로 · JSON-LD 판매가 + 화면 데이터 정가(retail_price)
     {"id": "arc-atomhoody", "cat": "wear", "brand": "아크테릭스", "name": "아톰 후디(남성)", "code": "X000009556", "cc_code": {"KR": "AJQSM09556"}, "src": "page", "hint": "atom hoody",
      "urls": _arc("686241", "atom-hoody-9556", "atom-hoody-m")},
-    {"id": "arc-atomjacket", "cat": "wear", "brand": "아크테릭스", "name": "아톰 재킷(남성)", "code": "X000009561", "cc_code": {"KR": "AJPFM09561"}, "src": "page", "hint": "atom jacket",
-     "urls": _arc("685690", "atom-jacket-9561", "atom-jacket-m")},   # 한국은 2025 가을·겨울 페이지(2026 페이지 없음 · 10/23)
+    {"id": "arc-atomjacket", "cat": "wear", "brand": "아크테릭스", "name": "아톰 재킷(남성)", "code": "X000009561", "cc_code": {"KR": "AJQFM09561"}, "src": "page", "hint": "atom jacket",
+     "urls": _arc("686749", "atom-jacket-9561", "atom-jacket-m")},   # v1.48 한국은 2026 가을·겨울 페이지(686749 · AJQFM09561 — 옛 2025 페이지 685690은 11/22부터 빈 화면 · 2026 봄·여름 686245 AJQSM09561은 품절 · 정가 모두 430,000)
     {"id": "arc-gammapant", "cat": "wear", "brand": "아크테릭스", "name": "감마 팬츠(남성)", "code": "X000010481", "cc_code": {"KR": "APQSM10481"}, "src": "page", "hint": "gamma pant",
      "urls": _arc("686323", "gamma-pant-0481", "gamma-pant-m")},
     {"id": "arc-squamish", "cat": "wear", "brand": "아크테릭스", "name": "스쿼미시 후디(남성)", "code": "X000010276", "cc_code": {"KR": "AJQSM10276"}, "src": "page", "hint": "squamish hoody",
@@ -1181,8 +1173,8 @@ PRODUCTS = [
      "urls": _oofos("1000000062", "mens-ooriginal-plus-sandal-black")},
     {"id": "oofos-ooahhplus", "cat": "sandal", "brand": "우포스", "name": "OOahh+ 슬라이드(블랙)", "code": "2200", "cc_code": {"KR": "2200 Black", "US": "2200BLACK"}, "src": "page", "hint": "ooahh",
      "urls": _oofos("1000000058", "mens-ooahh-plus-slide-sandal-black")},
-    {"id": "oofos-ooriginalsport", "cat": "sandal", "brand": "우포스", "name": "OOriginal Sport 샌들(그라파이트)", "code": "1001", "cc_code": {"KR": "1001 Graphite", "US": "1001GRPH"}, "src": "page", "hint": "ooriginal sport",
-     "urls": _oofos("1000000087", "mens-sandal-ooriginal-sport-graphite")},
+    {"id": "oofos-ooriginalsport", "cat": "sandal", "brand": "우포스", "name": "OOriginal Sport 샌들(그라파이트)", "code": "1001", "cc_code": {"KR": "1001 Graphite"}, "src": "page", "hint": "ooriginal sport",
+     "urls": {"KR": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000087"}},   # v1.48 US 뺌: 미국 몰에서 그라파이트가 빠짐(12/01 · 다른 색은 한국 몰과 겹치지 않음)
     {"id": "oofos-sportflex", "cat": "sandal", "brand": "우포스", "name": "OOahh Sport Flex 슬라이드(매트 블랙)", "code": "1550", "cc_code": {"KR": "1550 Black Matte", "US": "1550MATBLK"}, "src": "page", "hint": "sport flex",
      "urls": _oofos("1000000031", "mens-ooahh-sport-flex-black-matte")},
     # v1.16 SKU 7차 — 한국 상품 번호 ↔ Article No. 확인(11/03): 1000000140 = 2400 Chalk · 17·15 = 5087 White Black·White(다른 색이라 안 씀)
@@ -1466,27 +1458,51 @@ PRODUCTS = [
         "KR": "https://kr.burberry.com/small-check-tote-p81314921",
         "US": "https://us.burberry.com/small-check-tote-p81314921",
         "GB": "https://uk.burberry.com/small-check-tote-p81314921",
+        "DE": "https://de.burberry.com/kleine-henkeltasche-in-check-p81314921",   # v1.48 독일 칸(독일 사이트맵의 같은 p 번호 · 12/01)
         "JP": "https://jp.burberry.com/small-check-tote-p81314921",
         "AE": "https://ae.burberry.com/small-check-tote-p81314921"}},
     {"id": "bbr-messenger-s", "cat": "bag", "brand": "버버리", "name": "스몰 시티 체크 클립 메신저 백(남성·아이언 그레이)", "code": "81315271", "src": "page", "hint": "", "urls": {
         "KR": "https://kr.burberry.com/small-city-check-clip-messenger-bag-p81315271",
         "US": "https://us.burberry.com/small-city-check-clip-messenger-bag-p81315271",
         "GB": "https://uk.burberry.com/small-city-check-clip-messenger-bag-p81315271",
+        "DE": "https://de.burberry.com/kleine-messenger-tasche-city-check-mit-clip-p81315271",   # v1.48 독일 칸(독일 사이트맵의 같은 p 번호 · 12/01)
         "JP": "https://jp.burberry.com/small-city-check-clip-messenger-bag-p81315271",
         "AE": "https://ae.burberry.com/small-city-check-clip-messenger-bag-p81315271"}},
     {"id": "bbr-harrington", "cat": "wear", "brand": "버버리", "name": "디태처블 질레 블룸스버리 해링턴 재킷(남성·블랙)", "code": "81311511", "src": "page", "hint": "", "urls": {
         "KR": "https://kr.burberry.com/detachable-gilet-bloomsbury-harrington-jacket-p81311511",
         "US": "https://us.burberry.com/detachable-gilet-bloomsbury-harrington-jacket-p81311511",
         "GB": "https://uk.burberry.com/detachable-gilet-bloomsbury-harrington-jacket-p81311511",
+        "DE": "https://de.burberry.com/harrington-jacke-bloomsbury-mit-herausnehmbarer-weste-p81311511",   # v1.48 독일 칸(독일 사이트맵의 같은 p 번호 · 12/01)
         "JP": "https://jp.burberry.com/detachable-gilet-bloomsbury-harrington-jacket-p81311511",
         "AE": "https://ae.burberry.com/detachable-gilet-bloomsbury-harrington-jacket-p81311511"}},
     {"id": "bbr-quilted", "cat": "wear", "brand": "버버리", "name": "나일론 퀼팅 재킷(여성·네이비)", "code": "81270131", "src": "page", "hint": "", "urls": {
         "KR": "https://kr.burberry.com/nylon-quilted-jacket-p81270131",
         "US": "https://us.burberry.com/nylon-quilted-jacket-p81270131",
         "GB": "https://uk.burberry.com/nylon-quilted-jacket-p81270131",
+        "DE": "https://de.burberry.com/nylon-steppjacke-p81270131",   # v1.48 독일 칸(독일 사이트맵의 같은 p 번호 · 12/01)
         "JP": "https://jp.burberry.com/nylon-quilted-jacket-p81270131",
         "AE": "https://ae.burberry.com/nylon-quilted-jacket-p81270131"}},
-    # 가방·재킷: 나라별 사이트맵에서 같은 p 번호(나라마다 첫 상품이 한국과 같음) · 독일 몰 주소는 독일어(Tasche·Jacke)라 이번 찾기에서 못 찾아 독일 뺌(다음 차례) ·
+    # v1.48 SKU 10차(12/01) — 버버리 +3(셔츠·폴로·스니커즈 → 20개): 한국 사이트맵 ∩ 미국·영국·독일·일본 사이트맵의 같은 p 번호(독일은 독일어 주소) → GitHub 서버 정가 읽기 확인(5개 나라 · JSON-LD 가격 · 할인 표시 없음) ·
+    #   블프 검사 한국 정가 ÷ (현지 정가 × 11/30 환율)이 버버리 기존 나라별 가운데값의 0.87~1.07배 · 니트(나이트 울 캐시미어 스웨터 81019521)도 읽기 OK — 20개라 다음 차례 후보
+    {"id": "bbr-checkshirt", "cat": "wear", "brand": "버버리", "name": "클래식 핏 체크 코튼 셔츠", "code": "80705771", "src": "page", "hint": "", "urls": {
+        "KR": "https://kr.burberry.com/classic-fit-check-cotton-shirt-p80705771",
+        "US": "https://us.burberry.com/classic-fit-check-cotton-shirt-p80705771",
+        "GB": "https://uk.burberry.com/classic-fit-check-cotton-shirt-p80705771",
+        "DE": "https://de.burberry.com/klassisches-baumwollhemd-in-check-p80705771",
+        "JP": "https://jp.burberry.com/classic-fit-check-cotton-shirt-p80705771"}},
+    {"id": "bbr-checkpolo", "cat": "top", "brand": "버버리", "name": "체크 칼라 코튼 폴로 셔츠", "code": "81055701", "src": "page", "hint": "", "urls": {
+        "KR": "https://kr.burberry.com/check-collar-cotton-polo-shirt-p81055701",
+        "US": "https://us.burberry.com/check-collar-cotton-polo-shirt-p81055701",
+        "GB": "https://uk.burberry.com/check-collar-cotton-polo-shirt-p81055701",
+        "DE": "https://de.burberry.com/baumwoll-poloshirt-mit-check-kragen-p81055701",
+        "JP": "https://jp.burberry.com/check-collar-cotton-polo-shirt-p81055701"}},
+    {"id": "bbr-checksneakers", "cat": "shoe", "brand": "버버리", "name": "체크 스니커즈", "code": "80497451", "src": "page", "hint": "", "urls": {
+        "KR": "https://kr.burberry.com/check-sneakers-p80497451",
+        "US": "https://us.burberry.com/check-sneakers-p80497451",
+        "GB": "https://uk.burberry.com/check-sneakers-p80497451",
+        "DE": "https://de.burberry.com/baumwollsneaker-in-check-p80497451",
+        "JP": "https://jp.burberry.com/check-sneakers-p80497451"}},
+    # 가방·재킷: 나라별 사이트맵에서 같은 p 번호(나라마다 첫 상품이 한국과 같음) · 독일 몰 주소는 독일어(Tasche·Jacke)라 11/21 찾기에서 못 찾음 → v1.48 독일 사이트맵 전체에서 p 번호로 찾아 독일 칸 추가 ·
     # 나이트·락킹 호스·쉴드·체스·스닙·페그·B 클립 백·트렌치 토트·박스 스니커즈·하이랜드 부츠는 한국 사이트맵에 없음(이 이름 주소 0건)
     # 크록스 SKU 4차(11/21) — +15
     # 크록스(SKU 4차 11/21 · 판정 브랜드 첫 해외 정가 · 감시 브랜드 '크록스' · CHK_CUR USD): 나라별 공식몰 www.crocs.co.kr·www.crocs.com·www.crocs.co.uk·www.crocs.co.jp·www.crocs.de
@@ -1585,14 +1601,41 @@ PRODUCTS = [
         "KR": "https://www.crocs.co.kr/p/crocband-flip/11033.html",
         "GB": "https://www.crocs.co.uk/p/crocband-flip/11033.html",
         "DE": "https://www.crocs.de/p/crocband-flip/11033.html"}},
-    # 한국·미국만 시험(crocs6) — 영국·독일 사이트맵에도 같은 품번(mellow-recovery-slide/208392)이 있어 다음 차례에 · 멜로우 2 슬라이드는 사이트맵에 없음(옛 모델 아님)
+    # 한국·미국만 시험(crocs6) → v1.48 영국·독일 추가(같은 품번 · 12/01 정가 £39.99·€39.99 — 지금 값은 할인) · 일본 화면 데이터에 변형 없음 · 멜로우 2 슬라이드는 사이트맵에 없음(옛 모델 아님)
     {"id": "crocs-mellow-slide", "cat": "sandal", "brand": "크록스", "name": "멜로우 리커버리 슬라이드", "code": "208392", "src": "page", "hint": "", "urls": {
         "KR": "https://www.crocs.co.kr/p/mellow-recovery-slide/208392.html",
-        "US": "https://www.crocs.com/p/mellow-recovery-slide/208392.html"}},
+        "US": "https://www.crocs.com/p/mellow-recovery-slide/208392.html",
+        "GB": "https://www.crocs.co.uk/p/x/208392.html",
+        "DE": "https://www.crocs.de/p/x/208392.html"}},
+    # v1.48 SKU 10차(12/01) — 크록스 +4(→ 19개): 크록스 몰은 주소 이름과 상관없이 품번으로 열려(/p/x/품번.html — SKU 단계와 같은 꼴) 나라마다 그 주소로 GitHub 서버 정가 읽기 확인(crocs_list retailPrice) ·
+    #   블프 검사 한국 정가 ÷ (현지 정가 × 11/30 환율)이 크록스 기존 나라별 가운데값의 0.98~1.22배(가장 큼 멜로우 리커버리 슬라이드 독일 1.22배 · 에코 II 독일 1.19배)
+    {"id": "crocs-echo2", "cat": "sandal", "brand": "크록스", "name": "에코 II 클로그", "code": "212810", "src": "page", "hint": "", "urls": {
+        "KR": "https://www.crocs.co.kr/p/x/212810.html",
+        "US": "https://www.crocs.com/p/x/212810.html",
+        "GB": "https://www.crocs.co.uk/p/x/212810.html",
+        "DE": "https://www.crocs.de/p/x/212810.html",
+        "JP": "https://www.crocs.co.jp/p/x/212810.html"}},
+    {"id": "crocs-mellow2-clog", "cat": "sandal", "brand": "크록스", "name": "멜로우 2 리커버리 클로그", "code": "214289", "src": "page", "hint": "", "urls": {
+        "KR": "https://www.crocs.co.kr/p/x/214289.html",
+        "US": "https://www.crocs.com/p/x/214289.html",
+        "GB": "https://www.crocs.co.uk/p/x/214289.html",
+        "DE": "https://www.crocs.de/p/x/214289.html",
+        "JP": "https://www.crocs.co.jp/p/x/214289.html"}},
+    {"id": "crocs-inmotion", "cat": "sandal", "brand": "크록스", "name": "인모션 라이트라이드 클로그", "code": "209964", "src": "page", "hint": "", "urls": {
+        "KR": "https://www.crocs.co.kr/p/x/209964.html",
+        "US": "https://www.crocs.com/p/x/209964.html",
+        "GB": "https://www.crocs.co.uk/p/x/209964.html",
+        "DE": "https://www.crocs.de/p/x/209964.html",
+        "JP": "https://www.crocs.co.jp/p/x/209964.html"}},
+    # 미국: 화면 데이터에 206708 변형 없음(미국 몰에서 안 팖) · 일본도 변형 없음
+    {"id": "crocs-literide360", "cat": "sandal", "brand": "크록스", "name": "라이트라이드 360 클로그", "code": "206708", "src": "page", "hint": "", "urls": {
+        "KR": "https://www.crocs.co.kr/p/x/206708.html",
+        "GB": "https://www.crocs.co.uk/p/x/206708.html",
+        "DE": "https://www.crocs.de/p/x/206708.html"}},
     # 뺌: 에코 클로그(207937 — 나가는 모델: 후속 에코 II 212810이 미국·영국·독일 사이트맵에 있고(crocs6) 미국 몰은 207937 변형이 이미 없음 · 한국 몰에도 에코 II(crocs5 /p/ii/212810) ·
-    #   나라마다 정가의 40~50%로 정리 중(한국 37,900/94,900 · 영국·독일 35/69.99 · 일본 4,620/11,550) — 다음 차례에 에코 II 212810으로)
-    # 뺌: 멜로우 리커버리 클로그(208493 — 한국만 OK · 일본 변형 없음 · 미국·영국·독일 사이트맵에 없음 — 그 나라는 멜로우 2 리커버리 클로그 214289로 바뀜)
-    # 뺌: 라이트라이드 360 클로그(206708 — 한국만 OK · 일본 변형 없음 · 미국·영국·독일 사이트맵에 없음)
+    #   나라마다 정가의 40~50%로 정리 중(한국 37,900/94,900 · 영국·독일 35/69.99 · 일본 4,620/11,550) — v1.48 에코 II 212810으로 넣음)
+    # 뺌: 멜로우 리커버리 클로그(208493 — 한국만 OK · 일본 변형 없음 · 미국·영국·독일 사이트맵에 없음 — 그 나라는 멜로우 2 리커버리 클로그 214289로 바뀜 · v1.48 214289를 넣음)
+    # 라이트라이드 360 클로그(206708)는 11/21 한국만 OK(미국·영국·독일 사이트맵에 없음)였으나 v1.48 영국·독일 /p/x/ 주소로 열려 넣음(위)
     # 뺌: 클래식 코지 슬리퍼(209386 — 한국 'KRW 판매 가격 없음')·클래식 퍼즈 스커프(212143)·클래식 카페 슬리퍼(213622 — 한국 화면 데이터에 변형 없음) — 한국 몰에서 안 팖(해외는 정가 읽기 OK)
     # 뺌: 클래식 슬라이드 2.0(짐작 품번 209401 — 한국 '판매 가격 없음' · 미국 변형 없음)
     # 오니츠카타이거 SKU 4차(11/21) — +5
