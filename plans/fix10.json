@@ -1,98 +1,241 @@
 [
  {
-  "t": "paused",
-  "hosts": [
-   "jp.puma.com"
-  ]
- },
- {
   "t": "tryp",
   "prods": [
    {
-    "id": "try-atom-686245",
-    "cat": "wear",
-    "brand": "아크테릭스",
-    "name": "아톰 재킷(남성)",
-    "code": "X000009561",
+    "id": "try-ghost18-jp",
+    "cat": "shoe",
+    "brand": "브룩스",
+    "name": "고스트 18(남성)",
+    "code": "1104931D",
     "cc_code": {
-     "KR": "AJPFM09561"
+     "JP": "BRM4933"
     },
     "src": "page",
-    "hint": "atom jacket",
+    "hint": "고스트 18",
+    "code_in_page": true,
     "urls": {
-     "KR": "https://arcteryx.co.kr/products/view/686245"
+     "JP": "https://brooksrunning.co.jp/products/brm4933-blk.json"
     }
    },
    {
-    "id": "try-atom-686749",
-    "cat": "wear",
-    "brand": "아크테릭스",
-    "name": "아톰 재킷(남성)",
-    "code": "X000009561",
+    "id": "try-ghostmax4-jp",
+    "cat": "shoe",
+    "brand": "브룩스",
+    "name": "고스트 맥스 4(남성)",
+    "code": "1104961D",
     "cc_code": {
-     "KR": "AJPFM09561"
+     "JP": "BRM4963"
     },
     "src": "page",
-    "hint": "atom jacket",
+    "hint": "고스트 맥스 4",
+    "code_in_page": true,
     "urls": {
-     "KR": "https://arcteryx.co.kr/products/view/686749"
+     "JP": "https://brooksrunning.co.jp/products/brm4963-b-blu.json"
+    }
+   },
+   {
+    "id": "try-crocs-207937",
+    "cat": "sandal",
+    "brand": "크록스",
+    "name": "에코 클로그",
+    "code": "207937",
+    "src": "page",
+    "hint": "",
+    "urls": {
+     "KR": "https://www.crocs.co.kr/p/x/207937.html",
+     "US": "https://www.crocs.com/p/x/207937.html",
+     "GB": "https://www.crocs.co.uk/p/x/207937.html",
+     "DE": "https://www.crocs.de/p/x/207937.html",
+     "JP": "https://www.crocs.co.jp/p/x/207937.html"
+    }
+   },
+   {
+    "id": "try-crocs-206121",
+    "cat": "sandal",
+    "brand": "크록스",
+    "name": "클래식 슬라이드",
+    "code": "206121",
+    "src": "page",
+    "hint": "",
+    "urls": {
+     "KR": "https://www.crocs.co.kr/p/x/206121.html",
+     "US": "https://www.crocs.com/p/x/206121.html",
+     "GB": "https://www.crocs.co.uk/p/x/206121.html",
+     "DE": "https://www.crocs.de/p/x/206121.html",
+     "JP": "https://www.crocs.co.jp/p/x/206121.html"
+    }
+   },
+   {
+    "id": "try-crocs-207521",
+    "cat": "sandal",
+    "brand": "크록스",
+    "name": "클래식 크러쉬 클로그",
+    "code": "207521",
+    "src": "page",
+    "hint": "",
+    "urls": {
+     "KR": "https://www.crocs.co.kr/p/x/207521.html",
+     "US": "https://www.crocs.com/p/x/207521.html",
+     "GB": "https://www.crocs.co.uk/p/x/207521.html",
+     "DE": "https://www.crocs.de/p/x/207521.html",
+     "JP": "https://www.crocs.co.jp/p/x/207521.html"
+    }
+   },
+   {
+    "id": "try-crocs-207446",
+    "cat": "sandal",
+    "brand": "크록스",
+    "name": "클래식 코지 샌들",
+    "code": "207446",
+    "src": "page",
+    "hint": "",
+    "urls": {
+     "KR": "https://www.crocs.co.kr/p/x/207446.html",
+     "US": "https://www.crocs.com/p/x/207446.html",
+     "GB": "https://www.crocs.co.uk/p/x/207446.html",
+     "DE": "https://www.crocs.de/p/x/207446.html",
+     "JP": "https://www.crocs.co.jp/p/x/207446.html"
+    }
+   },
+   {
+    "id": "try-crocs-206708",
+    "cat": "sandal",
+    "brand": "크록스",
+    "name": "라이트라이드 360 클로그",
+    "code": "206708",
+    "src": "page",
+    "hint": "",
+    "urls": {
+     "KR": "https://www.crocs.co.kr/p/x/206708.html",
+     "US": "https://www.crocs.com/p/x/206708.html",
+     "GB": "https://www.crocs.co.uk/p/x/206708.html",
+     "DE": "https://www.crocs.de/p/x/206708.html",
+     "JP": "https://www.crocs.co.jp/p/x/206708.html"
+    }
+   },
+   {
+    "id": "try-crocs-209501",
+    "cat": "sandal",
+    "brand": "크록스",
+    "name": "오프 그리드 클로그",
+    "code": "209501",
+    "src": "page",
+    "hint": "",
+    "urls": {
+     "KR": "https://www.crocs.co.kr/p/x/209501.html",
+     "US": "https://www.crocs.com/p/x/209501.html",
+     "GB": "https://www.crocs.co.uk/p/x/209501.html",
+     "DE": "https://www.crocs.de/p/x/209501.html",
+     "JP": "https://www.crocs.co.jp/p/x/209501.html"
+    }
+   },
+   {
+    "id": "try-crocs-209964",
+    "cat": "sandal",
+    "brand": "크록스",
+    "name": "인모션 클로그",
+    "code": "209964",
+    "src": "page",
+    "hint": "",
+    "urls": {
+     "KR": "https://www.crocs.co.kr/p/x/209964.html",
+     "US": "https://www.crocs.com/p/x/209964.html",
+     "GB": "https://www.crocs.co.uk/p/x/209964.html",
+     "DE": "https://www.crocs.de/p/x/209964.html",
+     "JP": "https://www.crocs.co.jp/p/x/209964.html"
+    }
+   },
+   {
+    "id": "try-crocs-207988",
+    "cat": "sandal",
+    "brand": "크록스",
+    "name": "클래식 메가 크러쉬 클로그",
+    "code": "207988",
+    "src": "page",
+    "hint": "",
+    "urls": {
+     "KR": "https://www.crocs.co.kr/p/x/207988.html",
+     "US": "https://www.crocs.com/p/x/207988.html",
+     "GB": "https://www.crocs.co.uk/p/x/207988.html",
+     "DE": "https://www.crocs.de/p/x/207988.html",
+     "JP": "https://www.crocs.co.jp/p/x/207988.html"
     }
    }
   ]
  },
  {
-  "t": "shopfind",
-  "url": "https://brooksrunning.co.jp/products.json",
-  "rx": "brm49[0-9]{2}|brm47[0-9]{2}|brm45[0-9]{2}|brm46[0-9]{2}|bmm48[0-9]{2}|bmm49[0-9]{2}|ghost-?18|glycerin-?max|adrenaline|ghost-?max|cascadia",
-  "pages": 12
- },
- {
-  "t": "shopfind",
-  "url": "https://www.oofos.com/products.json",
-  "rx": "ooriginal-?sport|1001",
-  "pages": 6
- },
- {
-  "t": "dump",
+  "t": "rxpage",
   "urls": [
-   "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%97%94%EB%8F%8C%ED%95%80-%EC%8A%A4%ED%94%BC%EB%93%9C-5-whitecrimson/220/",
-   "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%ED%8E%98%EB%A0%88%EA%B7%B8%EB%A6%B0-16-%EC%99%80%EC%9D%B4%EB%93%9C-carbonblack/211/",
-   "https://www.saucony.com/UK/en_GB/omni-st-23/60844M.html",
-   "https://www.saucony.com/DE/de_DE/omni-st-23/60844M.html"
+   "https://arcteryx.co.kr/products/view/686245",
+   "https://arcteryx.co.kr/products/view/686749",
+   "https://arcteryx.co.kr/products/view/685690",
+   "https://arcteryx.co.kr/products/view/685604"
   ],
-  "max_ld": 2,
-  "ld_chars": 1500,
-  "ctx": [
-   "price-standard|data-stock-number|품절|sold.?out|out of stock"
+  "rx": [
+   "application/ld\\+json",
+   "\"sku\"\\s*:\\s*\"[^\"]+\"",
+   "retail_price[^,]{0,40}",
+   "AJPFM09561|AJPFU09561|X000009561|9561",
+   "품절|판매종료|일시품절|SOLD ?OUT",
+   "<title>[^<]{0,80}"
   ],
-  "per_rx": 2,
-  "pad": 200
+  "max": 8
  },
  {
-  "t": "grep",
-  "rx": "cloudboom-max",
+  "t": "codes",
+  "key": "bbr",
+  "rx": "-p(\\d{8})$",
+  "base": "KR",
+  "show": 0,
+  "max_maps": 25,
+  "per_host": 160,
   "sites": {
-   "onjp": {
-    "host": "www.on.com",
-    "start": [
-     "https://www.on.com/ja-jp/products.xml"
-    ]
+   "KR": {
+    "host": "kr.burberry.com"
+   },
+   "US": {
+    "host": "us.burberry.com"
+   },
+   "GB": {
+    "host": "uk.burberry.com"
+   },
+   "DE": {
+    "host": "de.burberry.com"
+   },
+   "JP": {
+    "host": "jp.burberry.com"
    }
-  },
-  "max_maps": 3,
-  "show": 20
+  }
  },
  {
-  "t": "grep",
-  "rx": "endorphin-speed|peregrine-16|omni-st-23",
-  "sites": {
-   "saucony-us": {
-    "host": "www.saucony.com",
-    "start": []
+  "t": "try",
+  "key": "bbr",
+  "brand": "버버리",
+  "ccs": [
+   "KR",
+   "US",
+   "GB",
+   "DE",
+   "JP"
+  ],
+  "cands": [
+   {
+    "code": "80705771",
+    "name": "classic fit check cotton shirt"
+   },
+   {
+    "code": "81055701",
+    "name": "check collar cotton polo shirt"
+   },
+   {
+    "code": "80497451",
+    "name": "check sneakers"
+   },
+   {
+    "code": "81019521",
+    "name": "knight wool cashmere sweater"
    }
-  },
-  "max_maps": 30,
-  "per_host": 150,
-  "show": 40
+  ]
  }
 ]
