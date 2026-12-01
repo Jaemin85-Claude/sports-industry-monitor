@@ -3,208 +3,112 @@
   "t": "tryp",
   "prods": [
    {
-    "id": "try-ghost18-jp",
-    "cat": "shoe",
-    "brand": "브룩스",
-    "name": "고스트 18(남성)",
-    "code": "1104931D",
+    "id": "try-atom-686749",
+    "cat": "wear",
+    "brand": "아크테릭스",
+    "name": "아톰 재킷(남성)",
+    "code": "X000009561",
     "cc_code": {
-     "JP": "BRM4933"
+     "KR": "AJQFM09561"
     },
     "src": "page",
-    "hint": "고스트 18",
-    "code_in_page": true,
+    "hint": "atom jacket",
     "urls": {
-     "JP": "https://brooksrunning.co.jp/products/brm4933-blk.json"
+     "KR": "https://arcteryx.co.kr/products/view/686749"
     }
    },
    {
-    "id": "try-ghostmax4-jp",
-    "cat": "shoe",
-    "brand": "브룩스",
-    "name": "고스트 맥스 4(남성)",
-    "code": "1104961D",
+    "id": "try-atom-686245",
+    "cat": "wear",
+    "brand": "아크테릭스",
+    "name": "아톰 재킷(남성)",
+    "code": "X000009561",
     "cc_code": {
-     "JP": "BRM4963"
+     "KR": "AJQSM09561"
     },
     "src": "page",
-    "hint": "고스트 맥스 4",
-    "code_in_page": true,
+    "hint": "atom jacket",
     "urls": {
-     "JP": "https://brooksrunning.co.jp/products/brm4963-b-blu.json"
+     "KR": "https://arcteryx.co.kr/products/view/686245"
     }
    },
    {
-    "id": "try-crocs-207937",
+    "id": "try-crocs-212810",
     "cat": "sandal",
     "brand": "크록스",
-    "name": "에코 클로그",
-    "code": "207937",
+    "name": "에코 II 클로그",
+    "code": "212810",
     "src": "page",
     "hint": "",
     "urls": {
-     "KR": "https://www.crocs.co.kr/p/x/207937.html",
-     "US": "https://www.crocs.com/p/x/207937.html",
-     "GB": "https://www.crocs.co.uk/p/x/207937.html",
-     "DE": "https://www.crocs.de/p/x/207937.html",
-     "JP": "https://www.crocs.co.jp/p/x/207937.html"
+     "KR": "https://www.crocs.co.kr/p/x/212810.html",
+     "US": "https://www.crocs.com/p/x/212810.html",
+     "GB": "https://www.crocs.co.uk/p/x/212810.html",
+     "DE": "https://www.crocs.de/p/x/212810.html",
+     "JP": "https://www.crocs.co.jp/p/x/212810.html"
     }
    },
    {
-    "id": "try-crocs-206121",
+    "id": "try-crocs-214289",
     "cat": "sandal",
     "brand": "크록스",
-    "name": "클래식 슬라이드",
-    "code": "206121",
+    "name": "멜로우 2 리커버리 클로그",
+    "code": "214289",
     "src": "page",
     "hint": "",
     "urls": {
-     "KR": "https://www.crocs.co.kr/p/x/206121.html",
-     "US": "https://www.crocs.com/p/x/206121.html",
-     "GB": "https://www.crocs.co.uk/p/x/206121.html",
-     "DE": "https://www.crocs.de/p/x/206121.html",
-     "JP": "https://www.crocs.co.jp/p/x/206121.html"
+     "KR": "https://www.crocs.co.kr/p/x/214289.html",
+     "US": "https://www.crocs.com/p/x/214289.html",
+     "GB": "https://www.crocs.co.uk/p/x/214289.html",
+     "DE": "https://www.crocs.de/p/x/214289.html",
+     "JP": "https://www.crocs.co.jp/p/x/214289.html"
     }
    },
    {
-    "id": "try-crocs-207521",
+    "id": "try-crocs-208392",
     "cat": "sandal",
     "brand": "크록스",
-    "name": "클래식 크러쉬 클로그",
-    "code": "207521",
+    "name": "멜로우 리커버리 슬라이드",
+    "code": "208392",
     "src": "page",
     "hint": "",
     "urls": {
-     "KR": "https://www.crocs.co.kr/p/x/207521.html",
-     "US": "https://www.crocs.com/p/x/207521.html",
-     "GB": "https://www.crocs.co.uk/p/x/207521.html",
-     "DE": "https://www.crocs.de/p/x/207521.html",
-     "JP": "https://www.crocs.co.jp/p/x/207521.html"
+     "KR": "https://www.crocs.co.kr/p/x/208392.html",
+     "US": "https://www.crocs.com/p/x/208392.html",
+     "GB": "https://www.crocs.co.uk/p/x/208392.html",
+     "DE": "https://www.crocs.de/p/x/208392.html",
+     "JP": "https://www.crocs.co.jp/p/x/208392.html"
     }
    },
    {
-    "id": "try-crocs-207446",
+    "id": "try-crocs-211753",
     "cat": "sandal",
     "brand": "크록스",
-    "name": "클래식 코지 샌들",
-    "code": "207446",
+    "name": "배 라인드 클로그",
+    "code": "211753",
     "src": "page",
     "hint": "",
     "urls": {
-     "KR": "https://www.crocs.co.kr/p/x/207446.html",
-     "US": "https://www.crocs.com/p/x/207446.html",
-     "GB": "https://www.crocs.co.uk/p/x/207446.html",
-     "DE": "https://www.crocs.de/p/x/207446.html",
-     "JP": "https://www.crocs.co.jp/p/x/207446.html"
-    }
-   },
-   {
-    "id": "try-crocs-206708",
-    "cat": "sandal",
-    "brand": "크록스",
-    "name": "라이트라이드 360 클로그",
-    "code": "206708",
-    "src": "page",
-    "hint": "",
-    "urls": {
-     "KR": "https://www.crocs.co.kr/p/x/206708.html",
-     "US": "https://www.crocs.com/p/x/206708.html",
-     "GB": "https://www.crocs.co.uk/p/x/206708.html",
-     "DE": "https://www.crocs.de/p/x/206708.html",
-     "JP": "https://www.crocs.co.jp/p/x/206708.html"
-    }
-   },
-   {
-    "id": "try-crocs-209501",
-    "cat": "sandal",
-    "brand": "크록스",
-    "name": "오프 그리드 클로그",
-    "code": "209501",
-    "src": "page",
-    "hint": "",
-    "urls": {
-     "KR": "https://www.crocs.co.kr/p/x/209501.html",
-     "US": "https://www.crocs.com/p/x/209501.html",
-     "GB": "https://www.crocs.co.uk/p/x/209501.html",
-     "DE": "https://www.crocs.de/p/x/209501.html",
-     "JP": "https://www.crocs.co.jp/p/x/209501.html"
-    }
-   },
-   {
-    "id": "try-crocs-209964",
-    "cat": "sandal",
-    "brand": "크록스",
-    "name": "인모션 클로그",
-    "code": "209964",
-    "src": "page",
-    "hint": "",
-    "urls": {
-     "KR": "https://www.crocs.co.kr/p/x/209964.html",
-     "US": "https://www.crocs.com/p/x/209964.html",
-     "GB": "https://www.crocs.co.uk/p/x/209964.html",
-     "DE": "https://www.crocs.de/p/x/209964.html",
-     "JP": "https://www.crocs.co.jp/p/x/209964.html"
-    }
-   },
-   {
-    "id": "try-crocs-207988",
-    "cat": "sandal",
-    "brand": "크록스",
-    "name": "클래식 메가 크러쉬 클로그",
-    "code": "207988",
-    "src": "page",
-    "hint": "",
-    "urls": {
-     "KR": "https://www.crocs.co.kr/p/x/207988.html",
-     "US": "https://www.crocs.com/p/x/207988.html",
-     "GB": "https://www.crocs.co.uk/p/x/207988.html",
-     "DE": "https://www.crocs.de/p/x/207988.html",
-     "JP": "https://www.crocs.co.jp/p/x/207988.html"
+     "KR": "https://www.crocs.co.kr/p/x/211753.html",
+     "US": "https://www.crocs.com/p/x/211753.html",
+     "GB": "https://www.crocs.co.uk/p/x/211753.html",
+     "DE": "https://www.crocs.de/p/x/211753.html",
+     "JP": "https://www.crocs.co.jp/p/x/211753.html"
     }
    }
   ]
  },
  {
-  "t": "rxpage",
-  "urls": [
-   "https://arcteryx.co.kr/products/view/686245",
-   "https://arcteryx.co.kr/products/view/686749",
-   "https://arcteryx.co.kr/products/view/685690",
-   "https://arcteryx.co.kr/products/view/685604"
-  ],
-  "rx": [
-   "application/ld\\+json",
-   "\"sku\"\\s*:\\s*\"[^\"]+\"",
-   "retail_price[^,]{0,40}",
-   "AJPFM09561|AJPFU09561|X000009561|9561",
-   "품절|판매종료|일시품절|SOLD ?OUT",
-   "<title>[^<]{0,80}"
-  ],
-  "max": 8
- },
- {
   "t": "codes",
   "key": "bbr",
   "rx": "-p(\\d{8})$",
-  "base": "KR",
+  "base": "DE",
   "show": 0,
   "max_maps": 25,
   "per_host": 160,
   "sites": {
-   "KR": {
-    "host": "kr.burberry.com"
-   },
-   "US": {
-    "host": "us.burberry.com"
-   },
-   "GB": {
-    "host": "uk.burberry.com"
-   },
    "DE": {
     "host": "de.burberry.com"
-   },
-   "JP": {
-    "host": "jp.burberry.com"
    }
   }
  },
@@ -213,28 +117,20 @@
   "key": "bbr",
   "brand": "버버리",
   "ccs": [
-   "KR",
-   "US",
-   "GB",
-   "DE",
-   "JP"
+   "DE"
   ],
   "cands": [
    {
-    "code": "80705771",
-    "name": "classic fit check cotton shirt"
+    "code": "81314921"
    },
    {
-    "code": "81055701",
-    "name": "check collar cotton polo shirt"
+    "code": "81315271"
    },
    {
-    "code": "80497451",
-    "name": "check sneakers"
+    "code": "81311511"
    },
    {
-    "code": "81019521",
-    "name": "knight wool cashmere sweater"
+    "code": "81270131"
    }
   ]
  }
