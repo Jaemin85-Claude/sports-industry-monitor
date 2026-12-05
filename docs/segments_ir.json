@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29 07:57 KST",
+ "generated_at": "2026-12-06 08:29 KST",
  "items": {
   "ADS.DE": {
    "accession": "Fact_Sheet_EN_q3_2026_gund7n.pdf",
@@ -286,6 +286,13 @@
    "out": 3366,
    "usd": 0.2753,
    "since": "2026-11-01"
+  },
+  "2026-12": {
+   "calls": 0,
+   "in": 0,
+   "out": 0,
+   "usd": 0.0,
+   "since": "2026-12-06"
   }
  }
 }
