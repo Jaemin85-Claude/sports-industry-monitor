@@ -1,96 +1,19 @@
 [
  {
-  "t": "robotsraw",
-  "hosts": [
-   "www.onitsukatiger.com",
-   "kor.mizuno.com",
-   "usa.mizuno.com"
-  ]
- },
- {
-  "t": "codes",
-  "key": "ot",
-  "otnorm": true,
-  "rx": "/([0-9]{4}[a-z][0-9]{3}[._-][0-9]{3})(?:\\.html)?$",
-  "base": "KR",
-  "show": 60,
-  "max_maps": 12,
-  "per_host": 150,
-  "targets": [
-   "1183C102.001",
-   "1183A592.200",
-   "1183C015.207",
-   "1183C759.100",
-   "1183C429.250"
-  ],
-  "sites": {
-   "KR": {
-    "host": "www.onitsukatiger.com",
-    "path": "/kr/ko-kr/",
-    "start": [
-     "https://www.onitsukatiger.com/kr/media/sitemap/sitemap.xml"
-    ]
-   },
-   "GB": {
-    "host": "www.onitsukatiger.com",
-    "path": "/gb/en-gb/",
-    "start": [
-     "https://www.onitsukatiger.com/gb/media/sitemap/sitemap.xml"
-    ]
-   },
-   "DE": {
-    "host": "www.onitsukatiger.com",
-    "path": "/de/de-de/",
-    "start": [
-     "https://www.onitsukatiger.com/de/media/sitemap/sitemap.xml"
-    ]
-   },
-   "JP": {
-    "host": "www.onitsukatiger.com",
-    "path": "/jp/ja-jp/",
-    "start": [
-     "https://www.onitsukatiger.com/jp/media/sitemap/sitemap.xml"
-    ]
-   }
-  }
- },
- {
-  "t": "try",
-  "key": "ot",
-  "brand": "오니츠카타이거",
-  "ccs": [
-   "JP"
-  ],
-  "cands": [
-   {
-    "code": "1183C102.001"
-   },
-   {
-    "code": "1183A592.200"
-   },
-   {
-    "code": "1183C015.207"
-   },
-   {
-    "code": "1183C759.100"
-   },
-   {
-    "code": "1183C429.250"
-   }
-  ]
- },
- {
   "t": "codes",
   "key": "mzk",
   "rx": "^/product/([^/]+)/\\d+/?$",
   "base": "KR",
-  "show": 200,
+  "show": 300,
   "row_rx": "wave|neo|rebellion|inspire|sky|horizon|prophecy|ultima|enerzy|creation|rider|vista",
   "max_maps": 10,
   "per_host": 100,
   "sites": {
    "KR": {
-    "host": "kor.mizuno.com"
+    "host": "kor.mizuno.com",
+    "start": [
+     "https://kor.mizuno.com/sitemap.xml"
+    ]
    }
   }
  },
@@ -99,13 +22,34 @@
   "key": "mzu",
   "rx": "^/(running-[^/]+)/?$",
   "base": "US",
-  "show": 120,
+  "show": 150,
   "row_rx": "mens",
   "max_maps": 10,
   "per_host": 100,
   "sites": {
    "US": {
-    "host": "usa.mizuno.com"
+    "host": "usa.mizuno.com",
+    "start": [
+     "https://usa.mizuno.com/xmlsitemap.php"
+    ]
+   }
+  }
+ },
+ {
+  "t": "codes",
+  "key": "sck",
+  "rx": "^/product/([^/]+)/\\d+/?$",
+  "base": "KR",
+  "show": 80,
+  "row_rx": "peregrine|페레그린|speed|스피드|엔돌핀",
+  "max_maps": 10,
+  "per_host": 100,
+  "sites": {
+   "KR": {
+    "host": "saucony.co.kr",
+    "start": [
+     "https://saucony.co.kr/sitemap.xml"
+    ]
    }
   }
  }
