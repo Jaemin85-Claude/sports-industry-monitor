@@ -3,55 +3,23 @@
   "t": "tryp",
   "prods": [
    {
-    "id": "try-prophecy15",
+    "id": "try-neozen2",
     "cat": "shoe",
     "brand": "미즈노",
-    "name": "웨이브 프로페시 15",
-    "code": "J1GC2600",
+    "name": "네오 젠 2(남성)",
+    "code": "J1GS2611",
     "cc_code": {
-     "US": "411592"
+     "US": "411559"
     },
     "src": "page",
-    "hint": "wave prophecy 15",
+    "hint": "neo zen 2",
     "code_in_page": true,
     "urls": {
-     "KR": "https://kor.mizuno.com/product/wave-prophecy-15/11369/",
-     "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GC2600/",
-     "US": "https://usa.mizuno.com/running-wave-prophecy-15-mens/"
-    }
-   },
-   {
-    "id": "try-prophecy15b",
-    "cat": "shoe",
-    "brand": "미즈노",
-    "name": "웨이브 프로페시 15",
-    "code": "J1GC2651",
-    "cc_code": {
-     "US": "411592"
-    },
-    "src": "page",
-    "hint": "wave prophecy 15",
-    "code_in_page": true,
-    "urls": {
-     "KR": "https://kor.mizuno.com/product/wave-prophecy-15/11371/",
-     "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GC2651/"
+     "KR": "https://kor.mizuno.com/product/mizuno-neo-zen-2/12338/",
+     "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GS2611/",
+     "US": "https://usa.mizuno.com/running-mizuno-neo-zen-2-mens/"
     }
    }
   ]
- },
- {
-  "t": "rxpage",
-  "urls": [
-   "https://kor.mizuno.com/product/mizuno-neo-zen-2/12338/",
-   "https://kor.mizuno.com/product/wave-prophecy-15/11369/",
-   "https://usa.mizuno.com/running-mizuno-neo-zen-2-mens/"
-  ],
-  "rx": [
-   "J1G[A-Z0-9]{6,8}",
-   "\"sku\"\\s*:\\s*\"4\\d{5}[^\"]*\"",
-   "data-product-price-without-tax[^>]*>[^<]*<",
-   "span_product_price_custom[^<]*<strike>[^<]*"
-  ],
-  "max": 6
  }
 ]

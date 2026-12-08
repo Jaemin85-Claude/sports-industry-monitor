@@ -15,10 +15,9 @@
   "key": "dm",
   "rx": "/p/(\\d{8})$",
   "base": "KR",
-  "show": 120,
-  "max_maps": 8,
-  "per_host": 120,
-  "row_rx": "boot|shoe|1460|1461|2976|loafer|jadon|chelsea|oxford|mary|부츠|슈즈|로퍼",
+  "show": 0,
+  "max_maps": 4,
+  "per_host": 90,
   "sites": {
    "KR": {
     "preset": true
@@ -38,5 +37,47 @@
     ]
    }
   }
+ },
+ {
+  "t": "try",
+  "key": "dm",
+  "brand": "닥터마틴",
+  "ccs": [
+   "KR",
+   "GB",
+   "US"
+  ],
+  "cands": [
+   {
+    "code": "11849001",
+    "name": "8053 nappa",
+    "hint": "8053"
+   },
+   {
+    "code": "13512006",
+    "name": "1460 virginia",
+    "hint": "virginia"
+   },
+   {
+    "code": "31816001",
+    "name": "lowell",
+    "hint": "lowell"
+   },
+   {
+    "code": "26205001",
+    "name": "2976 bex",
+    "hint": "2976 bex"
+   },
+   {
+    "code": "27104001",
+    "name": "reeder",
+    "hint": "reeder"
+   },
+   {
+    "code": "26378001",
+    "name": "jaden",
+    "hint": "jaden"
+   }
+  ]
  }
 ]
