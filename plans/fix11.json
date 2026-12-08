@@ -1,0 +1,123 @@
+[
+ {
+  "t": "paused"
+ },
+ {
+  "t": "tryp",
+  "prods": [
+   {
+    "id": "try-endspeed5",
+    "cat": "shoe",
+    "brand": "써코니",
+    "name": "엔돌핀 스피드 5(남성)",
+    "code": "S21007",
+    "src": "page",
+    "hint": "엔돌핀 스피드 5",
+    "code_in_page": true,
+    "urls": {
+     "KR": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%97%94%EB%8F%8C%ED%95%80-%EC%8A%A4%ED%94%BC%EB%93%9C-5-whitecrimson/220/",
+     "US": "https://www.saucony.com/en/endorphin-speed-5/60307M.html",
+     "GB": "https://www.saucony.com/UK/en_GB/endorphin-speed-5/60307M.html",
+     "DE": "https://www.saucony.com/DE/de_DE/endorphin-speed-5/60307M.html"
+    }
+   },
+   {
+    "id": "try-baelined-us",
+    "cat": "sandal",
+    "brand": "크록스",
+    "name": "배 라인드 클로그",
+    "code": "211753",
+    "src": "page",
+    "hint": "",
+    "urls": {
+     "US": "https://www.crocs.com/p/x/211753.html"
+    }
+   }
+  ],
+  "ids": [
+   {
+    "ids": [
+     "saucony-peregrine16",
+     "on-cloudboommax",
+     "drm-blaire",
+     "mizuno-waverider30",
+     "mizuno-neovista3",
+     "mizuno-inspire22",
+     "mizuno-wavesky9",
+     "mizuno-rebellionpro3"
+    ],
+    "only": [
+     "KR"
+    ]
+   }
+  ]
+ },
+ {
+  "t": "dump",
+  "urls": [
+   "https://kor.mizuno.com/product/wave-rider-30/12026/",
+   "https://kor.mizuno.com/product/wave-inspire-22/11361/"
+  ],
+  "ctx": [
+   "id=\"span_product_price_\\w+\"",
+   "product_price_sale|할인판매가|ec-front-product-sale|price_sale|discountprice|product_sale_price",
+   "\"price\"\\s*:\\s*\"?\\d"
+  ],
+  "per_rx": 6,
+  "pad": 350,
+  "max_ld": 2,
+  "ld_chars": 1500
+ },
+ {
+  "t": "shopfind",
+  "url": "https://www.drmartens.co.kr/products.json",
+  "rx": "31520001|blaire",
+  "pages": 12
+ },
+ {
+  "t": "codes",
+  "key": "on",
+  "rx": "/products/(cloudboom[^/]*/[^/]+/[^/]+)$",
+  "base": "KR",
+  "show": 40,
+  "max_maps": 6,
+  "per_host": 90,
+  "sites": {
+   "KR": {
+    "host": "www.on.com",
+    "path": "/ko-kr/",
+    "start": [
+     "https://www.on.com/ko-kr/products.xml"
+    ]
+   },
+   "US": {
+    "host": "www.on.com",
+    "path": "/en-us/",
+    "start": [
+     "https://www.on.com/en-us/products.xml"
+    ]
+   },
+   "GB": {
+    "host": "www.on.com",
+    "path": "/en-gb/",
+    "start": [
+     "https://www.on.com/en-gb/products.xml"
+    ]
+   },
+   "DE": {
+    "host": "www.on.com",
+    "path": "/de-de/",
+    "start": [
+     "https://www.on.com/de-de/products.xml"
+    ]
+   },
+   "JP": {
+    "host": "www.on.com",
+    "path": "/ja-jp/",
+    "start": [
+     "https://www.on.com/ja-jp/products.xml"
+    ]
+   }
+  }
+ }
+]
