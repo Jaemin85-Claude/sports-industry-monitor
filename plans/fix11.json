@@ -1,24 +1,17 @@
 [
  {
   "t": "tryp",
-  "prods": [
+  "ids": [
    {
-    "id": "try-neozen2",
-    "cat": "shoe",
-    "brand": "미즈노",
-    "name": "네오 젠 2(남성)",
-    "code": "J1GS2611",
-    "cc_code": {
-     "US": "411559"
-    },
-    "src": "page",
-    "hint": "neo zen 2",
-    "code_in_page": true,
-    "urls": {
-     "KR": "https://kor.mizuno.com/product/mizuno-neo-zen-2/12338/",
-     "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GS2611/",
-     "US": "https://usa.mizuno.com/running-mizuno-neo-zen-2-mens/"
-    }
+    "ids": [
+     "on-cloudboomstrike2",
+     "drm-1460virginia",
+     "saucony-endspeed5",
+     "mizuno-prophecy15",
+     "mizuno-neozen2",
+     "mizuno-waverider30",
+     "mizuno-neovista3"
+    ]
    }
   ]
  }

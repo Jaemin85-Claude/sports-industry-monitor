@@ -678,7 +678,9 @@ PRODUCTS = [
     {"id": "on-cloudzone", "cat": "shoe", "brand": "온러닝", "name": "클라우드존", "code": "3MF10080106", "src": "page", "hint": "cloudzone", "urls": _on("cloudzone-3mf1008/mens/black-eclipse-shoes-3MF10080106", "cloudzone")},
     {"id": "on-cloudrocklowwp", "cat": "shoe", "brand": "온러닝", "name": "클라우드록 로우 워터프루프", "code": "3MF10251043", "src": "page", "hint": "cloudrock", "urls": _on("cloudrock-low-wp-3mf1025/mens/black-black-shoes-3MF10251043", "cloudrock-low-waterproof")},
     {"id": "on-cloudultra3", "cat": "shoe", "brand": "온러닝", "name": "클라우드울트라 3", "code": "3MF30231043", "src": "page", "hint": "cloudultra", "urls": _on("cloudultra-3-m-3mf3023/mens/black-black-shoes-3MF30231043", "cloudultra-3")},
-    {"id": "on-cloudboommax", "cat": "shoe", "brand": "온러닝", "name": "클라우드붐 맥스", "code": "3MF30310462", "src": "page", "hint": "cloudboom", "urls": {cc: u for cc, u in _on("cloudboom-max-m-3mf3031/mens/white-black-shoes-3MF30310462").items() if cc != "JP"}},   # v1.48 JP 뺌: 일본 몰에서 빠짐(12/01)
+    # v1.49 바꿈: 클라우드붐 맥스(3MF30310462) — 한국 몰에서도 빠짐(12/04부터 상품 페이지가 목록으로 넘어감 · 일본은 v1.48에서 뺌) → 한국 사이트맵에 있는 클라우드붐 스트라이크 2(공용 화이트·라임)로
+    #   5개 나라 같은 품번 정가 읽기 확인(12/08 · 할인 없음) · 블프 검사 온러닝 나라별 가운데값의 0.98~1.07배 · 클라우드붐 볼트(3MF30984766)도 5개 나라 OK — 다음 후보
+    {"id": "on-cloudboomstrike2", "cat": "shoe", "brand": "온러닝", "name": "클라우드붐 스트라이크 2(공용)", "code": "3UG30052929", "src": "page", "hint": "cloudboom strike", "urls": _on("cloudboom-strike-2-u-3ug3005/unisex/white-lime-shoes-3UG30052929")},
     {"id": "on-cloudsurfernext", "cat": "shoe", "brand": "온러닝", "name": "클라우드서퍼 넥스트", "code": "3ME30021200", "src": "page", "hint": "cloudsurfer", "urls": _on("cloudsurfer-next-3me3002/mens/white-white-shoes-3ME30021200", "cloudsurfer-next")},
     {"id": "on-cloudsurfermax", "cat": "shoe", "brand": "온러닝", "name": "클라우드서퍼 맥스", "code": "3MF30431200", "src": "page", "hint": "cloudsurfer max", "urls": _on("cloudsurfer-max-m-3mf3043/mens/white-white-shoes-3MF30431200", "cloudsurfer-max")},
     {"id": "on-cloud6w", "cat": "shoe", "brand": "온러닝", "name": "클라우드 6(여성)", "code": "3WF10061043", "src": "page", "hint": "cloud 6", "urls": _on("cloud-6-3wf1006/womens/black-black-shoes-3WF10061043", "cloud-6")},
@@ -767,9 +769,14 @@ PRODUCTS = [
     {"id": "drm-vintage1461", "cat": "shoe", "brand": "닥터마틴", "name": "빈티지 1461(메이드 인 잉글랜드)", "code": "12877001", "src": "page", "hint": "1461", "urls": {
         "KR": "https://www.drmartens.co.kr/products/bintiji-1461.json",
         "GB": f"{DM}/uk/en_gb/vintage-1461-quilon-leather-oxford-shoes-black/p/12877001"}},
-    {"id": "drm-blaire", "cat": "sandal", "brand": "닥터마틴", "name": "블레어 샌들", "code": "31520001", "src": "page", "hint": "blaire", "urls": {
-        "KR": "https://www.drmartens.co.kr/products/31520001-blaire.json",
-        "GB": f"{DM}/uk/en_gb/blaire-athena-leather-strap-sandals-black/p/31520001"}},
+    # v1.49 바꿈: 블레어 샌들(31520001) — 한국 몰에서 빠짐(12/01부터 HTTP 404 · 한국 products.json에 이 품번 없음 — 다른 색 블레어만) → 1460 버지니아(여성)
+    #   한국 products.json 변형 품번 ∩ 영국·미국 사이트맵(/p/품번) · GitHub 서버 정가 읽기 확인(12/08) · 블프 검사 영국 1.04배 · 미국 1.04배(닥터마틴 가운데값 대비) ·
+    #   뺀 후보: 블레어 뮤티드 올리브 31735357(영국 1.56배·미국 2.12배 — 세일가로 읽힘) · 8053 나파 11849001(영국 1.54배) · 2976 벡스 26205001(영국 1.33배·미국 1.39배) —
+    #   세일이 끝난 뒤 다시 · 제이든 III 26378001·리더 27104001(세 나라 0.98~1.03배)·로웰 31816001(미국 1.20배)은 다음 후보
+    {"id": "drm-1460virginia", "cat": "boot", "brand": "닥터마틴", "name": "1460 버지니아(여성)", "code": "13512006", "src": "page", "hint": "virginia", "urls": {
+        "KR": "https://www.drmartens.co.kr/products/boots-1460-virginia-13512006.json",
+        "GB": f"{DM}/uk/en_gb/1460-soft-leather-lace-up-boots-black/p/13512006",
+        "US": f"{DM}/us/en/1460-womens-virginia-leather-boots-black/p/13512006"}},   # 한국 279,000원 · £170 · $180
     {"id": "drm-vintage2976", "cat": "boot", "brand": "닥터마틴", "name": "빈티지 2976 첼시(메이드 인 잉글랜드)", "code": "25747001", "src": "page", "hint": "2976", "urls": {
         "KR": "https://www.drmartens.co.kr/products/boots-2976-black-quillon-25747001.json",
         "GB": f"{DM}/uk/en_gb/2976-vintage-made-in-england-chelsea-boots-black/p/25747001"}},
@@ -939,7 +946,12 @@ PRODUCTS = [
         "US": "https://www.saucony.com/en/ride-19/60823M.html",
         "GB": "https://www.saucony.com/UK/en_GB/ride-19/60823M.html",
         "DE": "https://www.saucony.com/DE/de_DE/ride-19/60823M.html"}},   # 해마다 새 모델(라이드 20 등)이 나오면 품번·주소를 바꿈
-    # v1.48 뺌: 엔돌핀 스피드 5(S21007) — 한국 몰 전 사이즈 품절로 정가 없음 · 미국 404(12/01) · 한국에 엔돌핀 스피드 6이 들어오면 6으로 다음 차례에
+    # v1.49 되살림(미국 뺌): 엔돌핀 스피드 5 — v1.48은 한국 몰 품절(11/30)로 뺐으나 12/03부터 한국 정가가 다시 읽힘(한국 몰에 색상 9개 · 지금 −30% 할인 — 정가는 할인 가드가 지킴) ·
+    #   영국·독일 그대로(정가 £180·€200 · 블프 검사 0.97·0.98배) · 미국은 11/28부터 404(미국은 엔돌핀 스피드 6으로 바뀜) · 한국에 6이 들어오면 품번·주소를 6으로
+    {"id": "saucony-endspeed5", "cat": "shoe", "brand": "써코니", "name": "엔돌핀 스피드 5(남성)", "code": "S21007", "src": "page", "hint": "엔돌핀 스피드 5", "code_in_page": True, "urls": {
+        "KR": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%97%94%EB%8F%8C%ED%95%80-%EC%8A%A4%ED%94%BC%EB%93%9C-5-whitecrimson/220/",   # v1.18 화이트/검(164)은 전 사이즈 품절로 JSON-LD 가격 없음
+        "GB": "https://www.saucony.com/UK/en_GB/endorphin-speed-5/60307M.html",   # 영국·독일 몰은 10/30~11/10 404였다가 11/21 다시 열림(같은 품번 · 정가 £180·€200 · 재고 정리 −40% 중 — 정가는 '원래 가격' 칸)
+        "DE": "https://www.saucony.com/DE/de_DE/endorphin-speed-5/60307M.html"}},   # 유럽은 엔돌핀 스피드 6 S101825 — 한국 몰에 6이 들어오면 품번·주소를 6으로(다시 404가 되면 영국·독일 뺌)
     {"id": "saucony-endpro5", "cat": "shoe", "brand": "써코니", "name": "엔돌핀 프로 5(남성)", "code": "S21064", "src": "page", "hint": "엔돌핀 프로 5", "code_in_page": True, "urls": {
         "KR": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%97%94%EB%8F%8C%ED%95%80-%ED%94%84%EB%A1%9C-5-whiteblack/302/",
         "US": "https://www.saucony.com/en/endorphin-pro-5/60803M.html?dwvar_60803M_color=S21064-100",   # 색상 없는 주소는 10/23부터 JSON-LD 없는 페이지
@@ -989,9 +1001,7 @@ PRODUCTS = [
         "US": "https://www.saucony.com/en/trainer-80/59999U.html?dwvar_59999U_color=S70884-2",
         "GB": "https://www.saucony.com/UK/en_GB/trainer-80/59999U.html",
         "DE": "https://www.saucony.com/DE/de_DE/trainer-80/59999U.html"}},   # 미국 색상 없는 주소는 JSON-LD 없는 페이지(11/21) · 11/21 영국·독일 할인 중(£85 → £68 · €100 → €80 — 정가는 원래 가격 칸)
-    {"id": "saucony-peregrine16", "cat": "shoe", "brand": "써코니", "name": "페레그린 16 와이드(남성)", "code": "S21067", "src": "page", "hint": "페레그린 16", "code_in_page": True, "urls": {
-        "KR": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%ED%8E%98%EB%A0%88%EA%B7%B8%EB%A6%B0-16-%EC%99%80%EC%9D%B4%EB%93%9C-carbonblack/211/",   # 12/01 전 사이즈 품절로 JSON-LD 가격 없음(11/30부터) — 다시 들어오는지 다음 차례(12/08)에 보고 그때도 없으면 뺌
-        "US": "https://www.saucony.com/en/peregrine-16-wide/60849M.html"}},   # 한국 몰은 와이드(S21067) — 보통 폭 주소(60848M)는 미국 JSON-LD 없음·영국·독일 페이지에 S21067 없음(11/21)이라 미국 와이드 몰만
+    # v1.49 뺌: 페레그린 16 와이드(S21067) — 한국 몰 유일 페이지(카본/블랙 211)가 11/30부터 전 사이즈 품절로 정가 없음(12/08까지 9일) · 남는 나라가 미국 하나
     {"id": "saucony-recoveryhoody", "cat": "wear", "brand": "써코니", "name": "리커버리 후디(공용)", "code": "SAU800047", "src": "page", "hint": "리커버리 후디", "code_in_page": True, "urls": {
         "KR": "https://saucony.co.kr/product/%EA%B3%B5%EC%9A%A9-%EB%A6%AC%EC%BB%A4%EB%B2%84%EB%A6%AC-%ED%9B%84%EB%94%94-light-grey-heather/275/",
         "US": "https://www.saucony.com/en/recovery-hoody/58009U.html"}},
@@ -1711,11 +1721,22 @@ PRODUCTS = [
     # 뺌: 웨이브 라이더 29(J1GC2503 · 한국 10611 소비자가 169,000 → 판매가 118,300 · 미국 411538 $150 → $99) — 새 모델 라이더 30이 나와 재고 정리 중(해마다 새 모델이 나오는 러닝화 · 새 읽는 법 확인용으로만 시험)
     # 뺌: 한국 리벨리온 프로 3 10194·10195(U1GD2533 오니하야이 한정 색) · 같은 모델 다른 색(라이더 30 12025·12027 · 네오 비스타 3 12063~12067 — 같은 품번·같은 값이라 하나만)
     # 뺌: 넓은 폭·특별판 — 라이더 30 SW·라이더 GTX 4 SW(한국 J1GU2621·J1GM2621·J1GU2631) · 라이더 30.1·30.2·30 디스클로저(J1GU2624·2625·2623) · 미국 2E 페이지
-    # 다음 차례 후보(한국 상품 번호는 mizuno6 러닝 분류에서 찾았으나 한국 tryp를 아직 안 해 이번엔 안 넣음):
-    #   웨이브 프로페시 15(J1GC2651 · 한국 11370·11371 — 상품 페이지 미확인 · 일본 ¥26,400 OK · 미국 공용 411594 $300 / 남성 411592 $250 — 어느 쪽이 같은 상품인지 확인)
+    # v1.49 SKU 11차(12/08) — 미즈노 +2(→ 7): 한국 상품 페이지 '모델' 칸 글로벌 품번(code_in_page) · 일본 attgrp/{품번} · 미국 빅커머스 남성 스타일 번호(cc_code) — GitHub 서버 정가 읽기 확인 ·
+    #   한국 상품 번호는 Firecrawl 검색으로 주소만 찾음(검색 3번 · 페이지는 우리 봇) · 블프 검사 미즈노 가운데값 대비 미국 0.95·0.96배 · 일본 1.03·0.95배
+    #   웨이브 프로페시 15: 한국 11371(J1GC2651 · 소비자가 259,000 — 지금 30% 할인) · 일본 ¥26,400 · 미국 남성 411592 $250(J1GC = 남성 · 한국 349,000원 J1GC2650 = 미국 공용 $300 쪽으로 봄) ·
+    #     한국 11369(J1GC2600 · 같은 259,000원)는 일본 attgrp 404라 11371로
+    #   네오 젠 2: 한국 12338(J1GS2611 · 소비자가 169,000) · 일본 attgrp/J1GS2611 ¥18,700(같은 품번) — 미국은 남성 411559·공용 411595 중 J1GS2611과 같은 상품인지 몰라 뺌
+    {"id": "mizuno-prophecy15", "cat": "shoe", "brand": "미즈노", "name": "웨이브 프로페시 15(남성)", "code": "J1GC2651", "cc_code": {"US": "411592"}, "src": "page", "hint": "wave prophecy 15", "code_in_page": True, "urls": {
+        "KR": "https://kor.mizuno.com/product/wave-prophecy-15/11371/",
+        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GC2651/",
+        "US": "https://usa.mizuno.com/running-wave-prophecy-15-mens/"}},
+    {"id": "mizuno-neozen2", "cat": "shoe", "brand": "미즈노", "name": "네오 젠 2", "code": "J1GS2611", "src": "page", "hint": "neo zen 2", "code_in_page": True, "urls": {
+        "KR": "https://kor.mizuno.com/product/mizuno-neo-zen-2/12338/",
+        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GS2611/"}},
+    # 다음 차례 후보:
     #   미즈노 스카이 프라임(한국 12357 J1GM2650 239,000 · 12359 J1GU2650 249,000 · 미국 남성 411625 $200 · 일본 미시험)
     #   하이퍼워프 퓨어·엘리트·프로(한국 12335~12337 J1GC2687~2689 309,000·279,000·249,000 · 다른 색 12097~12099 J1GC2670~2672 · 미국 Hyperwarp Pure 2 411636 $300 — 같은 모델인지 확인 · 일본 미시험)
-    #   네오 젠 2(한국 12338은 J1GS2611(230부터 — 여성으로 보임) · 일본 J1GC2686 ¥17,600 OK와 품번이 달라 한국 같은 품번 페이지를 더 찾음 · 미국 남성 411559 할인 전 $160 / 공용 411595 $160)
+    #   네오 젠 2 남성(일본 J1GC2686 ¥17,600 OK · 한국 같은 품번 페이지를 더 찾음 · 미국 남성 411559 할인 전 $160)
     #   웨이브 리벨리온 플래시 3(J1GC2535 · 일본 ¥20,900 OK · 미국 411524 할인 전 $180 · 한국 러닝 분류에 안 보임) · 웨이브 호라이즌 9(J1GC2626 · 일본 attgrp 404 · 미국 411564 $180 · 한국에 안 보임)
     #   한국 이름 미확인 품번: J1GC2650(12205·11836·11837) · J1GC2600(11369) · J1GM2680(12206) · J1GM2683(12204) · J1GU2612·J1GM2612(12186~12188) — 상품 페이지로 이름 확인
 ]

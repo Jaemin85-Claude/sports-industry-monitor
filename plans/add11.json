@@ -1,82 +1,21 @@
 [
  {
-  "t": "shopjson",
-  "key": "dm",
-  "cc": "KR",
-  "show": false,
-  "urls": [
-   "https://www.drmartens.co.kr/products.json?limit=250&page=1",
-   "https://www.drmartens.co.kr/products.json?limit=250&page=2",
-   "https://www.drmartens.co.kr/products.json?limit=250&page=3"
-  ]
- },
- {
-  "t": "codes",
-  "key": "dm",
-  "rx": "/p/(\\d{8})$",
-  "base": "KR",
-  "show": 0,
-  "max_maps": 4,
-  "per_host": 90,
-  "sites": {
-   "KR": {
-    "preset": true
-   },
-   "GB": {
-    "host": "www.drmartens.com",
-    "path": "/uk/en_gb/",
-    "start": [
-     "https://www.drmartens.com/uk/en_gb/sitemap/products.xml"
+  "t": "tryp",
+  "ids": [
+   {
+    "ids": [
+     "arc-atomjacket",
+     "brooks-ghost18",
+     "brooks-ghostmax4",
+     "crocs-echo2",
+     "crocs-literide360",
+     "bbr-checkshirt"
+    ],
+    "only": [
+     "KR",
+     "JP",
+     "GB"
     ]
-   },
-   "US": {
-    "host": "www.drmartens.com",
-    "path": "/us/en/",
-    "start": [
-     "https://www.drmartens.com/us/en/sitemap/products.xml"
-    ]
-   }
-  }
- },
- {
-  "t": "try",
-  "key": "dm",
-  "brand": "닥터마틴",
-  "ccs": [
-   "KR",
-   "GB",
-   "US"
-  ],
-  "cands": [
-   {
-    "code": "11849001",
-    "name": "8053 nappa",
-    "hint": "8053"
-   },
-   {
-    "code": "13512006",
-    "name": "1460 virginia",
-    "hint": "virginia"
-   },
-   {
-    "code": "31816001",
-    "name": "lowell",
-    "hint": "lowell"
-   },
-   {
-    "code": "26205001",
-    "name": "2976 bex",
-    "hint": "2976 bex"
-   },
-   {
-    "code": "27104001",
-    "name": "reeder",
-    "hint": "reeder"
-   },
-   {
-    "code": "26378001",
-    "name": "jaden",
-    "hint": "jaden"
    }
   ]
  }
