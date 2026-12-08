@@ -1,22 +1,42 @@
 [
  {
-  "t": "rxpage",
+  "t": "shopjson",
+  "key": "dm",
+  "cc": "KR",
+  "show": false,
   "urls": [
-   "https://usa.mizuno.com/running-wave-horizon-9-mens/",
-   "https://usa.mizuno.com/running-wave-prophecy-15-mens/",
-   "https://usa.mizuno.com/running-neo-zen-3-mens/",
-   "https://usa.mizuno.com/running-wave-rebellion-flash-3-mens/",
-   "https://usa.mizuno.com/running-wave-mujin-12-mens/",
-   "https://usa.mizuno.com/running-sky-10-mens/",
-   "https://usa.mizuno.com/running-wave-creation-25-ssw-mens/"
-  ],
-  "rx": [
-   "\"sku\"\\s*:\\s*\"[^\"]+\"",
-   "data-product-non-sale-price-without-tax[^>]*>[^<]*<",
-   "data-product-price-without-tax[^>]*>[^<]*<",
-   "<title>[^<]{0,90}",
-   "J1G[A-Z0-9]{5}|U1G[A-Z0-9]{5}|D1G[A-Z0-9]{5}"
-  ],
-  "max": 6
+   "https://www.drmartens.co.kr/products.json?limit=250&page=1",
+   "https://www.drmartens.co.kr/products.json?limit=250&page=2",
+   "https://www.drmartens.co.kr/products.json?limit=250&page=3"
+  ]
+ },
+ {
+  "t": "codes",
+  "key": "dm",
+  "rx": "/p/(\\d{8})$",
+  "base": "KR",
+  "show": 120,
+  "max_maps": 8,
+  "per_host": 120,
+  "row_rx": "boot|shoe|1460|1461|2976|loafer|jadon|chelsea|oxford|mary|부츠|슈즈|로퍼",
+  "sites": {
+   "KR": {
+    "preset": true
+   },
+   "GB": {
+    "host": "www.drmartens.com",
+    "path": "/uk/en_gb/",
+    "start": [
+     "https://www.drmartens.com/uk/en_gb/sitemap/products.xml"
+    ]
+   },
+   "US": {
+    "host": "www.drmartens.com",
+    "path": "/us/en/",
+    "start": [
+     "https://www.drmartens.com/us/en/sitemap/products.xml"
+    ]
+   }
+  }
  }
 ]
