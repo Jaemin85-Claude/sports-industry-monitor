@@ -1,56 +1,22 @@
 [
  {
-  "t": "codes",
-  "key": "mzk",
-  "rx": "^/product/([^/]+)/\\d+/?$",
-  "base": "KR",
-  "show": 300,
-  "row_rx": "wave|neo|rebellion|inspire|sky|horizon|prophecy|ultima|enerzy|creation|rider|vista",
-  "max_maps": 10,
-  "per_host": 100,
-  "sites": {
-   "KR": {
-    "host": "kor.mizuno.com",
-    "start": [
-     "https://kor.mizuno.com/sitemap.xml"
-    ]
-   }
-  }
- },
- {
-  "t": "codes",
-  "key": "mzu",
-  "rx": "^/(running-[^/]+)/?$",
-  "base": "US",
-  "show": 150,
-  "row_rx": "mens",
-  "max_maps": 10,
-  "per_host": 100,
-  "sites": {
-   "US": {
-    "host": "usa.mizuno.com",
-    "start": [
-     "https://usa.mizuno.com/xmlsitemap.php"
-    ]
-   }
-  }
- },
- {
-  "t": "codes",
-  "key": "sck",
-  "rx": "^/product/([^/]+)/\\d+/?$",
-  "base": "KR",
-  "show": 80,
-  "row_rx": "peregrine|페레그린|speed|스피드|엔돌핀",
-  "max_maps": 10,
-  "per_host": 100,
-  "sites": {
-   "KR": {
-    "host": "saucony.co.kr",
-    "start": [
-     "https://saucony.co.kr/sitemap.xml"
-    ]
-   }
-  }
+  "t": "rxpage",
+  "urls": [
+   "https://usa.mizuno.com/running-wave-horizon-9-mens/",
+   "https://usa.mizuno.com/running-wave-prophecy-15-mens/",
+   "https://usa.mizuno.com/running-neo-zen-3-mens/",
+   "https://usa.mizuno.com/running-wave-rebellion-flash-3-mens/",
+   "https://usa.mizuno.com/running-wave-mujin-12-mens/",
+   "https://usa.mizuno.com/running-sky-10-mens/",
+   "https://usa.mizuno.com/running-wave-creation-25-ssw-mens/"
+  ],
+  "rx": [
+   "\"sku\"\\s*:\\s*\"[^\"]+\"",
+   "data-product-non-sale-price-without-tax[^>]*>[^<]*<",
+   "data-product-price-without-tax[^>]*>[^<]*<",
+   "<title>[^<]{0,90}",
+   "J1G[A-Z0-9]{5}|U1G[A-Z0-9]{5}|D1G[A-Z0-9]{5}"
+  ],
+  "max": 6
  }
 ]

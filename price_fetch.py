@@ -2127,12 +2127,16 @@ C24_CUSTOM = re.compile(r'id="span_product_price_custom"[^>]*>\s*' + C24_TAGS + 
 C24_TEXT = re.compile(r'id="span_product_price_text"[^>]*>\s*' + C24_TAGS + r'([\d,]+)\s*원')
 C24_WIN = 8000   # 글자 — 소비자가 칸 뒤 이만큼 안(다음 소비자가 칸 전)의 판매가 칸만 같은 상품 정보 칸으로 봄
 C24_CUSTOM_RAW = re.compile(r'id="span_product_price_custom"[^>]*>((?:(?!</span>).){0,300})', re.S)   # v1.27 소비자가 칸 안 글(꼴 확인용 — '…원' 꼴이 아니어도)
+C24_DISC = re.compile(r'id="span_(?:optimum_discount_price|product_price_sale)"[^>]*>\s*' + C24_TAGS + r'([\d,]+)\s*원')   # v1.49 기간 할인 칸(최적할인가·할인판매가) — 판매가 칸 바로 뒤
 
 
 def cafe24_id_list(html, sale):
     """v1.27 카페24 기본 상품 정보 칸(미즈노 한국): 할인 중이면 JSON-LD·meta에는 판매가만 — 이 상품 정보 칸의 소비자가(id="span_product_price_custom",
     <strike>)를 정가로. 이 상품 것만: 소비자가 칸 바로 뒤(C24_WIN 안 · 다음 소비자가 칸 전) 판매가 칸(id="span_product_price_text")과 짝 · 소비자가·판매가가 각각 한 가지 ·
     판매가 칸 = 이 상품 JSON-LD 판매가(sale) · 판매가보다 높고 5배 안 → (정가, 판매가) · 할인 아님(소비자가 = 판매가)이면 (None, 판매가) ·
+    v1.49 기간 할인(미즈노 한국 12/07~ — 판매가 칸은 그대로이고 할인은 판매가 칸 바로 뒤 '최적할인가'(id="span_optimum_discount_price")·'할인판매가'
+    (id="span_product_price_sale") 칸에만): 소비자가 = 판매가(각각 한 가지)이고 짝마다 판매가 칸 뒤(C24_WIN 안 · 다음 소비자가 칸 전) 할인 칸이 있어 그 값이
+    모두 같고 = JSON-LD 판매가(sale) < 판매가 ≤ sale × 5 → (판매가 = 정가, sale) · 할인 칸이 한 짝이라도 없거나 값이 갈리거나 JSON-LD와 다르면 예전처럼 실패 ·
     소비자가 칸이 없으면 (None, None) · 소비자가가 판매가보다 높은데(할인 표시) 위 조건을 못 맞추거나 소비자가 칸 숫자를 '…원' 꼴로 못 읽으면
     RuntimeError(할인가를 정가로 저장하지 않게)"""
     cus = [(m.start(), num(m.group(1))) for m in C24_CUSTOM.finditer(html)]
@@ -2146,8 +2150,10 @@ def cafe24_id_list(html, sale):
         end = min(at + C24_WIN, cus[i + 1][0] if i + 1 < len(cus) else len(html))
         t = C24_TEXT.search(html, at, end)
         if t:
-            pairs.append((lp, num(t.group(1))))
-    lps, svs = {lp for _, lp in cus}, {sv for _, sv in pairs}
+            d = C24_DISC.search(html, t.end(), min(t.end() + C24_WIN, cus[i + 1][0] if i + 1 < len(cus) else len(html)))   # v1.49 판매가 칸 바로 뒤 기간 할인 칸
+            pairs.append((lp, num(t.group(1)), num(d.group(1)) if d else None))
+    lps, svs = {lp for _, lp in cus}, {sv for _, sv, _ in pairs}
+    dss = {ds for _, _, ds in pairs}
     if pairs and len(lps) == 1 and len(svs) == 1:
         lp, sv = next(iter(lps)), next(iter(svs))
         if lp and sv and abs(sv - sale) < 0.01:
@@ -2155,6 +2161,9 @@ def cafe24_id_list(html, sale):
                 return None, sv
             if sv < lp <= sv * 5:
                 return lp, sv
+        elif (lp and sv and abs(lp - sv) < 0.01 and sale < sv * 0.995 and sv <= sale * 5
+              and len(dss) == 1 and None not in dss and abs(next(iter(dss)) - sale) < 0.01):   # v1.49 판매가 그대로 + 기간 할인 칸 = JSON-LD
+            return lp, sale
     if any(lp and lp > sale * 1.005 for _, lp in cus):
         raise RuntimeError(f"소비자가 칸을 이 상품 칸으로 확인 못 함(소비자가 {sorted(x for x in lps if x)} · 판매가 칸 {sorted(x for x in svs if x)} · "
                            f"JSON-LD {sale:g}) — 할인가를 정가로 저장하지 않음")
