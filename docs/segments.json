@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-23 07:01 KST",
+ "generated_at": "2026-12-11 22:06 KST",
  "items": {
   "ADS.DE": {
    "error": "EDGAR 미대상(독일 상장)",
@@ -299,117 +299,158 @@
    "error": null
   },
   "LULU": {
-   "accession": "0001397187-26-000126",
-   "source": "8-K 2026-09-03 lulu-20260802xex991.htm",
-   "url": "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000126/lulu-20260802xex991.htm",
+   "accession": "0001397187-26-000149",
+   "source": "8-K 2026-12-08 lulu-20261101xex991.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000149/lulu-20261101xex991.htm",
    "extract": {
-    "period": "Q2 FY26 ended 2026-08-02",
-    "prev_period": "Q2 FY25 ended 2025-08-03",
+    "period": "Q3 FY2026 ended 2026-11-01",
+    "prev_period": "Q3 FY2025 ended 2025-11-02",
     "currency": "USD",
     "regions": [
-     {
-      "name": "United States",
-      "revenue": null,
-      "prev_revenue": null,
-      "yoy_pct": -8.0
-     },
-     {
-      "name": "Canada",
-      "revenue": null,
-      "prev_revenue": null,
-      "yoy_pct": -11.0
-     },
      {
       "name": "Americas",
       "revenue": null,
       "prev_revenue": null,
-      "yoy_pct": -8.0
-     },
-     {
-      "name": "China Mainland",
-      "revenue": null,
-      "prev_revenue": null,
-      "yoy_pct": 4.0
-     },
-     {
-      "name": "Rest of World",
-      "revenue": null,
-      "prev_revenue": null,
-      "yoy_pct": 5.0
+      "yoy_pct": -16.0
      },
      {
       "name": "International",
       "revenue": null,
       "prev_revenue": null,
-      "yoy_pct": 4.0
+      "yoy_pct": 8.0
+     },
+     {
+      "name": "United States",
+      "revenue": null,
+      "prev_revenue": null,
+      "yoy_pct": -17.0
+     },
+     {
+      "name": "Canada",
+      "revenue": null,
+      "prev_revenue": null,
+      "yoy_pct": -16.0
+     },
+     {
+      "name": "China Mainland",
+      "revenue": null,
+      "prev_revenue": null,
+      "yoy_pct": 12.0
+     },
+     {
+      "name": "Rest of World",
+      "revenue": null,
+      "prev_revenue": null,
+      "yoy_pct": 2.0
      },
      {
       "name": "Total",
-      "revenue": 2415.631,
-      "prev_revenue": 2525.219,
-      "yoy_pct": -4.0
+      "revenue": 2343.394,
+      "prev_revenue": 2565.92,
+      "yoy_pct": -9.0
      }
     ],
     "channels": [],
-    "mgmt_notes": [],
-    "notes": "채널별(DTC/도매) 매출 세부 내역은 문서에 명시되지 않았으며, 재고·할인·채널 전략 관련 경영진의 액션/계획 발언도 해당 기준을 충족하는 문장이 없음.",
-    "schema_v": 3
+    "mgmt_notes": [
+     {
+      "topic": "inventory",
+      "quote": "Inventories at the end of the third quarter of 2026 were $2.0 billion, consistent with the balance as of the end of the third quarter of 2025.",
+      "ko": "2026년 3분기 말 재고는 전년 동기와 동일한 20억 달러 수준 유지",
+      "sig": "neutral",
+      "scope": "global"
+     },
+     {
+      "topic": "channel",
+      "quote": "The Company plans to exit the footwear category and intends to cease selling footwear products in the first half of 2027.",
+      "ko": "회사는 풋웨어 카테고리에서 철수하여 2027년 상반기 중 판매를 중단할 계획",
+      "sig": "more",
+      "scope": "global"
+     },
+     {
+      "topic": "inventory",
+      "quote": "It is expected that this will result in certain inventory provisions, asset impairments, and employee severance costs in the fourth quarter of 2026 totaling approximately $30 million to $35 million.",
+      "ko": "풋웨어 철수로 4분기에 재고 충당금·자산손상·퇴직 비용 약 3천만~3천5백만 달러 예상",
+      "sig": "more",
+      "scope": "global"
+     }
+    ],
+    "notes": "지역별 매출 절대금액은 명시되지 않아 null 처리; 채널별 매출 구분 데이터 없음",
+    "schema_v": 3,
+    "extracted_at": "2026-12-11 22:06"
    },
    "error": null
   },
   "BIRK": {
-   "accession": "0001193125-26-347762",
-   "source": "6-K 2026-08-13 birk-ex99_1.htm",
-   "url": "https://www.sec.gov/Archives/edgar/data/1977102/000119312526347762/birk-ex99_1.htm",
+   "accession": "0001193125-26-492602",
+   "source": "6-K 2026-12-10 birk-ex99_1.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1977102/000119312526492602/birk-ex99_1.htm",
    "extract": {
-    "period": "Q3 FY26 ended 2026-06-30",
-    "prev_period": "Q3 FY25 ended 2025-06-30",
+    "period": "Q4 FY26 and Full Year FY26 ended 2026-09-30",
+    "prev_period": "Q4 FY25 and Full Year FY25 ended 2025-09-30",
     "currency": "EUR",
     "regions": [
      {
       "name": "Americas",
-      "revenue": 347.434,
-      "prev_revenue": 312.266,
-      "yoy_pct": 11.0
+      "revenue": 1176.348,
+      "prev_revenue": 1085.672,
+      "yoy_pct": 8
      },
      {
       "name": "EMEA",
-      "revenue": 297.217,
-      "prev_revenue": 258.603,
-      "yoy_pct": 15.0
+      "revenue": 896.303,
+      "prev_revenue": 785.23,
+      "yoy_pct": 14
      },
      {
       "name": "APAC",
-      "revenue": 74.745,
-      "prev_revenue": 63.178,
-      "yoy_pct": 18.0
+      "revenue": 276.198,
+      "prev_revenue": 221.828,
+      "yoy_pct": 25
      }
     ],
     "channels": [
      {
       "name": "B2B",
-      "revenue": 441.689,
-      "prev_revenue": 390.156,
-      "yoy_pct": 13.0
+      "revenue": 1470.578,
+      "prev_revenue": 1297.933,
+      "yoy_pct": 13
      },
      {
       "name": "DTC",
-      "revenue": 277.707,
-      "prev_revenue": 243.891,
-      "yoy_pct": 14.0
+      "revenue": 878.271,
+      "prev_revenue": 794.797,
+      "yoy_pct": 11
      }
     ],
     "mgmt_notes": [
      {
+      "topic": "inventory",
+      "quote": "The result is that the holiday season for our U.S. business has gotten off to a softer start than expected, resulting in elevated inventory levels, especially with the Boston Taupe.",
+      "ko": "미국 홀리데이 시즌 부진으로 보스턴 타우프 중심의 재고가 높은 수준으로 쌓임",
+      "sig": "more",
+      "scope": "region",
+      "region": "미국"
+     },
+     {
       "topic": "channel",
-      "quote": "The majority of this growth came from within existing doors driven by an expanded assortment of BIRKENSTOCK styles, high sales velocity and strong full-price realization.",
-      "ko": "기존 매장 내 assortment 확대와 강한 정가 판매로 B2B 성장 달성",
+      "quote": "The proactive steps we are taking in fiscal 2027 to address the issues in the U.S. market include: 1) returning to the principles of relative scarcity by applying more strict discipline in product allocation across all distribution points; 2) rolling out product innovation in the U.S. more broadly to reduce our reliance on the Boston; and 3) continue expanding our own retail operations where we ca",
+      "ko": "FY2027 미국 시장 대응: 전 유통채널 제품 배분 엄격화, 보스턴 의존도 축소, 자체 리테일 확장 계획",
       "sig": "less",
-      "scope": "global"
+      "scope": "region",
+      "region": "미국"
+     },
+     {
+      "topic": "discount",
+      "quote": "Additionally, the U.S. footwear market has become increasingly more promotional, holding back demand for full-price brands, including BIRKENSTOCK.",
+      "ko": "미국 신발 시장의 프로모션 심화로 버켄스탁 등 정가 브랜드의 수요가 억제되고 있음",
+      "sig": "more",
+      "scope": "region",
+      "region": "미국"
      }
     ],
-    "notes": "지역별 및 채널별 수치는 천 유로 단위 원문 기준이며 백만 유로로 변환하여 표기함. Corporate/Other 항목은 regions/channels 목록에서 제외함.",
-    "schema_v": 3
+    "notes": "지역별 및 채널별 매출은 천 유로 단위 원본 수치를 백만 유로로 변환하여 기재함. Q4 단독 지역·채널 수치도 문서에 명시되어 있으나 연간 수치를 대표값으로 사용함.",
+    "schema_v": 3,
+    "extracted_at": "2026-12-11 22:06"
    },
    "error": null
   },
@@ -736,84 +777,98 @@
    "error": null
   },
   "DKS": {
-   "accession": "0001089063-26-000033",
-   "source": "8-K 2026-08-25 dks-2026801xex991earningsr.htm",
-   "url": "https://www.sec.gov/Archives/edgar/data/1089063/000108906326000033/dks-2026801xex991earningsr.htm",
+   "accession": "0001089063-26-000039",
+   "source": "8-K 2026-11-24 dks-20261031xex991earnings.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1089063/000108906326000039/dks-20261031xex991earnings.htm",
    "extract": {
-    "period": "Q2 FY26 ended 2026-08-01 (13 weeks); YTD 26 weeks ended 2026-08-01",
-    "prev_period": "Q2 FY25 ended 2025-08-02 (13 weeks); YTD 26 weeks ended 2025-08-02",
+    "period": "Q3 FY2026 ended 2026-10-31 (13 weeks)",
+    "prev_period": "Q3 FY2025 ended 2025-11-01 (13 weeks)",
     "currency": "USD",
-    "regions": [],
+    "regions": [
+     {
+      "name": "North America (Foot Locker proforma comp)",
+      "revenue": null,
+      "prev_revenue": null,
+      "yoy_pct": 1.3
+     },
+     {
+      "name": "International (Foot Locker proforma comp)",
+      "revenue": null,
+      "prev_revenue": null,
+      "yoy_pct": -1.8
+     }
+    ],
     "channels": [],
     "sub_segments": [
      {
-      "name": "DICK'S",
-      "revenue": 3849.887,
-      "prev_revenue": 3646.616,
+      "name": "DICK'S Business",
+      "revenue": 3336.84,
+      "prev_revenue": 3236.86,
       "yoy_pct": null,
-      "segment_profit": 485.204,
-      "inventory": 3600.0
+      "segment_profit": 290.649,
+      "inventory": 4000.0
      },
      {
-      "name": "Foot Locker",
-      "revenue": 1736.928,
-      "prev_revenue": null,
+      "name": "Foot Locker Business",
+      "revenue": 1796.628,
+      "prev_revenue": 930.913,
       "yoy_pct": null,
-      "segment_profit": -31.876,
-      "inventory": 2000.0,
-      "proforma_comp_pct": -3.6
+      "segment_profit": -40.909,
+      "inventory": 2100.0,
+      "proforma_comp_pct": 0.5
      }
     ],
     "mgmt_notes": [
      {
-      "topic": "discount",
-      "quote": "As the quarter progressed, conditions across portions of the athletic footwear and apparel marketplace became increasingly promotional, and we took action to remain competitively priced to protect and grow our leadership position.",
-      "ko": "운동화·의류 시장의 프로모션 심화로 경쟁력 유지를 위해 가격 조정 조치를 취함",
+      "topic": "inventory",
+      "quote": "As previously announced, the Company initiated a review of unproductive assets, which has included optimizing inventory acquired or committed to at the time of acquisition, closing underperforming stores, and right-sizing assets that do not align with our go-forward vision for the Foot Locker Business.",
+      "ko": "풋락커 인수 시 취득한 재고 최적화, 부진 점포 폐쇄, 비전과 맞지 않는 자산 조정 추진 중",
       "sig": "more",
       "scope": "global"
      },
      {
       "topic": "inventory",
-      "quote": "As previously announced, the Company has initiated a review of unproductive assets, which includes optimizing inventory, closing underperforming stores, and right-sizing assets that do not align with our go-forward vision for the Foot Locker Business.",
-      "ko": "풋락커 부문의 비생산적 자산 검토 일환으로 재고 최적화·부진 점포 폐쇄·자산 적정화 추진 중",
-      "sig": "more",
-      "scope": "global"
-     },
-     {
-      "topic": "inventory",
-      "quote": "Foot Locker acquisition-related costs of $125.8 million include $40.4 million to write down and liquidate inventory from the Company's review of the Foot Locker Business and merger and integration costs of $85.4 million, which includes severance and other employee-related costs, store closing charges, legal and professional fees, and other costs related to the Foot Locker acquisition.",
-      "ko": "풋락커 인수 관련 비용 1억 2,580만 달러 중 4,040만 달러는 재고 평가절하·청산 비용",
+      "quote": "Foot Locker acquisition-related costs of $130.3 million include $38.8 million to write down and liquidate inventory from the Company's review of the Foot Locker Business and merger and integration costs of $91.5 million, which includes severance and other employee-related costs, store closing charges, legal and professional fees, and other costs related to the Foot Locker acquisition.",
+      "ko": "풋락커 사업 검토 과정에서 재고 평가절하 및 청산에 3,880만 달러 비용 발생",
       "sig": "more",
       "scope": "global"
      }
     ],
-    "notes": "풋락커 사업부는 2025년 9월 인수로 전년 비교치가 없으며, 재고 수치는 주석에서 대략값(DICK'S $3.6B, Foot Locker $2.0B)으로만 제시됨",
-    "schema_v": 3
+    "notes": "풋락커 사업부의 전기 비교 수치는 2025년 9월 8일 인수일 이후 약 8주 실적만 반영되어 전년 대비 단순 비교가 불가함",
+    "schema_v": 3,
+    "extracted_at": "2026-12-11 22:07"
    },
-   "error": null,
-   "kept_reason": "최신 공시(2026-09-21)를 프로포마 합산표로 보고 건너뜀 — 확인 필요"
+   "error": null
   },
   "ASO": {
-   "accession": "0001817358-26-000146",
-   "source": "8-K 2026-09-09 exhibit991pressreleaseq220.htm",
-   "url": "https://www.sec.gov/Archives/edgar/data/1817358/000181735826000146/exhibit991pressreleaseq220.htm",
+   "accession": "0001817358-26-000160",
+   "source": "8-K 2026-12-08 exhibit991pressreleaseq320.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1817358/000181735826000160/exhibit991pressreleaseq320.htm",
    "extract": {
-    "period": "Q2 FY2026 ended August 1, 2026",
-    "prev_period": "Q2 FY2025 ended August 2, 2025",
+    "period": "Q3 FY2026 ended 2026-10-31",
+    "prev_period": "Q3 FY2025 ended 2025-11-01",
     "currency": "USD",
     "regions": [],
     "channels": [],
     "mgmt_notes": [
      {
+      "topic": "inventory",
+      "quote": "We have healthy inventory levels, and a strong holiday strategy in place, and we remain confident in our ability to achieve our objectives and deliver sustainable long-term growth while generating meaningful returns for shareholders.",
+      "ko": "재고 수준이 건전하며 연휴 전략이 준비되어 있어 장기 성장 목표 달성에 자신감 보유",
+      "sig": "less",
+      "scope": "global"
+     },
+     {
       "topic": "discount",
-      "quote": "We are reinvesting tariff-related benefits into value, expanding compelling new brands and categories, and accelerating initiatives across stores, omni-channel and loyalty.",
-      "ko": "관세 혜택을 가치 제공(할인)에 재투자하고 신규 브랜드·카테고리 및 옴니채널·충성도 프로그램을 확대 중",
+      "quote": "Our disciplined approach to expense management, inventory management and capital allocation remains a priority as we navigate a value-focused and increasingly promotional consumer environment.",
+      "ko": "점점 더 프로모션 중심으로 변화하는 소비 환경 속에서 비용·재고·자본 배분의 규율 있는 접근 유지",
       "sig": "more",
       "scope": "global"
      }
     ],
-    "notes": "지역별 및 채널별 매출 세분화 데이터는 문서에 명시되지 않아 해당 항목은 빈 목록으로 처리함",
-    "schema_v": 3
+    "notes": "지역별 및 채널별 매출 세부 내역은 문서에 명시되어 있지 않아 해당 항목은 비어 있음",
+    "schema_v": 3,
+    "extracted_at": "2026-12-11 22:07"
    },
    "error": null
   },
@@ -982,6 +1037,13 @@
    "out": 4491,
    "usd": 0.3484,
    "since": "2026-11-02"
+  },
+  "2026-12": {
+   "calls": 8,
+   "in": 49143,
+   "out": 2722,
+   "usd": 0.1883,
+   "since": "2026-12-11"
   }
  }
 }
