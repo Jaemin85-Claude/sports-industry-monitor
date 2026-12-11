@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11 14:58 KST",
+ "generated_at": "2026-12-11 18:46 KST",
  "fetched": "2026-12-11",
  "attempt": "2026-12-11",
  "cfg": "e0583d94fedf",
@@ -5679,10 +5679,10 @@
     "DE": {
      "p": 190.0,
      "cur": "EUR",
-     "seen": "2026-12-09",
+     "seen": "2026-12-11",
      "url": "https://www.salomon.com/de-de/product/xt-4-og-li3335",
      "obs": 190.0,
-     "obs_date": "2026-12-09",
+     "obs_date": "2026-12-11",
      "sale": false
     }
    },
@@ -5706,28 +5706,28 @@
     "US": {
      "p": 165.0,
      "cur": "USD",
-     "seen": "2026-12-09",
+     "seen": "2026-12-11",
      "url": "https://www.salomon.com/en-us/product/xt-6-expanse-lg9334",
      "obs": 165.0,
-     "obs_date": "2026-12-09",
+     "obs_date": "2026-12-11",
      "sale": false
     },
     "GB": {
      "p": 150.0,
      "cur": "GBP",
-     "seen": "2026-12-09",
+     "seen": "2026-12-11",
      "url": "https://www.salomon.com/en-gb/product/xt-6-expanse-lg9334",
      "obs": 150.0,
-     "obs_date": "2026-12-09",
+     "obs_date": "2026-12-11",
      "sale": false
     },
     "DE": {
      "p": 165.0,
      "cur": "EUR",
-     "seen": "2026-12-09",
+     "seen": "2026-12-11",
      "url": "https://www.salomon.com/de-de/product/xt-6-expanse-lg9334",
      "obs": 165.0,
-     "obs_date": "2026-12-09",
+     "obs_date": "2026-12-11",
      "sale": false
     }
    },
@@ -5751,28 +5751,28 @@
     "US": {
      "p": 220.0,
      "cur": "USD",
-     "seen": "2026-12-09",
+     "seen": "2026-12-11",
      "url": "https://www.salomon.com/en-us/product/xt-4-og-gore-tex-li8806",
      "obs": 220.0,
-     "obs_date": "2026-12-09",
+     "obs_date": "2026-12-11",
      "sale": false
     },
     "GB": {
      "p": 195.0,
      "cur": "GBP",
-     "seen": "2026-12-09",
+     "seen": "2026-12-11",
      "url": "https://www.salomon.com/en-gb/product/xt-4-og-gore-tex-li8806",
      "obs": 195.0,
-     "obs_date": "2026-12-09",
+     "obs_date": "2026-12-11",
      "sale": false
     },
     "DE": {
      "p": 210.0,
      "cur": "EUR",
-     "seen": "2026-12-09",
+     "seen": "2026-12-11",
      "url": "https://www.salomon.com/de-de/product/xt-4-og-gore-tex-li8806",
      "obs": 210.0,
-     "obs_date": "2026-12-09",
+     "obs_date": "2026-12-11",
      "sale": false
     }
    },
@@ -18131,15 +18131,15 @@
      "obs": 119000.0,
      "obs_date": "2026-12-11",
      "sale": true,
-     "sp": 94900.0,
-     "sp_date": "2026-12-11",
      "sh": [
       [
        "2026-12-11",
        94900.0,
        "base"
       ]
-     ]
+     ],
+     "sp": 94900.0,
+     "sp_date": "2026-12-11"
     },
     "US": {
      "p": 74.99,
@@ -18212,15 +18212,15 @@
      "obs": 89900.0,
      "obs_date": "2026-12-11",
      "sale": true,
-     "sp": 69900.0,
-     "sp_date": "2026-12-11",
      "sh": [
       [
        "2026-12-11",
        69900.0,
        "base"
       ]
-     ]
+     ],
+     "sp": 69900.0,
+     "sp_date": "2026-12-11"
     },
     "US": {
      "p": 54.99,
@@ -18293,15 +18293,15 @@
      "obs": 94900.0,
      "obs_date": "2026-12-11",
      "sale": true,
-     "sp": 54900.0,
-     "sp_date": "2026-12-11",
      "sh": [
       [
        "2026-12-11",
        54900.0,
        "base"
       ]
-     ]
+     ],
+     "sp": 54900.0,
+     "sp_date": "2026-12-11"
     },
     "GB": {
      "p": 69.99,
@@ -18581,14 +18581,14 @@
      "obs": 179000.0,
      "obs_date": "2026-12-11",
      "sale": true,
-     "sp": 143200.0,
-     "sp_date": "2026-12-11",
      "sh": [
       [
        "2026-12-11",
        143200.0
       ]
-     ]
+     ],
+     "sp": 143200.0,
+     "sp_date": "2026-12-11"
     },
     "JP": {
      "p": 18700.0,
@@ -18628,14 +18628,14 @@
      "obs": 219000.0,
      "obs_date": "2026-12-11",
      "sale": true,
-     "sp": 175200.0,
-     "sp_date": "2026-12-11",
      "sh": [
       [
        "2026-12-11",
        175200.0
       ]
-     ]
+     ],
+     "sp": 175200.0,
+     "sp_date": "2026-12-11"
     },
     "JP": {
      "p": 24200.0,
@@ -18854,15 +18854,15 @@
      "obs": 259000.0,
      "obs_date": "2026-12-11",
      "sale": true,
-     "sp": 181300.0,
-     "sp_date": "2026-12-11",
      "sh": [
       [
        "2026-12-11",
        181300.0,
        "base"
       ]
-     ]
+     ],
+     "sp": 181300.0,
+     "sp_date": "2026-12-11"
     },
     "JP": {
      "p": 26400.0,
@@ -18902,15 +18902,15 @@
      "obs": 169000.0,
      "obs_date": "2026-12-11",
      "sale": true,
-     "sp": 135200.0,
-     "sp_date": "2026-12-11",
      "sh": [
       [
        "2026-12-11",
        135200.0,
        "base"
       ]
-     ]
+     ],
+     "sp": 135200.0,
+     "sp_date": "2026-12-11"
     },
     "JP": {
      "p": 18700.0,
@@ -22011,6 +22011,14 @@
      "seen": "2026-12-10",
      "obs": 17160.0,
      "obs_date": "2026-12-10",
+     "sale": false
+    },
+    "DE": {
+     "p": 119.99,
+     "cur": "EUR",
+     "seen": "2026-12-11",
+     "obs": 119.99,
+     "obs_date": "2026-12-11",
      "sale": false
     }
    }
@@ -32704,9 +32712,9 @@
     "JP": {
      "p": 2860.0,
      "cur": "JPY",
-     "seen": "2026-12-04",
+     "seen": "2026-12-11",
      "obs": 2860.0,
-     "obs_date": "2026-12-04",
+     "obs_date": "2026-12-11",
      "sale": false
     }
    }
@@ -43569,121 +43577,121 @@
   "salomon-xt6base DE": "2026-12-11",
   "salomon-xt4og US": "2026-12-11",
   "salomon-xt4og GB": "2026-12-11",
-  "salomon-xt4og DE": "2026-12-09",
-  "salomon-xt6expanse US": "2026-12-09",
-  "salomon-xt6expanse GB": "2026-12-09",
-  "salomon-xt6expanse DE": "2026-12-09",
-  "salomon-xt4oggtx US": "2026-12-09",
-  "salomon-xt4oggtx GB": "2026-12-09",
-  "salomon-xt4oggtx DE": "2026-12-09"
+  "salomon-xt4og DE": "2026-12-11",
+  "salomon-xt6expanse US": "2026-12-11",
+  "salomon-xt6expanse GB": "2026-12-11",
+  "salomon-xt6expanse DE": "2026-12-11",
+  "salomon-xt4oggtx US": "2026-12-11",
+  "salomon-xt4oggtx GB": "2026-12-11",
+  "salomon-xt4oggtx DE": "2026-12-11"
  },
  "note": "브랜드 공식몰 정가(할인 전) · 나이키는 상품 정보 fullPrice(두바이는 공식몰 페이지) · 미국은 판매세 별도, 그 밖은 부가세 포함(두바이 5%)",
  "kr_told": {},
  "kr_none": {
   "v": 1,
-  "d": "2026-12-11.2dd559fa",
-  "kc": "9046549f70608a42",
+  "d": "2026-12-11.3c13cd74",
+  "kc": "67f7ae91d337d857",
   "tags": [
-   "01e124b5d8bb2ca0",
-   "03d29ae738132927",
-   "074b0a375a156b83",
-   "07d80e371ef8b984",
-   "0c4148e16f62aa0b",
-   "0ca854f2abc9f9ea",
-   "0fd2bdd29a55dd52",
-   "0fec2b2dac661baa",
-   "111277e6be9e8dfc",
-   "17f95e1adaf53ba6",
-   "18815a8c6045a2e7",
-   "208b843f9cc9fb6e",
-   "2993b3c4826d6ad0",
-   "2a599d6986fdca3c",
-   "2f1333bd14e223e2",
-   "376453079b44f2c5",
-   "3935d81007dc6d5c",
-   "3cada2e98fe8f165",
-   "3fae3283f161b965",
-   "3fcbb98a7d86d5bd",
-   "407a7ac808e9ab1c",
-   "423641664080def5",
-   "42eaa00d4fdddf16",
-   "4b71ef48f2200b15",
-   "4ca9543f9d3e8b85",
-   "4ccc810ff8e3f2a6",
-   "4ce901656cb98f22",
-   "52c5747c0d43fe2e",
-   "5326818dee3d315f",
-   "532d52690fb9a291",
-   "56d69f2b99bd302e",
-   "56e8863d645b7359",
-   "57cf5e8932e428cf",
-   "5b0b282a4ca59557",
-   "5bdbcb44865aa2a6",
-   "5c36a228d81d04b0",
-   "63f9c225176a2b72",
-   "6454ee106ac69bc6",
-   "6780896f6a011dc3",
-   "6faab2da31a90327",
-   "7169f386c890e0b1",
-   "7213dc8087a3efeb",
-   "7213ed172594324d",
-   "72af92a0bdb94ed5",
-   "745590a84d1ca21b",
-   "78abb8e46f5e8a53",
-   "793a4be29cd39175",
-   "7e0f1183b341723b",
-   "81162e72a9b14f54",
-   "86177a9bf6448330",
-   "86de9308998fe73c",
-   "8874610aa4143b99",
-   "8f9bb6a381bc0c01",
-   "8fb544726e140ff6",
-   "920a96ad66bc8fe0",
-   "9562e1c8ca27f293",
-   "9888de2fd805cd71",
-   "9a91c1542c5e3565",
-   "9cbf9921ca971f01",
-   "9d04c3142f067f5a",
-   "9d3c7feda9a1f986",
-   "a2d3859505304805",
-   "a6760355376be454",
-   "a6e9e9af7cf0e96b",
-   "a71056df53d27fbb",
-   "a8012ef58f80d4a5",
-   "a9166ab054aae2b5",
-   "b1a89b750c125a5f",
-   "b2fc90a1db0cfd83",
-   "b52afed11973a881",
-   "b81ba762ca41c975",
-   "b9f37af9a5bd4742",
-   "bb2787e74c61e6e9",
-   "bde432bf6bf4757e",
-   "c3749d97b3c28376",
-   "c388cf1ea5ecbe3d",
-   "c5db493462882cfd",
-   "c6769470ba9b5087",
-   "c7a8df2e565117d5",
-   "cbacacadd1862fc5",
-   "cf522af6889b1ffa",
-   "d35dd5cbd0e0d0e1",
-   "d628f3d5d15eeeba",
-   "d8bdb6a85bf0efda",
-   "dc7079564a6361b3",
-   "dec7f66897dc790b",
-   "e5ec0a7aab3c7320",
-   "e780e3bb105cd07c",
-   "e7c0365012cf5246",
-   "e84b4e69386a10af",
-   "ead65514ecc25b8c",
-   "eb025e05f267c8aa",
-   "ec6efda54382b4ee",
-   "f257a4def575ae28",
-   "f2c563b27f058e40",
-   "f75d8e683c61eb59",
-   "f8bbb4d57502372d",
-   "f96b929813c97092",
-   "fbac5dd23f520178",
-   "ffa2c963db03712e"
+   "018e5218bb5d0a5f",
+   "05c71ebda35ae0be",
+   "06d6ac9d93f831a3",
+   "09488ce3996df82f",
+   "098b21298fac7719",
+   "112a8153cc1862a9",
+   "11359a8747be362a",
+   "12dbb7b92b8ffce9",
+   "134cb62bb2db05d0",
+   "1c7589186248a9c3",
+   "1e025c671c1cb824",
+   "1f0cf16b8c816920",
+   "20069a31d6be4b9c",
+   "21a427befd0150fb",
+   "266c98620e30cda6",
+   "278844789f7bf581",
+   "2e3fc3a7113b0b49",
+   "30a6fb98d8908f79",
+   "341c0c5b267d801e",
+   "34dec8c76def83ff",
+   "3ddc7bc5bad4cf17",
+   "40925525c899f0e3",
+   "46db956c6ee4b719",
+   "46e241969b57619e",
+   "489e3f545b5b09c3",
+   "4a10ccde08f17bf2",
+   "4b24d897ad9b14db",
+   "4eb3ef4a0b92fdb6",
+   "507806225104fb07",
+   "53b08708c390697f",
+   "54a4cdb743dc5c2a",
+   "556571930c0fed14",
+   "5bf190520dc237b3",
+   "5c136c9d57351cf3",
+   "5caef34c11b1505f",
+   "60752680c19be754",
+   "62019a25fe001026",
+   "67b587d736fbc776",
+   "699c613605732a04",
+   "69a3e7a35d81ac29",
+   "6b6ee2efaec84582",
+   "6ca5f1dbcc07b19e",
+   "6f81300f2a8ae9ba",
+   "732f9716e5267d0a",
+   "747cc481f29226ee",
+   "7516e8e918fcaa4d",
+   "763f89d27002bea6",
+   "7bb75055b2ae7544",
+   "7d048d9833baacea",
+   "7ec6bec4e7c2cba2",
+   "7ff4b964f0c1b250",
+   "812f36679a70956f",
+   "8200b86f5dfa83c0",
+   "86a72dbbff60e88e",
+   "8c78d9a15c4f7cdb",
+   "8dba6e6b2fe4c471",
+   "91e502e92cd6cbb3",
+   "92ea0cb90e2058b2",
+   "930cda0bc076bb95",
+   "93a7193cef8b4003",
+   "9b73fdcac764db7b",
+   "9c0422796d9da283",
+   "9f12dc51d6b9d48d",
+   "a0e194929925b2e4",
+   "a1f2acaa28414614",
+   "a5ec9fb95b030cb0",
+   "ab768a4903ce4539",
+   "acab0daa802a7879",
+   "ae18fc3ae7dfe4a2",
+   "b3a3569992dceaa6",
+   "b589bb89743d859b",
+   "b59aa5f732ab7819",
+   "b8073d035ed423c2",
+   "b896f64095726517",
+   "b9bf3592832d5718",
+   "bcd386c83028eff8",
+   "c0c6c8336fdbaf15",
+   "c44e5da774f00da3",
+   "c635136aa901be78",
+   "c66462575dc8273d",
+   "ca604f0f388f9c64",
+   "cb36dcd38d032234",
+   "d6321d2e8e787f29",
+   "d8d74acb8e4ee9a3",
+   "d9fa14797dd07712",
+   "dc14a0bc012327e2",
+   "e0a0bf424e4c39da",
+   "e55f77fd1744298b",
+   "e8356fd91064138e",
+   "e9e379985f5537bb",
+   "eafbf6f6a3128378",
+   "f01cbe23b3b5bb99",
+   "f179432b1a4644aa",
+   "f269ba35e473e98f",
+   "f81c7f546fd85cae",
+   "fbfc8d71abdad836",
+   "fcf1085c960e2ca3",
+   "fde155074b446a96",
+   "feffb5c83387de98",
+   "ffe420d89dfbcdaa"
   ]
  },
  "audit": {
@@ -43757,6 +43765,5 @@
    "diff": []
   },
   "old": 10
- },
- "tried": "2026-12-11"
+ }
 }
