@@ -387,6 +387,58 @@ def smk_probe(S):
     return res
 
 
+# ---------- D. 읽는 브랜드인데 국내 값이 없는 품번 — 실제 읽는 길(_sku_fetch)로 까닭 보기(암호화) ----------
+def inreader(brands, per_q=10):
+    raw = erp_raw() or []
+    P = json.load(open("docs/prices.json"))
+    have = {}
+    for it in P.get("items") or []:
+        kr = ((it.get("m") or {}).get("KR") or {})
+        if kr.get("p"):
+            have[(it.get("brand"), pf._sku_norm(it.get("code")))] = kr.get("lvl") or "color"
+    for h in pf.SKU_KR_HOSTS + ("maisonkitsune.com", "www.ganni.com", "www.converse.co.kr"):
+        pf.HOST_GAP[h] = max(pf.HOST_GAP.get(h, 0), pf.KR_GAP)
+    out = {}
+    for b in brands:
+        h = pf.SKU_BRANDS[b]
+        qs, bad = collections.OrderedDict(), 0
+        for it in raw:
+            if not isinstance(it, dict) or str(it.get("status") or "").lower() == "planned":
+                continue
+            if pf._SKU_AL.get(pf._SKU_KEY(it.get("brand"))) != b:
+                continue
+            c = pf._sku_norm(it.get("code"))
+            c = h["norm"](c) if h.get("norm") else c
+            if h.get("rx") and not re.match(h["rx"], c):
+                bad += 1; continue
+            if h.get("model"):
+                c = h["q"](c)
+            if (b, c) in have or have.get((b, re.split(r"[-.]", c)[0])) == "model":
+                continue
+            qs.setdefault(h["q"](c), []).append(c)
+        ent = {"bad_shape": bad, "n_q": len(qs), "n_codes": sum(len(v) for v in qs.values()), "res": []}
+        idx = None
+        if h.get("idx") and "KR" in h["cc"]:
+            t0 = time.time()
+            try:
+                idx = pf._sku_index(b, "KR", set(qs), time.time() + 200)
+                ent["idx"] = {"n": len(idx), "partial": bool(getattr(idx, "partial", False)), "sec": round(time.time() - t0)}
+            except Exception as e:
+                ent["idx"] = {"err": f"{type(e).__name__}: {str(e)[:200]}"}
+        for q, codes in list(qs.items())[:per_q]:
+            t0 = time.time()
+            try:
+                got, none = pf._sku_fetch(b, "KR", q, codes, idx)
+                r_ = {"q": q, "codes": codes, "none": none, "got": {k: (v if isinstance(v, (set, int)) else [v[0], v[1], v[2], v[4], v[5]]) for k, v in got.items()}}
+            except Exception as e:
+                r_ = {"q": q, "codes": codes, "exc": f"{type(e).__name__}: {str(e)[:300]}"}
+            r_["sec"] = round(time.time() - t0, 1)
+            ent["res"].append(r_)
+        out[b] = ent
+        print(f"inreader {b} 끝", flush=True)
+    return out
+
+
 from html import unescape
 res = {}
 if TASK in ("all", "erp"):
@@ -410,4 +462,10 @@ if TASK in ("r29", "art", "smk"):
         res[TASK] = {"r29": r29_probe, "art": art_probe, "smk": smk_probe}[TASK](S)
     except Exception:
         res[TASK + "_tb"] = traceback.format_exc()[-1500:]
+IR = {"ira": ["메종키츠네", "가니", "컨버스", "팔로마울"], "irb": ["뉴발란스", "아디다스", "언더아머", "호카", "반스", "노스페이스"]}
+if TASK in IR:
+    try:
+        res[TASK] = inreader(IR[TASK])
+    except Exception:
+        res[TASK + "_tb"] = traceback.format_exc()[-2500:]
 enc_out(res)

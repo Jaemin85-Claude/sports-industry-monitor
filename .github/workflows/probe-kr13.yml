@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [r29, art, smk]
+        task: [ira]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
