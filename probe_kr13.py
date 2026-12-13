@@ -845,7 +845,7 @@ if TASK in ("r29", "art", "smk"):
         res[TASK] = {"r29": r29_probe, "art": art_probe, "smk": smk_probe}[TASK](S)
     except Exception:
         res[TASK + "_tb"] = traceback.format_exc()[-1500:]
-IR = {"ira": ["메종키츠네", "가니", "컨버스", "팔로마울"], "irb": ["뉴발란스", "아디다스", "언더아머", "호카", "반스", "노스페이스"], "irc": ["젠틀몬스터", "어그", "수부", "리바이스", "락포트"]}
+IR = {"ira": ["메종키츠네", "가니", "컨버스", "팔로마울"], "irb": ["뉴발란스", "아디다스", "언더아머", "호카", "반스", "노스페이스"], "irc": ["젠틀몬스터", "어그", "수부", "리바이스", "락포트"], "ird": ["언더아머", "캠퍼", "팀버랜드"]}
 if TASK in IR:
     try:
         res[TASK] = inreader(IR[TASK])
