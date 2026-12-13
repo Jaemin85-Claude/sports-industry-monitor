@@ -249,6 +249,145 @@ SITES = {"burberry": site_burberry, "hunter": site_hunter,
          "mizuno": lambda: site_cafe24("https://kor.mizuno.com", "https://kor.mizuno.com/product/wave-rider-30/12026/"),
          "oofos": site_oofos, "onitsuka": site_onitsuka, "tb": site_tb}
 
+
+# ---------- C. 국내 판매처(29CM·a-rt·슈마커 플러스)에서 아직 읽지 않는 브랜드 품번 찾기(암호화) ----------
+def erp_raw():
+    url, tok = os.environ.get(pf.SKU_ENV_URL, "").strip(), pf._sku_token()
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}", "Accept": "application/json", "User-Agent": pf.UA})
+    opener = urllib.request.build_opener(pf._NoRedirect)
+    for w in (0, 15, 30, 60):
+        time.sleep(w)
+        try:
+            with opener.open(req, timeout=40) as r:
+                return json.loads(r.read()).get("items")
+        except Exception:
+            pass
+    return None
+
+
+def samples(per=3, cap=70, min_n=5):
+    raw = erp_raw() or []
+    P = json.load(open("docs/prices.json"))
+    have = {pf._sku_norm(it.get("code")) for it in P.get("items") or [] if ((it.get("m") or {}).get("KR") or {}).get("p")}
+    by = collections.OrderedDict()
+    for it in raw:
+        if not isinstance(it, dict) or str(it.get("status") or "").lower() == "planned":
+            continue
+        rb = str(it.get("brand") or "?")
+        b = pf._SKU_AL.get(pf._SKU_KEY(rb))
+        c = pf._sku_norm(it.get("code"))
+        key = b or ("?" + rb)
+        if not c or c in have:
+            continue
+        by.setdefault(key, []).append(c)
+    want = os.environ.get("PROBE_BRANDS", "")
+    keys = [k for k in sorted(by, key=lambda k: -len(by[k])) if len(by[k]) >= min_n and (not want or k.lstrip("?") in want.split("|"))][:cap]
+    out = {}
+    for k in keys:
+        cs = by[k]
+        step = max(1, len(cs) // per)
+        out[k] = {"n": len(cs), "codes": cs[::step][:per]}
+    return out
+
+
+def q_variants(c):
+    vs = [c]
+    seg = re.split(r"[-._/]", c)[0]
+    if seg != c and len(seg) >= 4:
+        vs.append(seg)
+    return vs
+
+
+def r29_probe(S):
+    res = {}
+    for k, e in S.items():
+        rows = []
+        for c in e["codes"]:
+            for q in q_variants(c)[:2]:
+                time.sleep(3)
+                t, u, st = T(pf.R29_SEARCH.format(urllib.parse.quote(q)))
+                try:
+                    d = json.loads(t) if t else {}
+                except Exception:
+                    d = {}
+                its = d.get("data") if isinstance(d.get("data"), list) else []
+                hit = [(it.get("frontBrandNameEng"), it.get("frontBrandNo"), it.get("itemName"), it.get("itemNo"), it.get("consumerPrice"), it.get("sellPrice"), it.get("isSoldOut"))
+                       for it in its[:8] if isinstance(it, dict)]
+                rows.append({"c": c, "q": q, "st": st, "n": len(its), "hit": hit, "tok": sum(1 for h in hit if q in str(h[2] or "").upper().replace(" ", "")), "err": None if t else u})
+                if any(r_ for r_ in hit):
+                    break
+        # 첫 일치 상품 판매자 상호명
+        sel = None
+        for r_ in rows:
+            for h in r_["hit"]:
+                if r_["q"] in str(h[2] or "").upper().replace(" ", "") and h[3]:
+                    time.sleep(3)
+                    t, u, st = T(f"{pf.R29_WWW}/products/{h[3]}")
+                    sm = re.search(r'<td[^>]*data-stn-id="[^"]*_상호명"[^>]*>\s*([^<]{1,60}?)\s*<', t or "")
+                    sel = {"item": h[3], "st": st, "seller": sm.group(1) if sm else None, "ld": sn(t, r'"@type"\s*:\s*"Product"', 1, 500, 10)}
+                    break
+            if sel:
+                break
+        res[k] = {"n": e["n"], "rows": rows, "seller": sel}
+        print(f"r29 {len(res)}/{len(S)}", flush=True)
+    return res
+
+
+def art_probe(S):
+    res = {}
+    for k, e in S.items():
+        rows = []
+        for c in e["codes"]:
+            for q in q_variants(c)[:2]:
+                ent = {"c": c, "q": q}
+                for ch, host, shop in pf.ART_CH:
+                    time.sleep(3)
+                    t, u, st = T(pf.ART_SEARCH.format(h=host, q=urllib.parse.quote(q), ch=ch))
+                    try:
+                        d = json.loads(t) if t else {}
+                    except Exception:
+                        d = {}
+                    rs = d.get("SEARCH") if isinstance(d.get("SEARCH"), list) else []
+                    ent[shop] = {"st": st, "cnt": d.get("SEARCH_COUNT"), "grp": d.get("GROUP_COUNT_CHNNL_NO"),
+                                 "rows": [(x.get("BRAND_EN_NAME"), x.get("STYLE_INFO"), x.get("PRDT_NAME"), x.get("NRMAL_AMT"), x.get("PRDT_DC_PRICE"), x.get("MNFTR_NAME"), x.get("PRDT_NO"))
+                                          for x in rs[:6] if isinstance(x, dict)], "err": None if t else u}
+                    g = d.get("GROUP_COUNT_CHNNL_NO") if isinstance(d.get("GROUP_COUNT_CHNNL_NO"), dict) else {}
+                    if shop == "grandstage" and not pf.num(g.get("10001")):
+                        break
+                rows.append(ent)
+                if any((ent.get(s) or {}).get("rows") for s in ("grandstage", "abcmart")):
+                    break
+        res[k] = {"n": e["n"], "rows": rows}
+        print(f"art {len(res)}/{len(S)}", flush=True)
+    return res
+
+
+def smk_probe(S):
+    res = {}
+    for k, e in S.items():
+        rows = []
+        for c in e["codes"]:
+            for q in q_variants(c)[:2]:
+                time.sleep(3)
+                t, u, st = T(pf.SMK_SEARCH.format(q=urllib.parse.quote(q)))
+                m = re.search(r'search_rec_cnt"[^>]*>\s*([\d,]+)', t or "")
+                cards = [(pc, unescape(br).strip(), unescape(nm).strip()) for pc, br, nm in pf._SMK_CARD.findall(t or "")][:6]
+                rows.append({"c": c, "q": q, "st": st, "cnt": m.group(1) if m else None, "cards": cards, "err": None if t else u})
+                if cards:
+                    break
+        pg = None
+        for r_ in rows:
+            if r_["cards"]:
+                time.sleep(3)
+                t, u, st = T(pf.SMK_PAGE.format(n=r_["cards"][0][0]))
+                pg = {"st": st, "code": sn(t, r"item-summary__code", 2, 200, 10), "brand": sn(t, r'BrandName', 2, 120, 10), "price": sn(t, r'TagPrice|SalePrice', 3, 120, 10)}
+                break
+        res[k] = {"n": e["n"], "rows": rows, "page": pg}
+        print(f"smk {len(res)}/{len(S)}", flush=True)
+    return res
+
+
+from html import unescape
 res = {}
 if TASK in ("all", "erp"):
     try:
@@ -264,4 +403,11 @@ if TASK in ("all", "sites"):
             res[k] = {"tb": traceback.format_exc()[-1500:]}
         res[k + "_sec"] = round(time.time() - t0, 1)
         print(f"{k}: {res[k + '_sec']}초", flush=True)
+if TASK in ("r29", "art", "smk"):
+    S = samples()
+    res["S_n"] = {k: v["n"] for k, v in S.items()}
+    try:
+        res[TASK] = {"r29": r29_probe, "art": art_probe, "smk": smk_probe}[TASK](S)
+    except Exception:
+        res[TASK + "_tb"] = traceback.format_exc()[-1500:]
 enc_out(res)

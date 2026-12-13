@@ -15,11 +15,11 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        task: [erp, sites]
+        task: [r29, art, smk]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -29,6 +29,6 @@ jobs:
       - name: Probe
         env:
           PROBE_TASK: ${{ matrix.task }}
-          ERP_SKU_URL: ${{ matrix.task == 'erp' && secrets.ERP_SKU_URL || '' }}
-          ERP_SKU_TOKEN: ${{ matrix.task == 'erp' && secrets.ERP_SKU_TOKEN || '' }}
+          ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
+          ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: python probe_kr13.py
