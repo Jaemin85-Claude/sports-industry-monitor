@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [run]
+        task: [irc]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -32,6 +32,7 @@ jobs:
         env:
           PROBE_TASK: ${{ matrix.task }}
           PYTHONUNBUFFERED: "1"
+          PER_Q: "45"
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
