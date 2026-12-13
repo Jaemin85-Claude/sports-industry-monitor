@@ -1,6 +1,14 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.51: (대표 지시 12/13 '국내 정상 가격 계속 수집해주세요') 국내 SKU 정가 3곳 더 — 임시 시험(GitHub 서버 · ERP 품번·결과는 암호화해서만 받음 · 목록 구성은 적지 않음)으로 고름:
+    언더아머 한국(공식몰 접속 막음) = 29CM 언더아머 브랜드관(37578)의 공식 판매자 '언더아머코리아(유)' 상품 정가 — 브랜드관에 다른 판매자 상품도 섞여 판매자 정보 칸 상호명으로 거름 ·
+    언더아머는 모델 단위(v1.42 a-rt와 같게 — 목록 색상 품번 대신 모델 번호 · lvl "model")라 모델 번호로 물어 그 모델 색상 상품들의 정가가 모두 같을 때만 · 공식 판매자 페이지를 3개까지 찾아 봄 ·
+    차례는 29CM → a-rt(KR_RETAIL 그대로 — 받아 둔 a-rt 값도 29CM이 먼저) ·
+    캠퍼(국내 공식몰 camper.com/ko_KR — 한국 상품 사이트맵 products.xml의 상품 주소 끝 품번으로 색인 · 상품 페이지 JSON-LD sku가 그 품번일 때 · 사이즈별 가격 자료(current·previous)에서
+    지금 값 = JSON-LD 값과 같은 사이즈 줄의 previous(할인 전 · 없으면 current)가 모두 같을 때 정가 · robots.txt Crawl-delay 5초라 요청 간격 5초) ·
+    팀버랜드(국내 공식몰 timberland.co.kr — /product/{품번} · 스타일 칸 data-model이 그 품번이고, 이 상품 가격 칸(data-price)과 변형 자료의 정가(retailPrice)·판매가(salePrice)가 맞을 때만 ·
+    가격 칸이 없는 품절 페이지는 미확인).
 v1.50: (대표 지시 12/13 '국내 SKU 지금 바로 늘려주세요') 국내 SKU 정가 브랜드 5곳 추가 — 아직 읽지 않는 브랜드의 ERP 판매 중 품번을
     국내 판매처·공식몰에서 우리 봇으로 찾아 본 결과(GitHub 서버 임시 시험 · ERP 품번·결과는 암호화해서만 받음)로 고름:
     어그(UGG — 한국 공식몰은 10/21 접속 시험에서 막힘 · 대표 결정 11/23 3다대로 국내 판매처 정가: 29CM UGG 브랜드관(29CM 직접 판매 — 18684) → 그랜드스테이지·ABC마트(BRAND_EN_NAME UGG) →
@@ -403,7 +411,7 @@ PACE_EXTRA = {"arcteryx.jp": "shopify", "dragondiffusion.com": "shopify",   # v1
               "search-api.29cm.co.kr": "29cm", "www.29cm.co.kr": "29cm",
               "grandstage.a-rt.com": "a-rt", "abcmart.a-rt.com": "a-rt", "plus.shoemarker.co.kr": "smk",
               "kr.stussy.com": "shopify", "www.amiparis.com": "shopify", "levi.co.kr": "shopify", "rockportkorea.com": "cafe24"}   # v1.50 리바이스(쇼피파이)·락포트(카페24) 국내 몰   # v1.42 국내 판매처 그랜드스테이지·ABC마트(같은 회사 a-rt.com — 한 줄) · v1.40 국내 판매처 29CM(검색 주소·상품 페이지) — 두 주소를 한 줄로     # SFCC형 몰(푸마·언더아머·써코니 해외)은 브랜드마다 따로 운영(자체 CDN)이라 넣지 않음 — 사이트별 간격만
-HOST_GAP = {"www.salomon.com": 8, "www.gentlemonster.com": 10}   # v1.50 젠틀몬스터 국내 몰 — 12/13 시험에서 3초 간격 요청 몇 번 뒤 HTTP 202 대기 화면(봇 확인으로 보고 멈춤) → 천천히   # 초 — 같은 사이트 요청 사이 최소 간격(v1.3 · 10/22 브랜치 시험에서 살로몬 해외가 9번째 요청 뒤 403 — 천천히 요청)
+HOST_GAP = {"www.salomon.com": 8, "www.gentlemonster.com": 10, "www.camper.com": 5}   # v1.51 캠퍼 robots.txt Crawl-delay 5   # v1.50 젠틀몬스터 국내 몰 — 12/13 시험에서 3초 간격 요청 몇 번 뒤 HTTP 202 대기 화면(봇 확인으로 보고 멈춤) → 천천히   # 초 — 같은 사이트 요청 사이 최소 간격(v1.3 · 10/22 브랜치 시험에서 살로몬 해외가 9번째 요청 뒤 403 — 천천히 요청)
 HOST_CAP = {"www.salomon.com": 8}   # v1.8 한 실행에서 그 사이트에 보낼 상품 페이지 요청 수 — 살로몬 해외는 간격과 상관없이 10번째 요청에서 403(10/22·10/23·10/26 실행 4번 모두)
                                     # → 8건까지만 받고 나머지는 다음 실행(다음 날 다시 받기)으로 미룸 — 차단을 일으키지 않게(우회 아님 · 실패로 세지 않음)
 JUMP = 1.5          # 배 — 정가가 이만큼 넘게 바뀌면 다음 확인 때 같아야 반영
@@ -2870,7 +2878,8 @@ SKU_ALIAS = {   # 목록의 브랜드 표기(띄어쓰기·기호·대소문자 
     "아식스": "asics|아식스", "호카": "hoka|hokaoneone|hoka one one|호카|호카오네오네",
     "스투시": "stussy|stüssy|스투시", "아미": "ami|amiparis|ami paris|아미|아미파리스", "가니": "ganni|가니",
     "메종키츠네": "maisonkitsune|maison kitsune|maisonkitsuné|maison kitsuné|kitsune|메종키츠네|메종 키츠네", "팔로마울": "palomawool|paloma wool|팔로마울|팔로마 울",
-    "어그": "ugg|어그", "수부": "subu|수부", "리바이스": "levi's|levis|levi strauss|리바이스", "락포트": "rockport|락포트", "젠틀몬스터": "gentlemonster|gentle monster|젠틀몬스터"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
+    "어그": "ugg|어그", "수부": "subu|수부", "리바이스": "levi's|levis|levi strauss|리바이스", "락포트": "rockport|락포트", "젠틀몬스터": "gentlemonster|gentle monster|젠틀몬스터",
+    "캠퍼": "camper|캠퍼", "팀버랜드": "timberland|팀버랜드"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
 _SKU_KEY = lambda s: re.sub(r"[\s\-_.'’()]+", "", str(s or "")).lower()
 _SKU_AL = {_SKU_KEY(a): k for k, v in SKU_ALIAS.items() for a in [k] + v.split("|")}
 CROCS_HOST = {"KR": "www.crocs.co.kr", "US": "www.crocs.com", "GB": "www.crocs.co.uk", "DE": "www.crocs.de", "JP": "www.crocs.co.jp"}
@@ -2907,7 +2916,7 @@ SKU_BRANDS = {
     "나이키": {"slug": "nike", "cc": SKU_CC, "q": lambda c: c.split("-")[0], "norm": lambda c: re.sub(r"^[A-Z]{2,4}_", "", c), "mfill": True},
     "크록스": {"slug": "crocs", "cc": SKU_CC, "q": _sku_model, "rx": r"^\d{5,6}-[0-9A-Z]{3}$", "mfill": True},
     "푸마": {"slug": "puma", "cc": ("KR", "US", "GB", "DE"), "q": _sku_model, "rx": r"^\d{6}(-\d{2})?$", "model": True},   # 일본 몰은 접속 막음(PAUSED jp.puma.com)
-    "언더아머": {"slug": "ua", "cc": ("KR", "US"), "q": _sku_model, "rx": r"^\d{7}(-\d{3})?$", "model": True, "art": "UNDER ARMOUR"},   # 한국·영국·독일 공식몰은 접속 막음(수집 멈춤) — v1.42 한국은 국내 판매처 a-rt(모델 단위)
+    "언더아머": {"slug": "ua", "cc": ("KR", "US"), "q": _sku_model, "rx": r"^\d{7}(-\d{3})?$", "model": True, "art": "UNDER ARMOUR", "r29": ("UNDERARMOUR", "37578", ("언더아머코리아",))},   # v1.51 29CM 공식 판매자(언더아머코리아(유)) 먼저   # 한국·영국·독일 공식몰은 접속 막음(수집 멈춤) — v1.42 한국은 국내 판매처 a-rt(모델 단위)
     "온러닝": {"slug": "on", "cc": SKU_CC, "q": lambda c: c, "idx": True},
     "닥터마틴": {"slug": "drm", "cc": ("KR", "US", "GB"), "q": lambda c: c, "rx": r"^\d{8}$", "idx": True},
     "살로몬": {"slug": "salomon", "cc": ("KR",), "q": lambda c: c, "idx": True},   # 해외(www.salomon.com)는 한 실행 8건 한도라 대표 상품에만
@@ -2946,6 +2955,9 @@ SKU_BRANDS = {
     "리바이스": {"slug": "levis", "cc": ("KR",), "q": _seg1, "rx": r"^\d{5}-\d{4}$", "idx": True},
     "락포트": {"slug": "rockport", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{4,5}(?:-[A-Z]{1,2})?$"},
     "젠틀몬스터": {"slug": "gm", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z][A-Z0-9.]{1,15}-[0-9A-Z]{1,4}$", "idx": True},
+    # v1.51 캠퍼 = 국내 공식몰 한국 상품 사이트맵(_camper_index · camper_price) · 팀버랜드 = 국내 공식몰 /product/{품번}(timberland_price)
+    "캠퍼": {"slug": "camper", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]\d{6}|\d{5})-\d{3}$", "idx": True},
+    "팀버랜드": {"slug": "timberland", "cc": ("KR",), "q": lambda c: c, "rx": r"^TB[0-9A-Z]{10}$"},
 }
 
 
@@ -3151,6 +3163,10 @@ CAFE24_DEAL = re.compile(r"웰컴딜|신규\s*회원|회원\s*전용|첫\s*구�
 GM_KR = "https://www.gentlemonster.com"   # v1.50 젠틀몬스터 국내 공식몰(/kr/ko) — 한국 상품 사이트맵(robots.txt에 적힌 색인)의 상품 주소 이름으로 색인
 GM_SM = GM_KR + "/legacy/sitemap-index.xml"
 GM_DUP = 3   # 같은 주소 이름 상품 페이지가 여럿이면 이만큼까지 받아 값이 모두 같을 때만
+CAMPER_KR = "https://www.camper.com"   # v1.51 캠퍼 국내 공식몰(/ko_KR) — 한국 상품 사이트맵 products.xml(robots.txt 사이트맵 색인에 나라마다 있음 · Crawl-delay 5)
+CAMPER_SM = CAMPER_KR + "/ko_KR/products.xml"
+CAMPER_CODE = re.compile(r"-((?:[A-Z]\d{6}|\d{5})-\d{3})$")   # 상품 주소 끝 품번(camper-pix-K100360-032)
+TIMBERLAND_KR = "https://www.timberland.co.kr"   # v1.51 팀버랜드 국내 공식몰(브이에프코리아) — /product/{품번}
 SHOP_KR_PAGES = 80   # 쪽 크기를 정하지 않을 때 쪽 한도(넘으면 덜 끝난 색인)
 _GANNI_OK = [False]   # v1.45 이번 실행에서 가니 한국 상품 페이지를 제대로 읽었는지 — 하나도 못 읽었으면 그날 가니 '없음'(404·분류 화면 — __gnone__)을 답 없음으로 돌림
                       #   (몰 전체 404·한국 경로 꺼짐·배포 오류일 수 있어 · 일감 순서와 상관없이 실행 끝에 판단 · sku_stage가 실행마다 지움 · 검토 11/24)
@@ -3179,7 +3195,7 @@ def _mk_slug(name):
 KOLON = "https://www.kolonmall.com"   # v1.46 코오롱몰(국내 수입사몰) 목록 화면 — 상품 자료(productSearchCodes results: 코오롱 상품 번호·색상·이름·판매처 브랜드 이름·판매가 price·정상가 wishPrice)
 KOLON_BRAND = {"팔로마울": ("/Brands/PALOMAWOOL/List/133020162660", "팔로마 울", re.compile(r"(?<![A-Z0-9])([A-Z]{2}\d{4})(\d{3})(?![0-9])"))}   # (목록 주소, 판매처 브랜드 이름, 이름 안 품번)
 KOLON_PAGES = 10   # v1.46 목록 쪽 한도(쪽마다 60개 — 넘으면 덜 끝난 색인)
-SKU_KR_HOSTS = ("www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com")   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
+SKU_KR_HOSTS = ("www.camper.com", "www.timberland.co.kr", "www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com")   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
 R29_SEARCH = "https://search-api.29cm.co.kr/api/v4/products?keyword={}"   # v1.40 29CM 화면이 부르는 검색 주소 — 품번으로 상품을 찾는 데만(대표 결정 11/23 '네' · robots.txt 없음(404) = 허용)
 R29_WWW = "https://www.29cm.co.kr"
 R29_HOSTS = ("search-api.29cm.co.kr", "www.29cm.co.kr")
@@ -3375,6 +3391,82 @@ def gm_price(html, url):
     if full < v:
         raise RuntimeError("정가 명세가 값보다 낮음")
     return full, {"cur_price": v, "lst": full > v * 1.005}, _clean_name(ps[0].get("name"))
+
+
+def camper_price(html, code):
+    """v1.51 캠퍼 국내 공식몰 상품 페이지 → (정가, extra, 이름) — JSON-LD 상품(sku = 이 품번) 하나의 원화 값(지금 값)과, 페이지 사이즈별 가격 자료
+    {"current":…,"currency":"KRW",…,"previous":…}(12/13 시험 — 할인 중이면 previous = 할인 전 · 할인율 discount) 중 current가 그 값인 줄의 previous가 모두 같을 때 그것이 정가
+    (previous가 없으면 current) · 맞는 줄이 없거나 previous가 여러 가지면 실패(다른 상품 자료가 섞였을 수 있어)"""
+    ps = [n for n in _ld_nodes(html) if "product" in _types(n) and str(n.get("sku") or "").upper() == code.upper()]
+    if len(ps) != 1:
+        raise RuntimeError("페이지 상품 품번이 다름 — 다른 상품")
+    vals = set()
+    for o in (ps[0].get("offers") if isinstance(ps[0].get("offers"), list) else [ps[0].get("offers")]):
+        if isinstance(o, dict) and num(o.get("price")):
+            if str(o.get("priceCurrency") or "") != "KRW":
+                raise RuntimeError("원화 값이 아님")
+            vals.add(num(o.get("price")))
+    if len(vals) != 1:
+        raise RuntimeError("JSON-LD 값이 없거나 여러 가지")
+    v = vals.pop()
+    prev = set()
+    for m in re.finditer(r'"price"\s*:\s*\{\s*"current"\s*:\s*([\d.]+)\s*,\s*"currency"\s*:\s*"KRW"[^{}]*?"previous"\s*:\s*(null|[\d.]+)', html):
+        if abs(num(m.group(1)) - v) <= 0.5:
+            prev.add(None if m.group(2) == "null" else num(m.group(2)))
+    if not prev:
+        raise RuntimeError("사이즈별 가격 자료에 이 값이 없음")
+    if len(prev) != 1:
+        raise RuntimeError("할인 전 값이 여러 가지 — 어느 것이 정가인지 몰라 안 씀")
+    full = prev.pop() or v
+    if full < v or full > v * 5:
+        raise RuntimeError("할인 전 값이 지금 값보다 낮거나 너무 높음")
+    return full, {"cur_price": v, "lst": full > v * 1.005}, _clean_name(ps[0].get("name"))
+
+
+def _camper_index(stop=None):
+    """v1.51 캠퍼 한국 상품 사이트맵 → {품번: [주소]} — 끝까지 못 받으면(</urlset> 없음) partial"""
+    r = get(CAMPER_SM)
+    t = r.text
+    out = _Idx(); out.partial = "</urlset>" not in t[-2000:]
+    for u in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", t):
+        u = unescape(u)
+        if urllib.parse.urlsplit(u).netloc != urllib.parse.urlsplit(CAMPER_KR).netloc or "/ko_KR/" not in u:
+            continue
+        m = CAMPER_CODE.search(urllib.parse.urlsplit(u).path)
+        if m and u not in out.get(m.group(1), []):
+            out.setdefault(m.group(1), []).append(u)
+    if not out:
+        raise RuntimeError("한국 상품 사이트맵에 상품 주소 없음")
+    return out
+
+
+TB_RETAIL = re.compile(r'(?:&quot;|")retailPrice(?:&quot;|")\s*:\s*(?:&quot;|")([\d,]+)\s*원(?:&quot;|")\s*,\s*(?:&quot;|")salePrice(?:&quot;|")\s*:\s*(?:&quot;|")([\d,]+)\s*원')
+
+
+def timberland_price(html, code):
+    """v1.51 팀버랜드 국내 공식몰 상품 페이지 → (정가, extra, 이름) — 스타일 칸(<p class="style-code" data-model=…>)이 이 품번일 때만 ·
+    이 상품 가격 칸(스타일 칸 바로 뒤 product-price 안 data-price = 지금 값)과 페이지 변형 자료의 정가(retailPrice)·판매가(salePrice)가 맞아야(12/13 시험: 228,000 원 · 정가 = 판매가) —
+    변형 자료의 정가가 모두 같고 그 판매가 중 하나가 가격 칸 값일 때 정가 · 가격 칸이 없으면(품절 페이지) 미확인으로(_NoConfirm)"""
+    m = re.search(r'<p\s+class="style-code"\s+data-model="([^"]+)"', html)
+    if not m or m.group(1).strip().upper() != code.upper():
+        raise RuntimeError("상품 정보 칸 품번이 다름 — 다른 상품")
+    seg = html[m.end(): m.end() + 2500]
+    pm = re.search(r'class="product-price[^"]*"(.*?)</p>', seg, re.S)
+    dp = re.search(r'data-price="([\d.]+)"', pm.group(1)) if pm else None
+    if not dp:
+        raise _NoConfirm("이 상품 가격 칸이 없음(품절 등) — 정가를 확실히 못 읽음")
+    cur = num(dp.group(1))
+    pairs = {(num(a), num(b)) for a, b in TB_RETAIL.findall(html)}
+    if not pairs:
+        raise RuntimeError("변형 자료에 정가·판매가가 없음")
+    lists = {a for a, _ in pairs}
+    if len(lists) != 1:
+        raise RuntimeError("변형 정가가 여러 가지 — 어느 것이 정가인지 몰라 안 씀")
+    full = lists.pop()
+    if not any(abs(b - cur) <= 0.5 for _, b in pairs) or full < cur:
+        raise RuntimeError("가격 칸 값이 변형 판매가와 맞지 않음")
+    nm = re.search(r'<h1\s+class="product-name"[^>]*>([^<]+)</h1>', html)
+    return full, {"cur_price": cur, "lst": full > cur * 1.005}, _clean_name(nm.group(1) if nm else None)
 
 
 def _gm_index(stop=None):
@@ -3826,6 +3918,8 @@ def _sku_index(brand, cc, want=None, stop=None):
         return _kolon_index(brand, stop)
     if brand == "젠틀몬스터" and cc == "KR":   # v1.50 한국 상품 사이트맵 주소 이름
         return _gm_index(stop)
+    if brand == "캠퍼" and cc == "KR":   # v1.51 한국 상품 사이트맵 주소 끝 품번
+        return _camper_index(stop)
     if brand == "온러닝":
         loc = ON_LOC[cc]
         us = _sm_walk([f"https://www.on.com/{loc}/products.xml"], "www.on.com", f"/{loc}/products/", max_maps=3)
@@ -3945,13 +4039,22 @@ def _r29_fetch(brand, q, codes):
     if max(cps) > min(cps) * 1.005:
         raise _NoConfirm(f"같은 품번 상품 {len(single)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
     cp = min(cps)
-    u = f"{R29_WWW}/products/{single[0]['itemNo']}"
-    if set(R29_HOSTS) & _BLOCKED:
-        raise RuntimeError("이번 실행에서 29CM이 막음 — 더 요청 안 함")   # v1.42 다른 묶음이 그사이 막힌 경우도(검토 11/24)
-    full, ex, nm = r29_price(get(u).text, q, rx, sellers)
-    if abs(full - cp) > cp * 0.005:
-        raise _NoConfirm("검색 결과 정가와 상품 페이지 정가가 다름 — 안 씀")
-    return {c: (full, ex, nm, None, u, None) for c in codes}, False
+    mdl = bool(SKU_BRANDS[brand].get("model"))   # v1.51 언더아머 — 모델 번호로 물어 그 모델 색상 상품들(위 정가가 모두 같음)을 모델 단위로
+    last = None
+    for it in single[:3 if mdl else 1]:   # v1.51 모델 단위는 브랜드관에 다른 판매자 상품이 섞여 공식 판매자 페이지를 3개까지 찾아 봄(판매자 다름만 다음으로)
+        u = f"{R29_WWW}/products/{it['itemNo']}"
+        if set(R29_HOSTS) & _BLOCKED:
+            raise RuntimeError("이번 실행에서 29CM이 막음 — 더 요청 안 함")   # v1.42 다른 묶음이 그사이 막힌 경우도(검토 11/24)
+        try:
+            full, ex, nm = r29_price(get(u).text, q, rx, sellers)
+        except _NoConfirm as e:
+            if mdl and "판매자" in str(e):
+                last = e; continue
+            raise
+        if abs(full - cp) > cp * 0.005:
+            raise _NoConfirm("검색 결과 정가와 상품 페이지 정가가 다름 — 안 씀")
+        return {c: (full, ex, nm, None, u, "model" if mdl else None) for c in codes}, False
+    raise last or _NoConfirm("공식 판매자 상품 페이지를 못 찾음")
 
 
 def _art_get(u):
@@ -4391,6 +4494,31 @@ def _sku_fetch(brand, cc, q, codes, idx):
         if max(v[0] for v in vals) > min(v[0] for v in vals) * 1.005:
             raise RuntimeError(f"같은 품번 상품 페이지 {len(vals)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
         full, ex, nm, u = vals[0]
+        return {c: (full, ex, nm, None, u, None) for c in codes}, False
+    if brand == "캠퍼":   # v1.51 국내 공식몰 — 한국 상품 사이트맵(색인)으로 고른 상품 페이지(JSON-LD sku = 품번)의 값
+        us = (idx or {}).get(q) or []
+        if not us:   # 사이트맵에 없음 — 늦게 바뀔 수 있어 '국내 공식몰에 없음'이 아님(미확인 · 덜 끝난 사이트맵이면 답 없음)
+            return {("__noans__" if getattr(idx, "partial", False) else "__unread__"): set(codes)}, False
+        vals = []
+        for u in us[:GM_DUP]:
+            full, ex, nm = camper_price(get(u).text, q)
+            vals.append((full, ex, nm, u))
+        if max(v[0] for v in vals) > min(v[0] for v in vals) * 1.005:
+            raise RuntimeError(f"같은 품번 상품 페이지 {len(vals)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
+        full, ex, nm, u = vals[0]
+        return {c: (full, ex, nm, "shoe", u, None) for c in codes}, False
+    if brand == "팀버랜드":   # v1.51 국내 공식몰 /product/{품번}
+        u = f"{TIMBERLAND_KR}/product/{q}"
+        try:
+            r = get(u)
+        except RuntimeError as e:
+            if re.match(r"HTTP 4(?:04|10)", str(e)):
+                return {"__unread__": set(codes)}, False   # 그 주소에 상품 페이지 없음 — 품번 주소가 바뀌었을 수 있어 '없음'이 아님(미확인)
+            raise
+        try:
+            full, ex, nm = timberland_price(r.text, q)
+        except _NoConfirm:
+            return {"__unread__": set(codes)}, False   # 국내 몰에 페이지는 있는데 가격 칸이 없음(품절 등)
         return {c: (full, ex, nm, None, u, None) for c in codes}, False
     if brand == "젠틀몬스터":   # v1.50 국내 공식몰 — 한국 상품 사이트맵 주소 이름(색인)으로 고른 상품 페이지의 JSON-LD 값
         us = (idx or {}).get(re.sub(r"[^0-9A-Z]", "", q.upper())) or []   # 색인 열쇠 = 기호를 뺀 글자
