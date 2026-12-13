@@ -2054,6 +2054,8 @@ def nike_price(code, cc):
     objs = [o for o in d.get("objects") or [] if isinstance(o, dict)]
     if not objs:
         raise Skip("이 나라 나이키에서 팔지 않음")
+    if cc == "KR":
+        _NIKE_KR_OK[0] = True   # v1.52 대표 상품 한국 값도 상품 정보가 살아 있다는 근거(SKU 단계 '없음' 판단 — 같은 실행)
     for o in objs:
         for pi in o.get("productInfo") or []:
             mp, mer = pi.get("merchPrice") or {}, pi.get("merchProduct") or {}
@@ -2947,7 +2949,7 @@ SKU_BRANDS = {
     "호카": {"slug": "hoka", "cc": ("KR",), "q": _hoka_q, "rx": r"^1\d{6}(?:[-_]?[A-Z]{2,5})?$", "smk": "HOKA", "smk_cm": r"^1\d{6}-[A-Z]{2,5}$"},   # v1.44 한국 공식 온라인몰 없음 · 29CM·a-rt에 없음 — 슈마커 플러스만(품번 1147833-BWHT · 목록 품번에 색상이 없으면 모델 단위)
     # v1.41 아크테릭스 한국(대표 결정 11/23 '2가') — 목록 품번 = 모델 번호(norm) · Firecrawl 검색으로 공식몰 상품 페이지 주소 → 우리 봇이 정가 · 찾은 주소는 keep
     "아크테릭스": {"slug": "arc", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{3,6}$", "norm": _arc_norm, "keep": ("KR",), "fc": True,
-              "r29_fb": ("ARCTERYX", "96786", ("29CM",)), "r29_tok": lambda q: r"[A-Z]{4,6}0*" + str(int(q))},   # v1.52 공식몰 주소를 못 찾은 모델만 29CM 아크테릭스 브랜드관(29CM 직접 판매 — 제조자 아크테릭스 코리아) · 상품 이름 끝 한국 품번(ABQFU10636 = 영문 5자 + 모델 번호)
+              "r29_fb": ("ARCTERYX", "96786", ("29CM",)), "r29_tok": lambda q: r"[A-Z]{4,6}0*" + str(int(q)), "r29_rx": r"^[A-Z]{4,6}\d{3,6}$"},   # v1.52 공식몰 주소를 못 찾은 모델만 29CM 아크테릭스 브랜드관(29CM 직접 판매 — 제조자 아크테릭스 코리아) · 상품 이름 끝 한국 품번(ABQFU10636 = 영문 5자 + 모델 번호)
     # v1.45 감시 브랜드 밖 국내 공식 온라인몰(원화 · 대표 지시 11/23 '90% 이상') — 스투시 한국 몰(쇼피파이)은 목록 색상 코드(숫자)가 몰 색상 코드(글자)와 달라 모델(스타일) 단위 ·
     #   아미(한국 쇼피파이 /ko-kr)는 몰 품번 UKC408.KN0150.185 = 목록 UKC408-KN0150-185(구분 기호만 다름 — 색상 단위) · 가니(한국 /en-kr 상품 페이지)는 변형 품번 = 스타일 + 색상 3자리 + 사이즈 2자리 ·
     #   아미·가니는 같은 스타일 국내 색상 정가가 모두 같으면 모델 단위로 채움(mfill — code = 첫 '-' 앞 스타일 · ERP 규칙 ②) ·
@@ -3181,6 +3183,8 @@ CAMPER_SM = CAMPER_KR + "/ko_KR/products.xml"
 CAMPER_CODE = re.compile(r"-((?:[A-Z]\d{6}|\d{5})-\d{3})$")   # 상품 주소 끝 품번(…-K######-### · …-#####-### 꼴)
 TIMBERLAND_KR = "https://www.timberland.co.kr"   # v1.51 팀버랜드 국내 공식몰(브이에프코리아) — /product/{품번}
 SHOP_KR_PAGES = 80   # 쪽 크기를 정하지 않을 때 쪽 한도(넘으면 덜 끝난 색인)
+_NIKE_KR_OK = [False]   # v1.52 이번 실행에서 나이키 한국 상품 정보(스타일 조회)가 상품을 하나라도 돌려줬는지 — 하나도 없으면 그날 나이키 한국 '없음'(__nnone__)을 답 없음으로 돌림(검토 12/13)
+NIKE_SC = re.compile(r"[0-9A-Z]{6}-[0-9A-Z]{3}")   # v1.52 나이키 스타일·색상 꼴 — 이 꼴만 '국내 공식몰에 없음'으로 봄
 _GANNI_OK = [False]   # v1.45 이번 실행에서 가니 한국 상품 페이지를 제대로 읽었는지 — 하나도 못 읽었으면 그날 가니 '없음'(404·분류 화면 — __gnone__)을 답 없음으로 돌림
                       #   (몰 전체 404·한국 경로 꺼짐·배포 오류일 수 있어 · 일감 순서와 상관없이 실행 끝에 판단 · sku_stage가 실행마다 지움 · 검토 11/24)
 GANNI_NOT_LIST = {"home", "homepage", "search", "account", "login", "register", "cart", "checkout", "maintenance", "error", "page-not-found", "404",
@@ -3293,12 +3297,14 @@ def _arc_season(html):
 
 
 
-def r29_single(name, code, rx):
-    """v1.40 이 품번 한 상품 이름인지 — 묶음·세트 표시가 없고, '+'로 다른 품번 꼴과 이어지지 않을 때만(같은 모델 색상 'A/B' 표기는 허용)"""
+def r29_single(name, code, rx, own=None):
+    """v1.40 이 품번 한 상품 이름인지 — 묶음·세트 표시가 없고, '+'로 다른 품번 꼴과 이어지지 않을 때만(같은 모델 색상 'A/B' 표기는 허용) ·
+    v1.52 own = 이 상품 품번 꼴(아크테릭스 한국 품번) — 그 꼴은 다른 품번으로 세지 않음"""
     n = str(name or "").upper()
     if R29_BUNDLE.search(n):
         return False
-    if "+" in n and any(t != code and re.fullmatch(rx, t) for t in set(re.findall(r"[0-9A-Z]{5,13}", n)) | set(re.findall(r"[0-9A-Z][0-9A-Z-]{2,16}[0-9A-Z]", n))):
+    mine = (lambda t: t == code or bool(own and re.fullmatch(own, t)))
+    if "+" in n and any(not mine(t) and re.fullmatch(rx, t) for t in set(re.findall(r"[0-9A-Z]{5,13}", n)) | set(re.findall(r"[0-9A-Z][0-9A-Z-]{2,16}[0-9A-Z]", n))):
         return False   # v1.50 '-'가 든 품번 꼴(어그 1016222-CHE · 수부 SB-13)도 다른 품번으로 봄(검토 12/13)
     return True
 
@@ -3311,7 +3317,7 @@ def r29_price(html, code, rx=r"^$", sellers=(), tokp=None):
     prods = [n for n in _ld_nodes(html) if _types(n) & {"product", "productgroup"} and tok.search(str(n.get("name") or "").upper())]
     if not prods:
         raise _NoConfirm("상품 이름에 품번이 없음 — 다른 상품")
-    if not all(r29_single(n.get("name"), code, rx) for n in prods):
+    if not all(r29_single(n.get("name"), code, rx, tokp) for n in prods):
         raise _NoConfirm("묶음·세트 상품 — 한 상품 정가가 아니라 안 씀")
     if sellers:   # 판매자 정보 칸 상호명이 그 브랜드의 공식 판매자일 때만(못 찾으면 안 씀 — 검토 11/24)
         sm = re.search(r'<td[^>]*data-stn-id="[^"]*_상호명"[^>]*>\s*([^<]{1,60}?)\s*<', html)
@@ -4069,7 +4075,7 @@ def _r29_tokp(brand, q):
 def _r29_search(brand, q):
     """v1.43 29CM 검색 주소로 품번 → (그 브랜드관 상품 hit, 그중 한 상품(묶음 아님) single) — _r29_fetch·판매처 정가 재확인이 함께 씀"""
     eng, bno, sellers = _r29c(brand)
-    rx = SKU_BRANDS[brand].get("rx") or r"^$"
+    rx = SKU_BRANDS[brand].get("r29_rx") or SKU_BRANDS[brand].get("rx") or r"^$"   # v1.52 r29_rx — 29CM 상품 이름 속 다른 품번 꼴(아크테릭스 한국 품번 — 묶음 판단)
     if set(R29_HOSTS) & _BLOCKED:
         raise RuntimeError("이번 실행에서 29CM이 막음 — 더 요청 안 함")   # 두 주소 중 하나라도 막으면 둘 다 멈춤(검토 11/24)
     tok = re.compile(r"(?<![0-9A-Z])" + _r29_tokp(brand, q) + r"(?![0-9A-Z])")
@@ -4080,13 +4086,13 @@ def _r29_search(brand, q):
     hit = _HitL(it for it in its if isinstance(it, dict) and str(it.get("frontBrandNameEng") or "").upper() == eng and str(it.get("frontBrandNo") or "") == bno
                 and tok.search(str(it.get("itemName") or "").upper()) and re.fullmatch(r"\d{1,12}", str(it.get("itemNo") or "")))
     hit.full = len(its) >= R29_PAGE
-    return hit, [it for it in hit if r29_single(it.get("itemName"), q, rx)]
+    return hit, [it for it in hit if r29_single(it.get("itemName"), q, rx, _r29_tokp(brand, q))]
 
 
 def _r29_fetch(brand, q, codes):
     """v1.40 국내 판매처 29CM — 검색 주소로 품번 → 그 브랜드관 한 상품 → 공개 상품 페이지 정가(검색 결과 정가 칸과 같을 때만) · 다시 받을 때도 같은 길 (v1.42 함수로 뺌)"""
     eng, bno, sellers = _r29c(brand)
-    rx = SKU_BRANDS[brand].get("rx") or r"^$"
+    rx = SKU_BRANDS[brand].get("r29_rx") or SKU_BRANDS[brand].get("rx") or r"^$"
     hit, single = _r29_search(brand, q)
     if not single:
         if hit:
@@ -4409,16 +4415,27 @@ def _sku_fetch(brand, cc, q, codes, idx):
         m, l, _ = MK[cc]
         d = _json(get(NIKE_STYLE.format(m=m, l=l, s=q)))
         got, mod, unr = {}, {}, set()
+        if cc == "KR" and not isinstance(d.get("objects"), list):
+            raise RuntimeError("나이키 상품 정보 응답 형식이 다름(objects 목록 없음)")   # v1.52 200인데 목록이 없는 응답을 '그 스타일 없음'으로 보지 않음(검토 12/13)
         objs = list(d.get("objects") or [])
+        if cc == "KR" and objs:
+            _NIKE_KR_OK[0] = True   # v1.52 이번 실행에서 한국 상품 정보가 상품을 돌려줌
         full = len(objs) >= 50 or bool((d.get("pages") or {}).get("next"))   # v1.52 한 번에 50개 — 꽉 찼거나 다음 쪽이 있으면 이 스타일 색상을 다 봤는지 모름
         seen = {_sku_norm((pi.get("merchProduct") or {}).get("styleColor")) for o in objs for pi in o.get("productInfo") or []}
         snk = None
         if cc == "KR" and not full and set(codes) - seen:
-            ds = _json(get(NIKE_SNKRS.format(m=m, l=l, s=q)))   # v1.52 nike.com 채널에 없는 색상은 발매(SNKRS) 채널도 봄
-            snk = list(ds.get("objects") or [])
-            if len(snk) >= 50 or (ds.get("pages") or {}).get("next"):
-                full = True
-            objs += snk
+            try:
+                ds = _json(get(NIKE_SNKRS.format(m=m, l=l, s=q)))   # v1.52 nike.com 채널에 없는 색상은 발매(SNKRS) 채널도 봄
+                if not isinstance(ds.get("objects"), list):
+                    raise RuntimeError("발매 채널 응답 형식이 다름")
+                snk = list(ds.get("objects") or [])
+                if len(snk) >= 50 or (ds.get("pages") or {}).get("next"):
+                    full = True
+                objs += snk
+            except Exception:
+                if _STOP.is_set():
+                    raise
+                snk = None   # v1.52 발매 채널을 못 받음 — nike.com 채널 결과는 그대로 쓰고 없는 색상은 미확인(검토 12/13)
         for o in objs:
             for pi in o.get("productInfo") or []:
                 mp, mer, pc = pi.get("merchPrice") or {}, pi.get("merchProduct") or {}, pi.get("productContent") or {}
@@ -4441,6 +4458,11 @@ def _sku_fetch(brand, cc, q, codes, idx):
             unr |= set(codes)   # v1.37 해외는 그대로 — 그 나라 상품 정보에 없어도 '없음'으로 보지 않음(발매 채널·50개 넘는 스타일을 확인 못 함 · 검토 11/23)
         elif full:
             unr |= set(codes)   # v1.52 한국도 50개가 꽉 찬 스타일은 다 못 봐 미확인
+        else:
+            unr |= {c for c in codes if not (NIKE_SC.fullmatch(c) and c.split("-")[0] == q)}   # v1.52 나이키 스타일·색상 꼴(AA1234-100)이 아닌 품번(스타일만·사이즈 붙음·'-' 없음)은 상품 정보와 맞출 수 없어 미확인(검토 12/13)
+            nn = set(codes) - set(got) - unr
+            if nn:
+                got["__nnone__"] = nn   # 실행 끝에 이번 실행 한국 상품 정보가 상품을 하나도 안 돌려줬으면 답 없음으로 돌림(_NIKE_KR_OK)
         # v1.52 한국: nike.com 채널(50개 안 — 다 봄)과 발매(SNKRS) 채널 모두에 없는 색상 = 나이키 한국 상품 정보에 없음 → 국내 공식몰에 없음(대표 결정 11/23 '1가')
         if unr - set(got):
             got["__unread__"] = unr - set(got)
@@ -4526,14 +4548,21 @@ def _sku_fetch(brand, cc, q, codes, idx):
                 g2, _n2 = _r29_fetch(brand, q, codes)
             except (_NoConfirm, _Mixed):
                 return {"__unread__": set(codes)}, False   # 29CM 브랜드관에 있는데 정가를 확실히 못 읽음 — 국내에 있음(미확인)
-            except RuntimeError:
-                return ans   # 29CM 연결 안 됨·막음 — 원래 답 그대로
+            except Exception:
+                if _STOP.is_set():
+                    raise
+                return ans   # 29CM 연결 안 됨·막음·응답 이상 — 원래 답 그대로(검토 12/13 — 연결 오류·JSON 아님도)
             return (g2, False) if any(not k_.startswith("__") for k_ in g2) else ans
         site_ok = host not in _BLOCKED and _DOWN.get(host, 0) < 2 and robots_ok(ARC_KR_VIEW.format(1))[0]
         if need and _fc_left() and site_ok:   # 공식몰이 이번 실행에서 막았거나 응답이 없으면 검색(크레딧)을 쓰지 않음(검토 11/24)
-            urls = _fc_search(f"site:arcteryx.co.kr {gx}")
-            vids = [v for v in dict.fromkeys(re.findall(r"^https://(?:www\.)?arcteryx\.co\.kr/products/view/(\d+)", "\n".join(urls), re.M)) if v not in pv]
-            pages += read(vids)
+            try:
+                urls = _fc_search(f"site:arcteryx.co.kr {gx}")
+                vids = [v for v in dict.fromkeys(re.findall(r"^https://(?:www\.)?arcteryx\.co\.kr/products/view/(\d+)", "\n".join(urls), re.M)) if v not in pv]
+                pages += read(vids)
+            except Exception:
+                if pv or _STOP.is_set() or not SKU_BRANDS[brand].get("r29_fb"):
+                    raise
+                return fb(({"__noans__": set(codes)}, False))   # v1.52 검색 실패(402 크레딧·5xx·연결)·후보 페이지 오류 — 공식몰 주소를 모르는 모델은 29CM 대신 길(검토 12/13)
         elif not pages:
             if pv:
                 raise RuntimeError("받아 둔 주소에 이 모델 정가 없음 — " + ("다시 찾기는 14일마다" if not need else "이번 실행은 검색 안 함"))
@@ -5395,6 +5424,10 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     for th in ths: th.start()
     for th in ths: th.join(max(0.0, deadline + 60 - time.time()))
     _STOP.set()
+    if not _NIKE_KR_OK[0]:   # v1.52 나이키 한국 상품 정보가 이번 실행에 상품을 하나도 안 돌려줌(채널·필터가 바뀌었거나 응답 이상) — 그날 나이키 한국 '없음'은 답이 아님(앞 상태 유지 · 검토 12/13)
+        for k_, r_ in list(res.items()):
+            if k_[0] == "나이키" and k_[1] == "KR" and isinstance(r_.get("got"), dict) and r_["got"].get("__nnone__"):
+                r_["got"]["__noans__"] = set(r_["got"].pop("__nnone__")) | set(r_["got"].get("__noans__") or ())
     if not _GANNI_OK[0]:   # v1.45 가니 상품 페이지를 하나도 못 읽은 실행 — 그날 가니 '없음'은 답이 아님(앞 상태 유지)
         for k_, r_ in list(res.items()):
             if k_[0] == "가니" and isinstance(r_.get("got"), dict) and r_["got"].get("__gnone__"):
