@@ -13,16 +13,26 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
         task: [next]
     steps:
+      - name: Wait for update-dashboard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 50); do
+            n=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/update.yml/runs?status=in_progress" | python3 -c "import sys,json;print(json.load(sys.stdin).get('total_count',0))")
+            [ "$n" = "0" ] && break
+            echo "update-dashboard 진행 중 — 기다림"; sleep 30
+          done
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
