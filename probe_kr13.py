@@ -439,6 +439,200 @@ def inreader(brands, per_q=10):
     return out
 
 
+# ---------- E. 공식몰 후보 — 우리 봇으로 열리는지 · ERP 품번이 몇 개 맞는지(암호화) ----------
+def nz(s):
+    return re.sub(r"[^0-9a-z]", "", str(s or "").lower())
+
+
+def erp_by_brand(names):
+    raw = erp_raw() or []
+    out = {k: [] for k in names}
+    for it in raw:
+        if not isinstance(it, dict) or str(it.get("status") or "").lower() == "planned":
+            continue
+        rb = str(it.get("brand") or "").strip().upper()
+        for k in names:
+            if rb == k:
+                c = pf._sku_norm(it.get("code"))
+                if c and c not in out[k]:
+                    out[k].append(c)
+    return out
+
+
+def shop_test(base, codes, keys):
+    t0 = time.time()
+    ps = pf._shop_all(base, pages=40, stop=time.time() + 240)
+    hay = []
+    for p in ps:
+        s = " ".join([str(p.get("handle") or ""), str(p.get("title") or "")] + [str(v.get("sku") or "") for v in p.get("variants") or []])
+        hay.append((nz(s), p))
+    m, samp = 0, []
+    for c in codes:
+        hit = None
+        for k in keys(c):
+            hit = next((p for h, p in hay if k and k in h), None)
+            if hit:
+                break
+        if hit:
+            m += 1
+            if len(samp) < 4:
+                v = (hit.get("variants") or [{}])[0]
+                samp.append({"c": c, "h": hit.get("handle"), "t": hit.get("title"), "sku": [x.get("sku") for x in (hit.get("variants") or [])[:3]], "p": v.get("price"), "cap": v.get("compare_at_price")})
+    first = None
+    if ps:
+        t, u, st = T(f"{base}/products/{ps[0].get('handle')}.json")
+        try:
+            pj = json.loads(t).get("product") or {}
+            first = {"st": st, "cur": (pj.get("variants") or [{}])[0].get("price_currency"), "p": (pj.get("variants") or [{}])[0].get("price"), "list_p": (ps[0].get("variants") or [{}])[0].get("price")}
+        except Exception:
+            first = {"st": st, "err": u if not t else "json"}
+    return {"n_prod": len(ps), "partial": bool(getattr(ps, "partial", False)), "n_codes": len(codes), "match": m, "samp": samp, "first": first, "sec": round(time.time() - t0)}
+
+
+def cafe24_test(base, codes, cut=None, n=8):
+    rows = []
+    for c in codes[:n]:
+        q = cut(c) if cut else c
+        time.sleep(3)
+        t, u, st = T(f"{base}/product/search.html?banner_action=&keyword={urllib.parse.quote(q)}")
+        links = list(dict.fromkeys(re.findall(r'href="(/product/[^"]+?/(\d+)/(?:category/\d+/display/\d+/)?)"', t or "")))
+        if not links:
+            links = [(f"/product/detail.html?product_no={x}", x) for x in dict.fromkeys(re.findall(r"product_no=(\d+)", t or ""))]
+        ent = {"c": c, "q": q, "st": st, "n_links": len(links), "err": None if t else u}
+        if links:
+            time.sleep(3)
+            t2, u2, st2 = T(base + links[0][0])
+            ent["page"] = {"st": st2, "has_code": q.upper() in (t2 or "").upper() or nz(q) in nz(t2 or "")[:400000],
+                           "code_snip": sn(t2, re.escape(q), 2, 200, 120), "price": sn(t2, r'product:price:amount|product:sale_price:amount|span_product_price_custom|span_product_price_text', 4, 140, 10)}
+        rows.append(ent)
+    return rows
+
+
+def url_test(urls):
+    out = []
+    for u in urls:
+        time.sleep(2)
+        t, uu, st = T(u)
+        out.append({"u": u, "st": st, "final": str(uu)[-140:], "len": len(t or ""), "title": sn(t, r"<title", 1, 160, 0), "price": sn(t, r'"price"|product:price:amount|priceCurrency', 3, 140, 20),
+                    "ld": bool(re.search(r'"@type"\s*:\s*"Product"', t or ""))})
+    return out
+
+
+def robots_maps_test(host, pre=None, rx=None, codes=(), max_maps=12):
+    o = {}
+    t, u, st = T(f"https://{host}/robots.txt")
+    o["robots"] = (t or u)[:1800] if t else u
+    maps = [l.split(":", 1)[1].strip() for l in (t or "").splitlines() if l.lower().startswith("sitemap:")]
+    o["maps"] = maps[:8]
+    if maps:
+        try:
+            us = pf._sm_walk(maps, host, pre or "/", max_maps=max_maps, budget=150)
+            o["n_urls"] = len(us); o["partial"] = bool(getattr(us, "partial", False)); o["sample"] = us[:6]
+            if rx:
+                prod = [x for x in us if re.search(rx, x)]
+                o["n_prod"] = len(prod); o["prod_s"] = prod[:6]
+                hay = nz(" ".join(prod))
+                o["match"] = sum(1 for c in codes if nz(c) in hay); o["n_codes"] = len(codes)
+                o["match_s"] = [c for c in codes if nz(c) in hay][:4]
+        except Exception as e:
+            o["walk_err"] = f"{type(e).__name__}: {str(e)[:200]}"
+    return o
+
+
+def official():
+    E = erp_by_brand(["ISABEL MARANT", "ISABEL MARANT ETOILE", "DANTON", "LEVI'S", "MELISSA", "ROCKPORT", "BAREBONES", "COURREGES", "JACQUEMUS",
+                      "GENTLE MONSTER", "CAMPER", "MLB", "MAX MARA", "TIMBERLAND", "PATAGONIA", "HUMAN MADE", "EASTPAK", "HELEN KAMINSKI", "HYDROFLASK", "FILA"])
+    R = {"n": {k: len(v) for k, v in E.items()}}
+    def run(k, f):
+        t0 = time.time()
+        try:
+            R[k] = f()
+        except Exception:
+            R[k] = {"tb": traceback.format_exc()[-1200:]}
+        print(f"off {k} {round(time.time() - t0)}초", flush=True)
+    im = E["ISABEL MARANT"] + E["ISABEL MARANT ETOILE"]
+    run("isabel", lambda: shop_test("https://intl.isabelmarant.com/ko-kr", im, lambda c: [nz(re.sub(r"^\d{2}[A-Z]", "", c)), nz(c)]))
+    run("danton", lambda: shop_test("https://danton.com/en-kr", E["DANTON"], lambda c: [nz(c), nz(c.rsplit("-", 1)[0])]))
+    run("levis", lambda: shop_test("https://levi.co.kr", E["LEVI'S"], lambda c: [nz(c)]))
+    run("melissa", lambda: cafe24_test("https://shopmelissa.kr", E["MELISSA"]))
+    run("rockport", lambda: cafe24_test("https://rockportkorea.com", E["ROCKPORT"], cut=lambda c: c.split("-")[0]))
+    run("barebones", lambda: cafe24_test("https://barebonesliving.kr", E["BAREBONES"]))
+    run("courreges", lambda: cafe24_test("https://courreges.kr", E["COURREGES"], cut=lambda c: re.split(r"[_-]", c)[0]))
+    run("eastpak", lambda: cafe24_test("https://eastpak.co.kr", E["EASTPAK"], n=5))
+    run("helen", lambda: cafe24_test("https://helenkaminski.co.kr", E["HELEN KAMINSKI"], cut=lambda c: c.split("-")[0], n=5))
+    run("hydro", lambda: cafe24_test("https://hydro-flask.co.kr", E["HYDROFLASK"], n=5))
+    run("jacquemus", lambda: robots_maps_test("www.jacquemus.com", "/ko_kr/", r"\.html$", E["JACQUEMUS"]))
+    run("jacq_url", lambda: url_test([f"https://www.jacquemus.com/ko_kr/search?q={urllib.parse.quote(c)}" for c in E["JACQUEMUS"][:2]] + ["https://www.jacquemus.com/en_kr/the-medium-chiquito/BAW00002BC01C01990.html"]))
+    run("gentle", lambda: robots_maps_test("www.gentlemonster.com", "/kr/", r"/item/", E["GENTLE MONSTER"]))
+    run("camper", lambda: robots_maps_test("www.camper.com", "/ko_KR/", r"[A-Z]\d{6}-\d{3}", E["CAMPER"]))
+    run("mlb", lambda: url_test(["https://www.mlb-korea.com/robots.txt"] + [f"https://www.mlb-korea.com/product-detail/{c}" for c in E["MLB"][:3]] + ["https://www.mlb-korea.com/product-detail/3ACP1201N-50NYS"]))
+    run("maxmara", lambda: robots_maps_test("kr.maxmara.com", "/", r"/p-\d{13}", E["MAX MARA"]))
+    run("timberland", lambda: url_test(["https://www.timberland.co.kr/robots.txt", "https://www.timberland.co.kr/product/TB1100617131"] + [f"https://www.timberland.co.kr/product/{c}" for c in E["TIMBERLAND"][:3]]))
+    run("patagonia", lambda: url_test(["https://www.patagonia.co.kr/robots.txt", "https://www.patagonia.co.kr/shop/goodsView/0000002114"]))
+    run("humanmade", lambda: url_test(["https://www.humanmade.jp/robots.txt", "https://www.humanmade.jp/ko/sweatshirts-hoodies/HM32CS1213.html"] + [f"https://www.humanmade.jp/ko/{c.split('-')[0]}.html" for c in E["HUMAN MADE"][:2]]))
+    run("fila", lambda: url_test(["https://www.fila.co.kr/robots.txt", "https://www.fila.co.kr/products/1100fs261od03x039101"]))
+    R["codes_shape"] = {k: collections.Counter(shape(c) for c in v).most_common(3) for k, v in E.items()}
+    R["codes_s"] = {k: v[:5] for k, v in E.items()}
+    return R
+
+
+def r29x():
+    raw = erp_raw() or []
+    P = json.load(open("docs/prices.json"))
+    have = {pf._sku_norm(it.get("code")) for it in P.get("items") or [] if ((it.get("m") or {}).get("KR") or {}).get("p")}
+    want = {"UGG": ("UGG", "18684"), "HOWLIN": ("HOWLIN", "14443"), "BASERANGE": ("BASERANGE", "79217"), "SUBU": ("SUBU", "7815"),
+            "CAMPER": ("CAMPER", "4693"), "LEVI'S": ("LEVI'S", "1986"), "UNDER ARMOUR": ("UNDERARMOUR", "37578"), "UNDERARMOUR": ("UNDERARMOUR", "37578")}
+    E = collections.defaultdict(list)
+    for it in raw:
+        if not isinstance(it, dict) or str(it.get("status") or "").lower() == "planned":
+            continue
+        rb = str(it.get("brand") or "").strip().upper()
+        if rb in want:
+            c = pf._sku_norm(it.get("code"))
+            if c and c not in have and c not in E[rb]:
+                E[rb].append(c)
+    R = {"n": {k: len(v) for k, v in E.items()}}
+    for rb, codes in E.items():
+        eng, bno = want[rb]
+        rows, sellers = [], {}
+        for c in codes[:45]:
+            time.sleep(3)
+            t, u, st = T(pf.R29_SEARCH.format(urllib.parse.quote(c)))
+            try:
+                d = json.loads(t) if t else {}
+            except Exception:
+                d = {}
+            its = [it for it in (d.get("data") or []) if isinstance(it, dict)]
+            hit = [it for it in its if str(it.get("frontBrandNo") or "") == bno and nz(c) in nz(it.get("itemName"))]
+            rows.append({"c": c, "n": len(its), "hit": [(it.get("itemNo"), it.get("itemName"), it.get("consumerPrice"), it.get("sellPrice"), it.get("isSoldOut")) for it in hit[:3]]})
+            if hit and len(sellers) < 2 and str(hit[0].get("itemNo")) not in sellers:
+                time.sleep(3)
+                t2, u2, st2 = T(f"{pf.R29_WWW}/products/{hit[0].get('itemNo')}")
+                sm = re.search(r'<td[^>]*data-stn-id="[^"]*_상호명"[^>]*>\s*([^<]{1,60}?)\s*<', t2 or "")
+                sellers[str(hit[0].get("itemNo"))] = {"st": st2, "seller": sm.group(1) if sm else None}
+        ent = {"rows": rows, "sellers": sellers, "match": sum(1 for r in rows if r["hit"]), "asked": len(rows)}
+        if rb == "UGG":
+            ar, sr = [], []
+            for c in codes[:45]:
+                time.sleep(3)
+                t, u, st = T(pf.ART_SEARCH.format(h="grandstage.a-rt.com", q=urllib.parse.quote(c), ch="10002"))
+                try:
+                    d = json.loads(t) if t else {}
+                except Exception:
+                    d = {}
+                rs = [x for x in (d.get("SEARCH") or []) if isinstance(x, dict) and pf._sku_norm(x.get("STYLE_INFO")) == c]
+                ar.append({"c": c, "n": len(rs), "rows": [(x.get("BRAND_EN_NAME"), x.get("NRMAL_AMT"), x.get("PRDT_DC_PRICE")) for x in rs[:2]], "grp": d.get("GROUP_COUNT_CHNNL_NO")})
+                time.sleep(3)
+                t, u, st = T(pf.SMK_SEARCH.format(q=urllib.parse.quote(c)))
+                cards = [(pc, unescape(br).strip(), unescape(nm).strip()) for pc, br, nm in pf._SMK_CARD.findall(t or "")][:3]
+                sr.append({"c": c, "cards": cards})
+            ent["art"] = {"match": sum(1 for r in ar if r["n"]), "rows": ar}
+            ent["smk"] = {"match": sum(1 for r in sr if r["cards"]), "rows": sr}
+        R[rb] = ent
+        print(f"r29x {rb} 끝", flush=True)
+    return R
+
+
 from html import unescape
 res = {}
 if TASK in ("all", "erp"):
@@ -466,6 +660,11 @@ IR = {"ira": ["메종키츠네", "가니", "컨버스", "팔로마울"], "irb": 
 if TASK in IR:
     try:
         res[TASK] = inreader(IR[TASK])
+    except Exception:
+        res[TASK + "_tb"] = traceback.format_exc()[-2500:]
+if TASK in ("off", "r29x"):
+    try:
+        res[TASK] = official() if TASK == "off" else r29x()
     except Exception:
         res[TASK + "_tb"] = traceback.format_exc()[-2500:]
 enc_out(res)
