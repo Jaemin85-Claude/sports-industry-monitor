@@ -1,6 +1,19 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.50: (대표 지시 12/13 '국내 SKU 지금 바로 늘려주세요') 국내 SKU 정가 브랜드 5곳 추가 — ERP 판매 중 품번(암호화 진단 12/13: 국내 값이 없는 품번 대부분이
+    아직 읽지 않는 브랜드)을 국내 판매처·공식몰에서 우리 봇으로 찾아 본 결과(GitHub 서버 임시 시험 · ERP 품번은 암호화해서만 받음)로 고름:
+    어그(UGG — 한국 공식몰은 10/21 접속 시험에서 막힘 · 대표 결정 11/23 3다대로 국내 판매처 정가: 29CM UGG 브랜드관(29CM 직접 판매 — 18684) → 그랜드스테이지·ABC마트(BRAND_EN_NAME UGG) →
+    슈마커 플러스(BrandName UGG) · 품번 1016222-CHE 꼴 색상 단위) · 수부(SUBU — 29CM 수부 브랜드관(29CM 직접 판매 — 7815) · 품번 SB-13 꼴) ·
+    리바이스(국내 공식몰 levi.co.kr 쇼피파이 — 리바이스트라우스코리아 · v1.45 스투시·아미와 같은 목록 값 읽기(SHOP_KR) · 변형 품번 13자리 = PC9 9자리 + 사이즈 4자리라
+    SHOP_KR_SKU로 PC9 '00501-0134' 꼴로 바꿔 대조 · 색상 단위) · 락포트(국내 공식 수입사몰 rockportkorea.com 카페24 — 브랜드웍스코리아 · v1.38 컨버스와 같은 품번 검색 →
+    상품 페이지 · 이 상품 JSON-LD 상품 설명 칸이 그 품번일 때만(rockport_price) · 목록 품번 뒤 '-M' 같은 폭 표시는 떼고 물음 · 웰컴딜 같은 회원 전용 혜택 페이지는 지금 값으로 쓰지 않음) ·
+    젠틀몬스터(국내 공식몰 gentlemonster.com/kr/ko — 한국 상품 사이트맵의 상품 주소 이름(academya02) = 목록 품번에서 기호를 뺀 것(ACADEMYA-02)일 때 그 페이지 JSON-LD 상품(주소가
+    그 페이지인 것)의 원화 값 · 정가 명세가 있으면 그것 · 사이트맵에 없으면 미확인(사이트맵은 늦게 바뀔 수 있어 '없음'이 아님) · 같은 주소 이름 페이지가 여럿이면 3개까지 받아 값이 모두 같을 때만).
+    12/13 시험(ERP 판매 중 품번 · 암호화): 어그 29CM 18/42 + 슈마커 플러스 · 수부 29CM 3/10 · 리바이스 공식몰 5/17 · 락포트 검색 2/10 · 젠틀몬스터 사이트맵 16/17.
+    안 넣은 곳: 자크뮈스·막스마라 국내 몰(HTTP 403)·휴먼메이드(상품 페이지 403)·파타고니아 코리아(robots.txt가 막음) — 우회하지 않음 · 이자벨마랑·단톤(브랜드 국내 경로 몰에 ERP 품번(지난 시즌)이
+    없음) · 멜리사·휠라(국내 몰 품번 체계가 ERP 품번과 다름) · 팀버랜드(상품 페이지에 다른 상품 값이 섞여 이 상품 정가 칸을 확실히 못 가림 — 다음 차례) · 메종키츠네·가니·컨버스에서 빠진 품번은
+    국내 몰에 없는 상품(사이트맵·검색에 없음)이라 읽는 법을 바꿔도 늘지 않음.
 v1.49: (정기 SKU 11차 12/08) 미즈노 한국 기간 할인 읽기 + 못 받던 한국 값 정리 — cafe24_id_list: 미즈노 한국 몰이 12/07부터 판매가 칸은 그대로 두고 할인을 판매가 칸 바로 뒤 '최적할인가'(span_optimum_discount_price)·'할인판매가'(span_product_price_sale) 칸에만 보여 '소비자가 칸을 이 상품 칸으로 확인 못 함'(웨이브 라이더 30·네오 비스타 3) → 소비자가 = 판매가이고 짝마다 그 뒤 할인 칸이 있어 값이 모두 같고 JSON-LD 판매가와 같을 때만 (판매가 = 정가, 할인가)(C24_DISC · 할인 칸이 한 짝이라도 없거나 갈리거나 다르면 예전처럼 실패 · 컨버스 한국도 같은 함수) · 바꿈: 온러닝 클라우드붐 맥스 → 클라우드붐 스트라이크 2(한국 몰에서 빠짐) · 닥터마틴 블레어 → 1460 버지니아(한국 몰에서 빠짐 · 한국·영국·미국) · 써코니 엔돌핀 스피드 5 되살림(한국 정가 다시 읽힘 · 미국 뺌) · 페레그린 16 와이드 뺌(한국 품절 9일) · 늘림: 미즈노 웨이브 프로페시 15(한국·일본·미국)·네오 젠 2(한국·일본) → 7 · 접속 막힌 사이트(브룩스 한국·언더아머 한국·영국·독일·푸마 일본)는 지금 이름·OLD_UA 모두 아직 막힘 · 오니츠카타이거 일본은 화면 데이터에 세금 별도 지금 가격만 있어 정가 칸 확인 불가로 안 넣음 · 상품 281개
 v1.48: (정기 SKU 10차 12/01 — 대표 상시 지시 '브랜드 별 주요 SKU는 계속 늘려주세요') 못 받던 값 정리 + 버버리·크록스 늘림 — 접속 막힌 사이트(PAUSED) 다시 확인: 언더아머 한국·영국·독일 봇 확인 화면 · 푸마 일본 403 · 브룩스 한국 연결 안 됨(지금 이름·OLD_UA 둘 다) → 그대로 멈춤 · 고침: 브룩스 일본 고스트 18·고스트 맥스 4 새 주소(같은 품번) · 일본 몰에서 빠진 브룩스 3개(글리세린 맥스 2·아드레날린 GTS 25·캐스캐디아 20)·온러닝 클라우드붐 맥스 일본·우포스 OOriginal Sport 미국·써코니 옴니 ST 23 영국·독일·나이키 에어맥스 97 영국·독일 뺌 · 써코니 엔돌핀 스피드 5 상품째 뺌(한국 품절·미국 404) · 아크테릭스 아톰 재킷 한국 2026 가을·겨울 페이지(686749 · AJQFM09561) · 늘림: 버버리 +3(셔츠·폴로·스니커즈 → 20) + 가방·재킷 4개 독일 칸 · 크록스 +4(에코 II·멜로우 2 리커버리 클로그·인모션 라이트라이드·라이트라이드 360 → 19) + 멜로우 리커버리 슬라이드 영국·독일 — 모두 GitHub 서버 정가 읽기 확인 · 블프 검사(브랜드 나라별 가운데값의 1.25배 안) · 상품 279개
 v1.47: (대표 결정 2026-11-25 '가' — 정가 수집 주기) 대표 상품 한국 값은 매일, 해외 값은 주 1회(DAYS 7 전체 받기) 그대로 — KR_DAILY(False면 예전처럼 주 1회만):
@@ -384,7 +397,7 @@ PACE_EXTRA = {"arcteryx.jp": "shopify", "dragondiffusion.com": "shopify",   # v1
               "www.keenfootwear.kr": "godo", "www.oofos.co.kr": "godo",
               "search-api.29cm.co.kr": "29cm", "www.29cm.co.kr": "29cm",
               "grandstage.a-rt.com": "a-rt", "abcmart.a-rt.com": "a-rt", "plus.shoemarker.co.kr": "smk",
-              "kr.stussy.com": "shopify", "www.amiparis.com": "shopify"}   # v1.42 국내 판매처 그랜드스테이지·ABC마트(같은 회사 a-rt.com — 한 줄) · v1.40 국내 판매처 29CM(검색 주소·상품 페이지) — 두 주소를 한 줄로     # SFCC형 몰(푸마·언더아머·써코니 해외)은 브랜드마다 따로 운영(자체 CDN)이라 넣지 않음 — 사이트별 간격만
+              "kr.stussy.com": "shopify", "www.amiparis.com": "shopify", "levi.co.kr": "shopify", "rockportkorea.com": "cafe24"}   # v1.50 리바이스(쇼피파이)·락포트(카페24) 국내 몰   # v1.42 국내 판매처 그랜드스테이지·ABC마트(같은 회사 a-rt.com — 한 줄) · v1.40 국내 판매처 29CM(검색 주소·상품 페이지) — 두 주소를 한 줄로     # SFCC형 몰(푸마·언더아머·써코니 해외)은 브랜드마다 따로 운영(자체 CDN)이라 넣지 않음 — 사이트별 간격만
 HOST_GAP = {"www.salomon.com": 8}   # 초 — 같은 사이트 요청 사이 최소 간격(v1.3 · 10/22 브랜치 시험에서 살로몬 해외가 9번째 요청 뒤 403 — 천천히 요청)
 HOST_CAP = {"www.salomon.com": 8}   # v1.8 한 실행에서 그 사이트에 보낼 상품 페이지 요청 수 — 살로몬 해외는 간격과 상관없이 10번째 요청에서 403(10/22·10/23·10/26 실행 4번 모두)
                                     # → 8건까지만 받고 나머지는 다음 실행(다음 날 다시 받기)으로 미룸 — 차단을 일으키지 않게(우회 아님 · 실패로 세지 않음)
@@ -2848,7 +2861,8 @@ SKU_ALIAS = {   # 목록의 브랜드 표기(띄어쓰기·기호·대소문자 
     "노스페이스": "thenorthface|the north face|northface|tnf|노스페이스|더노스페이스",
     "아식스": "asics|아식스", "호카": "hoka|hokaoneone|hoka one one|호카|호카오네오네",
     "스투시": "stussy|stüssy|스투시", "아미": "ami|amiparis|ami paris|아미|아미파리스", "가니": "ganni|가니",
-    "메종키츠네": "maisonkitsune|maison kitsune|maisonkitsuné|maison kitsuné|kitsune|메종키츠네|메종 키츠네", "팔로마울": "palomawool|paloma wool|팔로마울|팔로마 울"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
+    "메종키츠네": "maisonkitsune|maison kitsune|maisonkitsuné|maison kitsuné|kitsune|메종키츠네|메종 키츠네", "팔로마울": "palomawool|paloma wool|팔로마울|팔로마 울",
+    "어그": "ugg|어그", "수부": "subu|수부", "리바이스": "levi's|levis|levi strauss|리바이스", "락포트": "rockport|락포트", "젠틀몬스터": "gentlemonster|gentle monster|젠틀몬스터"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
 _SKU_KEY = lambda s: re.sub(r"[\s\-_.'’()]+", "", str(s or "")).lower()
 _SKU_AL = {_SKU_KEY(a): k for k, v in SKU_ALIAS.items() for a in [k] + v.split("|")}
 CROCS_HOST = {"KR": "www.crocs.co.kr", "US": "www.crocs.com", "GB": "www.crocs.co.uk", "DE": "www.crocs.de", "JP": "www.crocs.co.jp"}
@@ -2915,6 +2929,15 @@ SKU_BRANDS = {
     #   팔로마울(코오롱몰 — 국내 수입사몰 · 목록 화면 상품 이름 안 품번 'TJ9005135' = 목록 TJ9005-135 · 정가 = 코오롱몰 정상가 wishPrice) · 둘 다 스타일 단위로 묻고 국내 색상 정가가 모두 같으면 모델 단위(mfill)
     "메종키츠네": {"slug": "kitsune", "cc": ("KR",), "q": _seg1, "rx": r"^[A-Z]{2,6}\d{2,5}[A-Z]{2}\d{4}-[A-Z]?\d{3,4}$", "idx": True, "mfill": True},
     "팔로마울": {"slug": "palomawool", "cc": ("KR",), "q": _seg1, "rx": r"^[A-Z]{2}\d{4}(?:-(?:\d{3}|[A-Z]{3,12}))?$", "idx": True, "mfill": True},
+    # v1.50 국내 SKU 정가 5곳(대표 지시 12/13) — 어그·수부 = 국내 판매처(29CM 직접 판매 브랜드관 · 어그는 a-rt·슈마커 플러스도 · 대표 결정 11/23 3다) ·
+    #   리바이스 = 국내 공식몰 쇼피파이 목록(SHOP_KR · 변형 품번 → PC9 SHOP_KR_SKU) · 락포트 = 국내 공식 수입사몰 카페24 품번 검색(CAFE24_SKU — 컨버스와 같은 길) ·
+    #   젠틀몬스터 = 국내 공식몰 한국 상품 사이트맵 주소 이름 → 상품 페이지 JSON-LD(_gm_index · gm_price)
+    "어그": {"slug": "ugg", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$", "r29": ("UGG", "18684", ("29CM",)), "art": "UGG", "smk": "UGG",
+             "smk_cm": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$"},
+    "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^SB-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",))},
+    "리바이스": {"slug": "levis", "cc": ("KR",), "q": _seg1, "rx": r"^\d{5}-\d{4}$", "idx": True},
+    "락포트": {"slug": "rockport", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{4,5}(?:-[A-Z]{1,2})?$"},
+    "젠틀몬스터": {"slug": "gm", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z][A-Z0-9.]{1,15}-[0-9A-Z]{1,4}$", "idx": True},
 }
 
 
@@ -3113,7 +3136,13 @@ CONVERSE_KR = "https://www.converse.co.kr"
 CONVERSE_DUP = 3   # 같은 품번 상품 페이지가 여럿이면 이만큼까지 받아 정가가 모두 같을 때만(0.5% 안)
 # v1.45 감시 브랜드 밖 국내 공식 온라인몰 — (몰, 나라 경로, 쪽 크기): 스투시 한국 robots.txt가 '.*?limit=' 꼴로 쪽 크기 지정을 막으려 함(형식은 틀렸지만 뜻을 지킴 —
 #   몰 기본 쪽 크기 30개 · 11/24 1,211개 = 41쪽) · 아미는 한국 경로(/ko-kr)의 목록이 원화(11/24 GitHub 서버 시험)
-SHOP_KR = {"스투시": ("https://kr.stussy.com", "", None), "아미": ("https://www.amiparis.com", "/ko-kr", 250)}
+SHOP_KR = {"스투시": ("https://kr.stussy.com", "", None), "아미": ("https://www.amiparis.com", "/ko-kr", 250), "리바이스": ("https://levi.co.kr", "", 250)}   # v1.50 리바이스 국내 공식몰
+SHOP_KR_SKU = {"리바이스": lambda s: f"{s[:5]}-{s[5:9]}" if re.fullmatch(r"\d{13}", s) else ""}   # v1.50 변형 품번 → 목록 품번 꼴(리바이스 0050101347276 = PC9 00501-0134 + 사이즈 7276 · 12/13 시험) — 없으면 그대로
+ROCKPORT_KR = "https://rockportkorea.com"   # v1.50 락포트 국내 공식 수입사몰(카페24 · 브랜드웍스코리아) — 품번 검색 → 상품 페이지(컨버스와 같은 길)
+CAFE24_DEAL = re.compile(r"웰컴딜|신규\s*회원|회원\s*전용|첫\s*구매")   # v1.50 회원 전용 혜택 상품 페이지(이름) — 판매가가 누구나 사는 값이 아니라 지금 값으로 쓰지 않음(정가는 소비자가 칸으로 같게 봄)
+GM_KR = "https://www.gentlemonster.com"   # v1.50 젠틀몬스터 국내 공식몰(/kr/ko) — 한국 상품 사이트맵(robots.txt에 적힌 색인)의 상품 주소 이름으로 색인
+GM_SM = GM_KR + "/legacy/sitemap-index.xml"
+GM_DUP = 3   # 같은 주소 이름 상품 페이지가 여럿이면 이만큼까지 받아 값이 모두 같을 때만
 SHOP_KR_PAGES = 80   # 쪽 크기를 정하지 않을 때 쪽 한도(넘으면 덜 끝난 색인)
 _GANNI_OK = [False]   # v1.45 이번 실행에서 가니 한국 상품 페이지를 제대로 읽었는지 — 하나도 못 읽었으면 그날 가니 '없음'(404·분류 화면 — __gnone__)을 답 없음으로 돌림
                       #   (몰 전체 404·한국 경로 꺼짐·배포 오류일 수 있어 · 일감 순서와 상관없이 실행 끝에 판단 · sku_stage가 실행마다 지움 · 검토 11/24)
@@ -3142,7 +3171,7 @@ def _mk_slug(name):
 KOLON = "https://www.kolonmall.com"   # v1.46 코오롱몰(국내 수입사몰) 목록 화면 — 상품 자료(productSearchCodes results: 코오롱 상품 번호·색상·이름·판매처 브랜드 이름·판매가 price·정상가 wishPrice)
 KOLON_BRAND = {"팔로마울": ("/Brands/PALOMAWOOL/List/133020162660", "팔로마 울", re.compile(r"(?<![A-Z0-9])([A-Z]{2}\d{4})(\d{3})(?![0-9])"))}   # (목록 주소, 판매처 브랜드 이름, 이름 안 품번)
 KOLON_PAGES = 10   # v1.46 목록 쪽 한도(쪽마다 60개 — 넘으면 덜 끝난 색인)
-SKU_KR_HOSTS = ("www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com")   # v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
+SKU_KR_HOSTS = ("www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com")   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
 R29_SEARCH = "https://search-api.29cm.co.kr/api/v4/products?keyword={}"   # v1.40 29CM 화면이 부르는 검색 주소 — 품번으로 상품을 찾는 데만(대표 결정 11/23 '네' · robots.txt 없음(404) = 허용)
 R29_WWW = "https://www.29cm.co.kr"
 R29_HOSTS = ("search-api.29cm.co.kr", "www.29cm.co.kr")
@@ -3278,6 +3307,20 @@ def converse_price(html, code):
     판매가 칸이 이 값과 짝일 때만 · 꼴을 못 읽으면 실패) · 11/23 시험: A20319C 119,000원 · A22161C 85,000원(판매가 = 할인가)"""
     if not re.search(r'ma_product_code[^"]*"[^>]*>\s*(?:스타일\s*:\s*)?' + re.escape(code) + r'\s*<', html):
         raise RuntimeError("상품 정보 칸 품번이 다름 — 다른 상품")
+    return cafe24_full(html)
+
+
+def rockport_price(html, code):
+    """v1.50 락포트 국내 공식 수입사몰(카페24) 상품 페이지 → (정가, extra) — 이 상품 JSON-LD(사이즈마다 상품 마디)의 상품 설명 칸(description)이 모두 이 품번일 때만
+    (12/13 시험: CH4576·CI1360 — 설명 칸 = 품번 · 같은 품번 상품 페이지가 웰컴딜 상품과 둘) · 정가는 컨버스와 같은 카페24 칸(cafe24_full)"""
+    ds = {str(n.get("description") or "").strip().upper() for n in _ld_nodes(html) if "product" in _types(n)}
+    if ds != {code.upper()}:
+        raise RuntimeError("상품 정보 칸 품번이 다름 — 다른 상품")
+    return cafe24_full(html)
+
+
+def cafe24_full(html):
+    """v1.50 카페24 상품 페이지 가격 칸 → (정가, extra) — v1.38 컨버스 읽는 법을 뺀 것(락포트도 씀)"""
     meta = lambda k: num((re.search(r'<meta\s+property="product:' + k + r':amount"\s+content="([0-9.,]+)"', html) or [None, None])[1])
     p, s = meta("price"), meta("sale_price")
     if not p:
@@ -3293,6 +3336,51 @@ def converse_price(html, code):
     full = max(lp or 0, p)
     cur = min(x for x in (s, sv, p) if x)
     return full, {"cur_price": cur, "lst": bool(lp and lp > p * 1.005) or bool(s and s < p * 0.995)}
+
+
+CAFE24_SKU = {"컨버스": (CONVERSE_KR, converse_price), "락포트": (ROCKPORT_KR, rockport_price)}   # v1.50 카페24 품번 검색으로 읽는 국내 몰 — (몰, 상품 페이지 읽는 법)
+
+
+def gm_price(html, url):
+    """v1.50 젠틀몬스터 국내 공식몰 상품 페이지 → (정가, extra, 이름) — JSON-LD 상품 중 주소(url · @id)가 이 페이지인 것 하나의 원화 값(12/13 시험: 페이지마다 색상 변형
+    상품 마디가 여럿 — 다른 색상 마디는 건너뜀) · 정가 명세(ListPrice·StrikethroughPrice)가 있으면 그것을 정가로(지금 값 = 값) · 값이 여러 가지거나 원화가 아니면 실패"""
+    base = url.split("#")[0].split("?")[0].rstrip("/")
+    ps = [n for n in _ld_nodes(html) if "product" in _types(n) and (str(n.get("url") or "").rstrip("/") == base or str(n.get("@id") or "").split("#")[0].rstrip("/") == base)
+          and n.get("offers")]
+    if len(ps) != 1:
+        raise RuntimeError("이 페이지 상품의 JSON-LD 값이 없거나 여럿")
+    offs, vals, lists = ps[0].get("offers"), set(), set()
+    for o in (offs if isinstance(offs, list) else [offs]):
+        if not isinstance(o, dict):
+            continue
+        if str(o.get("priceCurrency") or "") != "KRW":
+            raise RuntimeError("원화 값이 아님")
+        if num(o.get("price")):
+            vals.add(num(o.get("price")))
+        for sp in (o.get("priceSpecification") if isinstance(o.get("priceSpecification"), list) else [o.get("priceSpecification")]):
+            if isinstance(sp, dict) and re.search(r"ListPrice|StrikethroughPrice", str(sp.get("priceType") or "")) and num(sp.get("price")):
+                lists.add(num(sp.get("price")))
+    if len(vals) != 1 or len(lists) > 1:
+        raise RuntimeError("값이 없거나 여러 가지")
+    v = vals.pop()
+    full = lists.pop() if lists else v
+    if full < v:
+        raise RuntimeError("정가 명세가 값보다 낮음")
+    return full, {"cur_price": v, "lst": full > v * 1.005}, _clean_name(ps[0].get("name"))
+
+
+def _gm_index(stop=None):
+    """v1.50 젠틀몬스터 한국 상품 사이트맵 → {목록 품번 꼴(주소 이름을 대문자로 · 기호 없이): [주소]} — 대조는 기호를 뺀 글자로(ACADEMYA-02 = academya02) ·
+    한도로 덜 끝나면 partial(사이트맵에 없는 품번을 답 없음으로)"""
+    us = _sm_walk([GM_SM], urllib.parse.urlsplit(GM_KR).netloc, "/kr/ko/item/", max_maps=12, budget=150)
+    out = _Idx(); out.partial = us.partial
+    for u in us:
+        k = re.sub(r"[^0-9A-Z]", "", urllib.parse.unquote(u.rsplit("/", 1)[-1]).upper())
+        if k and u not in out.get(k, []):
+            out.setdefault(k, []).append(u)
+    if not out:
+        raise RuntimeError("한국 상품 사이트맵에 상품 주소 없음")
+    return out
 
 
 KEEN_KR = "https://www.keenfootwear.kr"
@@ -3378,7 +3466,8 @@ def _shop_kr_index(brand, stop=None):
         h = p.get("handle")
         if not h:
             continue
-        vs = [(_sku_norm(v.get("sku")), num(v.get("price")), num(v.get("compare_at_price"))) for v in p.get("variants") or [] if isinstance(v, dict)]
+        tr = SHOP_KR_SKU.get(brand) or (lambda s_: s_)   # v1.50 리바이스 — 변형 품번(PC9 + 사이즈)을 목록 품번 꼴로
+        vs = [(tr(_sku_norm(v.get("sku"))), num(v.get("price")), num(v.get("compare_at_price"))) for v in p.get("variants") or [] if isinstance(v, dict)]
         ks = {_seg1(x[0]) for x in vs if x[0]}
         if vs and not ks:
             out.partial = True   # 품번을 못 읽은 상품이 있음 — 색인에 없는 품번을 '국내 공식몰에 없음'으로 보지 않음
@@ -3724,6 +3813,8 @@ def _sku_index(brand, cc, want=None, stop=None):
         return _mk_index(stop)
     if brand in KOLON_BRAND and cc == "KR":   # v1.46 코오롱몰 목록 화면
         return _kolon_index(brand, stop)
+    if brand == "젠틀몬스터" and cc == "KR":   # v1.50 한국 상품 사이트맵 주소 이름
+        return _gm_index(stop)
     if brand == "온러닝":
         loc = ON_LOC[cc]
         us = _sm_walk([f"https://www.on.com/{loc}/products.xml"], "www.on.com", f"/{loc}/products/", max_maps=3)
@@ -4256,24 +4347,28 @@ def _sku_fetch(brand, cc, q, codes, idx):
             raise RuntimeError(f"같은 시즌 페이지 {len(new)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
         sea, full, ex, nm, u = new[0]
         return {c: (full, ex, nm, None, u, "model") for c in codes}, False
-    if brand == "컨버스":   # v1.38 한국 공식몰 품번 검색(카페24 search.html) → 상품 페이지(같은 품번 여러 개면 정가가 모두 같을 때만)
-        r = get(f"{CONVERSE_KR}/product/search.html?keyword={urllib.parse.quote(q)}")
+    if brand in CAFE24_SKU:   # v1.38 한국 공식몰 품번 검색(카페24 search.html) → 상품 페이지(같은 품번 여러 개면 정가가 모두 같을 때만) · v1.50 락포트도
+        base, rd = CAFE24_SKU[brand]
+        r = get(f"{base}/product/search.html?keyword={urllib.parse.quote(q)}")
         ls = list(dict.fromkeys(re.findall(r'href="(/product/[^"?#]+?/\d+/)(?:category/\d+/display/\d+/?)?"', r.text)))[:CONVERSE_DUP + 2]
         vals, errs = [], []
         for l_ in ls:
             try:
-                rr = get(CONVERSE_KR + l_)
+                rr = get(base + l_)
             except Exception as e:
-                if _STOP.is_set() or urllib.parse.urlsplit(CONVERSE_KR).netloc in _BLOCKED:
+                if _STOP.is_set() or urllib.parse.urlsplit(base).netloc in _BLOCKED:
                     raise
                 errs.append(e); continue   # 품번을 아직 모르는 검색 결과 페이지 — 다른 상품일 수 있어 건너뜀(검토 11/23)
             try:
-                full, ex = converse_price(rr.text, q)
+                full, ex = rd(rr.text, q)
             except RuntimeError as e:
                 if "품번이 다름" in str(e):
                     continue   # 검색 결과의 다른 상품
                 raise
-            vals.append((full, ex, _ld_name(rr.text), CONVERSE_KR + l_))
+            nm_ = _ld_name(rr.text)
+            if CAFE24_DEAL.search(str(nm_ or "")):   # v1.50 회원 전용 혜택 상품 — 판매가는 누구나 사는 값이 아님(지금 값으로 안 씀 · 정가는 소비자가 칸으로 같게 봄)
+                ex = {**ex, "cur_price": None, "deal": True}
+            vals.append((full, ex, nm_, base + l_))
             if len(vals) >= CONVERSE_DUP:
                 break
         if not vals:
@@ -4282,6 +4377,21 @@ def _sku_fetch(brand, cc, q, codes, idx):
             return {"__noans__": set(codes)}, True   # 검색에 안 나옴 — 숨긴 상품일 수도 있어 '없음'으로 보지 않음(앞 상태 유지 · 처음이면 unread)
         if max(v[0] for v in vals) > min(v[0] for v in vals) * 1.005:
             raise RuntimeError(f"같은 품번 상품 페이지 {len(vals)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
+        vals.sort(key=lambda v: bool(v[1].get("deal")))   # v1.50 혜택 상품이 아닌 페이지 먼저(지금 값·이름·주소)
+        full, ex, nm, u = vals[0]
+        ex = {k: v for k, v in ex.items() if k != "deal"}
+        return {c: (full, ex, nm, None, u, None) for c in codes}, False
+    if brand == "젠틀몬스터":   # v1.50 국내 공식몰 — 한국 상품 사이트맵 주소 이름(색인)으로 고른 상품 페이지의 JSON-LD 값
+        us = (idx or {}).get(re.sub(r"[^0-9A-Z]", "", q.upper())) or []   # 색인 열쇠 = 기호를 뺀 글자
+        if not us:   # 사이트맵에 없음 — 사이트맵은 늦게 바뀔 수 있어 '국내 공식몰에 없음'이 아님(온러닝·가니와 같게) · 덜 끝난 사이트맵이면 답 없음
+            return {("__noans__" if getattr(idx, "partial", False) else "__unread__"): set(codes)}, False
+        vals = []
+        for u in us[:GM_DUP]:
+            r = get(u)
+            full, ex, nm = gm_price(r.text, u)
+            vals.append((full, ex, nm, u))
+        if max(v[0] for v in vals) > min(v[0] for v in vals) * 1.005:
+            raise RuntimeError(f"같은 주소 이름 상품 페이지 {len(vals)}개의 값이 다름 — 어느 것이 정가인지 몰라 안 씀")
         full, ex, nm, u = vals[0]
         return {c: (full, ex, nm, None, u, None) for c in codes}, False
     if brand in SHOP_KR:   # v1.45 스투시·아미 — 한국 쇼피파이 목록 값(색인에 든 상품 목록 · 요청 없음)

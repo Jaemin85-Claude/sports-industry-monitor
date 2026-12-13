@@ -7,6 +7,8 @@ on:
     paths:
       - probe_kr13.py
       - probe_kr13.pub
+      - probe_kr13_dump.py
+      - price_fetch.py
       - .github/workflows/probe-kr13.yml
 
 permissions:
@@ -15,11 +17,11 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        task: [p5]
+        task: [run]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -29,6 +31,13 @@ jobs:
       - name: Probe
         env:
           PROBE_TASK: ${{ matrix.task }}
+          PYTHONUNBUFFERED: "1"
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
-        run: python probe_kr13.py
+        run: |
+          if [ "$PROBE_TASK" = run ]; then
+            python price_fetch.py
+            python probe_kr13_dump.py
+          else
+            python probe_kr13.py
+          fi
