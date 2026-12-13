@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13 17:00 KST",
+ "generated_at": "2026-12-13 17:53 KST",
  "fetched": "2026-12-11",
  "attempt": "2026-12-11",
  "cfg": "e0583d94fedf",
@@ -9706,7 +9706,9 @@
        "2026-12-03",
        83300.0
       ]
-     ]
+     ],
+     "stale_since": "2026-12-13",
+     "why": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed c"
     },
     "US": {
      "p": 100.0,
@@ -33645,6 +33647,378 @@
    }
   },
   {
+   "id": "s-rockport-ch4576",
+   "brand": "락포트",
+   "name": "[여성] 레이건 펌프 보우 BLACK",
+   "code": "CH4576",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 140000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://rockportkorea.com/product/여성-레이건-펌프-보우-black/231/",
+     "obs": 140000.0,
+     "obs_date": "2026-12-13",
+     "sale": true,
+     "sp": 98000.0,
+     "sp_date": "2026-12-13",
+     "sh": [
+      [
+       "2026-12-13",
+       98000.0,
+       "base"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s-rockport-ci1360",
+   "brand": "락포트",
+   "name": "[여성] 퍼페추아 데크 로퍼 BLACK",
+   "code": "CI1360",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 250000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://rockportkorea.com/product/여성-퍼페추아-데크-로퍼-black/229/",
+     "obs": 250000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "nolst": "2026-12-13"
+    }
+   }
+  },
+  {
+   "id": "s-rockport-cj2598-w",
+   "brand": "락포트",
+   "name": "[남성] 모던 프렙 페니 BLACK",
+   "code": "CJ2598-W",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 250000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://rockportkorea.com/product/남성-모던-프렙-페니-black/145/",
+     "obs": 250000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "nolst": "2026-12-13"
+    }
+   }
+  },
+  {
+   "id": "s-rockport-cj4531",
+   "brand": "락포트",
+   "name": "[여성] 틴슬리 우븐 샌들 BLACK",
+   "code": "CJ4531",
+   "cat": "sandal",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 250000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://rockportkorea.com/product/여성-틴슬리-우븐-샌들-black/585/",
+     "obs": 250000.0,
+     "obs_date": "2026-12-13",
+     "sale": true,
+     "sp": 99000.0,
+     "sp_date": "2026-12-13",
+     "sh": [
+      [
+       "2026-12-13",
+       99000.0,
+       "base"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s-rockport-m76443",
+   "brand": "락포트",
+   "name": "[남성] 클래식 로퍼 페니 BLACK",
+   "code": "M76443",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 250000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://rockportkorea.com/product/남성-클래식-로퍼-페니-black/522/",
+     "obs": 250000.0,
+     "obs_date": "2026-12-13",
+     "sale": true,
+     "sp": 175000.0,
+     "sp_date": "2026-12-13",
+     "sh": [
+      [
+       "2026-12-13",
+       175000.0,
+       "base"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s-rockport-rm0254",
+   "brand": "락포트",
+   "name": "[남성] 바네스 레이스업 BLACK",
+   "code": "RM0254",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 250000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://rockportkorea.com/product/남성-바네스-레이스업-black/2154/",
+     "obs": 250000.0,
+     "obs_date": "2026-12-13",
+     "sale": true,
+     "sp": 175000.0,
+     "sp_date": "2026-12-13",
+     "sh": [
+      [
+       "2026-12-13",
+       175000.0,
+       "base"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s-rockport-rm0255",
+   "brand": "락포트",
+   "name": "[남성] 바네스 레이스업 DARK BROWN",
+   "code": "RM0255",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 250000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://rockportkorea.com/product/남성-바네스-레이스업-dark-brown/2155/",
+     "obs": 250000.0,
+     "obs_date": "2026-12-13",
+     "sale": true,
+     "sp": 175000.0,
+     "sp_date": "2026-12-13",
+     "sh": [
+      [
+       "2026-12-13",
+       175000.0,
+       "base"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s-rockport-rm0256",
+   "brand": "락포트",
+   "name": "[남성] 바네스 레이스업 TAN",
+   "code": "RM0256",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 250000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://rockportkorea.com/product/남성-바네스-레이스업-tan/2156/",
+     "obs": 250000.0,
+     "obs_date": "2026-12-13",
+     "sale": true,
+     "sp": 175000.0,
+     "sp_date": "2026-12-13",
+     "sh": [
+      [
+       "2026-12-13",
+       175000.0,
+       "base"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s-rockport-v78396-m",
+   "brand": "락포트",
+   "name": "[Online Exclusive] [여성] 토탈모션 카리라 펌프 BLACK",
+   "code": "V78396-M",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 250000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://rockportkorea.com/product/online-exclusive-여성-토탈모션-카리라-펌프-black/192/",
+     "obs": 250000.0,
+     "obs_date": "2026-12-13",
+     "sale": true,
+     "sp": 200000.0,
+     "sp_date": "2026-12-13",
+     "sh": [
+      [
+       "2026-12-13",
+       200000.0,
+       "base"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s-rockport-v80553-w",
+   "brand": "락포트",
+   "name": "[Online Exclusive] [남성] 찰스 로드 플레인 토 BLACK",
+   "code": "V80553-W",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 250000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://rockportkorea.com/product/online-exclusive-남성-찰스-로드-플레인-토-black/531/",
+     "obs": 250000.0,
+     "obs_date": "2026-12-13",
+     "sale": true,
+     "sp": 200000.0,
+     "sp_date": "2026-12-13",
+     "sh": [
+      [
+       "2026-12-13",
+       200000.0,
+       "base"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s-levis-00501-0134",
+   "brand": "리바이스",
+   "name": "SCL 00501 Color",
+   "code": "00501-0134",
+   "cat": "wear",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 99000,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://levi.co.kr/products/scl-00501-color",
+     "obs": 99000,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "nolst": "2026-12-13"
+    }
+   }
+  },
+  {
+   "id": "s-levis-00501-0193",
+   "brand": "리바이스",
+   "name": "SCL 00501 Color",
+   "code": "00501-0193",
+   "cat": "wear",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 99000,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://levi.co.kr/products/scl-00501-color",
+     "obs": 99000,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "nolst": "2026-12-13"
+    }
+   }
+  },
+  {
+   "id": "s-levis-00501-0194",
+   "brand": "리바이스",
+   "name": "SCL 00501 Color",
+   "code": "00501-0194",
+   "cat": "wear",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 99000,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://levi.co.kr/products/scl-00501-color",
+     "obs": 99000,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "nolst": "2026-12-13"
+    }
+   }
+  },
+  {
+   "id": "s-levis-00505-4886",
+   "brand": "리바이스",
+   "name": "SCL 00505 Color",
+   "code": "00505-4886",
+   "cat": "wear",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 99000,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://levi.co.kr/products/scl-00505-color",
+     "obs": 99000,
+     "obs_date": "2026-12-13",
+     "sale": true,
+     "sp": 79000,
+     "sp_date": "2026-12-13",
+     "sh": [
+      [
+       "2026-12-13",
+       79000,
+       "base"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "s-levis-29037-0078",
+   "brand": "리바이스",
+   "name": "SCL 29037 Color",
+   "code": "29037-0078",
+   "cat": "wear",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 159000,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://levi.co.kr/products/scl-29037-color",
+     "obs": 159000,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "nolst": "2026-12-13"
+    }
+   }
+  },
+  {
    "id": "s-kitsune-lm06206wa0022-0548",
    "brand": "메종키츠네",
    "name": "ALPACA SCARF",
@@ -35396,6 +35770,27 @@
    }
   },
   {
+   "id": "s-subu-sb-13",
+   "brand": "수부",
+   "name": "윈터샌들 - 블랙 / SB-13",
+   "code": "SB-13",
+   "cat": "sandal",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 62000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.29cm.co.kr/products/1806748",
+     "obs": 62000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
    "id": "s-stussy-1140199",
    "brand": "스투시",
    "name": "TEES 3 PACK",
@@ -36407,6 +36802,216 @@
    }
   },
   {
+   "id": "s-ugg-1016222-blk",
+   "brand": "어그",
+   "name": "클래식 미니 II - 블랙 / 1016222-BLK",
+   "code": "1016222-BLK",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 278000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.29cm.co.kr/products/4228833",
+     "obs": 278000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
+   "id": "s-ugg-1016222-che",
+   "brand": "어그",
+   "name": "클래식 미니 II - 체스넛 / 1016222-CHE",
+   "code": "1016222-CHE",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 278000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.29cm.co.kr/products/1670520",
+     "obs": 278000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
+   "id": "s-ugg-1113474-blk",
+   "brand": "어그",
+   "name": "펑켓 - 블랙 / 1113474-BLK",
+   "code": "1113474-BLK",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 228000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.29cm.co.kr/products/4228858",
+     "obs": 228000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
+   "id": "s-ugg-1134810-che",
+   "brand": "어그",
+   "name": "타제트 - 체스넛 / 1134810-CHE",
+   "code": "1134810-CHE",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 238000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.29cm.co.kr/products/4305106",
+     "obs": 238000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
+   "id": "s-ugg-1171393-che",
+   "brand": "어그",
+   "name": "타즐 - 체스트넛 / 1171393-CHE",
+   "code": "1171393-CHE",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 268000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.29cm.co.kr/products/3453647",
+     "obs": 268000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
+   "id": "s-ugg-1174470-blk",
+   "brand": "어그",
+   "name": "타즈먼 II - 블랙 / 1174470-BLK",
+   "code": "1174470-BLK",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 198000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.29cm.co.kr/products/4228854",
+     "obs": 198000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
+   "id": "s-ugg-1174470-che",
+   "brand": "어그",
+   "name": "타즈먼 II - 체스트넛 / 1174470-CHE",
+   "code": "1174470-CHE",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 198000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.29cm.co.kr/products/3381543",
+     "obs": 198000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
+   "id": "s-ugg-1174471-blk",
+   "brand": "어그",
+   "name": "타즈 II - 블랙 / 1174471-BLK",
+   "code": "1174471-BLK",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 228000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.29cm.co.kr/products/3381545",
+     "obs": 228000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
+   "id": "s-ugg-1174471-che",
+   "brand": "어그",
+   "name": "타즈 II - 체스트넛 / 1174471-CHE",
+   "code": "1174471-CHE",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 228000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.29cm.co.kr/products/3381546",
+     "obs": 228000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
+   "id": "s-ugg-5125-blk",
+   "brand": "어그",
+   "name": "코켓 - 블랙 / 5125-BLK",
+   "code": "5125-BLK",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 198000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.29cm.co.kr/products/4228826",
+     "obs": 198000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
    "id": "s-ua-1216007",
    "brand": "언더아머",
    "name": "Tactical HeatGear® Compression",
@@ -37196,6 +37801,86 @@
      ],
      "sp": 155.0,
      "sp_date": "2026-12-10"
+    }
+   }
+  },
+  {
+   "id": "s-gm-aliox-01",
+   "brand": "젠틀몬스터",
+   "name": "알리오 X 01",
+   "code": "ALIOX-01",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 320000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.gentlemonster.com/kr/ko/item/8NX8YBQ7JSZW/aliox01",
+     "obs": 320000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "nolst": "2026-12-13"
+    }
+   }
+  },
+  {
+   "id": "s-gm-evan-01",
+   "brand": "젠틀몬스터",
+   "name": "에반 01",
+   "code": "EVAN-01",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 295000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.gentlemonster.com/kr/ko/item/Z7LR5RGVUNXM/evan01",
+     "obs": 295000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "nolst": "2026-12-13"
+    }
+   }
+  },
+  {
+   "id": "s-gm-ladylang-01",
+   "brand": "젠틀몬스터",
+   "name": "레이디 랭 01",
+   "code": "LADYLANG-01",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 320000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.gentlemonster.com/kr/ko/item/KS78I5HR7Z30/ladylang01",
+     "obs": 320000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "nolst": "2026-12-13"
+    }
+   }
+  },
+  {
+   "id": "s-gm-ytt-02",
+   "brand": "젠틀몬스터",
+   "name": "Ytt 02",
+   "code": "YTT-02",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 380000.0,
+     "cur": "KRW",
+     "seen": "2026-12-13",
+     "url": "https://www.gentlemonster.com/kr/ko/item/W701LB8BQKLX/ytt02",
+     "obs": 380000.0,
+     "obs_date": "2026-12-13",
+     "sale": false,
+     "nolst": "2026-12-13"
     }
    }
   },
@@ -43747,109 +44432,109 @@
  "kr_told": {},
  "kr_none": {
   "v": 1,
-  "d": "2026-12-13.0b2190cb",
-  "kc": "23669a11bdd393d5",
+  "d": "2026-12-13.df305c5b",
+  "kc": "1d7dd84f72c8375d",
   "tags": [
-   "01db326860b857fb",
-   "0393f8e9e4268679",
-   "07e8a9c9da1e4dce",
-   "08e42d4ac29fd255",
-   "08edbca324a02fe3",
-   "0b14513ef07e2ff3",
-   "0d6b9fb0d89500c8",
-   "0e60a2fd998e8003",
-   "0eb178324f2ef7db",
-   "12f5e76879118df2",
-   "13f40db9c879ca04",
-   "1a6ca930fea3f30c",
-   "1b195d1a801bfa03",
-   "1cd7c6033602ebd7",
-   "1d36569c9802481f",
-   "1d518b86975a272c",
-   "1e08ed01cd7717b9",
-   "233a9a8c9880eaf8",
-   "2571f7d0cf956727",
-   "26d7aa7d8077066c",
-   "2c0e9f00eecf73da",
-   "2c8d6dde0654fd2d",
-   "2cbd3906a8bb36b2",
-   "2ec51b7c68abb2d9",
-   "32ac71ed1c689be7",
-   "33557b66a77e542c",
-   "34d9dbf744ad1266",
-   "36f56a77e80d1040",
-   "3a25137e9c64876d",
-   "3b4838b02eeddc87",
-   "3cc711501a9c025a",
-   "4295b388ee883647",
-   "4847d3db7e20de2a",
-   "48d6e47bbd1af3e4",
-   "53fa639af256ec7f",
-   "556a5be7b33921e6",
-   "55747a816fcb0c76",
-   "5a9043d744c67f3e",
-   "64d6b79b004efdd6",
-   "64fad07f81587214",
-   "65c4215b1e2052c2",
-   "6823db8afdd7b263",
-   "68493db2878bf557",
-   "6ae1a95d5e9bd7b0",
-   "6d69bf2c9a7c3faa",
-   "719f3b22de34a932",
-   "756fc819e799b825",
-   "759a8dd29c6bb8f2",
-   "7633e4436e8d90f8",
-   "7a18bc51029d9a23",
-   "7d7a742e3564d924",
-   "8280cc97734ac30f",
-   "82ec5b4369edcadc",
-   "8316f14bb6e09f41",
-   "8325b9bd4f6f33ee",
-   "84436fb51ff98039",
-   "87770d64e2d11726",
-   "911da763d6a85f97",
-   "93081908e8984a5b",
-   "938ebd095be05c2c",
-   "939656566aa20a3f",
-   "967dd5353271ea9d",
-   "968a8a3e80a06137",
-   "9f29c6abb474fc1d",
-   "a3e9f4b2a22f0aaf",
-   "a617a824ec1b8852",
-   "aad0eb748cc5ff0d",
-   "aad378acefa5aaca",
-   "ab76a537abd85661",
-   "affaeb25ef3cc4e3",
-   "b35105f63a9595d2",
-   "b3bd7533aab74493",
-   "b454b14b0e502c2f",
-   "b4a2e5476a532531",
-   "ba878f9f24866110",
-   "bc9bd7602661a0cb",
-   "bcf4b75bba05b093",
-   "bf7c17031b6da37f",
-   "c22cac0ea12ee8f3",
-   "c3bb46a3672d2d3f",
-   "c5a982ff8bab367a",
-   "ca1a94b75bab6d56",
-   "cd139993f35a4929",
-   "d9f6f303aeb91e00",
-   "dc065bf567f35f52",
-   "e386bdca07072d43",
-   "e38c311402036fbb",
-   "e41ef5b2df885f41",
-   "e5a2a5999a558b9d",
-   "e6cfd2b293f4b50f",
-   "e820929967150349",
-   "e96f4c0680f49c98",
-   "eaedc6ab005753f3",
-   "ec68bb2bc802e4e2",
-   "ecc421953e7e2ac9",
-   "ee53cf230efc9522",
-   "eefe6ae81b4353c5",
-   "f03907960028c316",
-   "f4ec6bd9e02347e8",
-   "f834b28b59f64c25"
+   "014820f6d63734fa",
+   "025e679be94e6efa",
+   "026971a0b9faa64e",
+   "0b13a5b24969a09f",
+   "0b7f185b2668a834",
+   "0bacba2a6a5f4ec7",
+   "0cddeb901255bf17",
+   "1204e9a57ecb5736",
+   "156b8a2f69dd8ef5",
+   "15ca9a90ae652b0a",
+   "175ce9bfa9517239",
+   "17db908bf72185bc",
+   "1894b72567adec9d",
+   "18dbe66ee8ad77d0",
+   "20fe9ff4f83e95fd",
+   "2654ef716ff905a7",
+   "26e54d0390499ab3",
+   "26ff576adc29a984",
+   "29f8ef0c4864b801",
+   "2ba7f5625bcdb6c0",
+   "303d05ea85961c68",
+   "3221bc008b15920e",
+   "3221cfb4e8339701",
+   "33dd10a743e88272",
+   "34927699fcc5aa21",
+   "34c3107a3d9ad278",
+   "368ef325c17137aa",
+   "3952433b4ae47d74",
+   "3bc57e9cdcb90234",
+   "3ce02f865b36778c",
+   "3d7ddee3f80f079e",
+   "3e264e5c884569e4",
+   "3e81d0d31f0b1f28",
+   "40e9642017a15da5",
+   "4657627c043a8405",
+   "4757e849dad3c288",
+   "47afd4ecee4949b2",
+   "47f0d2030df8d83a",
+   "4832b8f289ca6cd7",
+   "4856c247c9175871",
+   "4da0eb25228b7fc4",
+   "5073adbab22db355",
+   "509764ed622606d6",
+   "544f5fb162fd5234",
+   "55133b413335f2e7",
+   "5aac1084853a03dd",
+   "5c41d2c099c8c70f",
+   "6696a83b3e400c2d",
+   "6b474efe446ec5c3",
+   "6d26913dabafcde6",
+   "712ab4a2b1c84bbb",
+   "722400f715e96ca2",
+   "73a79b9a48df3d6f",
+   "776150d5d4f2f8f8",
+   "7bf95dbc4c23cd9a",
+   "7c912c47b31b1133",
+   "7fd8b2d43c3a262b",
+   "800e44d724f0dd40",
+   "83703ed0a201aee0",
+   "87709013a340d0ef",
+   "89abb427316b0953",
+   "8adb6ff73721a5ef",
+   "9947b37dffcc3863",
+   "99f95649040c1d83",
+   "9a0844e2572321ad",
+   "9d1da7b671fca1dd",
+   "9d47f6d0ca440a26",
+   "a5f65cfe0088a2d1",
+   "aac61f6ed9e35f01",
+   "abdc173770f1db30",
+   "ad126283ec9f34c2",
+   "ad76720cb4679552",
+   "b23a662577bcd0cf",
+   "b6418f18a5036adb",
+   "b7ca7265c795c048",
+   "b8b85c8668314262",
+   "bb75d8b256dc6c7c",
+   "bd7477409c47ddf7",
+   "bf3a98e69721505e",
+   "c3e29c856ec2c734",
+   "c612573e552c3a65",
+   "c67c9391f5b0027f",
+   "c7548be6e579cdf3",
+   "cdcf1d4208ae1d4f",
+   "d0898f50db028bf4",
+   "d213220bda8d03f2",
+   "d41093254be15ce7",
+   "d536817e1e6e7f2b",
+   "d9d3e862a91ada35",
+   "db4af705434c73c7",
+   "dfa36513ab2933f9",
+   "e0cdbad501d5526a",
+   "e32439fe4a2c193e",
+   "e40d5f07b82d8ab2",
+   "e528ea4f944384b8",
+   "e6c71145edeb3efc",
+   "ea7c975d56be8fbb",
+   "efe2c2507b346ca6",
+   "f1fe26e56154dd20",
+   "f2053528f57eba8b"
   ]
  },
  "audit": {
