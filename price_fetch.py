@@ -4,7 +4,8 @@ sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 
 v1.51: (대표 지시 12/13 '국내 정상 가격 계속 수집해주세요') 국내 SKU 정가 3곳 더 — 임시 시험(GitHub 서버 · ERP 품번·결과는 암호화해서만 받음 · 목록 구성은 적지 않음)으로 고름:
     언더아머 한국(공식몰 접속 막음) = 29CM 언더아머 브랜드관(37578)의 공식 판매자 '언더아머코리아(유)' 상품 정가 — 브랜드관에 다른 판매자 상품도 섞여 판매자 정보 칸 상호명으로 거름 ·
     언더아머는 모델 단위(v1.42 a-rt와 같게 — 목록 색상 품번 대신 모델 번호 · lvl "model")라 모델 번호로 물어 그 모델 색상 상품들의 정가가 모두 같을 때만 · 공식 판매자 페이지를 3개까지 찾아 봄 ·
-    차례는 29CM → a-rt(KR_RETAIL 그대로 — 받아 둔 a-rt 값도 29CM이 먼저) ·
+    차례는 a-rt → 29CM(kr_order — a-rt에 없는 모델만 29CM · 받아 둔 a-rt 값·a-rt 정상가 갈림 확인 그대로 · 한국 일감 묶음도 예전 'a-rt 언더아머') ·
+    29CM에서 같은 모델 정가가 갈리면 _Mixed(뒤 판매처로 안 넘어감) · 검색 결과 쪽이 꽉 차면(48개) 모델 값 안 씀 · 판매처 정가 재확인의 29CM 대조는 언더아머에서 뺌(다른 판매자 상품이 섞여) ·
     캠퍼(국내 공식몰 camper.com/ko_KR — 한국 상품 사이트맵 products.xml의 상품 주소 끝 품번으로 색인 · 상품 페이지 상품 자료 productSheet(code = 품번)의 사이즈별 가격(current·previous)이
     모두 같을 때 정가 = previous(할인 전 · 없으면 current) — 품절 페이지도(JSON-LD 값이 없음) · JSON-LD 값이 있으면 지금 값과 같아야 · robots.txt Crawl-delay 5초라 요청 간격 5초) ·
     팀버랜드(국내 공식몰 timberland.co.kr — /product/{품번} · 스타일 칸 data-model이 그 품번이고, 이 상품 가격 칸(data-price)과 변형 자료의 정가(retailPrice)·판매가(salePrice)가 맞을 때만 ·
@@ -2916,7 +2917,7 @@ SKU_BRANDS = {
     "나이키": {"slug": "nike", "cc": SKU_CC, "q": lambda c: c.split("-")[0], "norm": lambda c: re.sub(r"^[A-Z]{2,4}_", "", c), "mfill": True},
     "크록스": {"slug": "crocs", "cc": SKU_CC, "q": _sku_model, "rx": r"^\d{5,6}-[0-9A-Z]{3}$", "mfill": True},
     "푸마": {"slug": "puma", "cc": ("KR", "US", "GB", "DE"), "q": _sku_model, "rx": r"^\d{6}(-\d{2})?$", "model": True},   # 일본 몰은 접속 막음(PAUSED jp.puma.com)
-    "언더아머": {"slug": "ua", "cc": ("KR", "US"), "q": _sku_model, "rx": r"^\d{7}(-\d{3})?$", "model": True, "art": "UNDER ARMOUR", "r29": ("UNDERARMOUR", "37578", ("언더아머코리아",))},   # v1.51 29CM 공식 판매자(언더아머코리아(유)) 먼저   # 한국·영국·독일 공식몰은 접속 막음(수집 멈춤) — v1.42 한국은 국내 판매처 a-rt(모델 단위)
+    "언더아머": {"slug": "ua", "cc": ("KR", "US"), "q": _sku_model, "rx": r"^\d{7}(-\d{3})?$", "model": True, "art": "UNDER ARMOUR", "r29": ("UNDERARMOUR", "37578", ("언더아머코리아",)), "kr_order": ("art", "r29")},   # v1.51 a-rt에 없는 모델만 29CM 공식 판매자(언더아머코리아(유)) — 받아 둔 a-rt 값·a-rt 정상가 갈림(_Mixed) 확인은 그대로(검토 12/13)   # 한국·영국·독일 공식몰은 접속 막음(수집 멈춤) — v1.42 한국은 국내 판매처 a-rt(모델 단위)
     "온러닝": {"slug": "on", "cc": SKU_CC, "q": lambda c: c, "idx": True},
     "닥터마틴": {"slug": "drm", "cc": ("KR", "US", "GB"), "q": lambda c: c, "rx": r"^\d{8}$", "idx": True},
     "살로몬": {"slug": "salomon", "cc": ("KR",), "q": lambda c: c, "idx": True},   # 해외(www.salomon.com)는 한 실행 8건 한도라 대표 상품에만
@@ -3222,7 +3223,8 @@ SMK_MODEL_MAX = 8    # 모델 단위 — 검색 결과(그 브랜드) 상품이 
 SHOP_KO = {"29cm": "29CM", "grandstage": "그랜드스테이지", "abcmart": "ABC마트", "shoemarker": "슈마커 플러스"}   # v1.42 요약 줄 판매처 이름 · v1.44 슈마커 플러스
 SHOP_FAM = {"grandstage": "a-rt", "abcmart": "a-rt"}   # v1.42 같은 판매처(같은 회사 · 두 채널 정상가를 함께 대조) — 채널이 바뀌어도 새 값으로 보지 않음(검토 11/24)
 KR_PIN_DAYS = 7   # v1.42 받아 둔 판매처가 일시 오류로 이만큼 넘게 이전 값이면 다른 판매처도 물음
-KR_RETAIL = ("r29", "art", "smk")   # v1.42 국내 판매처 차례 — 29CM → 그랜드스테이지·ABC마트(브랜드에 있는 것만) · v1.44 → 슈마커 플러스
+KR_RETAIL = ("r29", "art", "smk")   # v1.42 국내 판매처 차례 — 29CM → 그랜드스테이지·ABC마트(브랜드에 있는 것만) · v1.44 → 슈마커 플러스 · v1.51 브랜드마다 바꾸려면 SKU_BRANDS kr_order(언더아머 = a-rt → 29CM)
+R29_PAGE = 48   # v1.51 29CM 검색 한 쪽 상품 수(12/13 시험 — 꽉 찬 쪽이면 뒤 상품이 더 있을 수 있음)
 ARC_KR_VIEW = "https://arcteryx.co.kr/products/view/{}"   # v1.41 아크테릭스 한국 공식몰 상품 페이지(대표 상품과 같은 읽는 법)
 ARC_DUP = 3          # 같은 모델 시즌 페이지를 이만큼까지 받아 정가가 모두 같을 때만(0.5% 안)
 FC_URL = "https://api.firecrawl.dev/v2/search"   # v1.41 Firecrawl 검색 — 국내 공식몰 상품 페이지 주소를 찾는 데만(대표 결정 11/23 '2가' · 페이지는 우리 봇)
@@ -3468,7 +3470,10 @@ def timberland_price(html, code):
     if not dp:
         raise _NoConfirm("이 상품 가격 칸이 없음(품절 등) — 정가를 확실히 못 읽음")
     cur = num(dp.group(1))
+    if not cur:
+        raise _NoConfirm("이 상품 가격 칸 값이 0이거나 비어 있음 — 정가를 확실히 못 읽음")
     pairs = {(num(a), num(b)) for a, b in TB_RETAIL.findall(html)}
+    pairs = {(a, b) for a, b in pairs if a and b}   # 0원·빈 값 변형(품절 사이즈 등)은 뺌(검토 12/13)
     if not pairs:
         raise RuntimeError("변형 자료에 정가·판매가가 없음")
     lists = {a for a, _ in pairs}
@@ -4020,6 +4025,23 @@ def _sku_mput(got, mod, url):
         got["__mixed__"] = len(mod)
 
 
+def _kr_lane(b):
+    """v1.51 한국 SKU 일감 묶음 — 그 브랜드 국내 판매처 차례의 첫 판매처로(29CM 먼저면 '29cm' 한 묶음 · a-rt 먼저면 v1.42대로 'a-rt'(한국만 받는 브랜드)·'a-rt 브랜드'(해외 나라도 받는 브랜드) ·
+    그 밖은 브랜드 이름) — 언더아머는 29CM이 뒤라 예전 'a-rt 언더아머' 묶음 그대로(검토 12/13)"""
+    h = SKU_BRANDS[b]
+    srcs = [x for x in (h.get("kr_order") or KR_RETAIL) if h.get(x)]
+    first = srcs[0] if srcs else None
+    if first == "r29":
+        return "29cm"
+    if first == "art":
+        return "a-rt" if len(h["cc"]) == 1 else "a-rt " + b
+    return b
+
+
+class _HitL(list):
+    full = False   # v1.51 검색 결과 쪽이 꽉 참(R29_PAGE) — 뒤 상품이 더 있을 수 있음
+
+
 def _r29_search(brand, q):
     """v1.43 29CM 검색 주소로 품번 → (그 브랜드관 상품 hit, 그중 한 상품(묶음 아님) single) — _r29_fetch·판매처 정가 재확인이 함께 씀"""
     eng, bno, sellers = SKU_BRANDS[brand]["r29"]
@@ -4031,8 +4053,9 @@ def _r29_search(brand, q):
     if d.get("result") not in (None, "SUCCESS"):
         raise RuntimeError("29CM 검색 응답이 성공이 아님")   # v1.42 200인데 오류 응답 — '판매처에 없음'으로 보지 않음(검토 11/24)
     its = d.get("data") if isinstance(d.get("data"), list) else []
-    hit = [it for it in its if isinstance(it, dict) and str(it.get("frontBrandNameEng") or "").upper() == eng and str(it.get("frontBrandNo") or "") == bno
-           and tok.search(str(it.get("itemName") or "").upper()) and re.fullmatch(r"\d{1,12}", str(it.get("itemNo") or ""))]
+    hit = _HitL(it for it in its if isinstance(it, dict) and str(it.get("frontBrandNameEng") or "").upper() == eng and str(it.get("frontBrandNo") or "") == bno
+                and tok.search(str(it.get("itemName") or "").upper()) and re.fullmatch(r"\d{1,12}", str(it.get("itemNo") or "")))
+    hit.full = len(its) >= R29_PAGE
     return hit, [it for it in hit if r29_single(it.get("itemName"), q, rx)]
 
 
@@ -4046,12 +4069,16 @@ def _r29_fetch(brand, q, codes):
             raise _NoConfirm("묶음·세트 상품만 있음 — 한 상품 정가가 아니라 안 씀")
         return {"__unread__": set(codes)}, True   # 판매처에 없음은 '국내 공식 판매 없음'이 아님 — 미확인(none으로 세지 않음)
     cps = {num(it.get("consumerPrice")) for it in single} - {None, 0}
+    mdl = bool(SKU_BRANDS[brand].get("model"))   # v1.51 언더아머 — 모델 번호로 물어 그 모델 색상 상품들(아래 정가가 모두 같음)을 모델 단위로
     if not cps:
         raise _NoConfirm("검색 결과에 정가 칸이 없음")
     if max(cps) > min(cps) * 1.005:
+        if mdl:
+            raise _Mixed(f"같은 모델 상품 {len(single)}개의 정가가 다름 — 모델 값 안 씀")   # v1.51 모델 단위는 뒤 판매처로 넘어가지 않음(검토 12/13)
         raise _NoConfirm(f"같은 품번 상품 {len(single)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
+    if mdl and getattr(hit, "full", False):
+        raise _NoConfirm("검색 결과 쪽이 꽉 차 모델 색상을 다 못 봤을 수 있음 — 모델 값 안 씀")   # v1.51 a-rt·슈마커 플러스 모델 단위와 같게(검토 12/13)
     cp = min(cps)
-    mdl = bool(SKU_BRANDS[brand].get("model"))   # v1.51 언더아머 — 모델 번호로 물어 그 모델 색상 상품들(위 정가가 모두 같음)을 모델 단위로
     last = None
     for it in single[:3 if mdl else 1]:   # v1.51 모델 단위는 브랜드관에 다른 판매자 상품이 섞여 공식 판매자 페이지를 3개까지 찾아 봄(판매자 다름만 다음으로)
         u = f"{R29_WWW}/products/{it['itemNo']}"
@@ -4324,7 +4351,7 @@ def _kr_retail(brand, q, codes):
     모델 단위로 묻는데 앞 판매처에서 정상가가 갈리면(_Mixed) 뒤 판매처로 넘어가지 않음"""
     h = SKU_BRANDS[brand]
     pref, pin_age = _KR_PREF.get((brand, q)) or (None, 0)
-    srcs = [x for x in KR_RETAIL if h.get(x)]
+    srcs = [x for x in (h.get("kr_order") or KR_RETAIL) if h.get(x)]   # v1.51 브랜드 차례(kr_order)
     psrc = "r29" if pref == "29cm" else "art" if SHOP_FAM.get(pref) == "a-rt" else "smk" if pref == "shoemarker" else None
     pin = psrc in srcs and pin_age < KR_PIN_DAYS
     mdl = bool(h.get("model")) or bool(h.get("smk_cm") and not re.match(h["smk_cm"], q))
@@ -4871,7 +4898,7 @@ def _other_retail_price(brand, code, shop):
         other = sorted({t[2] for t in hit}) or ["a-rt"]
         if nas or shop != "shoemarker" or not h.get("r29"):   # v1.44 슈마커 플러스 값은 a-rt에 없으면 29CM(검토 11/24)
             return (min(nas), "·".join(other)) if nas and max(nas) <= min(nas) * 1.005 else (None, "a-rt에 없음" if not nas else "a-rt 정상가가 여럿")
-    if (SHOP_FAM.get(shop) == "a-rt" or shop == "shoemarker") and h.get("r29"):
+    if (SHOP_FAM.get(shop) == "a-rt" or shop == "shoemarker") and h.get("r29") and not h.get("model"):   # v1.51 언더아머 29CM 브랜드관은 다른 판매자 상품이 섞여 검색 정가 칸만으로 대조하지 않음(검토 12/13)
         hit, single = _r29_search(brand, code)
         cps = {num(it.get("consumerPrice")) for it in single} - {None, 0}
         return (min(cps), "29cm") if cps and max(cps) <= min(cps) * 1.005 else (None, "29CM에 없음" if not cps else "29CM 정가가 여럿")
@@ -5159,7 +5186,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     lanes = collections.OrderedDict()   # (단계, 브랜드) — 단계 0 = 한국 다시 받기(예외·1월 일괄), 1 = 한국 새로 묻기(그 묶음의 다시 받기가 끝난 뒤), 2 = 미국·영국·독일(그 브랜드 한국 묶음이 끝난 뒤에 시작)
     # v1.47 한국은 모든 묶음의 다시 받기를 먼저 맡기고 새로 묻기는 그 뒤 — 1월 일괄 진행이 다른 브랜드의 못 찾은 목록 품번 수(묶음 길이)에 따라 달라지지 않게(묶음 순서는 다시 받기 일감 수 — 공개 자료 · 검토 11/25)
     for k in order:
-        lanes.setdefault(((0 if jobs[k]["ref"] else 1) if k[1] == "KR" else 2, ("29cm" if SKU_BRANDS[k[0]].get("r29") else ("a-rt" if len(SKU_BRANDS[k[0]]["cc"]) == 1 else "a-rt " + k[0]) if SKU_BRANDS[k[0]].get("art") else k[0]) if k[1] == "KR" else k[0]), []).append(k)   # v1.42 a-rt만 읽는 브랜드 중 해외 나라가 있는 브랜드(언더아머)는 한국 묶음을 따로(그 브랜드 해외 묶음이 아식스 한국 일감을 기다리지 않게 · 같은 PACE a-rt 줄이라 요청 빠르기는 그대로 · 검토 11/24)   # v1.40 29CM 브랜드는 한 묶음(같은 사이트 한 줄이라 묶음을 나눠도 빨라지지 않음 — 일꾼을 붙잡지 않게 · 검토 11/24)
+        lanes.setdefault(((0 if jobs[k]["ref"] else 1) if k[1] == "KR" else 2, _kr_lane(k[0]) if k[1] == "KR" else k[0]), []).append(k)   # v1.42 a-rt만 읽는 브랜드 중 해외 나라가 있는 브랜드(언더아머)는 한국 묶음을 따로(그 브랜드 해외 묶음이 아식스 한국 일감을 기다리지 않게 · 같은 PACE a-rt 줄이라 요청 빠르기는 그대로 · 검토 11/24)   # v1.40 29CM 브랜드는 한 묶음(같은 사이트 한 줄이라 묶음을 나눠도 빨라지지 않음 — 일꾼을 붙잡지 않게 · 검토 11/24)
     kr_done = {b: threading.Event() for b in SKU_BRANDS}
     kr_b = {k[0] for (ph_, _), ks_ in lanes.items() if ph_ < 2 for k in ks_}   # v1.42 한국 일감이 '29cm'·'a-rt' 묶음에 있는 브랜드도 — 그 묶음이 끝나야 해외 묶음 시작(검토 11/24)
     kr_last = {}   # v1.47 브랜드마다 한국 일감이 있는 마지막 단계(0 다시 받기 · 1 새로 묻기) — 그 단계 묶음이 끝나야 해외 묶음 시작
