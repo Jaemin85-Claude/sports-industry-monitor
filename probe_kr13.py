@@ -841,7 +841,9 @@ def fails13():
             continue
         lds = [n for n in pf._ld_nodes(t or "") if "product" in pf._types(n)]
         out["camper"].append({"c": c, "u": us[0], "st": st, "res": r_, "ld": [{"sku": n.get("sku"), "offers": json.dumps(n.get("offers"), ensure_ascii=False)[:500]} for n in lds[:3]],
-                              "rows": sn(t, r'"price"\s*:\s*\{\s*"current"', 4, 260, 300), "code_near": sn(t, re.escape(c), 6, 300, 300)})
+                              "rows": sn(t, r'"price"\s*:\s*\{\s*"current"', 4, 260, 300), "code_near": sn(t, re.escape(c), 12, 300, 300),
+                              "before_sizes": [t[max(0, m.start() - 2500): m.start() + 50] for m in list(re.finditer(r'"sizes"\s*:\s*\[', t or ""))[:3]],
+                              "n_sizes_blocks": len(re.findall(r'"sizes"\s*:\s*\[', t or "")), "n_rows": len(re.findall(r'"price"\s*:\s*\{\s*"current"', t or ""))})
     for c in E["TIMBERLAND"]:
         time.sleep(3)
         t, u, st = T(f"https://www.timberland.co.kr/product/{c}")
