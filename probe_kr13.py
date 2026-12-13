@@ -860,6 +860,94 @@ def fails13():
 
 from html import unescape
 res = {}
+
+# ---------- 14차: 나이키 발매(SNKRS) 채널 · 29CM 브랜드관 발견(암호화) ----------
+SNKRS = "010794e5-35fe-4e32-aaff-cd2c74f89d61"
+
+
+def nk14():
+    P = json.load(open("docs/prices.json"))
+    unr = [pf._sku_norm(it.get("code")) for it in P.get("items") or [] if it.get("kind") == "sku" and it.get("brand") == "나이키"
+           and not ((it.get("m") or {}).get("KR") or {}).get("p") and it.get("kr_status")]
+    unr = [c for c in unr if c][:45]
+    m, l, _ = pf.MK["KR"]
+    rows = []
+    for c in unr:
+        st = c.split("-")[0]
+        ent = {"c": c}
+        for lab, u in (("web_sc", pf.NIKE_FEED.format(m=m, l=l, s=c)),
+                       ("snkrs_sc", pf.NIKE_FEED.replace("d9a5bc42-4b9c-4976-858a-f159cf99c647", SNKRS).format(m=m, l=l, s=c)),
+                       ("web_style", pf.NIKE_STYLE.format(m=m, l=l, s=st))):
+            time.sleep(1.5)
+            t, uu, code = T(u)
+            try:
+                d = json.loads(t) if t else {}
+            except Exception:
+                d = {}
+            objs = d.get("objects") or []
+            hit = []
+            for o in objs:
+                for pi in o.get("productInfo") or []:
+                    mp, mer = pi.get("merchPrice") or {}, pi.get("merchProduct") or {}
+                    sc = pf._sku_norm(mer.get("styleColor"))
+                    if sc == c:
+                        hit.append({"fp": mp.get("fullPrice"), "cp": mp.get("currentPrice"), "cur": mp.get("currency"), "status": mer.get("status"),
+                                    "ch": mer.get("channels"), "pub": (o.get("publishedContent") or {}).get("properties", {}).get("seo", {}).get("slug")})
+            ent[lab] = {"st": code, "n": len(objs), "hit": hit[:2], "next": (d.get("pages") or {}).get("next"), "err": None if t else uu[:120]}
+        rows.append(ent)
+    return {"n": len(unr), "rows": rows,
+            "sum": {k: sum(1 for r in rows if (r.get(k) or {}).get("hit")) for k in ("web_sc", "snkrs_sc", "web_style")}}
+
+
+def r29d14():
+    E = erp()
+    if "brands" not in E:
+        return {"err": E}
+    t_end = time.time() + 38 * 60
+    R, todo = {}, []
+    for b, e in E["brands"].items():
+        gap = e["sell"] - e["cov"] - e["none"]
+        if gap >= 10 and e["unc"]:
+            todo.append((b, e["unc"]))
+    for b, unc in todo:
+        if time.time() > t_end:
+            R[b] = {"skip": "time"}; continue
+        step = max(1, len(unc) // 8)
+        codes = unc[::step][:8]
+        rows, halls = [], collections.Counter()
+        for c in codes:
+            qs = [c] + ([re.split(r"[-./_ ]", c)[0]] if re.search(r"[-./_ ]", c) else [])
+            for q in qs:
+                time.sleep(3)
+                t, u, st = T(pf.R29_SEARCH.format(urllib.parse.quote(q)))
+                try:
+                    d = json.loads(t) if t else {}
+                except Exception:
+                    d = {}
+                its = [it for it in (d.get("data") or []) if isinstance(it, dict)]
+                hit = [it for it in its if nz(q) and nz(q) in nz(it.get("itemName"))]
+                for it in hit:
+                    halls[(str(it.get("frontBrandNameEng")), str(it.get("frontBrandNo")))] += 1
+                rows.append({"c": c, "q": q, "st": st, "n": len(its), "hit": [(it.get("frontBrandNameEng"), it.get("frontBrandNo"), it.get("itemNo"), it.get("itemName"),
+                                                                              it.get("consumerPrice"), it.get("sellPrice"), it.get("isSoldOut")) for it in hit[:3]]})
+                if hit:
+                    break
+        top = halls.most_common(2)
+        sellers = {}
+        for (eng, bno), _n in top:
+            ex = next((h for r in rows for h in r["hit"] if str(h[1]) == bno), None)
+            if not ex:
+                continue
+            time.sleep(3)
+            t2, u2, st2 = T(f"{pf.R29_WWW}/products/{ex[2]}")
+            sm = re.search(r'<td[^>]*data-stn-id="[^"]*_상호명"[^>]*>\s*([^<]{1,60}?)\s*<', t2 or "")
+            ld = bool(re.search(r'"@type"\s*:\s*"Product"', t2 or ""))
+            sellers[f"{eng}|{bno}"] = {"st": st2, "seller": sm.group(1) if sm else None, "ld": ld, "item": ex[2]}
+        R[b] = {"asked": len(codes), "match": sum(1 for c in codes if any(r["hit"] for r in rows if r["c"] == c)), "halls": [(list(k), v) for k, v in halls.most_common(4)],
+                "sellers": sellers, "rows": rows}
+        print(f"r29d {len(R)}/{len(todo)}", flush=True)
+    return {"n_brands": len(todo), "R": R}
+
 if TASK in ("all", "erp"):
     try:
         res["erp"] = erp()
@@ -907,6 +995,11 @@ if TASK == "next":
         res["next"] = nextround()
     except Exception:
         res["next_tb"] = traceback.format_exc()[-2500:]
+if TASK in ("nk14", "r29d14"):
+    try:
+        res[TASK] = nk14() if TASK == "nk14" else r29d14()
+    except Exception:
+        res[TASK + "_tb"] = traceback.format_exc()[-2500:]
 if TASK == "f13":
     try:
         res["f13"] = fails13()

@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [erp]
+        task: [nk14, r29d14]
     steps:
       - name: Wait for update-dashboard
         env:
