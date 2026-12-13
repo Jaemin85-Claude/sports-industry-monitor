@@ -5,10 +5,10 @@ v1.51: (대표 지시 12/13 '국내 정상 가격 계속 수집해주세요') �
     언더아머 한국(공식몰 접속 막음) = 29CM 언더아머 브랜드관(37578)의 공식 판매자 '언더아머코리아(유)' 상품 정가 — 브랜드관에 다른 판매자 상품도 섞여 판매자 정보 칸 상호명으로 거름 ·
     언더아머는 모델 단위(v1.42 a-rt와 같게 — 목록 색상 품번 대신 모델 번호 · lvl "model")라 모델 번호로 물어 그 모델 색상 상품들의 정가가 모두 같을 때만 · 공식 판매자 페이지를 3개까지 찾아 봄 ·
     차례는 29CM → a-rt(KR_RETAIL 그대로 — 받아 둔 a-rt 값도 29CM이 먼저) ·
-    캠퍼(국내 공식몰 camper.com/ko_KR — 한국 상품 사이트맵 products.xml의 상품 주소 끝 품번으로 색인 · 상품 페이지 JSON-LD sku가 그 품번일 때 · 사이즈별 가격 자료(current·previous)에서
-    지금 값 = JSON-LD 값과 같은 사이즈 줄의 previous(할인 전 · 없으면 current)가 모두 같을 때 정가 · robots.txt Crawl-delay 5초라 요청 간격 5초) ·
+    캠퍼(국내 공식몰 camper.com/ko_KR — 한국 상품 사이트맵 products.xml의 상품 주소 끝 품번으로 색인 · 상품 페이지 상품 자료 productSheet(code = 품번)의 사이즈별 가격(current·previous)이
+    모두 같을 때 정가 = previous(할인 전 · 없으면 current) — 품절 페이지도(JSON-LD 값이 없음) · JSON-LD 값이 있으면 지금 값과 같아야 · robots.txt Crawl-delay 5초라 요청 간격 5초) ·
     팀버랜드(국내 공식몰 timberland.co.kr — /product/{품번} · 스타일 칸 data-model이 그 품번이고, 이 상품 가격 칸(data-price)과 변형 자료의 정가(retailPrice)·판매가(salePrice)가 맞을 때만 ·
-    가격 칸이 없는 품절 페이지는 미확인).
+    가격 칸·상품 요약 칸이 없는 품절·판매 종료 페이지는 미확인).
 v1.50: (대표 지시 12/13 '국내 SKU 지금 바로 늘려주세요') 국내 SKU 정가 브랜드 5곳 추가 — 아직 읽지 않는 브랜드의 ERP 판매 중 품번을
     국내 판매처·공식몰에서 우리 봇으로 찾아 본 결과(GitHub 서버 임시 시험 · ERP 품번·결과는 암호화해서만 받음)로 고름:
     어그(UGG — 한국 공식몰은 10/21 접속 시험에서 막힘 · 대표 결정 11/23 3다대로 국내 판매처 정가: 29CM UGG 브랜드관(29CM 직접 판매 — 18684) → 그랜드스테이지·ABC마트(BRAND_EN_NAME UGG) →
@@ -3394,33 +3394,43 @@ def gm_price(html, url):
 
 
 def camper_price(html, code):
-    """v1.51 캠퍼 국내 공식몰 상품 페이지 → (정가, extra, 이름) — JSON-LD 상품(sku = 이 품번) 하나의 원화 값(지금 값)과, 페이지 사이즈별 가격 자료
-    {"current":…,"currency":"KRW",…,"previous":…}(12/13 시험 — 할인 중이면 previous = 할인 전 · 할인율 discount) 중 current가 그 값인 줄의 previous가 모두 같을 때 그것이 정가
-    (previous가 없으면 current) · 맞는 줄이 없거나 previous가 여러 가지면 실패(다른 상품 자료가 섞였을 수 있어)"""
-    ps = [n for n in _ld_nodes(html) if "product" in _types(n) and str(n.get("sku") or "").upper() == code.upper()]
-    if len(ps) != 1:
-        raise RuntimeError("페이지 상품 품번이 다름 — 다른 상품")
-    vals = set()
-    for o in (ps[0].get("offers") if isinstance(ps[0].get("offers"), list) else [ps[0].get("offers")]):
-        if isinstance(o, dict) and num(o.get("price")):
-            if str(o.get("priceCurrency") or "") != "KRW":
-                raise RuntimeError("원화 값이 아님")
-            vals.add(num(o.get("price")))
-    if len(vals) != 1:
-        raise RuntimeError("JSON-LD 값이 없거나 여러 가지")
-    v = vals.pop()
-    prev = set()
-    for m in re.finditer(r'"price"\s*:\s*\{\s*"current"\s*:\s*([\d.]+)\s*,\s*"currency"\s*:\s*"KRW"[^{}]*?"previous"\s*:\s*(null|[\d.]+)', html):
-        if abs(num(m.group(1)) - v) <= 0.5:
-            prev.add(None if m.group(2) == "null" else num(m.group(2)))
-    if not prev:
-        raise RuntimeError("사이즈별 가격 자료에 이 값이 없음")
-    if len(prev) != 1:
-        raise RuntimeError("할인 전 값이 여러 가지 — 어느 것이 정가인지 몰라 안 씀")
-    full = prev.pop() or v
+    """v1.51 캠퍼 국내 공식몰 상품 페이지 → (정가, extra, 이름) — 페이지 상품 자료 productSheet(code = 이 품번 · exists)의 사이즈별 가격(sizes[].price —
+    current = 지금 값 · previous = 할인 전, 없으면 null · 통화 KRW) · 사이즈마다 정가(previous 또는 current)가 모두 같고 지금 값도 모두 같을 때만 · 같은 자료의 다른 상품(brandProducts —
+    가격 칸 이름이 prices)은 보지 않음 · JSON-LD(sku = 품번)에 값이 있으면 지금 값과 같아야 함(품절이면 JSON-LD 값이 없음 — 12/13 시험 15개 중 9개)"""
+    dec = json.JSONDecoder()
+    sheet = None
+    for m in re.finditer(r'"productSheet"\s*:\s*', html):
+        try:
+            d, _ = dec.raw_decode(html, m.end())
+        except ValueError:
+            continue
+        if isinstance(d, dict) and str(d.get("code") or "").upper() == code.upper():
+            sheet = d; break
+    if sheet is None or sheet.get("exists") is False:
+        raise RuntimeError("페이지 상품 자료(productSheet) 품번이 다르거나 없음 — 다른 상품")
+    lists, curs = set(), set()
+    for sz in sheet.get("sizes") or []:
+        pr = (sz or {}).get("price") if isinstance(sz, dict) else None
+        if not isinstance(pr, dict):
+            continue
+        if pr.get("currency") != "KRW":
+            raise RuntimeError("원화 값이 아님")
+        c_, p_ = num(pr.get("current")), num(pr.get("previous"))
+        if not c_:
+            continue
+        curs.add(c_); lists.add(p_ or c_)
+    if len(lists) != 1 or len(curs) != 1:
+        raise RuntimeError("사이즈별 가격이 없거나 여러 가지 — 어느 것이 정가인지 몰라 안 씀")
+    full, v = lists.pop(), curs.pop()
     if full < v or full > v * 5:
         raise RuntimeError("할인 전 값이 지금 값보다 낮거나 너무 높음")
-    return full, {"cur_price": v, "lst": full > v * 1.005}, _clean_name(ps[0].get("name"))
+    ps = [n for n in _ld_nodes(html) if "product" in _types(n) and str(n.get("sku") or "").upper() == code.upper()]
+    for o in (ps[0].get("offers") if ps and isinstance(ps[0].get("offers"), list) else [ps[0].get("offers")] if ps else []):
+        if isinstance(o, dict) and num(o.get("price")):
+            if str(o.get("priceCurrency") or "") != "KRW" or abs(num(o.get("price")) - v) > 0.5:
+                raise RuntimeError("JSON-LD 값이 상품 자료 지금 값과 다름")
+    nm = _clean_name((ps[0].get("name") if ps else None) or sheet.get("nameBase"))
+    return full, {"cur_price": v, "lst": full > v * 1.005}, nm
 
 
 def _camper_index(stop=None):
@@ -3448,7 +3458,9 @@ def timberland_price(html, code):
     이 상품 가격 칸(스타일 칸 바로 뒤 product-price 안 data-price = 지금 값)과 페이지 변형 자료의 정가(retailPrice)·판매가(salePrice)가 맞아야(12/13 시험: 228,000 원 · 정가 = 판매가) —
     변형 자료의 정가가 모두 같고 그 판매가 중 하나가 가격 칸 값일 때 정가 · 가격 칸이 없으면(품절 페이지) 미확인으로(_NoConfirm)"""
     m = re.search(r'<p\s+class="style-code"\s+data-model="([^"]+)"', html)
-    if not m or m.group(1).strip().upper() != code.upper():
+    if not m:
+        raise _NoConfirm("상품 정보 칸(스타일)이 없음 — 판매 종료 등이라 정가를 확실히 못 읽음")   # 12/13 시험: 품번 주소는 열리는데 상품 요약 칸·가격 칸이 없는 페이지(판매 종료로 보임)
+    if m.group(1).strip().upper() != code.upper():
         raise RuntimeError("상품 정보 칸 품번이 다름 — 다른 상품")
     seg = html[m.end(): m.end() + 2500]
     pm = re.search(r'class="product-price[^"]*"(.*?)</p>', seg, re.S)
