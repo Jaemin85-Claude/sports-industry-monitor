@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [irc]
+        task: [gmd]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

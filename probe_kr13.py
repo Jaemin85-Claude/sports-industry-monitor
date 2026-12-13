@@ -736,6 +736,29 @@ def pages5():
     return R
 
 
+# ---------- G. 젠틀몬스터 실패 페이지 JSON-LD 모양(암호화) ----------
+def gmdiag():
+    raw = erp_raw() or []
+    codes = [pf._sku_norm(it.get("code")) for it in raw if isinstance(it, dict) and str(it.get("brand") or "").strip().upper() == "GENTLE MONSTER" and str(it.get("status") or "").lower() != "planned"]
+    idx = pf._gm_index(time.time() + 200)
+    out = []
+    for c in codes:
+        us = idx.get(re.sub(r"[^0-9A-Z]", "", c.upper())) or []
+        ent = {"c": c, "us": us[:4]}
+        for u in us[:2]:
+            time.sleep(3)
+            t, uu, st = T(u)
+            nodes = [n for n in pf._ld_nodes(t or "") if "product" in pf._types(n)]
+            ent.setdefault("pages", []).append({"u": u, "final": uu, "st": st, "n_nodes": len(nodes),
+                "nodes": [{"t": n.get("@type"), "id": n.get("@id"), "url": n.get("url"), "name": n.get("name"), "sku": n.get("sku"), "offers": json.dumps(n.get("offers"), ensure_ascii=False)[:300]} for n in nodes[:8]]})
+            try:
+                ent.setdefault("res", []).append(list(pf.gm_price(t, u)))
+            except Exception as e:
+                ent.setdefault("res", []).append(f"{type(e).__name__}: {e}")
+        out.append(ent)
+    return out
+
+
 from html import unescape
 res = {}
 if TASK in ("all", "erp"):
@@ -775,4 +798,9 @@ if TASK == "p5":
         res["p5"] = pages5()
     except Exception:
         res["p5_tb"] = traceback.format_exc()[-2500:]
+if TASK == "gmd":
+    try:
+        res["gmd"] = gmdiag()
+    except Exception:
+        res["gmd_tb"] = traceback.format_exc()[-2500:]
 enc_out(res)
