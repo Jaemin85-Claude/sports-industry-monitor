@@ -633,6 +633,109 @@ def r29x():
     return R
 
 
+# ---------- F. 정가 칸 확인(암호화) ----------
+def pages5():
+    E = erp_by_brand(["GENTLE MONSTER", "TIMBERLAND", "MELISSA", "FILA", "ROCKPORT", "LEVI'S", "CAMPER", "UGG"])
+    R = {}
+    def run(k, f):
+        t0 = time.time()
+        try:
+            R[k] = f()
+        except Exception:
+            R[k] = {"tb": traceback.format_exc()[-1200:]}
+        print(f"p5 {k} {round(time.time() - t0)}초", flush=True)
+    def gm():
+        us = pf._sm_walk(["https://www.gentlemonster.com/legacy/sitemap-index.xml"], "www.gentlemonster.com", "/kr/ko/item/", max_maps=12, budget=150)
+        out = {"n": len(us), "samples": us[:3], "pages": []}
+        for c in E["GENTLE MONSTER"][:5]:
+            k = nz(c)
+            u = next((x for x in us if nz(x.rsplit("/", 1)[-1]) == k), None) or next((x for x in us if k in nz(x.rsplit("/", 1)[-1])), None)
+            if not u:
+                out["pages"].append({"c": c, "u": None}); continue
+            time.sleep(3)
+            t, uu, st = T(u)
+            out["pages"].append({"c": c, "u": u, "st": st, "len": len(t or ""), "ld": sn(t, r'"@type"\s*:\s*"Product"', 2, 1200, 30),
+                                 "price": sn(t, r'"price"|originalPrice|salePrice|listPrice|discount', 8, 200, 60), "next": sn(t, r"__NEXT_DATA__|self\.__next_f", 2, 300, 0)})
+        return out
+    def tb():
+        out = []
+        for c in E["TIMBERLAND"][:6]:
+            time.sleep(3)
+            t, u, st = T(f"https://www.timberland.co.kr/product/{c}")
+            out.append({"c": c, "st": st, "title": sn(t, r"<title", 1, 200, 0), "ld": sn(t, r'"@type"\s*:\s*"Product"', 1, 900, 30),
+                        "price": sn(t, r'data-price|class="price|정상가|판매가|소비자가|line-through|<del|origin', 10, 240, 80), "code": sn(t, re.escape(c[:10]), 4, 160, 100),
+                        "sold": sn(t, r"품절|sold.?out|SOLD", 3, 120, 40), "meta": sn(t, r'property="(?:og|product):', 6, 160, 10)})
+        return out
+    def mel():
+        out = []
+        cs = [c for c in E["MELISSA"] if re.match(r"^[A-Z]{3,5}\d", c)][:6] + [c for c in E["MELISSA"] if re.match(r"^\d", c)][:2]
+        for c in cs:
+            for q in [c, c.split("-")[0]][: (2 if "-" in c else 1)]:
+                time.sleep(3)
+                t, u, st = T(f"https://shopmelissa.kr/product/search.html?banner_action=&keyword={urllib.parse.quote(q)}")
+                links = list(dict.fromkeys(re.findall(r'href="(/product/[^"]+?/(\d+)/(?:category/\d+/display/\d+/)?)"', t or "")))
+                ent = {"c": c, "q": q, "st": st, "n": len(links), "cnt": sn(t, r"prdCount|검색결과|total", 2, 160, 40)}
+                if links:
+                    time.sleep(3)
+                    t2, u2, st2 = T("https://shopmelissa.kr" + links[0][0])
+                    ent["page"] = {"u": links[0][0], "st": st2, "code": sn(t2, re.escape(q), 3, 200, 160), "price": sn(t2, r'product:price:amount|product:sale_price:amount|span_product_price_custom|span_product_price_text|span_product_price_sale|optimum_discount', 6, 180, 20)}
+                out.append(ent)
+                if links:
+                    break
+        return out
+    def fila():
+        ps = pf._shop_all("https://www.fila.co.kr", pages=40, stop=time.time() + 200)
+        hay = [(nz(" ".join([str(p.get("handle")), str(p.get("title"))] + [str(v.get("sku") or "") for v in p.get("variants") or []])), p) for p in ps]
+        m, samp = 0, []
+        for c in E["FILA"]:
+            ks = [nz(c), nz(c.split("-")[0])]
+            hit = next((p for h, p in hay for k in ks if k and k in h), None)
+            if hit:
+                m += 1
+                if len(samp) < 3:
+                    samp.append({"c": c, "h": hit.get("handle"), "sku": [v.get("sku") for v in (hit.get("variants") or [])[:3]], "p": (hit.get("variants") or [{}])[0].get("price"), "cap": (hit.get("variants") or [{}])[0].get("compare_at_price")})
+        return {"n_prod": len(ps), "partial": bool(getattr(ps, "partial", False)), "match": m, "n": len(E["FILA"]), "samp": samp,
+                "sku_s": [[v.get("sku") for v in (p.get("variants") or [])[:2]] for p in ps[:5]], "h_s": [p.get("handle") for p in ps[:5]]}
+    def rock():
+        out = []
+        for c in E["ROCKPORT"][:10]:
+            q = c.split("-")[0]
+            time.sleep(3)
+            t, u, st = T(f"https://rockportkorea.com/product/search.html?banner_action=&keyword={urllib.parse.quote(q)}")
+            links = list(dict.fromkeys(re.findall(r'href="(/product/[^"]+?/(\d+)/(?:category/\d+/display/\d+/)?)"', t or "")))
+            ent = {"c": c, "q": q, "st": st, "n": len(links), "links": links[:4]}
+            if links:
+                time.sleep(3)
+                t2, u2, st2 = T("https://rockportkorea.com" + links[0][0])
+                ent["page"] = {"st": st2, "code": sn(t2, re.escape(q), 4, 220, 160), "price": sn(t2, r'product:price:amount|product:sale_price:amount|span_product_price_custom|span_product_price_text|span_product_price_sale|optimum_discount', 6, 180, 20)}
+            out.append(ent)
+        return out
+    def levis():
+        ps = pf._shop_all("https://levi.co.kr", pages=10, stop=time.time() + 120)
+        out = []
+        for c in E["LEVI'S"]:
+            k = nz(c)
+            hits = [p for p in ps if any(nz(v.get("sku")).startswith(k) for v in p.get("variants") or [])]
+            out.append({"c": c, "n": len(hits), "h": [(p.get("handle"), p.get("title"), sorted({(v.get("price"), v.get("compare_at_price")) for v in p.get("variants") or [] if nz(v.get("sku")).startswith(k)})[:3],
+                                                     [v.get("sku") for v in p.get("variants") or [] if nz(v.get("sku")).startswith(k)][:3]) for p in hits[:2]]})
+        return {"n_prod": len(ps), "rows": out}
+    def camper():
+        o = {}
+        t, u, st = T("https://www.camper.com/sitemap.xml")
+        o["sm"] = {"st": st, "head": (t or u or "")[:1500]}
+        locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", t or "")
+        o["locs"] = locs[:30]
+        kr = [x for x in locs if "ko" in x.lower() or "kr" in x.lower()][:3]
+        for k in kr:
+            time.sleep(5)
+            t2, u2, st2 = T(k)
+            l2 = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", t2 or "")
+            o.setdefault("kids", []).append({"u": k, "st": st2, "n": len(l2), "s": l2[:6], "head": (t2 or u2 or "")[:300]})
+        return o
+    run("gm", gm); run("tb", tb); run("mel", mel); run("fila", fila); run("rock", rock); run("levis", levis); run("camper", camper)
+    return R
+
+
 from html import unescape
 res = {}
 if TASK in ("all", "erp"):
@@ -667,4 +770,9 @@ if TASK in ("off", "r29x"):
         res[TASK] = official() if TASK == "off" else r29x()
     except Exception:
         res[TASK + "_tb"] = traceback.format_exc()[-2500:]
+if TASK == "p5":
+    try:
+        res["p5"] = pages5()
+    except Exception:
+        res["p5_tb"] = traceback.format_exc()[-2500:]
 enc_out(res)
