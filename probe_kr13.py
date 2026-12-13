@@ -1015,6 +1015,116 @@ def off15():
     run("r29_arc", r29_arc)
     return R
 
+
+# ---------- 16차: 온더스팟·슈마커 본몰·코오롱몰 제이린드버그 — ERP 품번 대조(암호화) ----------
+def _unc16(names):
+    E = erp()
+    B = E.get("brands") or {}
+    return {b: (B.get(b) or {}).get("unc", [])[:10] for b in names}
+
+
+def ots16():
+    U = _unc16(["뉴발란스", "아디다스", "어그", "컨버스", "반스", "호카", "언더아머", "아식스"])
+    R = {"probe": []}
+    for ch in ("", "10003", "10002"):
+        time.sleep(3)
+        u = pf.ART_SEARCH.format(h="www.onthespot.co.kr", q="U740BM2", ch=ch)
+        t, uu, st = T(u)
+        try:
+            d = json.loads(t) if t else None
+        except Exception:
+            d = None
+        R["probe"].append({"ch": ch, "st": st, "json": isinstance(d, dict), "keys": list(d)[:12] if isinstance(d, dict) else None, "grp": (d or {}).get("GROUP_COUNT_CHNNL_NO") if isinstance(d, dict) else None,
+                           "n": len((d or {}).get("SEARCH") or []) if isinstance(d, dict) else None,
+                           "row0": {k: v for k, v in (((d or {}).get("SEARCH") or [{}])[0] or {}).items() if k in ("STYLE_INFO", "BRAND_EN_NAME", "NRMAL_AMT", "PRDT_DC_PRICE", "PRDT_NO", "CHNNL_NO", "MNFTR_NAME")} if isinstance(d, dict) else None,
+                           "err": None if t else uu[:160]})
+    good = next((x["ch"] for x in R["probe"] if x["json"] and x["n"]), None)
+    R["good_ch"] = good
+    if good is None:
+        return R
+    rows = {}
+    for b, cs in U.items():
+        rr = []
+        for c in cs[:8]:
+            q = re.split(r"[-.]", c)[0] if b in ("언더아머", "아식스") else c
+            time.sleep(3)
+            t, uu, st = T(pf.ART_SEARCH.format(h="www.onthespot.co.kr", q=urllib.parse.quote(q), ch=good))
+            try:
+                d = json.loads(t) if t else {}
+            except Exception:
+                d = {}
+            hit = [x for x in (d.get("SEARCH") or []) if isinstance(x, dict) and (pf._sku_norm(x.get("STYLE_INFO")) == pf._sku_norm(q) or pf._sku_norm(x.get("STYLE_INFO")) == c)]
+            rr.append({"c": c, "q": q, "n": len(d.get("SEARCH") or []), "hit": [(x.get("STYLE_INFO"), x.get("BRAND_EN_NAME"), x.get("NRMAL_AMT"), x.get("PRDT_DC_PRICE"), x.get("PRDT_NO"), x.get("CHNNL_NO")) for x in hit[:3]], "grp": d.get("GROUP_COUNT_CHNNL_NO")})
+        rows[b] = {"match": sum(1 for r in rr if r["hit"]), "asked": len(rr), "rows": rr}
+        print(f"ots16 {b}", flush=True)
+    R["rows"] = rows
+    ex = next((h for b in rows.values() for r in b["rows"] for h in r["hit"]), None)
+    if ex:
+        time.sleep(3)
+        t, uu, st = T(f"https://www.onthespot.co.kr/product?prdtNo={ex[4]}")
+        R["page"] = {"st": st, "meta": sn(t, r'property="(?:og|product):[^"]*"', 8, 160, 10), "ld": bool(re.search(r'"@type"\s*:\s*"Product"', t or "")), "mnf": sn(t, r"제조자|수입자|수입원", 3, 160, 40)}
+    return R
+
+
+def smkm16():
+    U = _unc16(["뉴발란스", "아디다스", "어그", "컨버스", "반스", "호카", "아식스", "노스페이스"])
+    rows = {}
+    pg = None
+    for b, cs in U.items():
+        rr = []
+        for c in cs[:8]:
+            q = c.split("-")[0] if b == "아식스" else c
+            time.sleep(3)
+            t, uu, st = T("https://www.shoemarker.co.kr/ASP/Product/SearchProductList.asp?SearchWord=" + urllib.parse.quote(q))
+            ls = list(dict.fromkeys(re.findall(r'ProductDetail\.asp\?ProductCode=(\d+)', t or "")))
+            cnt = sn(t, r"검색결과|총\s*<|건이 검색|결과가 없습니다", 2, 160, 60)
+            rr.append({"c": c, "q": q, "st": st, "n": len(ls), "codes": ls[:6], "cnt": cnt})
+            if ls and pg is None:
+                time.sleep(3)
+                t2, u2, st2 = T("https://www.shoemarker.co.kr/ASP/Product/ProductDetail.asp?ProductCode=" + ls[0])
+                try:
+                    pp = pf.smk_parse(t2 or "")
+                except Exception as e:
+                    pp = {"err": f"{type(e).__name__}: {str(e)[:160]}"}
+                pg = {"st": st2, "len": len(t2 or ""), "parse": pp, "code": sn(t2, r"item-summary__code|스타일|품번", 3, 200, 40), "price": sn(t2, r"TagPrice|SalePrice|price__origin|price__current", 6, 160, 40)}
+        rows[b] = {"asked": len(rr), "found": sum(1 for r in rr if r["n"]), "rows": rr}
+        print(f"smkm16 {b}", flush=True)
+    return {"rows": rows, "page": pg}
+
+
+def kjl16():
+    U = _unc16(["?J.LINDEBERG"])
+    codes = U.get("?J.LINDEBERG") or []
+    dec = json.JSONDecoder()
+    out = {"n_codes": len(codes), "pages": []}
+    allr = []
+    for page in range(1, 9):
+        time.sleep(3)
+        t, uu, st = T("https://www.kolonmall.com/Brands/JLINDEBERG" + (f"?page={page}" if page > 1 else ""))
+        t = (t or "").replace('\\"', '"')
+        got = []
+        for mm in re.finditer(r'"(?:productSearchCodes|productsByBrand|ProductsByBrand)":\s*', t):
+            try:
+                d, _ = dec.raw_decode(t, mm.end())
+            except ValueError:
+                continue
+            if isinstance(d, dict) and isinstance(d.get("results"), list):
+                got = d["results"]; tot = (d.get("page") or {}).get("totalCount"); break
+        out["pages"].append({"p": page, "st": st, "n": len(got), "tot": locals().get("tot")})
+        if not got:
+            break
+        allr += got
+    out["sample"] = [{k: r.get(k) for k in ("code", "name", "supplierBrandName", "supplierCode", "supplierOwnFlag", "price")} for r in allr[:6]]
+    names = " ".join(str(r.get("name") or "") for r in allr).upper()
+    out["n_items"] = len(allr)
+    out["match"] = [c for c in codes if nz(c.split("-")[0]) and c.split("-")[0].upper() in names]
+    out["match_n"] = len(out["match"])
+    if allr:
+        time.sleep(3)
+        t2, u2, st2 = T("https://www.kolonmall.com/Brands/JLINDEBERG/Product/" + str(allr[0].get("code")))
+        out["page"] = {"st": st2, "mnf": sn(t2, r"수입자|제조자|수입원|제조국", 4, 200, 60), "ld": sn(t2, r'"@type"\s*:\s*"Product"', 1, 600, 20)}
+    return out
+
 if TASK in ("all", "erp"):
     try:
         res["erp"] = erp()
@@ -1072,6 +1182,11 @@ if TASK == "off15":
         res["off15"] = off15()
     except Exception:
         res["off15_tb"] = traceback.format_exc()[-2500:]
+if TASK in ("ots16", "smkm16", "kjl16"):
+    try:
+        res[TASK] = {"ots16": ots16, "smkm16": smkm16, "kjl16": kjl16}[TASK]()
+    except Exception:
+        res[TASK + "_tb"] = traceback.format_exc()[-2500:]
 if TASK == "f13":
     try:
         res["f13"] = fails13()

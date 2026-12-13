@@ -21,9 +21,8 @@ jobs:
     timeout-minutes: 55
     strategy:
       fail-fast: false
-      max-parallel: 1
       matrix:
-        task: [run, off15]
+        task: [ots16, smkm16, kjl16]
     steps:
       - name: Wait for update-dashboard
         env:
