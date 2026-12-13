@@ -822,6 +822,40 @@ def nextround():
     return R
 
 
+# ---------- I. 캠퍼·팀버랜드 실패 페이지 모양(암호화) ----------
+def fails13():
+    E = erp_by_brand(["CAMPER", "TIMBERLAND"])
+    out = {"camper": [], "tb": []}
+    idx = pf._camper_index()
+    for c in E["CAMPER"]:
+        us = idx.get(c) or []
+        if not us:
+            continue
+        time.sleep(5)
+        t, u, st = T(us[0])
+        try:
+            r_ = list(pf.camper_price(t, c)); r_ = r_[:2]
+        except Exception as e:
+            r_ = f"{type(e).__name__}: {e}"
+        if not isinstance(r_, str):
+            continue
+        lds = [n for n in pf._ld_nodes(t or "") if "product" in pf._types(n)]
+        out["camper"].append({"c": c, "u": us[0], "st": st, "res": r_, "ld": [{"sku": n.get("sku"), "offers": json.dumps(n.get("offers"), ensure_ascii=False)[:500]} for n in lds[:3]],
+                              "rows": sn(t, r'"price"\s*:\s*\{\s*"current"', 4, 260, 300), "code_near": sn(t, re.escape(c), 6, 300, 300)})
+    for c in E["TIMBERLAND"]:
+        time.sleep(3)
+        t, u, st = T(f"https://www.timberland.co.kr/product/{c}")
+        try:
+            r_ = list(pf.timberland_price(t, c))[:2]
+        except Exception as e:
+            r_ = f"{type(e).__name__}: {e}"
+        if not isinstance(r_, str):
+            continue
+        out["tb"].append({"c": c, "st": st, "final": u, "res": r_, "title": sn(t, r"<title", 1, 200, 0), "style": sn(t, r"style-code|스타일\s*:|data-model", 4, 300, 100),
+                          "price": sn(t, r'product-price|data-price|retailPrice', 4, 300, 100), "len": len(t or "")})
+    return out
+
+
 from html import unescape
 res = {}
 if TASK in ("all", "erp"):
@@ -871,4 +905,9 @@ if TASK == "next":
         res["next"] = nextround()
     except Exception:
         res["next_tb"] = traceback.format_exc()[-2500:]
+if TASK == "f13":
+    try:
+        res["f13"] = fails13()
+    except Exception:
+        res["f13_tb"] = traceback.format_exc()[-2500:]
 enc_out(res)
