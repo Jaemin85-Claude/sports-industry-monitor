@@ -21,10 +21,12 @@ def enc_out(obj):
 
 
 d = json.load(open("docs/prices.json"))
-NEW = ("s-ugg-", "s-subu-", "s-levis-", "s-rockport-", "s-gm-", "s-ua-", "s-camper-", "s-timberland-")
+NEW = ("s-arc-", "s-ua-", "s-camper-", "s-timberland-")
 its = [it for it in d.get("items") or [] if str(it.get("id") or "").startswith(NEW)]
 by = collections.Counter(it["id"].split("-")[1] for it in its)
 kr = collections.Counter(it["id"].split("-")[1] for it in its if ((it.get("m") or {}).get("KR") or {}).get("p"))
 enc_out({"by": by, "kr": kr, "items": [{k: it.get(k) for k in ("id", "code", "name", "kind", "kr_status")} | {"KR": (it.get("m") or {}).get("KR")} for it in its],
+           "krst": {b: dict(collections.Counter(it.get("kr_status") for it in d.get("items") or [] if it.get("kind") == "sku" and it.get("brand") == b and it.get("kr_status"))) for b in ("나이키", "아크테릭스", "언더아머")},
+           "n_none_tags": len((d.get("kr_none") or {}).get("tags") or []),
            "n_sku": sum(1 for it in d.get("items") or [] if it.get("kind") == "sku"),
            "n_sku_kr": sum(1 for it in d.get("items") or [] if it.get("kind") == "sku" and ((it.get("m") or {}).get("KR") or {}).get("p"))})

@@ -948,6 +948,73 @@ def r29d14():
         print(f"r29d {len(R)}/{len(todo)}", flush=True)
     return {"n_brands": len(todo), "R": R}
 
+
+# ---------- 15차: 다른 국내 판매처 구조(공개 품번만 · 암호화) ----------
+def forms(t):
+    return [re.sub(r"\s+", " ", m)[:220] for m in re.findall(r"<form[^>]*>", t or "", re.I)][:6]
+
+
+def off15():
+    R = {}
+    def run(k, f):
+        t0 = time.time()
+        try:
+            R[k] = f()
+        except Exception:
+            R[k] = {"tb": traceback.format_exc()[-1200:]}
+        print(f"off15 {k} {round(time.time() - t0)}초", flush=True)
+    def page(u, pats=r'"@type"\s*:\s*"Product"|정상가|판매가|소비자가|price|품번|스타일|모델'):
+        time.sleep(3)
+        t, uu, st = T(u)
+        return {"u": u, "st": st, "final": uu if t else uu, "len": len(t or ""), "title": sn(t, r"<title", 1, 160, 0), "forms": forms(t),
+                "hits": sn(t, pats, 8, 200, 60), "ld": bool(re.search(r'"@type"\s*:\s*"Product"', t or "")),
+                "links": list(dict.fromkeys(re.findall(r'href="([^"]*(?:[Pp]roduct|goods|item|[Ss]earch)[^"]*)"', t or "")))[:12]}
+    def robots(h):
+        time.sleep(2)
+        t, uu, st = T(f"https://{h}/robots.txt")
+        return {"st": st, "txt": (t or uu)[:1500]}
+    # 슈마커 본몰(같은 회사 · ASP)
+    run("smk_main", lambda: {"robots": robots("www.shoemarker.co.kr"), "home": page("https://www.shoemarker.co.kr/"),
+                             "s1": page("https://www.shoemarker.co.kr/ASP/Product/SearchProductList.asp?SearchWord=U740BM2"),
+                             "s2": page("https://www.shoemarker.co.kr/Product/ProductSearchList?SWord=U740BM2")})
+    # W컨셉
+    run("wconcept", lambda: {"robots": robots("www.wconcept.co.kr"), "p": page("https://www.wconcept.co.kr/Product/306744730"),
+                             "home": page("https://www.wconcept.co.kr/")})
+    # 호카 한국
+    run("hoka", lambda: {"robots": robots("www.hoka.co.kr"), "home": page("https://www.hoka.co.kr/")})
+    # 11번가
+    run("11st", lambda: {"robots": robots("www.11st.co.kr"), "robots_s": robots("search.11st.co.kr"), "p": page("https://www.11st.co.kr/products/9384405333")})
+    # 온더스팟
+    run("ots", lambda: {"robots": robots("www.onthespot.co.kr"), "home": page("https://www.onthespot.co.kr/")})
+    # 코오롱몰 제이린드버그(공개 예시 품번)
+    def kolon_jl():
+        out = {"search": page("https://www.kolonmall.com/Search?keyword=GMJT09171", r"productSearchCodes|GMJT09171|수입자|제조자|brandName|J.LINDEBERG|제이린드버그"),
+               "brand": page("https://www.kolonmall.com/Brands/JLINDEBERG", r"productSearchCodes|GMJT|brandName|/List/\d+")}
+        return out
+    run("kolon_jl", kolon_jl)
+    # 29CM 아크테릭스 브랜드관(공개 예시 모델 번호 10276 — 대표 상품과 같은 모델)
+    def r29_arc():
+        rows = []
+        for q in ("10276", "AJQSM10276", "X000010276"):
+            time.sleep(3)
+            t, u, st = T(pf.R29_SEARCH.format(urllib.parse.quote(q)))
+            try:
+                d = json.loads(t) if t else {}
+            except Exception:
+                d = {}
+            its = [it for it in (d.get("data") or []) if isinstance(it, dict)]
+            rows.append({"q": q, "st": st, "n": len(its), "its": [(it.get("frontBrandNameEng"), it.get("frontBrandNo"), it.get("itemNo"), it.get("itemName"), it.get("consumerPrice"), it.get("sellPrice")) for it in its[:8]]})
+        ex = next((it for r in rows for it in r["its"] if str(it[1]) == "96786"), None)
+        pg = None
+        if ex:
+            time.sleep(3)
+            t2, u2, st2 = T(f"{pf.R29_WWW}/products/{ex[2]}")
+            sm = re.search(r'<td[^>]*data-stn-id="[^"]*_상호명"[^>]*>\s*([^<]{1,60}?)\s*<', t2 or "")
+            pg = {"st": st2, "seller": sm.group(1) if sm else None, "ld": sn(t2, r'"@type"\s*:\s*"Product"', 1, 900, 20), "mk": sn(t2, r"제조자|수입자|품번|모델명", 6, 160, 40)}
+        return {"rows": rows, "page": pg}
+    run("r29_arc", r29_arc)
+    return R
+
 if TASK in ("all", "erp"):
     try:
         res["erp"] = erp()
@@ -1000,6 +1067,11 @@ if TASK in ("nk14", "r29d14"):
         res[TASK] = nk14() if TASK == "nk14" else r29d14()
     except Exception:
         res[TASK + "_tb"] = traceback.format_exc()[-2500:]
+if TASK == "off15":
+    try:
+        res["off15"] = off15()
+    except Exception:
+        res["off15_tb"] = traceback.format_exc()[-2500:]
 if TASK == "f13":
     try:
         res["f13"] = fails13()
