@@ -3,7 +3,7 @@
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
 v1.52: (대표 지시 12/13 '국내 SKU 계속 늘려주세요') 국내 정가 넓히기 — 임시 시험(GitHub 서버 · ERP 품번·결과는 암호화해서만 받음)으로 고름:
     ① 나이키 한국: nike.com 채널 스타일 조회(한 번에 50개)에 없는 색상은 발매(SNKRS) 채널 스타일 조회도 봄(NIKE_SNKRS — 같은 상품 정보 주소) — 두 채널 모두에 없고 결과가 50개 안이면
-    '국내 공식몰에 없음'(none — 대표 결정 11/23 '1가' · 12/13 시험: 한국 값 없는 나이키 품번 44개 모두 두 채널에 없음 · 스타일 결과 0개 41 · 6개 3) · 발매 채널에 원화 정가가 있으면 그 값 ·
+    '국내 공식몰에 없음'(none — 대표 결정 11/23 '1가' · 12/13 시험: 한국 값 없는 나이키 SKU 상품 모두 두 채널에 없음) · 발매 채널에 원화 정가가 있으면 그 값 ·
     50개가 꽉 차거나 다음 쪽이 있으면 예전처럼 미확인 · 해외 나라는 그대로 ·
     ② 아크테릭스 한국: 공식몰 주소를 못 찾은 모델(Firecrawl 크레딧 부족 HTTP 402 — 12/08부터 매일)은 29CM 아크테릭스 브랜드관(96786 · 판매자 29CM — 29CM 직접 판매) 상품 이름 끝
     한국 품번(영문 4~6자 + 모델 번호 — ABQFU10636)으로 찾아 모델 단위 정가(같은 모델 색상 정가가 모두 같을 때만 · 갈리면 미확인 · 판매자 29CM 확인 · 값 src retail · shop 29cm) — r29_fb(공식몰
@@ -2902,7 +2902,7 @@ ON_LOC = {"KR": "ko-kr", "US": "en-us", "GB": "en-gb", "DE": "de-de", "JP": "ja-
 KEEN_SHOP = {"US": "https://www.keenfootwear.com", "GB": "https://www.keenfootwear.co.uk", "DE": "https://www.keenfootwear.de/en", "JP": "https://www.keenfootwear.jp"}
 DRM_SITE = {"US": ("www.drmartens.com", "/us/en/"), "GB": ("www.drmartens.com", "/uk/en_gb/")}
 NIKE_STYLE = NIKE_FEED.split("&filter=productInfo")[0] + "&filter=productInfo.merchProduct.styleCode({s})&count=50"   # 스타일 하나 → 그 스타일 색상 모두(11/22 시험 — 여러 품번 한 번에는 HTTP 400)
-NIKE_SNKRS = NIKE_STYLE.replace("d9a5bc42-4b9c-4976-858a-f159cf99c647", "010794e5-35fe-4e32-aaff-cd2c74f89d61")   # v1.52 발매(SNKRS) 채널 — 같은 상품 정보 주소·스타일 단위(12/13 시험: 한국 상품 정보에 없는 품번 44개 모두 두 채널에 없음)
+NIKE_SNKRS = NIKE_STYLE.replace("d9a5bc42-4b9c-4976-858a-f159cf99c647", "010794e5-35fe-4e32-aaff-cd2c74f89d61")   # v1.52 발매(SNKRS) 채널 — 같은 상품 정보 주소·스타일 단위(12/13 시험: 한국 값 없는 나이키 SKU 상품 모두 두 채널에 없음)
 
 # 브랜드 → slug(id 앞머리) · cc(받는 나라) · q(품번 → 묻는 열쇠) · rx(받을 품번 모양) · norm(품번 정리) · idx(색인으로 찾음) ·
 # model(모델 페이지 정가만 읽혀 색상을 확인 못 함 → 목록 색상 품번 대신 모델 번호로 한 상품 · 값 lvl "model" — 목록 색상 품번은 파일에 안 남음)
