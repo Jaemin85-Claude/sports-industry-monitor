@@ -1125,6 +1125,42 @@ def kjl16():
         out["page"] = {"st": st2, "mnf": sn(t2, r"수입자|제조자|수입원|제조국", 4, 200, 60), "ld": sn(t2, r'"@type"\s*:\s*"Product"', 1, 600, 20)}
     return out
 
+
+# ---------- 17차: 슈마커 본몰 — 검색 결과·상품 페이지가 그 품번인지(암호화) ----------
+def smkm17():
+    U = _unc16(["뉴발란스", "아디다스", "어그", "컨버스", "반스", "호카", "아식스", "노스페이스"])
+    B = "https://www.shoemarker.co.kr"
+    rows = {}
+    for b, cs in U.items():
+        rr = []
+        for c in cs[:6]:
+            q = c.split("-")[0] if b == "아식스" else c
+            time.sleep(3)
+            t, uu, st = T(B + "/ASP/Product/SearchProductList.asp?SearchWord=" + urllib.parse.quote(q))
+            t = t or ""
+            ls = list(dict.fromkeys(re.findall(r'ProductDetail\.asp\?ProductCode=(\d+)', t)))
+            cards = []
+            for pc in ls[:6]:
+                i = t.find("ProductCode=" + pc)
+                cards.append(re.sub(r"<[^>]+>", " ", t[i: i + 900]).split("ProductCode=")[0][:0] + re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t[i: i + 900]))[:260])
+            ent = {"c": c, "q": q, "st": st, "n": len(ls), "cnt": sn(t, r"검색결과|건이|결과가 없|총\s", 3, 200, 80), "cards": cards, "pages": []}
+            for pc in ls[:2]:
+                time.sleep(3)
+                t2, u2, st2 = T(B + "/ASP/Product/ProductDetail.asp?ProductCode=" + pc)
+                t2 = t2 or ""
+                hid = {}
+                for tag_ in re.findall(r"<input\b[^>]*>", t2):
+                    at = dict(re.findall(r'\b(name|value|type)="([^"]*)"', tag_))
+                    if at.get("type", "").lower() == "hidden" and at.get("name") in ("TagPrice", "SalePrice", "BrandName", "ProductName", "StyleCode", "ColorCode", "ProductCode") and at["name"] not in hid:
+                        hid[at["name"]] = at.get("value")
+                ent["pages"].append({"pc": pc, "st": st2, "style": re.findall(r'class="product-code">\s*스타일컬러\s*:\s*<span>([^<]*)</span>', t2)[:3],
+                                     "brand_code": re.findall(r'class="brand_code">([^<]*)<', t2)[:3], "hid": hid,
+                                     "price": sn(t2, r'class="(?:price|sale|origin|discount|normal)[^"]*"', 6, 160, 20)})
+            rr.append(ent)
+        rows[b] = rr
+        print(f"smkm17 {b}", flush=True)
+    return rows
+
 if TASK in ("all", "erp"):
     try:
         res["erp"] = erp()
@@ -1182,9 +1218,9 @@ if TASK == "off15":
         res["off15"] = off15()
     except Exception:
         res["off15_tb"] = traceback.format_exc()[-2500:]
-if TASK in ("ots16", "smkm16", "kjl16"):
+if TASK in ("ots16", "smkm16", "kjl16", "smkm17"):
     try:
-        res[TASK] = {"ots16": ots16, "smkm16": smkm16, "kjl16": kjl16}[TASK]()
+        res[TASK] = {"ots16": ots16, "smkm16": smkm16, "kjl16": kjl16, "smkm17": smkm17}[TASK]()
     except Exception:
         res[TASK + "_tb"] = traceback.format_exc()[-2500:]
 if TASK == "f13":

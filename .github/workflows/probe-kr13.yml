@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [ots16, smkm16, kjl16]
+        task: [smkm17]
     steps:
       - name: Wait for update-dashboard
         env:
