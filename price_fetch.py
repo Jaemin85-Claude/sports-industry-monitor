@@ -10,7 +10,12 @@ v1.50: (대표 지시 12/13 '국내 SKU 지금 바로 늘려주세요') 국내 S
     상품 페이지 · 이 상품 JSON-LD 상품 설명 칸이 그 품번일 때만(rockport_price) · 목록 품번 뒤 '-M' 같은 폭 표시는 떼고 물음 · 웰컴딜 같은 회원 전용 혜택 페이지는 지금 값으로 쓰지 않음) ·
     젠틀몬스터(국내 공식몰 gentlemonster.com/kr/ko — 한국 상품 사이트맵의 상품 주소 이름(academya02) = 목록 품번에서 기호를 뺀 것(ACADEMYA-02)일 때 그 페이지 JSON-LD 상품(주소가
     그 페이지인 것)의 원화 값 · 정가 명세가 있으면 그것 · 사이트맵에 없으면 미확인(사이트맵은 늦게 바뀔 수 있어 '없음'이 아님) · 같은 주소 이름 페이지가 여럿이면 3개까지 받아 값이 모두 같을 때만).
-    12/13 시험(ERP 판매 중 품번 · 암호화): 어그 29CM 18/42 + 슈마커 플러스 · 수부 29CM 3/10 · 리바이스 공식몰 5/17 · 락포트 검색 2/10 · 젠틀몬스터 사이트맵 16/17.
+    12/13 시험(ERP 판매 중 품번 · 암호화): 어그 29CM 18/42 + 슈마커 플러스 · 수부 29CM 3/10 · 리바이스 공식몰 5/17 · 락포트 검색 2/10 · 젠틀몬스터 사이트맵 16/17 →
+    브랜치 실제 수집(12/13) SKU 한국 값 480 → 510(락포트 10 · 어그 10 · 리바이스 5 · 젠틀몬스터 4 · 수부 1 — 하루 묻기 한도로 나머지는 다음 실행부터).
+    젠틀몬스터 국내 몰은 3초 간격 요청 몇 번 뒤 상품 페이지 대신 HTTP 202 대기 화면(본문에 상품 자료 없음)을 줌 → get()이 202를 봇 확인으로 보고 그 실행에서 그 사이트에 더 요청 안 함(우회하지 않음 · 모든 사이트 공통) ·
+    젠틀몬스터 요청 간격 10초(HOST_GAP) — 하루 몇 개씩 채움. 독립 검토 반영(12/13): 웰컴딜 같은 회원 전용 혜택 페이지는 읽기 전에 건너뜀(소비자가 칸이 없으면 회원가가 정가가 될 수 있어 —
+    혜택 페이지만 있으면 미확인) · 29CM '+' 묶음 검사에 '-'가 든 품번 꼴도(어그·수부) · 리바이스 바꾼 품번의 스타일이 상품 주소·이름 숫자에 있을 때만(13자리 바코드를 품번으로 읽지 않게) ·
+    젠틀몬스터 사이트맵 색인이 멈출 시각을 지킴.
     안 넣은 곳: 자크뮈스·막스마라 국내 몰(HTTP 403)·휴먼메이드(상품 페이지 403)·파타고니아 코리아(robots.txt가 막음) — 우회하지 않음 · 이자벨마랑·단톤(브랜드 국내 경로 몰에 ERP 품번(지난 시즌)이
     없음) · 멜리사·휠라(국내 몰 품번 체계가 ERP 품번과 다름) · 팀버랜드(상품 페이지에 다른 상품 값이 섞여 이 상품 정가 칸을 확실히 못 가림 — 다음 차례) · 메종키츠네·가니·컨버스에서 빠진 품번은
     국내 몰에 없는 상품(사이트맵·검색에 없음)이라 읽는 법을 바꿔도 늘지 않음.
@@ -398,7 +403,7 @@ PACE_EXTRA = {"arcteryx.jp": "shopify", "dragondiffusion.com": "shopify",   # v1
               "search-api.29cm.co.kr": "29cm", "www.29cm.co.kr": "29cm",
               "grandstage.a-rt.com": "a-rt", "abcmart.a-rt.com": "a-rt", "plus.shoemarker.co.kr": "smk",
               "kr.stussy.com": "shopify", "www.amiparis.com": "shopify", "levi.co.kr": "shopify", "rockportkorea.com": "cafe24"}   # v1.50 리바이스(쇼피파이)·락포트(카페24) 국내 몰   # v1.42 국내 판매처 그랜드스테이지·ABC마트(같은 회사 a-rt.com — 한 줄) · v1.40 국내 판매처 29CM(검색 주소·상품 페이지) — 두 주소를 한 줄로     # SFCC형 몰(푸마·언더아머·써코니 해외)은 브랜드마다 따로 운영(자체 CDN)이라 넣지 않음 — 사이트별 간격만
-HOST_GAP = {"www.salomon.com": 8}   # 초 — 같은 사이트 요청 사이 최소 간격(v1.3 · 10/22 브랜치 시험에서 살로몬 해외가 9번째 요청 뒤 403 — 천천히 요청)
+HOST_GAP = {"www.salomon.com": 8, "www.gentlemonster.com": 10}   # v1.50 젠틀몬스터 국내 몰 — 12/13 시험에서 3초 간격 요청 몇 번 뒤 HTTP 202 대기 화면(봇 확인으로 보고 멈춤) → 천천히   # 초 — 같은 사이트 요청 사이 최소 간격(v1.3 · 10/22 브랜치 시험에서 살로몬 해외가 9번째 요청 뒤 403 — 천천히 요청)
 HOST_CAP = {"www.salomon.com": 8}   # v1.8 한 실행에서 그 사이트에 보낼 상품 페이지 요청 수 — 살로몬 해외는 간격과 상관없이 10번째 요청에서 403(10/22·10/23·10/26 실행 4번 모두)
                                     # → 8건까지만 받고 나머지는 다음 실행(다음 날 다시 받기)으로 미룸 — 차단을 일으키지 않게(우회 아님 · 실패로 세지 않음)
 JUMP = 1.5          # 배 — 정가가 이만큼 넘게 바뀌면 다음 확인 때 같아야 반영
@@ -1960,6 +1965,9 @@ def get(url, hops=5):
                     raise RuntimeError(pre + f"HTTP {r.status_code}(접속 차단 — 우회하지 않음)")
                 if r.status_code >= 400:
                     raise RuntimeError(pre + f"HTTP {r.status_code}")
+                if r.status_code == 202:   # v1.50 상품 페이지 대신 202 대기 화면(젠틀몬스터 12/13 — 몇 번 요청 뒤 · 본문에 상품 자료 없음) — 봇 확인으로 보고 그 실행에서 더 요청 안 함(우회하지 않음)
+                    _BLOCKED.add(host)
+                    raise RuntimeError(pre + "HTTP 202 대기 화면(봇 확인 — 우회하지 않음)")
                 if _challenge(r):   # v1.22 HTTP 200인데 봇 확인 화면(언더아머 한국·영국·독일 11/17 'Client Challenge') — 403처럼 그 실행에서 더 요청 안 함
                     _BLOCKED.add(host)
                     raise RuntimeError(pre + "봇 확인 화면(접속 차단 — 우회하지 않음)")
@@ -2934,7 +2942,7 @@ SKU_BRANDS = {
     #   젠틀몬스터 = 국내 공식몰 한국 상품 사이트맵 주소 이름 → 상품 페이지 JSON-LD(_gm_index · gm_price)
     "어그": {"slug": "ugg", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$", "r29": ("UGG", "18684", ("29CM",)), "art": "UGG", "smk": "UGG",
              "smk_cm": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$"},
-    "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^SB-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",))},
+    "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{2}-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",))},
     "리바이스": {"slug": "levis", "cc": ("KR",), "q": _seg1, "rx": r"^\d{5}-\d{4}$", "idx": True},
     "락포트": {"slug": "rockport", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{4,5}(?:-[A-Z]{1,2})?$"},
     "젠틀몬스터": {"slug": "gm", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z][A-Z0-9.]{1,15}-[0-9A-Z]{1,4}$", "idx": True},
@@ -3139,7 +3147,7 @@ CONVERSE_DUP = 3   # 같은 품번 상품 페이지가 여럿이면 이만큼까
 SHOP_KR = {"스투시": ("https://kr.stussy.com", "", None), "아미": ("https://www.amiparis.com", "/ko-kr", 250), "리바이스": ("https://levi.co.kr", "", 250)}   # v1.50 리바이스 국내 공식몰
 SHOP_KR_SKU = {"리바이스": lambda s: f"{s[:5]}-{s[5:9]}" if re.fullmatch(r"\d{13}", s) else ""}   # v1.50 변형 품번 → 목록 품번 꼴(리바이스 0050101347276 = PC9 00501-0134 + 사이즈 7276 · 12/13 시험) — 없으면 그대로
 ROCKPORT_KR = "https://rockportkorea.com"   # v1.50 락포트 국내 공식 수입사몰(카페24 · 브랜드웍스코리아) — 품번 검색 → 상품 페이지(컨버스와 같은 길)
-CAFE24_DEAL = re.compile(r"웰컴딜|신규\s*회원|회원\s*전용|첫\s*구매")   # v1.50 회원 전용 혜택 상품 페이지(이름) — 판매가가 누구나 사는 값이 아니라 지금 값으로 쓰지 않음(정가는 소비자가 칸으로 같게 봄)
+CAFE24_DEAL = re.compile(r"웰컴딜|신규\s*회원|회원\s*전용|첫\s*구매")   # v1.50 회원 전용 혜택 상품 페이지(이름) — 판매가가 누구나 사는 값이 아니고 소비자가 칸이 없을 수 있어 정가·지금 값에 모두 쓰지 않음(건너뜀 · 검토 12/13)
 GM_KR = "https://www.gentlemonster.com"   # v1.50 젠틀몬스터 국내 공식몰(/kr/ko) — 한국 상품 사이트맵(robots.txt에 적힌 색인)의 상품 주소 이름으로 색인
 GM_SM = GM_KR + "/legacy/sitemap-index.xml"
 GM_DUP = 3   # 같은 주소 이름 상품 페이지가 여럿이면 이만큼까지 받아 값이 모두 같을 때만
@@ -3260,8 +3268,8 @@ def r29_single(name, code, rx):
     n = str(name or "").upper()
     if R29_BUNDLE.search(n):
         return False
-    if "+" in n and any(t != code and re.fullmatch(rx, t) for t in re.findall(r"[0-9A-Z]{5,13}", n)):
-        return False
+    if "+" in n and any(t != code and re.fullmatch(rx, t) for t in set(re.findall(r"[0-9A-Z]{5,13}", n)) | set(re.findall(r"[0-9A-Z][0-9A-Z-]{2,16}[0-9A-Z]", n))):
+        return False   # v1.50 '-'가 든 품번 꼴(어그 1016222-CHE · 수부 SB-13)도 다른 품번으로 봄(검토 12/13)
     return True
 
 
@@ -3372,7 +3380,7 @@ def gm_price(html, url):
 def _gm_index(stop=None):
     """v1.50 젠틀몬스터 한국 상품 사이트맵 → {목록 품번 꼴(주소 이름을 대문자로 · 기호 없이): [주소]} — 대조는 기호를 뺀 글자로(ACADEMYA-02 = academya02) ·
     한도로 덜 끝나면 partial(사이트맵에 없는 품번을 답 없음으로)"""
-    us = _sm_walk([GM_SM], urllib.parse.urlsplit(GM_KR).netloc, "/kr/ko/item/", max_maps=12, budget=150)
+    us = _sm_walk([GM_SM], urllib.parse.urlsplit(GM_KR).netloc, "/kr/ko/item/", max_maps=12, budget=max(5, min(150, stop - time.time())) if stop else 150)   # 멈출 시각을 지킴(가니와 같게 · 검토 12/13)
     out = _Idx(); out.partial = us.partial
     for u in us:
         k = re.sub(r"[^0-9A-Z]", "", urllib.parse.unquote(u.rsplit("/", 1)[-1]).upper())
@@ -3468,6 +3476,9 @@ def _shop_kr_index(brand, stop=None):
             continue
         tr = SHOP_KR_SKU.get(brand) or (lambda s_: s_)   # v1.50 리바이스 — 변형 품번(PC9 + 사이즈)을 목록 품번 꼴로
         vs = [(tr(_sku_norm(v.get("sku"))), num(v.get("price")), num(v.get("compare_at_price"))) for v in p.get("variants") or [] if isinstance(v, dict)]
+        if brand in SHOP_KR_SKU:   # v1.50 바꾼 품번의 스타일(첫 '-' 앞)이 상품 주소·이름 숫자에 있을 때만(13자리 바코드를 품번으로 잘못 읽지 않게 — 못 맞으면 품번 없는 상품으로 · 검토 12/13)
+            hz = re.sub(r"[^0-9]", "", f"{h} {p.get('title') or ''}")
+            vs = [(x[0] if x[0] and _seg1(x[0]) in hz else "", x[1], x[2]) for x in vs]
         ks = {_seg1(x[0]) for x in vs if x[0]}
         if vs and not ks:
             out.partial = True   # 품번을 못 읽은 상품이 있음 — 색인에 없는 품번을 '국내 공식몰에 없음'으로 보지 않음
@@ -4351,7 +4362,7 @@ def _sku_fetch(brand, cc, q, codes, idx):
         base, rd = CAFE24_SKU[brand]
         r = get(f"{base}/product/search.html?keyword={urllib.parse.quote(q)}")
         ls = list(dict.fromkeys(re.findall(r'href="(/product/[^"?#]+?/\d+/)(?:category/\d+/display/\d+/?)?"', r.text)))[:CONVERSE_DUP + 2]
-        vals, errs = [], []
+        vals, errs, deal = [], [], 0
         for l_ in ls:
             try:
                 rr = get(base + l_)
@@ -4359,27 +4370,27 @@ def _sku_fetch(brand, cc, q, codes, idx):
                 if _STOP.is_set() or urllib.parse.urlsplit(base).netloc in _BLOCKED:
                     raise
                 errs.append(e); continue   # 품번을 아직 모르는 검색 결과 페이지 — 다른 상품일 수 있어 건너뜀(검토 11/23)
+            nm_ = _ld_name(rr.text)
+            if CAFE24_DEAL.search(str(nm_ or "")):   # v1.50 회원 전용 혜택 상품(웰컴딜 등) — 판매가가 누구나 사는 값이 아니고 소비자가 칸이 없을 수 있어 정가·지금 값에 모두 안 씀(검토 12/13)
+                deal += 1; continue
             try:
                 full, ex = rd(rr.text, q)
             except RuntimeError as e:
                 if "품번이 다름" in str(e):
                     continue   # 검색 결과의 다른 상품
                 raise
-            nm_ = _ld_name(rr.text)
-            if CAFE24_DEAL.search(str(nm_ or "")):   # v1.50 회원 전용 혜택 상품 — 판매가는 누구나 사는 값이 아님(지금 값으로 안 씀 · 정가는 소비자가 칸으로 같게 봄)
-                ex = {**ex, "cur_price": None, "deal": True}
             vals.append((full, ex, nm_, base + l_))
             if len(vals) >= CONVERSE_DUP:
                 break
         if not vals:
             if errs:
                 raise errs[0]   # 못 읽은 페이지가 이 상품일 수 있음 — '검색에 없음'으로 보지 않음
+            if deal:
+                return {"__unread__": set(codes)}, False   # v1.50 혜택 상품 페이지만 있음 — 국내 몰에 있으나 정가를 확실히 못 읽음(미확인)
             return {"__noans__": set(codes)}, True   # 검색에 안 나옴 — 숨긴 상품일 수도 있어 '없음'으로 보지 않음(앞 상태 유지 · 처음이면 unread)
         if max(v[0] for v in vals) > min(v[0] for v in vals) * 1.005:
             raise RuntimeError(f"같은 품번 상품 페이지 {len(vals)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
-        vals.sort(key=lambda v: bool(v[1].get("deal")))   # v1.50 혜택 상품이 아닌 페이지 먼저(지금 값·이름·주소)
         full, ex, nm, u = vals[0]
-        ex = {k: v for k, v in ex.items() if k != "deal"}
         return {c: (full, ex, nm, None, u, None) for c in codes}, False
     if brand == "젠틀몬스터":   # v1.50 국내 공식몰 — 한국 상품 사이트맵 주소 이름(색인)으로 고른 상품 페이지의 JSON-LD 값
         us = (idx or {}).get(re.sub(r"[^0-9A-Z]", "", q.upper())) or []   # 색인 열쇠 = 기호를 뺀 글자
