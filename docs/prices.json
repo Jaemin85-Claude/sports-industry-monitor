@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14 10:53 KST",
+ "generated_at": "2026-12-14 17:38 KST",
  "fetched": "2026-12-11",
  "attempt": "2026-12-11",
  "cfg": "e0583d94fedf",
@@ -5562,13 +5562,11 @@
     "KR": {
      "p": 295000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://salomon.co.kr/products/l47450600",
      "obs": 295000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 200.0,
@@ -5609,13 +5607,11 @@
     "KR": {
      "p": 280000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://salomon.co.kr/products/l41086600",
      "obs": 280000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 185.0,
@@ -5656,13 +5652,11 @@
     "KR": {
      "p": 290000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://salomon.co.kr/products/l47132900",
      "obs": 290000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 200.0,
@@ -5703,13 +5697,11 @@
     "KR": {
      "p": 240000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://salomon.co.kr/products/l41741300",
      "obs": 240000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 165.0,
@@ -5750,13 +5742,11 @@
     "KR": {
      "p": 320000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://salomon.co.kr/products/l49210800",
      "obs": 320000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 220.0,
@@ -5797,13 +5787,11 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/boots-1461-black-smooth",
      "obs": 229000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 160.0,
@@ -5835,13 +5823,11 @@
     "KR": {
      "p": 309000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/boots-jadon-black-15265001",
      "obs": 309000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 210.0,
@@ -5873,13 +5859,11 @@
     "KR": {
      "p": 279000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/boots-1460-cherry-red-11822600",
      "obs": 279000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 180.0,
@@ -5931,13 +5915,11 @@
     "KR": {
      "p": 279000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/boots-2976ys-black-smooth",
      "obs": 279000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 180.0,
@@ -5969,10 +5951,10 @@
     "KR": {
      "p": 289000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/boots-1460-bex-black-smooth",
      "obs": 289000.0,
-     "obs_date": "2026-12-13",
+     "obs_date": "2026-12-14",
      "sale": true,
      "sh": [
       [
@@ -5989,9 +5971,7 @@
       ]
      ],
      "sp": 231200.0,
-     "sp_date": "2026-12-13",
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "sp_date": "2026-12-14"
     },
     "US": {
      "p": 180.0,
@@ -6043,13 +6023,11 @@
     "KR": {
      "p": 279000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/1460-mofalse",
      "obs": 279000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 180.0,
@@ -6091,10 +6069,10 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/adeurian",
      "obs": 239000.0,
-     "obs_date": "2026-12-13",
+     "obs_date": "2026-12-14",
      "sale": true,
      "sh": [
       [
@@ -6111,9 +6089,7 @@
       ]
      ],
      "sp": 203150.0,
-     "sp_date": "2026-12-13",
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "sp_date": "2026-12-14"
     },
     "US": {
      "p": 160.0,
@@ -6155,10 +6131,10 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/shoes-8065-maryjane-black-smooth-12916001",
      "obs": 229000.0,
-     "obs_date": "2026-12-13",
+     "obs_date": "2026-12-14",
      "sale": true,
      "sh": [
       [
@@ -6175,9 +6151,7 @@
       ]
      ],
      "sp": 171750.0,
-     "sp_date": "2026-12-13",
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "sp_date": "2026-12-14"
     },
     "US": {
      "p": 150.0,
@@ -6219,13 +6193,11 @@
     "KR": {
      "p": 299000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/singkeulreeo",
      "obs": 299000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 220.0,
@@ -6257,13 +6229,11 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/shoes-1461-mono-black-14345001",
      "obs": 229000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 160.0,
@@ -6305,13 +6275,11 @@
     "KR": {
      "p": 319000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/boots-2976-quad-black-polished-smooth",
      "obs": 319000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "GB": {
      "p": 200.0,
@@ -6344,13 +6312,11 @@
     "KR": {
      "p": 249000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/shoes-1461-bex-black-smooth",
      "obs": 249000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "GB": {
      "p": 165.0,
@@ -6383,10 +6349,10 @@
     "KR": {
      "p": 269000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/shoes-1461-quad-retro-25567001",
      "obs": 269000.0,
-     "obs_date": "2026-12-13",
+     "obs_date": "2026-12-14",
      "sale": true,
      "sh": [
       [
@@ -6404,9 +6370,7 @@
       ]
      ],
      "sp": 201750.0,
-     "sp_date": "2026-12-13",
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "sp_date": "2026-12-14"
     },
     "GB": {
      "p": 175.0,
@@ -6439,10 +6403,10 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/14852001",
      "obs": 229000.0,
-     "obs_date": "2026-12-13",
+     "obs_date": "2026-12-14",
      "sale": true,
      "sh": [
       [
@@ -6460,9 +6424,7 @@
       ]
      ],
      "sp": 171750.0,
-     "sp_date": "2026-12-13",
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "sp_date": "2026-12-14"
     },
     "GB": {
      "p": 145.0,
@@ -6495,10 +6457,10 @@
     "KR": {
      "p": 299000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/core-1490-black-virgina",
      "obs": 299000.0,
-     "obs_date": "2026-12-13",
+     "obs_date": "2026-12-14",
      "sale": true,
      "sh": [
       [
@@ -6516,9 +6478,7 @@
       ]
      ],
      "sp": 164450.0,
-     "sp_date": "2026-12-13",
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "sp_date": "2026-12-14"
     },
     "GB": {
      "p": 180.0,
@@ -6551,13 +6511,11 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/boots-church-black-16054001",
      "obs": 239000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 170.0,
@@ -6599,13 +6557,11 @@
     "KR": {
      "p": 349000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/bintiji-1460",
      "obs": 349000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "GB": {
      "p": 220.0,
@@ -6628,13 +6584,11 @@
     "KR": {
      "p": 299000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/bintiji-1461",
      "obs": 299000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "GB": {
      "p": 190.0,
@@ -6657,13 +6611,11 @@
     "KR": {
      "p": 279000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/boots-1460-virginia-13512006",
      "obs": 279000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "GB": {
      "p": 170.0,
@@ -6695,13 +6647,11 @@
     "KR": {
      "p": 349000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.drmartens.co.kr/products/boots-2976-black-quillon-25747001",
      "obs": 349000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "GB": {
      "p": 220.0,
@@ -13899,13 +13849,11 @@
     "KR": {
      "p": 2700000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/merino-wool-4-bar-milano-stitch-cardigan-mkc160a-00014-415",
      "obs": 2700000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 1590.0,
@@ -13966,13 +13914,11 @@
     "KR": {
      "p": 2820000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/wool-4-bar-v-neck-cardigan-fkc207a-00014-415",
      "obs": 2820000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 1590.0,
@@ -14033,13 +13979,11 @@
     "KR": {
      "p": 2470000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/milano-stitch-merino-wool-4-bar-pullover-fka239a-00014-415",
      "obs": 2470000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 1450.0,
@@ -14100,13 +14044,11 @@
     "KR": {
      "p": 2380000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/merino-wool-4-bar-classic-v-neck-cardigan-mkc002a-y1014-415",
      "obs": 2380000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 1390.0,
@@ -14167,13 +14109,11 @@
     "KR": {
      "p": 2080000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/fine-merino-wool-4-bar-pullover-mka002a-y1014-415",
      "obs": 2080000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 1250.0,
@@ -14234,13 +14174,11 @@
     "KR": {
      "p": 2430000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/wool-4-bar-pullover-mka189a-00014-415",
      "obs": 2430000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 1350.0,
@@ -14301,10 +14239,10 @@
     "KR": {
      "p": 2040000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/waffle-4-bar-sweatpants-mjq082a-06452-035",
      "obs": 2040000.0,
-     "obs_date": "2026-12-13",
+     "obs_date": "2026-12-14",
      "sale": true,
      "sh": [
       [
@@ -14313,9 +14251,7 @@
       ]
      ],
      "sp": 1428000.0,
-     "sp_date": "2026-12-13",
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "sp_date": "2026-12-14"
     },
     "US": {
      "p": 1250.0,
@@ -14400,13 +14336,11 @@
     "KR": {
      "p": 1030000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/oxford-shirt-mwl001a-f0313-100",
      "obs": 1030000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 590.0,
@@ -14467,13 +14401,11 @@
     "KR": {
      "p": 1780000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/pebble-grain-leather-longwing-brogues-with-rubber-soles-mfd002h-00198-001",
      "obs": 1780000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 990.0,
@@ -14534,13 +14466,11 @@
     "KR": {
      "p": 1840000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/pebble-grain-leather-penny-loafers-with-rubber-soles-mfd054g-00198-001",
      "obs": 1840000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 920.0,
@@ -14601,13 +14531,11 @@
     "KR": {
      "p": 4810000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/hector-bag-in-pebble-grain-leather-mag050a-00198-001",
      "obs": 4810000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 2850.0,
@@ -14668,13 +14596,11 @@
     "KR": {
      "p": 7250000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/pebble-grain-mr-thom-bag-mag001l-00198-001",
      "obs": 7250000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 4500.0,
@@ -14735,13 +14661,11 @@
     "KR": {
      "p": 3330000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/merino-wool-milano-v-neck-long-cardigan-fkc289a-00014-415",
      "obs": 3330000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 1850.0,
@@ -14802,10 +14726,10 @@
     "KR": {
      "p": 2400000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/wool-fresco-pleated-mini-skirt-fgc402v-00473-035",
      "obs": 2400000.0,
-     "obs_date": "2026-12-13",
+     "obs_date": "2026-12-14",
      "sale": true,
      "sh": [
       [
@@ -14814,9 +14738,7 @@
       ]
      ],
      "sp": 1440000.0,
-     "sp_date": "2026-12-13",
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "sp_date": "2026-12-14"
     },
     "US": {
      "p": 1450.0,
@@ -14901,13 +14823,11 @@
     "KR": {
      "p": 5220000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/wool-fresco-sportcoat-fbc010i-00473-001",
      "obs": 5220000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 2490.0,
@@ -14959,13 +14879,11 @@
     "KR": {
      "p": 1860000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/spazzolato-pleated-varsity-loafer-fff173a-l0043-001",
      "obs": 1860000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 990.0,
@@ -15026,13 +14944,11 @@
     "KR": {
      "p": 1920000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/pebble-grain-leather-wingtip-boots-with-rubber-soles-mfr016m-00198-001",
      "obs": 1920000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 1150.0,
@@ -15093,13 +15009,11 @@
     "KR": {
      "p": 2560000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/pebble-grain-reporter-bag-mag143b-00198-001",
      "obs": 2560000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 1600.0,
@@ -15160,13 +15074,11 @@
     "KR": {
      "p": 1680000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/tech-nylon-alumni-sneakers-mfd271b-f0488-001",
      "obs": 1680000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 920.0,
@@ -15227,13 +15139,11 @@
     "KR": {
      "p": 5580000.0,
      "cur": "KRW",
-     "seen": "2026-12-13",
+     "seen": "2026-12-14",
      "url": "https://www.thombrowne.com/ko-kr/products/pebble-grain-large-duet-tote-mag228a-00198-001",
      "obs": 5580000.0,
-     "obs_date": "2026-12-13",
-     "sale": false,
-     "stale_since": "2026-12-13",
-     "why": "robots.txt HTTP 429 — 이 사이트 건너뜀"
+     "obs_date": "2026-12-14",
+     "sale": false
     },
     "US": {
      "p": 3200.0,
@@ -35941,6 +35851,27 @@
    }
   },
   {
+   "id": "s-subu-sb-15",
+   "brand": "수부",
+   "name": "윈터샌들 - 핑크 / SB-15",
+   "code": "SB-15",
+   "cat": "sandal",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 62000.0,
+     "cur": "KRW",
+     "seen": "2026-12-14",
+     "url": "https://www.29cm.co.kr/products/1806823",
+     "obs": 62000.0,
+     "obs_date": "2026-12-14",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
    "id": "s-subu-sb-73",
    "brand": "수부",
    "name": "윈터 샌들 - 베이지 / SB-73",
@@ -37149,6 +37080,27 @@
    }
   },
   {
+   "id": "s-ugg-1134991-che",
+   "brand": "어그",
+   "name": "클래식 미니 플랫폼 - 체스넛 / 1134991-CHE",
+   "code": "1134991-CHE",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 298000.0,
+     "cur": "KRW",
+     "seen": "2026-12-14",
+     "url": "https://www.29cm.co.kr/products/4304820",
+     "obs": 298000.0,
+     "obs_date": "2026-12-14",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
    "id": "s-ugg-1171393-che",
    "brand": "어그",
    "name": "타즐 - 체스트넛 / 1171393-CHE",
@@ -37266,6 +37218,27 @@
      "cur": "KRW",
      "seen": "2026-12-14",
      "url": "https://www.29cm.co.kr/products/4228816",
+     "obs": 198000.0,
+     "obs_date": "2026-12-14",
+     "sale": false,
+     "src": "retail",
+     "shop": "29cm"
+    }
+   }
+  },
+  {
+   "id": "s-ugg-1174671-che",
+   "brand": "어그",
+   "name": "타즈먼 II - 체스트넛 / 1174671-CHE",
+   "code": "1174671-CHE",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 198000.0,
+     "cur": "KRW",
+     "seen": "2026-12-14",
+     "url": "https://www.29cm.co.kr/products/3381548",
      "obs": 198000.0,
      "obs_date": "2026-12-14",
      "sale": false,
@@ -38332,6 +38305,26 @@
    }
   },
   {
+   "id": "s-gm-academya-02",
+   "brand": "젠틀몬스터",
+   "name": "아카데미아 02",
+   "code": "ACADEMYA-02",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 350000.0,
+     "cur": "KRW",
+     "seen": "2026-12-14",
+     "url": "https://www.gentlemonster.com/kr/ko/item/SDFZSB9PYFDS/academya02",
+     "obs": 350000.0,
+     "obs_date": "2026-12-14",
+     "sale": false,
+     "nolst": "2026-12-14"
+    }
+   }
+  },
+  {
    "id": "s-gm-aliox-01",
    "brand": "젠틀몬스터",
    "name": "알리오 X 01",
@@ -38452,6 +38445,26 @@
    }
   },
   {
+   "id": "s-gm-kafka-01",
+   "brand": "젠틀몬스터",
+   "name": "카프카 01",
+   "code": "KAFKA-01",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 380000.0,
+     "cur": "KRW",
+     "seen": "2026-12-14",
+     "url": "https://www.gentlemonster.com/kr/ko/item/0MKYDKCP7G27S/kafka01",
+     "obs": 380000.0,
+     "obs_date": "2026-12-14",
+     "sale": false,
+     "nolst": "2026-12-14"
+    }
+   }
+  },
+  {
    "id": "s-gm-kubo-01",
    "brand": "젠틀몬스터",
    "name": "쿠보 01",
@@ -38508,6 +38521,26 @@
      "obs_date": "2026-12-13",
      "sale": false,
      "nolst": "2026-12-13"
+    }
+   }
+  },
+  {
+   "id": "s-gm-matiny-01",
+   "brand": "젠틀몬스터",
+   "name": "마티니 01",
+   "code": "MATINY-01",
+   "cat": "shoe",
+   "kind": "sku",
+   "m": {
+    "KR": {
+     "p": 350000.0,
+     "cur": "KRW",
+     "seen": "2026-12-14",
+     "url": "https://www.gentlemonster.com/kr/ko/item/MZ8998WXRENN/matiny01",
+     "obs": 350000.0,
+     "obs_date": "2026-12-14",
+     "sale": false,
+     "nolst": "2026-12-14"
     }
    }
   },
@@ -43993,10 +44026,10 @@
     "DE": {
      "p": 140.0,
      "cur": "EUR",
-     "seen": "2026-12-07",
+     "seen": "2026-12-14",
      "url": "https://www.keenfootwear.de/en/products/womens-jasper-suede-sneakers-cathay-spice-orion-blue",
      "obs": 140.0,
-     "obs_date": "2026-12-07",
+     "obs_date": "2026-12-14",
      "sale": false
     }
    }
@@ -44021,10 +44054,10 @@
     "JP": {
      "p": 16830.0,
      "cur": "JPY",
-     "seen": "2026-12-07",
+     "seen": "2026-12-14",
      "url": "https://www.keenfootwear.jp/products/womens-jasper-suede-sneakers-silver-mink",
      "obs": 16830.0,
-     "obs_date": "2026-12-07",
+     "obs_date": "2026-12-14",
      "sale": false
     },
     "GB": {
@@ -44077,10 +44110,10 @@
     "US": {
      "p": 80.0,
      "cur": "USD",
-     "seen": "2026-12-07",
+     "seen": "2026-12-14",
      "url": "https://www.keenfootwear.com/products/mens-shanti-black-dawn-blue",
      "obs": 80.0,
-     "obs_date": "2026-12-07",
+     "obs_date": "2026-12-14",
      "sale": false,
      "sh": [
       [
@@ -44097,10 +44130,10 @@
     "GB": {
      "p": 65.0,
      "cur": "GBP",
-     "seen": "2026-12-07",
+     "seen": "2026-12-14",
      "url": "https://www.keenfootwear.co.uk/products/mens-shanti-black-dawn-blue",
      "obs": 65.0,
-     "obs_date": "2026-12-07",
+     "obs_date": "2026-12-14",
      "sale": true,
      "sh": [
       [
@@ -44110,7 +44143,7 @@
       ]
      ],
      "sp": 25.0,
-     "sp_date": "2026-12-07"
+     "sp_date": "2026-12-14"
     },
     "KR": {
      "p": 99000.0,
@@ -44152,10 +44185,10 @@
     "DE": {
      "p": 120.0,
      "cur": "EUR",
-     "seen": "2026-12-07",
+     "seen": "2026-12-14",
      "url": "https://www.keenfootwear.de/en/products/womens-newport-h2-triple-black",
      "obs": 120.0,
-     "obs_date": "2026-12-07",
+     "obs_date": "2026-12-14",
      "sale": false
     },
     "GB": {
@@ -44243,10 +44276,10 @@
     "GB": {
      "p": 130.0,
      "cur": "GBP",
-     "seen": "2026-12-07",
+     "seen": "2026-12-14",
      "url": "https://www.keenfootwear.co.uk/products/womens-jasper-brindle-tillandsia-purple",
      "obs": 130.0,
-     "obs_date": "2026-12-07",
+     "obs_date": "2026-12-14",
      "sale": false,
      "sh": [
       [
@@ -44409,10 +44442,10 @@
     "DE": {
      "p": 140.0,
      "cur": "EUR",
-     "seen": "2026-12-07",
+     "seen": "2026-12-14",
      "url": "https://www.keenfootwear.de/en/products/womens-jasper-suede-sneakers-hairy-black-black",
      "obs": 140.0,
-     "obs_date": "2026-12-07",
+     "obs_date": "2026-12-14",
      "sale": false
     },
     "US": {
@@ -44457,10 +44490,10 @@
     "US": {
      "p": 130.0,
      "cur": "USD",
-     "seen": "2026-12-07",
+     "seen": "2026-12-14",
      "url": "https://www.keenfootwear.com/products/womens-newport-h2-monochrome-safari",
      "obs": 130.0,
-     "obs_date": "2026-12-07",
+     "obs_date": "2026-12-14",
      "sale": false,
      "sh": [
       [
@@ -44875,10 +44908,10 @@
     "US": {
      "p": 145.0,
      "cur": "USD",
-     "seen": "2026-12-07",
+     "seen": "2026-12-14",
      "url": "https://www.keenfootwear.com/products/mens-jasper-rocks-sp-birch-black",
      "obs": 145.0,
-     "obs_date": "2026-12-07",
+     "obs_date": "2026-12-14",
      "sale": false,
      "sh": [
       [
@@ -44895,10 +44928,10 @@
     "GB": {
      "p": 120.0,
      "cur": "GBP",
-     "seen": "2026-12-07",
+     "seen": "2026-12-14",
      "url": "https://www.keenfootwear.co.uk/products/mens-jasper-rocks-sp-birch-black",
      "obs": 120.0,
-     "obs_date": "2026-12-07",
+     "obs_date": "2026-12-14",
      "sale": false,
      "sh": [
       [
@@ -44914,10 +44947,10 @@
     "JP": {
      "p": 17930.0,
      "cur": "JPY",
-     "seen": "2026-12-07",
+     "seen": "2026-12-14",
      "url": "https://www.keenfootwear.jp/products/mens-jasper-rocks-sp-birch-black",
      "obs": 17930.0,
-     "obs_date": "2026-12-07",
+     "obs_date": "2026-12-14",
      "sale": false
     },
     "KR": {
@@ -45104,10 +45137,10 @@
     "US": {
      "p": 120.0,
      "cur": "USD",
-     "seen": "2026-12-07",
+     "seen": "2026-12-14",
      "url": "https://www.keenfootwear.com/products/womens-hyperport-h2-chipmunk-birch",
      "obs": 120.0,
-     "obs_date": "2026-12-07",
+     "obs_date": "2026-12-14",
      "sale": false,
      "sh": [
       [
@@ -45393,109 +45426,109 @@
  "kr_told": {},
  "kr_none": {
   "v": 1,
-  "d": "2026-12-14.c8a26bc6",
-  "kc": "0df1724cd1de10fe",
+  "d": "2026-12-14.3e22bbb5",
+  "kc": "66ea0328c758f893",
   "tags": [
-   "02d2ed0f5559ecc9",
-   "08725b422c858239",
-   "0b39f0dc22014838",
-   "10285b9623b05200",
-   "12f00b7a1816d3cf",
-   "1629124374fafb71",
-   "17a44bd9623d96f5",
-   "1869a5970e32765f",
-   "1accb62846602d7c",
-   "1b84671abb2fd783",
-   "1bf6179fa6b3ddd5",
-   "2226b41013c412e0",
-   "23f7f7134985039d",
-   "282b5878c10b3c50",
-   "28839d425d1edefc",
-   "2a675fa2b1f353ca",
-   "2ac0a649a5d27e65",
-   "2dc4beda1ee155a3",
-   "2f38132420472074",
-   "30e3780180d82dac",
-   "326d0d8233f76f32",
-   "3a98f2247af1b614",
-   "3f8975c711d6c3d9",
-   "3fd5cf6284a0699a",
-   "40b147b49ab0ca0d",
-   "40fa6a88c51009e7",
-   "4182234175f282a2",
-   "468c44684cb1c753",
-   "4a241c951a3a780c",
-   "4ca55df293fbf573",
-   "4eec54567d794b75",
-   "4fb8a3bd5fea63f6",
-   "554a7af2390337d1",
-   "565d98d3c08ad1c2",
-   "56fa2f1f41ad2c37",
-   "572e3c10ca8c39f0",
-   "58520f5a8cdc295e",
-   "5987dc10f16f37e6",
-   "5e11989929d43399",
-   "5f1f5bbfcb41359e",
-   "5f5684fa7c045767",
-   "6038500dc7e06cb1",
-   "60825a8d0855cd86",
-   "62cb830bb7013aba",
-   "679bd1a64b1e2e9e",
-   "68e15faf0ed6b316",
-   "6b976057e56b7d38",
-   "6f27d179e4970740",
-   "70f84d481ee52048",
-   "71980eddbb4d4e04",
-   "71ca462db019b6fa",
-   "7527cb9551af0f71",
-   "7528abce3b36c9d9",
-   "7ba2ab7c7c11f282",
-   "7c44df296522f309",
-   "850600c38f42b18a",
-   "85cb5745d92c6060",
-   "86ac3ae547d56965",
-   "8f4c8c8bd741276d",
-   "91a8ac7752c5c0ba",
-   "91fd0274bf561326",
-   "9335ab78288872f3",
-   "96a2d8670454f7cc",
-   "96f8f99648eb99c7",
-   "987331f2003d8bcc",
-   "99505058bdb84360",
-   "9de81e848ad3ae33",
-   "9f40909dd6361f57",
-   "a023ad6724f25e8a",
-   "a0ebf79d2e18a381",
-   "a4f57b9779d9b787",
-   "b06e1cf23f06c3c3",
-   "b7c966a5942431da",
-   "ba80dc581d995a96",
-   "babd576ebe6e5bcd",
-   "baedfa5e6d78dae5",
-   "c52c525c6aa52750",
-   "c61ee924fcf0f816",
-   "c7e7419ec5031311",
-   "c954c2e3b94a5549",
-   "c9e7b16154d962d6",
-   "ca470474bd808e00",
-   "ca8d95ba562b2677",
-   "cbde75e1926c8016",
-   "cbf51c6ae6f4ec8a",
-   "cc90cd9370bb1687",
-   "ccf566b0d728d8da",
-   "cfe01e01b14a7abe",
-   "d086f738c7efa94e",
-   "d96b7cee1a892c88",
-   "d9cec46548a36930",
-   "de59891032de6ff4",
-   "e2ac4576262050f5",
-   "e60382c91ab92b1e",
-   "eac38775dce9b694",
-   "f04392a28c44d218",
-   "f139038c3e04d536",
-   "f17f2cec540bee42",
-   "f57a89ced5e7e2f2",
-   "fbb6a8f475dc6e23"
+   "0615a079ac9b3305",
+   "0811ddb7119cb6f7",
+   "08ba06d647cd4eb6",
+   "0ab3819df971bda6",
+   "0ebe3e9030facbfd",
+   "168e8cfd6fa405fd",
+   "16ee24df8fc19ffb",
+   "178a55b4473b7b2a",
+   "17b5069c44bb354f",
+   "1978cfa9a95ac2a7",
+   "23f3e074b712d1f4",
+   "24a5c057110b5662",
+   "2552db67254f9346",
+   "27c2f14b2bfe0b92",
+   "287e29513418791f",
+   "2bf58855242770c4",
+   "2e275b8b5ea7b897",
+   "311dec3031ddbc7b",
+   "3149ca55b3e04612",
+   "32bbb42578a0e0fb",
+   "3884315bd9c39ba9",
+   "38e9c760cc8c9d7d",
+   "3ba03b9d8a9c20eb",
+   "3ce4365f51a9b0a3",
+   "3d723955d18b3456",
+   "3ddd3b6b1a6ae4fa",
+   "3eb73a26a5458d4b",
+   "3efee7f5acd6844a",
+   "3fca46d712175948",
+   "4055d3e9b79cf48c",
+   "41ff91d6bb97a788",
+   "4261d1d5be7ee3cb",
+   "43cce31e1e89f7e8",
+   "446ec5f64160bf35",
+   "47bb96920468d7fc",
+   "47eb4b2758d64b8d",
+   "504295be932a255c",
+   "54c72964f726c462",
+   "550c2c0a81c9756c",
+   "555306403f8d8de2",
+   "5566210822a4e18d",
+   "5846d463d95add25",
+   "58c89252244ee74c",
+   "5906e4a52c050ac0",
+   "5926fd6d804b87a9",
+   "598851e262ee27fd",
+   "5c66b954e13f8fa3",
+   "5d43af2d02ad5cbe",
+   "612a18060ce03269",
+   "6146b71500928098",
+   "657a9b4ab4b5d7bf",
+   "660dd805acfcd470",
+   "689b2b5e7bde337e",
+   "6d1bba518ce659eb",
+   "6d5f5234e8466e37",
+   "6dec198de8ceaf84",
+   "6eed31e9ed99d60c",
+   "70a3736c02b85314",
+   "72b55f12f58d828b",
+   "765f07ba267d502d",
+   "79ea323a573fc57e",
+   "7a82383aa5c77a0d",
+   "7c57aa7a6feadf1d",
+   "80fe4cc9b5b57006",
+   "834121ebe4468bd1",
+   "84abf81d009a23b5",
+   "84bd3dcfe3470db3",
+   "88e455c7c0d8edfe",
+   "8d466f82232bebc8",
+   "8d52255b6ed86d7c",
+   "8eca59c5acf58544",
+   "8f4dc24e226229f7",
+   "91e1254079062ae8",
+   "9699b696555e3750",
+   "9970226096d0dd1c",
+   "a472a86a50fb47f1",
+   "a7741bc1dbd31da1",
+   "b29f3d0083adef08",
+   "b5f9cc8bbee6c68a",
+   "b71668d8f85ae180",
+   "bcaf9313224b1fc0",
+   "c200380b5fe96c30",
+   "c489ce63d56a938e",
+   "c9dcc8b6e6c294a4",
+   "cc666d2e8cbf8a82",
+   "d127b3cf2926f9e5",
+   "d1676224205211e2",
+   "d2ab7f530f0ba47e",
+   "dd67fefdc26d4e3e",
+   "e04166afff02e0d1",
+   "e32cf123dc61f211",
+   "e42c27c41784e5e0",
+   "e4a4508c9bf4946f",
+   "e5b5fa8aeb0cfffc",
+   "e64e06b77d72456d",
+   "e6d8238381da4930",
+   "e7ce4cc35786bec3",
+   "ee0307530f5a7dc4",
+   "f17d538deea4a146",
+   "ffc1a133c907e46c"
   ]
  },
  "audit": {
