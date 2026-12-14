@@ -1,0 +1,54 @@
+name: probe-kr13
+
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 국내 SKU 늘리기 진단: ERP 목록 품번 모양·국내 확보(암호화) · 국내 몰 구조
+on:
+  push:
+    branches: [claude/sports-industry-monitor-update-j2wty5]
+    paths:
+      - probe_kr13.py
+      - probe_kr13.pub
+      - probe_kr13_dump.py
+      - price_fetch.py
+      - .github/workflows/probe-kr13.yml
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [p18]
+    steps:
+      - name: Wait for update-dashboard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 50); do
+            n=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/update.yml/runs?status=in_progress" | python3 -c "import sys,json;print(json.load(sys.stdin).get('total_count',0))")
+            [ "$n" = "0" ] && break
+            echo "update-dashboard 진행 중 — 기다림"; sleep 30
+          done
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Probe
+        env:
+          PROBE_TASK: ${{ matrix.task }}
+          PYTHONUNBUFFERED: "1"
+          PER_Q: "45"
+          ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
+          ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
+        run: |
+          if [ "$PROBE_TASK" = run ]; then
+            python price_fetch.py
+            python probe_kr13_dump.py
+          else
+            python probe_kr13.py
+          fi
