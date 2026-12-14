@@ -1407,6 +1407,101 @@ if TASK == "p19":
     except Exception:
         res["p19_tb"] = traceback.format_exc()[-2500:]
 
+# ---------- 20차: 막혔던 국내 공식몰 다시 보기(두 봇 이름) · 헬렌카민스키 품번 꼴 · 팔로마울 품번 꼴(결과 암호화) ----------
+def p20():
+    import requests
+    R = {}
+    def raw(u, ua):
+        try:
+            r = requests.get(u, headers={"User-Agent": ua, "Accept": "text/html,*/*"}, timeout=25, allow_redirects=False)
+            t = r.text
+            return {"st": r.status_code, "loc": r.headers.get("Location"), "len": len(t), "title": (re.findall(r"<title[^>]*>([^<]{0,120})", t) or [None])[0],
+                    "chal": bool(re.search(r"Just a moment|Client Challenge|captcha|Access Denied|Security Checkpoint|_Incapsula_|cf-chl|px-captcha|akamai", t[:30000], re.I)),
+                    "head": re.sub(r"\s+", " ", t[:200])}
+        except Exception as e:
+            return {"err": f"{type(e).__name__}: {str(e)[:160]}"}
+    rb = {}
+    for host in ("www.adidas.co.kr", "www.nbkorea.com", "www.vans.co.kr", "www.thenorthfacekorea.co.kr", "www.asics.co.kr", "www.underarmour.co.kr", "www.ugg.com"):
+        ent = {}
+        for nm, ua in (("now", pf.UA), ("old", pf.OLD_UA)):
+            time.sleep(3); ent[nm + "_robots"] = raw(f"https://{host}/robots.txt", ua)
+            time.sleep(3); ent[nm + "_home"] = raw(f"https://{host}/", ua)
+        rb[host] = ent
+        print(f"p20 {host}", flush=True)
+    R["reopen"] = rb
+    E = erp()
+    B = E.get("brands") or {}
+    # 헬렌카민스키 코리아 — 사이트맵 상품 몇 개의 품번 칸 꼴
+    hk = {}
+    try:
+        t, u, st = T("https://helenkaminski.co.kr/sitemap.xml")
+        locs = re.findall(r"<loc>([^<]+)</loc>", t or "")
+        hk["map"] = {"st": st, "n": len(locs), "ex": locs[:8]}
+        subs = [l for l in locs if l.endswith(".xml")][:2]
+        prods = [l for l in locs if "/product/" in l]
+        for sm in subs:
+            if prods: break
+            t2, u2, st2 = T(sm)
+            prods += [l for l in re.findall(r"<loc>([^<]+)</loc>", t2 or "") if "/product/" in l]
+        hk["n_prod"] = len(prods)
+        pages = []
+        for pu in prods[:6]:
+            time.sleep(3)
+            t3, u3, st3 = T(pu)
+            pages.append({"u": pu, "st": st3, "name": (re.findall(r'<meta property="og:title" content="([^"]{0,120})', t3 or "") or [None])[0],
+                          "code": sn(t3, r"상품코드|자체상품코드|모델명|품번|product_code|prd_model|custom_product_code", 5, 200, 40),
+                          "ld": sn(t3, r'"sku"|"mpn"|"productID"', 3, 120, 10), "price": sn(t3, r"product_price|price_custom|소비자가|판매가", 4, 160, 30)})
+        hk["pages"] = pages
+        unc = (B.get("?HELEN KAMINSKI") or {}).get("unc", [])[:18]
+        segs = list(dict.fromkeys(re.split(r"[-./_ ]", c)[0] for c in unc))
+        names = " ".join(nz(x.get("name")) + " " + " ".join(nz(y) for y in x["code"]) for x in pages)
+        hk["unc_segs"] = segs
+        hit = []
+        for sg in segs[:8]:
+            time.sleep(3)
+            t4, u4, st4 = T("https://helenkaminski.co.kr/product/search.html?keyword=" + urllib.parse.quote(sg))
+            pl = list(dict.fromkeys(re.findall(r'href="(/product/[^"?#]+/\d+/[^"]*)"', t4 or "")))[:5]
+            hit.append({"q": sg, "st": st4, "plinks": pl, "cnt": sn(t4, r"prdCount|검색결과|total", 2, 120, 30)})
+        hk["search"] = hit
+    except Exception:
+        hk["tb"] = traceback.format_exc()[-1500:]
+    R["hk"] = hk
+    # 팔로마울 — 코오롱몰 목록 상품 이름 안 품번 꼴과 아직 못 읽은 목록 품번
+    pw = {}
+    try:
+        path, sbn, crx = pf.KOLON_BRAND["팔로마울"]
+        names, dec = [], json.JSONDecoder()
+        for page in range(1, 9):
+            t = pf.get(pf.KOLON + path + (f"?page={page}" if page > 1 else "")).text.replace('\\"', '"')
+            res = None
+            for mm in re.finditer(r'"productSearchCodes":\s*', t):
+                try:
+                    d, _ = dec.raw_decode(t, mm.end())
+                except ValueError:
+                    continue
+                if isinstance(d, dict) and isinstance(d.get("results"), list):
+                    res = d; break
+            if not res or not res["results"]:
+                break
+            names += [str(r_.get("name") or "") for r_ in res["results"]]
+            if len(names) >= (pf.num((res.get("page") or {}).get("totalCount")) or 0):
+                break
+        pw["n"] = len(names)
+        pw["nomatch_names"] = [n for n in names if not crx.search(n)][:40]
+        unc = (B.get("팔로마울") or {}).get("unc", [])[:40]
+        allz = " ".join(nz(n) for n in names)
+        pw["unc"] = [(c, nz(re.split(r"[-./_ ]", c)[0]) in allz, nz(c) in allz) for c in unc]
+    except Exception:
+        pw["tb"] = traceback.format_exc()[-1500:]
+    R["pw"] = pw
+    return R
+
+if TASK == "p20":
+    try:
+        res["p20"] = p20()
+    except Exception:
+        res["p20_tb"] = traceback.format_exc()[-2500:]
+
 if TASK == "f13":
     try:
         res["f13"] = fails13()
