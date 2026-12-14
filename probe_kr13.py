@@ -1572,6 +1572,60 @@ if TASK == "p21":
     except Exception:
         res["p21_tb"] = traceback.format_exc()[-2500:]
 
+# ---------- 22차: 뉴에라 코리아·캘빈클라인 코리아·랩 한국(결과 암호화) ----------
+def p22():
+    R = {}
+    E = erp()
+    B = E.get("brands") or {}
+    U = {b: (B.get(b) or {}).get("unc", [])[:6] for b in ("?NEW ERA", "?CALVIN KLEIN", "?RAB")}
+    R["U"] = U
+    SITES = {
+        "www.neweracapkorea.com": ("?NEW ERA", ["/shop/shopbrand.html?search={q}&prize1={q}&type=Y", "/shop/shopbrand.html?search={q}"], lambda c: c),
+        "www.calvinklein.co.kr": ("?CALVIN KLEIN", ["/ko/search?q={q}", "/search?q={q}"], lambda c: c.replace("-", "")),
+        "rab.equipment": ("?RAB", ["/kr/catalogsearch/result/?q={q}"], lambda c: "-".join(c.split("-")[:2])),
+    }
+    for host, (b, pats, qf) in SITES.items():
+        ent = {}
+        time.sleep(3)
+        t, u, st = T(f"https://{host}/robots.txt")
+        ent["robots"] = {"st": st, "u": u, "txt": (t or "")[:2200]}
+        time.sleep(3)
+        path0 = "/kr/" if host == "rab.equipment" else "/"
+        t, u, st = T(f"https://{host}{path0}")
+        ent["home"] = {"st": st, "u": u, "len": len(t or ""), "title": (re.findall(r"<title[^>]*>([^<]{0,120})", t or "") or [None])[0], "forms": forms(t),
+                       "chal": bool(re.search(r"Just a moment|Client Challenge|captcha|Access Denied|Security Checkpoint", (t or "")[:30000], re.I))}
+        rows = []
+        if t:
+            for c in U.get(b, [])[:5]:
+                q = qf(c)
+                for pat in pats:
+                    time.sleep(3)
+                    t2, u2, st2 = T(f"https://{host}" + pat.format(q=urllib.parse.quote(q)))
+                    links = list(dict.fromkeys(re.findall(r'href="([^"]*(?:shopdetail|branduid|\.html|/kr/[a-z0-9-]+)[^"]*)"', t2 or "")))
+                    ql = [l for l in links if nz(q) in nz(l)][:4]
+                    rows.append({"c": c, "q": q, "pat": pat, "st": st2, "err": None if t2 else u2, "len": len(t2 or ""), "inpage": sn(t2, re.escape(q), 3, 260, 120) if t2 else [],
+                                 "qlinks": ql, "n_links": len(links)})
+                    if ql or (t2 and rows[-1]["inpage"] and len(rows[-1]["inpage"]) > 1):
+                        break
+            # 찾은 상품 페이지 하나
+            pl = next((r_["qlinks"][0] for r_ in rows if r_["qlinks"]), None)
+            if pl:
+                pu = pl if pl.startswith("http") else f"https://{host}" + pl
+                time.sleep(3)
+                t3, u3, st3 = T(pu)
+                ent["page"] = {"u": pu, "st": st3, "len": len(t3 or ""), "ld": sn(t3, r'"@type"\s*:\s*"Product', 2, 900, 30),
+                               "price": sn(t3, r"price|소비자가|판매가|정가", 8, 200, 60), "code": sn(t3, r"sku|mpn|style|상품코드|모델|품번", 6, 200, 40)}
+        ent["rows"] = rows
+        R[host] = ent
+        print(f"p22 {host}", flush=True)
+    return R
+
+if TASK == "p22":
+    try:
+        res["p22"] = p22()
+    except Exception:
+        res["p22_tb"] = traceback.format_exc()[-2500:]
+
 if TASK == "f13":
     try:
         res["f13"] = fails13()
