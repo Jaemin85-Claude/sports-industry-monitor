@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14 17:50 KST",
+ "generated_at": "2026-12-14 17:51 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35270,8 +35270,16 @@
     "ok": false,
     "blocked": false,
     "at": "12-14 17:50"
+   },
+   {
+    "n": 3,
+    "where": "74.235.x.x · Virginia · AS8075 Microsoft Corporation",
+    "ok": false,
+    "blocked": false,
+    "at": "12-14 17:51"
    }
   ],
+  "since": "2026-12-14",
   "keys": [
    "busan_calls"
   ]
