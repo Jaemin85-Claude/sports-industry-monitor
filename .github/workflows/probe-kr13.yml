@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [p18]
+        task: [p19]
     steps:
       - name: Wait for update-dashboard
         env:

@@ -1355,6 +1355,58 @@ if TASK == "p18":
     except Exception:
         res["p18_tb"] = traceback.format_exc()[-2500:]
 
+# ---------- 19차: 국내 공식 수입사 몰 접속·검색 구조(결과 암호화) ----------
+def p19():
+    R = {}
+    E = erp()
+    B = E.get("brands") or {}
+    U = {b: (B.get(b) or {}).get("unc", [])[:4] for b in ("어그", "?J.LINDEBERG", "?HELEN KAMINSKI", "?OUR LEGACY", "?VIVIENNE WESTWOOD", "?FITFLOP")}
+    R["U"] = U
+    SITES = {
+        "www.sivillage.com": ["/search/initSearch.siv?searchTerm={q}", "/search?searchTerm={q}"],
+        "www.shinsegaev.com": ["/search/initSearch.siv?searchTerm={q}", "/search?query={q}"],
+        "www.thehandsome.com": ["/ko/search?searchWord={q}", "/search?searchWord={q}"],
+        "helenkaminski.co.kr": ["/product/search.html?keyword={q}", "/search?q={q}", "/goods/goods_search.php?keyword={q}"],
+        "www.helenkaminski.co.kr": ["/product/search.html?keyword={q}"],
+    }
+    QB = {"www.sivillage.com": ["어그", "?J.LINDEBERG", "?HELEN KAMINSKI"], "www.shinsegaev.com": ["?J.LINDEBERG", "?HELEN KAMINSKI", "?VIVIENNE WESTWOOD"],
+          "www.thehandsome.com": ["?OUR LEGACY"], "helenkaminski.co.kr": ["?HELEN KAMINSKI"], "www.helenkaminski.co.kr": ["?HELEN KAMINSKI"]}
+    for host, pats in SITES.items():
+        ent = {}
+        time.sleep(3)
+        t, u, st = T(f"https://{host}/robots.txt")
+        ent["robots"] = {"st": st, "u": u, "txt": (t or "")[:1800]}
+        time.sleep(3)
+        t, u, st = T(f"https://{host}/")
+        ent["home"] = {"st": st, "u": u, "len": len(t or ""), "title": (re.findall(r"<title[^>]*>([^<]{0,120})", t or "") or [None])[0],
+                       "gen": sn(t, r"cafe24|shopify|godo|makeshop|imweb|sixshop|magento|salesforce|demandware|nextjs|__NEXT_DATA__|nuxt", 4, 120, 20),
+                       "forms": forms(t), "search": sn(t, r"search", 6, 160, 60)}
+        if not t:
+            R[host] = ent; print(f"p19 {host} 첫 화면 못 받음", flush=True); continue
+        rows = []
+        for b in QB.get(host, []):
+            for c in U.get(b, [])[:3]:
+                for pat in pats:
+                    q = c
+                    time.sleep(3)
+                    t2, u2, st2 = T(f"https://{host}" + pat.format(q=urllib.parse.quote(q)))
+                    hit = bool(t2 and nz(q) in nz(t2))
+                    seg = re.split(r"[-./_ ]", c)[0]
+                    rows.append({"b": b, "c": c, "pat": pat, "st": st2, "u": u2, "len": len(t2 or ""), "hit": hit, "seg_hit": bool(t2 and len(seg) >= 4 and nz(seg) in nz(t2)),
+                                 "snip": sn(t2, re.escape(seg), 3, 300, 120) if t2 else [], "links": list(dict.fromkeys(re.findall(r'href="([^"]*(?:product|goods|Product|detail)[^"]*)"', t2 or "")))[:6]})
+                    if st2 == 200 and (hit or rows[-1]["seg_hit"]):
+                        break
+        ent["rows"] = rows
+        R[host] = ent
+        print(f"p19 {host}", flush=True)
+    return R
+
+if TASK == "p19":
+    try:
+        res["p19"] = p19()
+    except Exception:
+        res["p19_tb"] = traceback.format_exc()[-2500:]
+
 if TASK == "f13":
     try:
         res["f13"] = fails13()
