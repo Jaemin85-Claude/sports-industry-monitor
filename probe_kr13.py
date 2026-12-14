@@ -1502,6 +1502,76 @@ if TASK == "p20":
     except Exception:
         res["p20_tb"] = traceback.format_exc()[-2500:]
 
+# ---------- 21차: 아식스 국내 공식몰(두 봇 이름) · 해외 몰 접속(결과 암호화) ----------
+def p21():
+    import requests
+    R = {}
+    def raw(u, ua):
+        try:
+            r = requests.get(u, headers={"User-Agent": ua, "Accept": "text/html,*/*"}, timeout=25, allow_redirects=False)
+            t = r.text
+            return {"st": r.status_code, "loc": r.headers.get("Location"), "len": len(t), "title": (re.findall(r"<title[^>]*>([^<]{0,120})", t) or [None])[0],
+                    "chal": bool(re.search(r"Just a moment|Client Challenge|captcha|Access Denied|Security Checkpoint|_Incapsula_|cf-chl|px-captcha", t[:30000], re.I)), "t": t}
+        except Exception as e:
+            return {"err": f"{type(e).__name__}: {str(e)[:160]}"}
+    a = {}
+    rb = raw("https://www.asics.co.kr/robots.txt", pf.UA)
+    a["robots"] = (rb.get("t") or "")[:3000]
+    hm = raw("https://www.asics.co.kr/", pf.UA)
+    t = hm.get("t") or ""
+    a["home"] = {"st": hm.get("st"), "len": hm.get("len"), "head": re.sub(r"\s+", " ", t[:3800])}
+    maps = re.findall(r"(?im)^sitemap:\s*(\S+)", a["robots"])
+    a["maps"] = maps
+    plinks = []
+    for mu in (maps or ["https://www.asics.co.kr/sitemap.xml"])[:3]:
+        time.sleep(3)
+        t2, u2, st2 = T(mu)
+        locs = re.findall(r"<loc>([^<]+)</loc>", t2 or "")
+        a.setdefault("map", []).append({"u": mu, "st": st2, "err": None if t2 else u2, "n": len(locs), "ex": locs[:10]})
+        for l in locs:
+            if l.endswith(".xml") and len(a["map"]) < 6:
+                time.sleep(3)
+                t3, u3, st3 = T(l)
+                l3 = re.findall(r"<loc>([^<]+)</loc>", t3 or "")
+                a["map"].append({"u": l, "st": st3, "n": len(l3), "ex": l3[:6]})
+                plinks += [x for x in l3 if re.search(r"/p/|/product|/goods|/item|prd", x, re.I)]
+            elif re.search(r"/p/|/product|/goods|/item|prd", l, re.I):
+                plinks.append(l)
+    a["n_plinks"] = len(plinks)
+    pages = []
+    for pu in plinks[:4]:
+        for nm, ua in (("now", pf.UA), ("old", pf.OLD_UA)):
+            time.sleep(3)
+            r = raw(pu, ua)
+            t4 = r.get("t") or ""
+            pages.append({"u": pu, "ua": nm, "st": r.get("st"), "len": r.get("len"), "chal": r.get("chal"), "title": r.get("title"),
+                          "ld": sn(t4, r'"@type"\s*:\s*"Product', 2, 900, 30), "price": sn(t4, r"price|정가|판매가|소비자가", 6, 200, 60),
+                          "code": sn(t4, r"style|품번|모델|sku|productCode|prdtCd|goodsCd", 6, 200, 40), "next": bool(re.search(r"__NEXT_DATA__|__NUXT__", t4))})
+    a["pages"] = pages
+    E = erp()
+    B = E.get("brands") or {}
+    e = B.get("아식스") or {}
+    a["erp"] = {"sell": e.get("sell"), "cov": e.get("cov"), "unc": e.get("unc"), "cov_s": e.get("cov_s"), "shapes": e.get("shapes")}
+    R["kr"] = a
+    ov = {}
+    for host, path in (("www.asics.com", "/us/en-us/"), ("www.asics.com", "/gb/en-gb/"), ("www.asics.com", "/de/de-de/"), ("www.asics.com", "/jp/ja-jp/")):
+        ent = {}
+        for nm, ua in (("now", pf.UA), ("old", pf.OLD_UA)):
+            time.sleep(3)
+            r = raw(f"https://{host}{path}", ua)
+            ent[nm] = {k: v for k, v in r.items() if k != "t"}
+        ov[path] = ent
+    rr = raw("https://www.asics.com/robots.txt", pf.UA)
+    ov["robots"] = (rr.get("t") or "")[:2500]
+    R["ov"] = ov
+    return R
+
+if TASK == "p21":
+    try:
+        res["p21"] = p21()
+    except Exception:
+        res["p21_tb"] = traceback.format_exc()[-2500:]
+
 if TASK == "f13":
     try:
         res["f13"] = fails13()
