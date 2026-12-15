@@ -1,0 +1,54 @@
+name: probe-kr13
+
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 국내 SKU 늘리기 진단: ERP 목록 품번 모양·국내 확보(암호화) · 국내 몰 구조
+on:
+  push:
+    branches: [claude/sports-industry-monitor-update-j2wty5]
+    paths:
+      - probe_kr13.py
+      - probe_kr13.pub
+      - probe_kr13_dump.py
+      - .github/workflows/probe-kr13.yml
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [p29r, p29s]
+    steps:
+      - name: Wait for update-dashboard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 50); do
+            n=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/update.yml/runs?status=in_progress" | python3 -c "import sys,json;print(json.load(sys.stdin).get('total_count',0))")
+            [ "$n" = "0" ] && break
+            echo "update-dashboard 진행 중 — 기다림"; sleep 30
+          done
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Probe
+        env:
+          PROBE_TASK: ${{ matrix.task }}
+          PYTHONUNBUFFERED: "1"
+          PER_Q: "45"
+          P29_EXCL: '["01fb3ba7c2521145", "02888f1c47ac0694", "05b571d41fa561c8", "06fd1a1c103ea337", "0ac5d36cfa5b598c", "0b8d15cdc6d16340", "0be67e303cdab82b", "11bc0c3166062b47", "12add55c61881a00", "17bf4fdd633fb3d8", "18d3932844ba1926", "1b5f089cf5fffbf4", "1f6b81c6b432be30", "3dd256e397f11409", "5223453485487008", "567c6ec6fbae0b08", "5b182e2f5a6d974f", "5c3e2ebd4e961ade", "633bd754d00dc3da", "63d144a57698b28a", "68d2a63b9a3f2ffa", "6e08f3aae3eeef60", "7ef3a404ad198cca", "84423c2732b4c74b", "8bc93f1a0a639d7a", "951e50d19cdb0937", "9dd5f2c4266aafbc", "a426c2f6c26f79d1", "a5c4e432dbbeef86", "af096e6881394187", "af645a691d3bc667", "afabcec23b0da7b7", "bef75b1897b874ea", "d271f57219c86484", "dae1aa3503b9afd9", "db417b2f66815450", "dc0b774341ae1586", "dca76bccbe60cfac", "e33764e10091df21", "efbec9a0040f9053", "f7b1b4033563b0e9"]'
+          ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
+          ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
+        run: |
+          if [ "$PROBE_TASK" = run ]; then
+            python price_fetch.py
+            python probe_kr13_dump.py
+          else
+            python probe_kr13.py
+          fi
