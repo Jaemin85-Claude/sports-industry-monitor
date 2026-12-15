@@ -11,7 +11,7 @@ v1.55: (대표 결정 12/15 '판매처에 없는 품번은 분모에서 빼기')
     품번은 같은데 정가·상품 번호 칸이 비어 걸러진 행) 모델 번호가 같음(구분 기호 없는 품번은 브랜드 mdl — 알레시 모델·브룩스 앞 6자리·미즈노 앞 8자리) · 29CM 검색 응답에
     목록이 없거나 상품 칸 이름이 바뀌면 오류 · a-rt 상품 칸 이름이 바뀌면 오류 · a-rt 채널 셈이 없는 응답(ABC마트를 못 물음)은 다 못 봄 · 슈마커 플러스에 이 품번인데 묶음·세트뿐이면
     확인 못 함(29CM·a-rt와 같게) · 실행 끝 가드(_retail_guard — 나이키 _NIKE_KR_OK와 같게): 차례의 판매처 중 이번 실행에 검색 결과를 한 번도 못 돌려준 곳이 있으면 그날
-    '판매처 모두 없음'(__rnone__)은 답 없음(앞 상태 유지) · 대표 확인 12/15: ABC마트·그랜드스테이지·슈마커·에스마켓은 공식 총판(정가 신뢰도 높음) — 에스마켓(www.smarket.co.kr
+    '판매처 모두 없음'(__rnone__)은 답 없음(앞 상태 유지) · 2차 검토: 판매처 브랜드 이름·브랜드관 번호와 상관없이 이 품번이 그대로 있는 상품(29CM 이름 · a-rt 품번 칸 · 슈마커 플러스 다른 브랜드 이름 카드·페이지)이 있으면 미확인(브랜드 이름이 바뀌었을 수 있음) · 29CM 응답 형식 검사에 브랜드 이름 칸도 · 가드가 돈 뒤에 끝난 일감의 '없음'(판매처·나이키·가니)은 답 없음 · 대표 확인 12/15: ABC마트·그랜드스테이지·슈마커·에스마켓은 공식 총판(정가 신뢰도 높음) — 에스마켓(www.smarket.co.kr
     고도몰 · robots.txt 허용)은 임시 시험 34·35차에서 아직 못 찾은 품번 약 190개 중 검색에 실제로 걸린 것 3개(아디다스 옛 모델 · 모두 품절 · 지난 시즌 상품 위주)라 넣지 않음 ·
     슈마커 본몰(www.shoemarker.co.kr)은 품번 검색이 늘 '결과 없음'(파는 품번도) — 같은 회사 슈마커 플러스로 이미 읽음.
 v1.54: (대표 지시 12/15 '국내 SKU 계속 늘려주세요') 국내 SKU 정가 29CM 경로 4곳 — 임시 시험 29·30차(GitHub 서버 · ERP 품번·결과는 암호화)로
@@ -4137,7 +4137,7 @@ def _r29_search(brand, q):
     if not isinstance(d.get("data"), list) and not (d.get("data") is None and d.get("result") == "SUCCESS"):
         raise RuntimeError("29CM 검색 응답 형식이 다름")   # v1.55 목록이 없는 200 응답(형식 바뀜·오류 글) — '판매처에 없음'으로 보지 않음(검토 12/15)
     its = d.get("data") or []
-    if its and not any(isinstance(it, dict) and "itemName" in it and "frontBrandNo" in it for it in its):
+    if its and not any(isinstance(it, dict) and "itemName" in it and "frontBrandNo" in it and "frontBrandNameEng" in it for it in its):
         raise RuntimeError("29CM 검색 결과 형식이 다름")   # v1.55 상품 칸 이름이 바뀜 — 다 못 읽은 것을 '없음'으로 보지 않음
     if its:
         _RETAIL_SEEN["r29"] = True
@@ -4146,6 +4146,7 @@ def _r29_search(brand, q):
     hit.full = len(its) >= R29_PAGE
     hit.near = any(isinstance(it, dict) and str(it.get("frontBrandNameEng") or "").upper() == eng and str(it.get("frontBrandNo") or "") == bno
                    and _rnear(brand, q, it.get("itemName"), name=True) for it in its)   # v1.55 같은 브랜드관에 표기만 다르거나 모델 번호가 같은 상품 — 판매처에 없음으로 보지 않음(검토 12/15)
+    hit.near = hit.near or any(isinstance(it, dict) and tok.search(str(it.get("itemName") or "").upper()) for it in its)   # v1.55 브랜드관 이름·번호와 상관없이 이름에 이 품번이 그대로 있는 상품(브랜드관 이름이 바뀌었을 수 있음 · 검토 12/15)
     return hit, [it for it in hit if r29_single(it.get("itemName"), q, rx, _r29_tokp(brand, q))]
 
 
@@ -4233,7 +4234,8 @@ def _art_search(brand, q, pref=None):
                 and re.fullmatch(r"\d{6,14}", str(x.get("PRDT_NO") or "")) and num(x.get("NRMAL_AMT"))]
         if (num(d.get("SEARCH_COUNT")) or 0) > len(rows):
             hit.full = True   # v1.55 검색 결과가 한 쪽보다 많음 — 못 찾아도 판매처에 없음으로 보지 않음
-        if any(isinstance(x, dict) and str(x.get("BRAND_EN_NAME") or "").strip().upper() == eng and _rnear(brand, q, x.get("STYLE_INFO")) for x in rows):
+        if any(isinstance(x, dict) and (str(x.get("BRAND_EN_NAME") or "").strip().upper() == eng and _rnear(brand, q, x.get("STYLE_INFO"))
+                                        or _smk_key(x.get("STYLE_INFO")) == _smk_key(q)) for x in rows):   # 품번이 같은 행은 브랜드 이름과 상관없이(브랜드 이름이 바뀌었을 수 있음)
             hit.near = True   # v1.55 같은 브랜드에 표기만 다르거나 모델 번호가 같은 상품 · 품번은 같은데 정가·상품 번호 칸이 비어 걸러진 행 — 판매처에 없음으로 보지 않음(검토 12/15)
     return hit, cerr
 
@@ -4391,7 +4393,7 @@ def _smk_fetch(brand, q, codes, pref=None):
     if not cards:
         if total > n_page:
             raise _NoConfirm("검색 결과가 한 쪽보다 많아 다 못 봄 — 안 씀")
-        return _rnot(codes, False), True
+        return _rnot(codes, n_page > 0), True   # v1.55 품번으로 찾은 상품이 다른 브랜드 이름으로만 있음(브랜드 이름이 바뀌었을 수 있음) — 판매처에 없음으로 확정 안 함(검토 12/15)
     if mdl and len(cards) > SMK_MODEL_MAX:
         raise _NoConfirm("검색 결과가 많아 모델 색상을 다 못 봄 — 모델 값 안 씀")
     tok = re.compile(r"(?<![0-9A-Z])" + re.escape(q.upper()) + r"(?![0-9A-Z])")
@@ -4409,7 +4411,7 @@ def _smk_fetch(brand, q, codes, pref=None):
             unk += 1; continue   # 품번 칸이 없음 — 이 상품인지 모름
         if br != lab or not want(code) or R29_BUNDLE.search(nm.upper()):
             bun = bun or (br == lab and want(code))   # v1.55 이 품번인데 묶음·세트 상품 — 29CM·a-rt처럼 확인 못 함(없음 아님 · 검토 12/15)
-            near = near or (br == lab and (_rnear(brand, q, code) or _smk_mdl(code) == _smk_mdl(q)))   # v1.55 같은 브랜드에 표기만 다르거나 모델 번호가 같은 상품(어그 1122550-CHESTNUT ↔ 목록 1122550-CHE) — 판매처에 없음으로 보지 않음
+            near = near or (br == lab and (_rnear(brand, q, code) or _smk_mdl(code) == _smk_mdl(q))) or (br != lab and want(code))   # v1.55 같은 브랜드에 표기만 다르거나 모델 번호가 같은 상품(어그 1122550-CHESTNUT ↔ 목록 1122550-CHE) — 판매처에 없음으로 보지 않음
             continue
         pg_ = smk_parse(t)
         pg_["pub"] = cp if cp and pg_["sale"] * 0.995 <= cp <= pg_["tag"] * 1.005 else None   # 지금 값 = 검색 카드 가격(누구나 보는 값) · 못 읽으면 None(할인 판단 안 함)
@@ -5540,6 +5542,10 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                     continue
                 gx = {cd: v for cd, v in got.items() if not cd.startswith("__")}   # v1.32 __model__·__mixed__(모델 단위)는 품번이 아님
                 with rlock:
+                    if _STOP.is_set():   # v1.55 실행 끝 가드(나이키·가니·판매처)가 돈 뒤에 끝난 일감 — 그 '없음'은 답이 아님(앞 상태 유지 · 검토 12/15)
+                        for z_ in ("__rnone__", "__nnone__", "__gnone__"):
+                            if got.get(z_):
+                                got["__noans__"] = set(got.pop(z_)) | set(got.get("__noans__") or ())
                     part = bool(getattr(used, "partial", False)) or (used is not None and not used)
                     cnt["req"] += 1; res[k] = {"got": got, "codes": set(j["codes"]), "partial": part, "ix": used if isinstance(used, _Idx) else None}
                     isnone = bool(none or not gx) and "__model__" not in got and not got.get("__unread__") and not got.get("__noans__") and not part
@@ -5585,6 +5591,8 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     for th in ths: th.start()
     for th in ths: th.join(max(0.0, deadline + 60 - time.time()))
     _STOP.set()
+    with rlock:
+        pass   # v1.55 여기서부터 끝나는 일감은 위에서 '없음'을 답 없음으로 바꿔 씀 — 아래 가드와 엇갈리지 않게(검토 12/15)
     if not _NIKE_KR_OK[0]:   # v1.52 나이키 한국 상품 정보가 이번 실행에 상품을 하나도 안 돌려줌(채널·필터가 바뀌었거나 응답 이상) — 그날 나이키 한국 '없음'은 답이 아님(앞 상태 유지 · 검토 12/13)
         for k_, r_ in list(res.items()):
             if k_[0] == "나이키" and k_[1] == "KR" and isinstance(r_.get("got"), dict) and r_["got"].get("__nnone__"):
