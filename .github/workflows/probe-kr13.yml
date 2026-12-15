@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [run]
+        task: [p32]
     steps:
       - name: Wait for update-dashboard
         env:
