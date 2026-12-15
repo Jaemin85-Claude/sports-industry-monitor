@@ -8,7 +8,6 @@ on:
       - probe_kr13.py
       - probe_kr13.pub
       - probe_kr13_dump.py
-      - price_fetch.py
       - .github/workflows/probe-kr13.yml
 
 permissions:
