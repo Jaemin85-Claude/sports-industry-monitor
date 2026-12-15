@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 33차 — v1.55 브랜치 실제 수집 뒤 ERP 목록 국내 빈칸 다시 셈(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 37차 — v1.55 판매처 확인 바꾼 뒤 브랜치 실제 수집 뒤 ERP 목록 국내 빈칸 다시 셈(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
