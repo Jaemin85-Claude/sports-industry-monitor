@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 30차 — 브랜드 자체 한국 몰(원화) 사이트맵·쇼피파이 목록에 빠진 품번이 보이는지(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 29·30차 — 국내 빈칸 다시 셈 · 빠진 품번 29CM 전체 검색 · a-rt·슈마커 플러스 진단 · 브랜드 자체 한국 몰 사이트맵·쇼피파이 대조(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -123,19 +123,178 @@ def erp():
     out["brands"] = {b: {**{k: v for k, v in e.items() if k not in ("shapes", "krst", "raw_names")},
                          "shapes": e["shapes"].most_common(10), "krst": dict(e["krst"]), "raw_names": dict(e["raw_names"].most_common(5))}
                      for b, e in sorted(by.items(), key=lambda kv: -kv[1]["sell"])}
+    return out
 
 
 from html import unescape
-import hashlib, gzip, io
+import hashlib
 
 H = lambda b: hashlib.sha256(b.encode()).hexdigest()[:16]
+EXCL = set(json.loads(os.environ.get("P29_EXCL", "[]")))   # 분모 밖 브랜드(해시) — 시험하지 않음
 KEY = lambda s: re.sub(r"[^0-9A-Z]", "", str(s or "").upper())
-CAND = dict(sorted(json.loads(os.environ.get("P30_CAND", "{}")).items())[int(os.environ.get("P30_PART", "0"))::2])   # 브랜드 해시 → [사이트 주소] · 두 작업으로 나눔
-LOC = re.compile(r"(?i)(?:/ko-kr/|/en-kr/|/kr/|/ko/|/kr-ko/|/ko_kr/|/en_kr/|/kr_ko/|/kr$|/ko-kr$|/en-kr$|://kr\.|[?&](?:country|shipto|loc)=kr)")
 
 
 def ctx(t, rx, n=8, w=220, back=120):
     return [re.sub(r"\s+", " ", t[max(0, m.start() - back): m.end() + w]) for m in list(re.finditer(rx, t or ""))[:n]]
+
+
+def miss_brands(E, lo=3):
+    out = []
+    for b, e in (E.get("brands") or {}).items():
+        if H(b) in EXCL:
+            continue
+        miss = e["sell"] - e["cov"] - e["none"]
+        if miss >= lo and e.get("unc"):
+            out.append((b, miss, e["unc"]))
+    return sorted(out, key=lambda x: -x[1])
+
+
+def gap_summary(E):
+    return {H(b): {"b": b, "sell": e["sell"], "cov": e["cov"], "none": e["none"], "krst": e.get("krst"), "shapes": e.get("shapes"), "n_unc": len(e.get("unc") or [])}
+            for b, e in (E.get("brands") or {}).items()}
+
+
+# ---------- p29r: 빠진 품번을 29CM 전체 검색 → 어느 브랜드관·판매자에 있는지 ----------
+def r29_page(no):
+    t, u, st = T(f"{pf.R29_WWW}/products/{no}")
+    ld = [n for n in pf._ld_nodes(t or "") if pf._types(n) & {"product", "productgroup"}]
+    sm = re.search(r'<td[^>]*data-stn-id="[^"]*_상호명"[^>]*>\s*([^<]{1,60}?)\s*<', t or "")
+    vis = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t or ""))
+    return {"no": no, "st": st, "seller": sm.group(1) if sm else None,
+            "ld": [{k: str(n.get(k))[:300] for k in ("name", "sku", "mpn", "offers") if n.get(k)} for n in ld[:1]],
+            "imp": ctx(vis, r"수입자|수입여부|제조자|제조국|직수입|병행수입|해외\s*직수입|A/S", 8, 90, 20)}
+
+
+def p29r():
+    E = erp()
+    if E.get("err"):
+        return {"err": E["err"]}
+    out = {"gap": gap_summary(E), "r29": {}}
+    t0 = time.time()
+    for b, miss, unc in miss_brands(E):
+        if time.time() - t0 > 40 * 60:
+            out["cut"] = b; break
+        k = 8 if miss >= 20 else 5 if miss >= 8 else 3
+        o = {"miss": miss, "q": [], "pages": []}
+        halls = collections.Counter()
+        first = {}
+        for c in unc[:k]:
+            try:
+                d = pf._json(pf.get(pf.R29_SEARCH.format(urllib.parse.quote(c))))
+            except Exception as e:
+                o["q"].append({"c": c, "err": f"{type(e).__name__}: {str(e)[:120]}"}); continue
+            its = d.get("data") if isinstance(d.get("data"), list) else []
+            tok = re.compile(r"(?<![0-9A-Z])" + re.escape(c.upper()) + r"(?![0-9A-Z])")
+            tk = KEY(c)
+            hit = [it for it in its if isinstance(it, dict) and (tok.search(str(it.get("itemName") or "").upper()) or (len(tk) >= 6 and tk in KEY(it.get("itemName"))))]
+            o["q"].append({"c": c, "n": len(its), "hit": [{"b": it.get("frontBrandNameEng"), "bno": it.get("frontBrandNo"), "no": it.get("itemNo"),
+                                                           "cp": it.get("consumerPrice"), "sp": it.get("sellPrice") or it.get("lastSalePrice"),
+                                                           "nm": str(it.get("itemName"))[:90]} for it in hit[:4]],
+                           "top": collections.Counter(str(it.get("frontBrandNameEng")) for it in its[:20] if isinstance(it, dict)).most_common(3),
+                           "keys": sorted((its[0] or {}).keys())[:60] if its and not out.get("_keys") else None})
+            if its and not out.get("_keys"):
+                out["_keys"] = sorted(its[0].keys())
+            for it in hit:
+                hk = (str(it.get("frontBrandNameEng")), str(it.get("frontBrandNo")))
+                halls[hk] += 1
+                first.setdefault(hk, it.get("itemNo"))
+        o["halls"] = [[a, bno, n] for (a, bno), n in halls.most_common(4)]
+        for (a, bno), n in halls.most_common(2):
+            no = first.get((a, bno))
+            if no and re.fullmatch(r"\d{1,12}", str(no)):
+                try:
+                    o["pages"].append({"hall": [a, bno], **r29_page(no)})
+                except Exception as e:
+                    o["pages"].append({"hall": [a, bno], "err": f"{type(e).__name__}"})
+        out["r29"][H(b)] = o
+        print(f"p29r {H(b)[:6]} q{len(o['q'])} halls{len(o['halls'])}", flush=True)
+    return out
+
+
+# ---------- p29s: a-rt·슈마커 플러스 진단(29CM은 p29r에서) ----------
+ART_BR = ("뉴발란스", "아디다스", "반스", "어그", "언더아머", "아식스", "컨버스", "노스페이스", "호카", "팀버랜드", "락포트", "캠퍼", "수부", "리바이스")
+
+
+def art_raw(q):
+    res = []
+    for ch, host, shop in pf.ART_CH:
+        try:
+            d = pf._json(pf.get(pf.ART_SEARCH.format(h=host, q=urllib.parse.quote(q), ch=ch)))
+        except Exception as e:
+            res.append({"ch": shop, "err": f"{type(e).__name__}: {str(e)[:100]}"}); continue
+        rows = []
+        st = [d]
+        while st:
+            x = st.pop()
+            if isinstance(x, dict):
+                if "PRDT_NO" in x and ("STYLE_INFO" in x or "PRDT_NAME" in x):
+                    rows.append(x)
+                else:
+                    st.extend(x.values())
+            elif isinstance(x, list):
+                st.extend(x)
+        tk = KEY(q)
+        res.append({"ch": shop, "n": len(rows), "rows": [{k: str(r.get(k))[:60] for k in ("STYLE_INFO", "BRAND_EN_NAME", "BRAND_NAME", "PRDT_NAME", "NRMAL_AMT", "PRDT_DC_PRICE", "MNFTR_NAME")}
+                                                         for r in rows if tk in KEY(r.get("STYLE_INFO")) or tk in KEY(r.get("PRDT_NAME"))][:4],
+                    "brands": collections.Counter(str(r.get("BRAND_EN_NAME")) for r in rows).most_common(3)})
+    return res
+
+
+def smk_raw(q):
+    try:
+        t = pf.get(pf.SMK_SEARCH.format(q=urllib.parse.quote(q))).text
+    except Exception as e:
+        return {"err": f"{type(e).__name__}: {str(e)[:100]}"}
+    m = re.search(r'search_rec_cnt"[^>]*>\s*([\d,]+)', t)
+    cards = pf._SMK_CARD.findall(t)
+    o = {"total": m.group(1) if m else None, "noresult": "검색 결과가 없습니다" in t, "cards": [[a, unescape(b_), unescape(c_)[:70]] for a, b_, c_ in cards[:6]], "pages": []}
+    for pc, br, nm in cards[:2]:
+        try:
+            tt = pf.get(pf.SMK_PAGE.format(n=pc)).text
+            code, brd, name, hid = pf._smk_head(tt)
+            o["pages"].append({"pc": pc, "code": code, "brand": brd, "name": name[:70], "tag": hid.get("TagPrice"), "sale": hid.get("SalePrice"),
+                               "codes": re.findall(r'class="item-summary__code">\s*([^<]*?)\s*<', tt)[:3]})
+        except Exception as e:
+            o["pages"].append({"pc": pc, "err": f"{type(e).__name__}: {str(e)[:100]}"})
+    return o
+
+
+def p29s():
+    E = erp()
+    if E.get("err"):
+        return {"err": E["err"]}
+    out = {"gap": gap_summary(E), "diag": {}}
+    B = E.get("brands") or {}
+    t0 = time.time()
+    for b in ART_BR:
+        e = B.get(b)
+        if not e or not e.get("unc"):
+            continue
+        h = pf.SKU_BRANDS.get(b) or {}
+        rx = h.get("rx")
+        o = {"rx_bad": [c for c in e["unc"] if rx and not re.match(rx, c)][:15], "n_rx_bad": sum(1 for c in e["unc"] if rx and not re.match(rx, c)), "t": []}
+        cand = [c for c in e["unc"] if not rx or re.match(rx, c)][:6 if b != "호카" else 10]
+        for c in cand:
+            if time.time() - t0 > 45 * 60:
+                break
+            q = h["q"](c) if h.get("q") else c
+            r = {"c": c, "q": q}
+            if b == "호카" or h.get("smk"):
+                r["smk"] = smk_raw(q)
+                if b == "호카" and q != c:
+                    r["smk_c"] = smk_raw(c)
+            if h.get("art") or b in ("팀버랜드", "락포트", "캠퍼", "컨버스", "리바이스", "수부", "노스페이스", "호카"):
+                r["art"] = art_raw(q)
+            o["t"].append(r)
+        out["diag"][H(b)] = o
+        print(f"p29s {H(b)[:6]} {len(o['t'])}", flush=True)
+    return out
+
+
+import gzip, io
+CAND = dict(sorted(json.loads(os.environ.get("P30_CAND", "{}")).items())[int(os.environ.get("P30_PART", "0"))::2])   # 브랜드 해시 → [사이트 주소] · 두 작업으로 나눔
+LOC = re.compile(r"(?i)(?:/ko-kr/|/en-kr/|/kr/|/ko/|/kr-ko/|/ko_kr/|/en_kr/|/kr_ko/|/kr$|/ko-kr$|/en-kr$|://kr\.|[?&](?:country|shipto|loc)=kr)")
+
 
 
 def body(u):
@@ -285,9 +444,10 @@ def p30():
     return out
 
 
+
 res = {}
 try:
-    res[TASK] = p30() if TASK.startswith("p30") else {"err": "task?"}
+    res[TASK] = p29r() if TASK == "p29r" else p29s() if TASK == "p29s" else p30() if TASK.startswith("p30") else {"err": "task?"}
 except Exception:
     res[TASK + "_tb"] = traceback.format_exc()[-2500:]
 enc_out(res)
