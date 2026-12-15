@@ -10,8 +10,9 @@ v1.54: (대표 지시 12/15 '국내 SKU 계속 늘려주세요') 국내 SKU 정�
     값 m.KR.src "retail" · shop "29cm"(ERP에 알림 — v1.40과 같음) · 대표 결정 12/15(브랜드 공식 판매자·직접 판매 계약 판매처 정가는 씀)·11/23 3다 그대로 ·
     시험해 보고 안 넣은 곳: 브랜드 자체 한국 몰 23곳(사이트맵·쇼피파이 목록 품번 대조 — 스포티앤리치 미국 몰 USD·제이린드버그 en-kr EUR·토템 USD·아스페시 en-kr EUR(바코드 품번) ·
     마르니·자크뮈스·겐조·토즈·라코스테·디젤·오트리·휴먼메이드 HTTP 403 · 폴스미스 robots.txt가 막음 · 버켄스탁 한국 경로 없음) — 품번이 맞는 곳 0곳 ·
-    빠진 품번 판매처 진단(뉴발란스·아디다스·반스·어그·아식스·호카·언더아머·컨버스·노스페이스·팀버랜드·락포트·캠퍼·수부·리바이스 — 29CM·그랜드스테이지·ABC마트·슈마커 플러스 모두 0건이
-    대부분 · 지난 모델 품번).
+    독립 검토 반영: 컨버스는 받아 둔 공식몰 값이 공식몰 검색에서 빠져도 실패한 지 KR_PIN_DAYS일까지 29CM으로 바꾸지 않음(_KR_OFF — _kr_retail 판매처 고정과 같게) ·
+    r29_single은 이 상품 품번 꼴(온전한 낱말)을 묶음('n P')·'+' 검사 전에 이름에서 뺌(알레시 'MDL06 P'·'AAM01 R (+코스터)' — 다른 브랜드 결과는 그대로 · 대조 시험) ·
+    색상 없는 알레시 품번(A09)은 'A09-W'·'A09/W'·'A09 (W)'에도 맞추지 않음.
 v1.53: (정기 차례 12/15 · SKU 12차) 못 받던 대표 상품 값 정리 + 닥터마틴 미국 칸 — 임시 시험(GitHub 서버)으로 확인:
     ① 수집 멈춘 사이트(브룩스 한국 연결 안 됨 · 언더아머 한국·영국·독일 봇 확인 화면 · 푸마 일본 403 — 지금 이름·11-23 전 이름 모두) 그대로 PAUSED ·
     ② 온러닝 클라우드틸트(12/08부터 한국·일본 몰에서 빠짐) → 클라우드소마 블랙(5개 나라 · 블프 검사 0.91~0.98배) · 브룩스 일본 글리세린 23·글리세린 GTS 23·하이페리온 3 뺌(일본 몰에서 빠짐) ·
@@ -2950,11 +2951,11 @@ def _seg1(c):
     return re.split(r"[-.]", c)[0]
 def _alessi_tok(q):
     """v1.54 알레시 품번(AAM01R · A09 · A09B) → 29CM 상품 이름 속 꼴 — 모델(영문+숫자 또는 숫자)과 색상 글자 사이 빈칸 하나 허용('AAM01 R') ·
-    색상 글자가 없는 품번(A09)은 뒤에 색상 글자가 붙은 상품(A09 W — 다른 색상)과 맞추지 않음"""
+    색상 글자가 없는 품번(A09)은 뒤에 색상 글자가 붙은 상품(A09 W·A09-W·A09/W·A09 (W) — 다른 색상)과 맞추지 않음"""
     m = re.fullmatch(r"((?:[A-Z]{1,4}\d{1,4}|\d{3,5}))([A-Z]{0,3})", str(q).upper())
     if not m:
         return re.escape(str(q).upper())
-    return re.escape(m.group(1)) + (r"\s?" + re.escape(m.group(2)) if m.group(2) else r"(?!\s?[A-Z]{1,3}(?![0-9A-Z]))")
+    return re.escape(m.group(1)) + (r"\s?" + re.escape(m.group(2)) if m.group(2) else r"(?!\s?[-/(]?\s?[A-Z]{1,3}\)?(?![0-9A-Z]))")   # 'A09 W'·'A09-W'·'A09/W'·'A09 (W)' = 다른 색상(검토 12/15)
 
 
 SKU_BRANDS = {
@@ -3336,6 +3337,8 @@ def r29_single(name, code, rx, own=None):
     """v1.40 이 품번 한 상품 이름인지 — 묶음·세트 표시가 없고, '+'로 다른 품번 꼴과 이어지지 않을 때만(같은 모델 색상 'A/B' 표기는 허용) ·
     v1.52 own = 이 상품 품번 꼴(아크테릭스 한국 품번) — 그 꼴은 다른 품번으로 세지 않음"""
     n = str(name or "").upper()
+    if own:   # v1.54 이 상품 품번 꼴(알레시 'AAM01 R' · 'MDL06 P')은 묶음 표시('n P')·'+' 다른 품번 검사에서 뺌(빈칸으로 나뉜 모델 번호를 다른 품번으로 보지 않게 · 검토 12/15)
+        n = re.sub(r"(?<![0-9A-Z-])(?:" + own + r")(?![0-9A-Z-])", " ", n)   # 온전한 품번 낱말만('1361518-400'의 모델 번호 1361518은 그대로 — 색상 품번 묶음 검사 유지)
     if R29_BUNDLE.search(n):
         return False
     mine = (lambda t: t == code or bool(own and re.fullmatch(own, t)))
@@ -4392,6 +4395,7 @@ def _smk_fetch(brand, q, codes, pref=None):
 
 
 _KR_URL = {}    # v1.44 (브랜드, 묻는 열쇠) → 받아 둔 한국 값의 주소(슈마커 플러스 — 같은 품번 상품이 여럿이면 그 상품을 먼저)
+_KR_OFF = {}    # v1.54 (브랜드, 묻는 열쇠) → 받아 둔 공식몰 한국 값이 이전 값인 날 수(r29_after 브랜드 — 컨버스) · 이 동안은 공식몰 검색에 없어도 29CM으로 바꾸지 않음
 _KR_PREF = {}   # v1.42 (브랜드, 묻는 열쇠) → (받아 둔 한국 값의 판매처 shop, 그 값이 이전 값인 날 수) — 그 판매처부터 묻기(검토 11/24)
 
 
@@ -4450,6 +4454,8 @@ def _sku_fetch(brand, cc, q, codes, idx):
     got, _none = res
     if any(not k.startswith("__") for k in got) or set(R29_HOSTS) & _BLOCKED:
         return res
+    if (brand, q) in _KR_OFF and _KR_OFF[(brand, q)] < KR_PIN_DAYS:
+        return res   # 받아 둔 공식몰 값 — 공식몰 검색에서 하루 빠져도 29CM으로 바꾸지 않음(실패한 지 KR_PIN_DAYS일까지 이전 값 · _kr_retail 판매처 고정과 같게 · 검토 12/15)
     try:
         g2, _n2 = _r29_fetch(brand, q, codes)
     except (_NoConfirm, _Mixed):
@@ -5349,7 +5355,12 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
         return max(0, age(o["stale_since"]) - SKU_DAYS)   # 해외·fail_since 없는 옛 이전 값은 예전대로
     _KR_PREF.clear()   # v1.42 받아 둔 한국 값의 판매처(국내 판매처 브랜드) — 그 판매처부터
     _KR_URL.clear()
+    _KR_OFF.clear()
     for (b_, cc_, q_), j_ in jobs.items():
+        if cc_ == "KR" and SKU_BRANDS[b_].get("r29_after"):   # v1.54 받아 둔 공식몰 값(판매처 표시 없음)이 있으면 그 값이 이전 값인 날 수
+            offs_ = [(c_, o_) for c_ in j_["codes"] for o_ in [(((old_items.get(iid(b_, c_)) or {}).get("m") or {}).get("KR")) or {}] if o_.get("p") and not o_.get("shop")]
+            if offs_:
+                _KR_OFF[(b_, q_)] = max((pin_age(b_, c_, o_) for c_, o_ in offs_ if o_.get("stale_since")), default=0)
         if cc_ == "KR" and any(SKU_BRANDS[b_].get(x) for x in KR_RETAIL):
             cos_ = [(c_, (((old_items.get(iid(b_, c_)) or {}).get("m") or {}).get("KR")) or {}) for c_ in j_["codes"]]
             os_ = [o_ for _, o_ in cos_]
