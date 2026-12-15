@@ -1,0 +1,169 @@
+[
+ {
+  "t": "shopjson",
+  "key": "dm",
+  "cc": "KR",
+  "show": false,
+  "urls": [
+   "https://www.drmartens.co.kr/products.json?limit=250&page=1",
+   "https://www.drmartens.co.kr/products.json?limit=250&page=2",
+   "https://www.drmartens.co.kr/products.json?limit=250&page=3",
+   "https://www.drmartens.co.kr/products.json?limit=250&page=4"
+  ]
+ },
+ {
+  "t": "codes",
+  "key": "dm",
+  "rx": "/p/(\\d{8})$",
+  "base": "KR",
+  "show": 0,
+  "max_maps": 4,
+  "per_host": 90,
+  "targets": [
+   "24687001",
+   "21084001",
+   "25567001",
+   "14852001",
+   "22524001",
+   "12308001",
+   "12877001",
+   "25747001"
+  ],
+  "sites": {
+   "KR": {
+    "preset": true
+   },
+   "GB": {
+    "host": "www.drmartens.com",
+    "path": "/uk/en_gb/",
+    "start": [
+     "https://www.drmartens.com/uk/en_gb/sitemap/products.xml"
+    ]
+   },
+   "US": {
+    "host": "www.drmartens.com",
+    "path": "/us/en/",
+    "start": [
+     "https://www.drmartens.com/us/en/sitemap/products.xml"
+    ]
+   }
+  }
+ },
+ {
+  "t": "try",
+  "key": "dm",
+  "brand": "닥터마틴",
+  "cat": "boot",
+  "ccs": [
+   "US"
+  ],
+  "cands": [
+   {
+    "code": "24687001"
+   },
+   {
+    "code": "21084001"
+   },
+   {
+    "code": "25567001"
+   },
+   {
+    "code": "14852001"
+   },
+   {
+    "code": "22524001"
+   },
+   {
+    "code": "12308001"
+   },
+   {
+    "code": "12877001"
+   },
+   {
+    "code": "25747001"
+   }
+  ]
+ },
+ {
+  "t": "shopfind",
+  "url": "https://www.drmartens.co.kr/products.json",
+  "rx": "jadon-?i{2,3}|jadon-?3|reeder|rieder|리더|제이든",
+  "pages": 4
+ },
+ {
+  "t": "try",
+  "key": "dm",
+  "brand": "닥터마틴",
+  "cat": "boot",
+  "ccs": [
+   "KR",
+   "US",
+   "GB"
+  ],
+  "auto": {
+   "base": "KR",
+   "min": 2,
+   "max": 8,
+   "plen": 8,
+   "exclude_prefix": [
+    "11838002",
+    "15265001",
+    "11822600",
+    "22227001",
+    "25345001",
+    "14353001",
+    "14573001",
+    "12916001",
+    "22564001",
+    "14345001",
+    "24687001",
+    "21084001",
+    "25567001",
+    "14852001",
+    "22524001",
+    "16054001",
+    "12308001",
+    "12877001",
+    "13512006",
+    "25747001"
+   ],
+   "not_rx": "kid|junior|toddler|infant|youth|polish|lace|insole|sock|bag|wallet|belt|cream|wax|care|backpack|keyring|charm"
+  }
+ },
+ {
+  "t": "codes",
+  "key": "sck",
+  "rx": "^/product/([^/]+)/\\d+/?$",
+  "base": "KR",
+  "show": 60,
+  "row_rx": "speed|스피드|엔돌핀|endorphin",
+  "max_maps": 10,
+  "per_host": 100,
+  "sites": {
+   "KR": {
+    "host": "saucony.co.kr",
+    "start": [
+     "https://saucony.co.kr/sitemap.xml"
+    ]
+   }
+  }
+ },
+ {
+  "t": "codes",
+  "key": "mzk",
+  "rx": "^/product/([^/]+)/\\d+/?$",
+  "base": "KR",
+  "show": 80,
+  "row_rx": "hyper|sky|하이퍼|스카이|prime|프라임",
+  "max_maps": 10,
+  "per_host": 100,
+  "sites": {
+   "KR": {
+    "host": "kor.mizuno.com",
+    "start": [
+     "https://kor.mizuno.com/sitemap.xml"
+    ]
+   }
+  }
+ }
+]

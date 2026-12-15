@@ -1,0 +1,123 @@
+[
+ {
+  "t": "paused"
+ },
+ {
+  "t": "shopfind",
+  "url": "https://brooksrunning.co.jp/products.json",
+  "rx": "brm4763|brm5033|brm4653|brm47[0-9]{2}|brm50[0-9]{2}|brm46[0-9]{2}|glycerin|hyperion",
+  "pages": 12
+ },
+ {
+  "t": "shopfind",
+  "url": "https://www.keenfootwear.co.uk/products.json",
+  "rx": "jasper-?zionic|1032646",
+  "pages": 10
+ },
+ {
+  "t": "codes",
+  "key": "on",
+  "rx": "/products/[a-z0-9-]+-m-3m[a-z0-9]+/mens/[^/]*-(3M[A-Z]\\d{8})$",
+  "base": "KR",
+  "show": 0,
+  "max_maps": 6,
+  "per_host": 100,
+  "sites": {
+   "KR": {
+    "host": "www.on.com",
+    "path": "/ko-kr/",
+    "start": [
+     "https://www.on.com/ko-kr/products.xml"
+    ]
+   },
+   "US": {
+    "host": "www.on.com",
+    "path": "/en-us/",
+    "start": [
+     "https://www.on.com/en-us/products.xml"
+    ]
+   },
+   "GB": {
+    "host": "www.on.com",
+    "path": "/en-gb/",
+    "start": [
+     "https://www.on.com/en-gb/products.xml"
+    ]
+   },
+   "DE": {
+    "host": "www.on.com",
+    "path": "/de-de/",
+    "start": [
+     "https://www.on.com/de-de/products.xml"
+    ]
+   },
+   "JP": {
+    "host": "www.on.com",
+    "path": "/ja-jp/",
+    "start": [
+     "https://www.on.com/ja-jp/products.xml"
+    ]
+   }
+  }
+ },
+ {
+  "t": "try",
+  "key": "on",
+  "brand": "온러닝",
+  "cat": "shoe",
+  "ccs": [
+   "KR",
+   "US",
+   "GB",
+   "DE",
+   "JP"
+  ],
+  "auto": {
+   "base": "KR",
+   "min": 4,
+   "max": 4,
+   "plen": 7,
+   "exclude_prefix": [
+    "3ME1010",
+    "3ME3002",
+    "3MF1003",
+    "3MF1006",
+    "3MF1007",
+    "3MF1008",
+    "3MF1012",
+    "3MF1025",
+    "3MF3023",
+    "3MF3043",
+    "3MF3064",
+    "3MF3074",
+    "3MG1005",
+    "3MG1007",
+    "3MG1070",
+    "3MG3008",
+    "3UG3005",
+    "3WF1006",
+    "3WG1003",
+    "3WG1005"
+   ],
+   "hint_rx": "/products/([a-z0-9-]+?)-m-3m",
+   "not_rx": "sock|apparel|shirt|short"
+  }
+ },
+ {
+  "t": "grep",
+  "rx": "norvan-ld-4",
+  "sites": {
+   "arc": {
+    "host": "arcteryx.com",
+    "kid_pref": [
+     "gb",
+     "de",
+     "uk"
+    ]
+   }
+  },
+  "max_maps": 25,
+  "per_host": 150,
+  "show": 30
+ }
+]
