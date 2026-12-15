@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 국내 공식몰 SKU 읽기 진단 — 사이트맵·상품 페이지에서 ERP 품번 맞추기 · 마켓 robots.txt(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 국내 SKU 읽기 진단 — 마켓(KREAM 공식 브랜드샵·컬리)에서 ERP 품번 찾기(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -130,138 +130,93 @@ from html import unescape
 import hashlib
 
 
-# ---------- 26차: 국내 공식몰 사이트맵·상품 페이지에서 ERP 품번 맞추기 + 마켓 robots.txt(결과는 암호화) ----------
+# ---------- 27차: 마켓(KREAM 공식 브랜드샵 · 컬리)에서 ERP 품번 찾기 — robots.txt 허용 확인(26차) · 결과는 암호화 ----------
 H = lambda b: hashlib.sha256(b.encode()).hexdigest()[:16]
-SITES = {"c1": "https://www.shakawear.co.kr", "c3": "https://www.altra.co.kr", "c4": "https://www.lowakorea.com", "g1": "https://www.fjallraven.co.kr",
-         "g2": "https://www.gfore.kr", "g3": "https://pyrenex-fashion.kr", "c5": "https://www.deuterkorea.co.kr", "c6": "https://www.superga.co.kr", "c2": "https://www.bearpaw.co.kr"}
-MAPH = {"60a36c88c94eff4c": "c1", "0035afe0c743149b": "c2", "5bb6a94c4b171856": "c3", "6e093f538a5bf5c3": "c4", "c862e543c7749998": "c5", "207606b153dce4a8": "c6", "7dd96a6ec440018c": "c7", "5dc5916efd517ede": "g1", "92b37107d8245a95": "g2", "474f8309e9821eed": "g3", "037b92eb9f72b44c": "k1"}
+KR_SLUG = {"9dd5f2c4266aafbc": ["WildDonkey", "Wild%20Donkey", "wilddonkey", "WILD%20DONKEY"], "a5c4e432dbbeef86": ["Howlin", "HOWLIN"], "dca76bccbe60cfac": ["Baserange", "BASERANGE"], "633bd754d00dc3da": ["HAI", "Hai"], "8ece57a4c7e836a9": ["Barebones"], "bef75b1897b874ea": ["Represent"], "8bc93f1a0a639d7a": ["CEP"], "12add55c61881a00": ["HouseofSunny", "House%20of%20Sunny", "houseofsunny"], "7e521bfe0e2a7416": ["Melissa", "MELISSA"]}
+KU_Q = {"e074bf9603013ee5": "스포티앤리치", "a08ddedcaa6a9c82": "이뮤", "40cb218a7a84cb88": "하이드로플라스크"}
+PLINK = re.compile(r'/products/(\d{2,9})')
 
 
-def locs(u):
-    t, uu, st = T(u)
-    return st, [unescape(x) for x in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", t or "")], (t or "")[:300]
-
-
-def forms_of(c):
-    c = c.upper()
-    seg = re.split(r"[-./_ ]", c)[0]
-    return {"full": c, "nodash": re.sub(r"[-./_ ]", "", c), "seg": seg}
-
-
-def smap(base, codes):
-    out = {}
-    t, u, st = T(base + "/robots.txt")
-    maps = re.findall(r"(?im)^sitemap:\s*(\S+)", t or "")
-    out["robots"] = {"st": st, "maps": maps[:6], "head": (t or u or "")[:400]}
-    cand = maps + [base + "/sitemap.xml"]
-    seen, urls = [], []
-    for m in list(dict.fromkeys(cand))[:4]:
-        time.sleep(2)
-        st2, l2, h2 = locs(m)
-        seen.append({"u": m, "st": st2, "n": len(l2), "ex": l2[:4], "head": h2[:160]})
-        for x in l2:
-            if x.endswith(".xml") and len(seen) < 10:
-                time.sleep(2)
-                st3, l3, h3 = locs(x)
-                seen.append({"u": x, "st": st3, "n": len(l3), "ex": l3[:3]})
-                urls += l3
-            else:
-                urls.append(x)
-        if urls:
+def kream(slugs, codes):
+    o = {"stores": [], "search": [], "pages": []}
+    pl = []
+    for sg in slugs:
+        time.sleep(4)
+        t, u, st = T(f"https://kream.co.kr/brand-stores/{sg}")
+        ps = list(dict.fromkeys(PLINK.findall(t or "")))
+        o["stores"].append({"slug": sg, "st": st, "final": u, "len": len(t or ""), "n": len(ps), "nuxt": bool(re.search(r"__NUXT|window\.__", t or "")),
+                            "names": [unescape(x) for x in re.findall(r'"(?:name|translated_name|style_code)"\s*:\s*"([^"]{2,90})"', t or "")][:20],
+                            "codes_in": [c for c in codes[:40] if c.upper() in (t or "").upper() or re.split(r"[-./_ ]", c)[0].upper() in (t or "").upper()][:10]})
+        if ps:
+            pl = ps
             break
-    out["maps"] = seen
-    out["n_urls"] = len(urls)
-    up = [urllib.parse.unquote(x).upper() for x in urls]
-    blob = "\n".join(up)
-    out["match"] = [{"c": c, **{k: (v in blob) for k, v in forms_of(c).items()}} for c in codes[:40]]
-    prods = [x for x in urls if re.search(r"/product/|/products/|/goods/|/p/", x)]
-    out["n_prod"] = len(prods)
-    out["prod_ex"] = [urllib.parse.unquote(x)[-120:] for x in prods[:6]]
-    pick = []
-    for c in codes[:40]:
-        f = forms_of(c)
-        hit = [x for x, ux in zip(urls, up) if f["nodash"] in re.sub(r"[-./_ ]", "", ux) or f["seg"] in ux]
-        if hit:
-            pick.append((c, hit[0]))
-    out["pages"] = []
-    for c, x in (pick[:3] or [(None, p) for p in prods[:2]]):
-        time.sleep(3)
-        t4, u4, st4 = T(x)
-        ld = [n for n in pf._ld_nodes(t4 or "") if pf._types(n) & {"product", "productgroup"}]
-        pg = {"c": c, "u": urllib.parse.unquote(x)[-140:], "st": st4, "len": len(t4 or ""), "title": sn(t4, r"<title", 1, 160, 0),
-              "ld": [{k: str(n.get(k))[:140] for k in ("name", "sku", "mpn", "description", "productID", "model") if n.get(k)} for n in ld[:2]],
-              "where": sn(t4, re.escape(forms_of(c)["seg"]) if c else r"$^", 4, 200, 120),
-              "fields": sn(t4, r"상품코드|모델명|품번|자체상품코드|스타일|제품코드|Style|SKU|style_code|productCode", 6, 200, 60),
-              "price": sn(t4, r"정가|소비자가|판매가|product:price|\"price\"", 5, 160, 60)}
-        try:
-            pg["c24"] = pf.cafe24_full(t4 or "")
-        except Exception as e:
-            pg["c24_err"] = str(e)[:120]
-        out["pages"].append(pg)
-    return out
-
-
-def superga(codes):
-    out = []
     for c in codes[:3]:
-        f = forms_of(c)
+        time.sleep(4)
+        t, u, st = T(f"https://kream.co.kr/search?keyword={urllib.parse.quote(c)}&tab=products")
+        ps = list(dict.fromkeys(PLINK.findall(t or "")))
+        o["search"].append({"c": c, "st": st, "len": len(t or ""), "n": len(ps), "has": c.upper() in (t or "").upper(), "where": sn(t, re.escape(c), 2, 200, 120)})
+        if ps and not pl:
+            pl = ps
+    for pid in pl[:2]:
+        time.sleep(4)
+        t, u, st = T(f"https://kream.co.kr/products/{pid}")
+        ld = [n for n in pf._ld_nodes(t or "") if pf._types(n) & {"product", "productgroup"}]
+        o["pages"].append({"id": pid, "st": st, "len": len(t or ""), "title": sn(t, r"<title", 1, 160, 0),
+                           "ld": [{k: str(n.get(k))[:160] for k in ("name", "sku", "mpn", "model", "brand", "offers") if n.get(k)} for n in ld[:2]],
+                           "model": sn(t, r"모델번호|style_code|styleCode", 4, 200, 60), "price": sn(t, r"발매가|정가|브랜드 배송|브랜드배송|공식 브랜드|original_price|retail_price|display_price", 6, 200, 80),
+                           "codes_in": [c for c in codes[:40] if c.upper() in (t or "").upper()][:5]})
+    return o
+
+
+def kurly(q, codes):
+    o = {}
+    t, u, st = T("https://www.kurly.com/sitemap/index-sitemap.xml")
+    maps = [unescape(x) for x in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", t or "")]
+    o["index"] = {"st": st, "n": len(maps), "ex": maps[:8]}
+    time.sleep(3)
+    t, u, st = T(f"https://www.kurly.com/search?sword={urllib.parse.quote(q)}")
+    gl = list(dict.fromkeys(re.findall(r'/goods/(\d{4,12})', t or "")))
+    o["search"] = {"st": st, "len": len(t or ""), "n": len(gl), "next": bool(re.search(r"__NEXT_DATA__", t or "")),
+                   "names": [unescape(x) for x in re.findall(r'"(?:name|goodsName|productName)"\s*:\s*"([^"]{2,120})"', t or "")][:20]}
+    o["code_search"] = []
+    for c in codes[:3]:
         time.sleep(3)
-        t, u, st = T(f"https://www.superga.co.kr/product/search.html?keyword={urllib.parse.quote(f['seg'])}")
-        names = [unescape(x) for x in re.findall(r'alt="([^"]{3,120})"', t or "")]
-        links = list(dict.fromkeys(re.findall(r'href="(/product/[^"?#]+?/\d+/)', t or "")))
-        exact = [l for l in links if f["nodash"].lower() in urllib.parse.unquote(l).lower()]
-        ent = {"c": c, "st": st, "n": len(links), "exact": exact[:3], "names": [n for n in names if f["seg"].lower() in n.lower()][:8]}
-        if exact:
-            time.sleep(3)
-            t2, u2, st2 = T("https://www.superga.co.kr" + exact[0])
-            ld = [n for n in pf._ld_nodes(t2 or "") if pf._types(n) & {"product", "productgroup"}]
-            ent["ld"] = [str(n.get("name"))[:100] for n in ld[:3]]
-            try:
-                ent["c24"] = pf.cafe24_full(t2 or "")
-            except Exception as e:
-                ent["c24_err"] = str(e)[:120]
-        out.append(ent)
-    return out
+        t2, u2, st2 = T(f"https://www.kurly.com/search?sword={urllib.parse.quote(c)}")
+        o["code_search"].append({"c": c, "st": st2, "n": len(set(re.findall(r'/goods/(\d{4,12})', t2 or ""))), "has": c.upper() in (t2 or "").upper()})
+    o["pages"] = []
+    for g in gl[:2]:
+        time.sleep(3)
+        t3, u3, st3 = T(f"https://www.kurly.com/goods/{g}")
+        o["pages"].append({"g": g, "st": st3, "len": len(t3 or ""), "title": sn(t3, r"<title", 1, 160, 0),
+                           "fields": sn(t3, r"품번|모델명|상품코드|제품코드|style", 4, 200, 60), "price": sn(t3, r'"(?:retailPrice|basePrice|discountedPrice|price)"\s*:', 5, 120, 20),
+                           "seller": sn(t3, r"판매자|수입자|제조자", 3, 160, 30), "codes_in": [c for c in codes[:40] if c.upper() in (t3 or "").upper()][:5]})
+    return o
 
 
-def market():
-    out = {}
-    for h in ("https://kream.co.kr", "https://www.kurly.com", "https://www.musinsa.com", "https://www.29cm.co.kr"):
-        time.sleep(2)
-        try:
-            import requests
-            r = requests.get(h + "/robots.txt", headers=pf.HDR, timeout=20, allow_redirects=False)
-            out[h] = {"st": r.status_code, "body": r.text[:1800]}
-        except Exception as e:
-            out[h] = {"err": f"{type(e).__name__}: {str(e)[:120]}"}
-    return out
-
-
-def p26():
+def p27():
     E = erp()
     B = E.get("brands") or {}
-    R = {"market": market()}
+    R = {}
     for b, e in B.items():
-        k = MAPH.get(H(b))
-        if not k or k not in SITES:
-            continue
+        h = H(b)
         codes = e.get("unc") or []
-        o = {"sell": e.get("sell"), "n_unc": len(codes)}
         try:
-            o["smap"] = smap(SITES[k], codes)
-            if k == "c6":
-                o["superga"] = superga(codes)
+            if h in KR_SLUG:
+                R[h] = {"m": "kream", "sell": e.get("sell"), "n": len(codes), "shapes": e.get("shapes"), "r": kream(KR_SLUG[h], codes)}
+            elif h in KU_Q:
+                R[h] = {"m": "kurly", "sell": e.get("sell"), "n": len(codes), "shapes": e.get("shapes"), "r": kurly(KU_Q[h], codes)}
+            else:
+                continue
         except Exception:
-            o["tb"] = traceback.format_exc()[-1500:]
-        R[k] = o
-        print(f"p26 {k}", flush=True)
+            R[h] = {"tb": traceback.format_exc()[-1500:]}
+        print(f"p27 {h[:6]}", flush=True)
     return R
 
 
 res = {}
-if TASK == "p26":
+if TASK == "p27":
     try:
-        res["p26"] = p26()
+        res["p27"] = p27()
     except Exception:
-        res["p26_tb"] = traceback.format_exc()[-2500:]
+        res["p27_tb"] = traceback.format_exc()[-2500:]
 enc_out(res)
