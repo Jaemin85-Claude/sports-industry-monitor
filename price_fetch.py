@@ -1,6 +1,17 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.54: (대표 지시 12/15 '국내 SKU 계속 늘려주세요') 국내 SKU 정가 29CM 경로 4곳 — 임시 시험 29·30차(GitHub 서버 · ERP 품번·결과는 암호화)로
+    아직 못 찾은 품번을 29CM 전체 검색에 넣어 판매자를 본 결과: ① 알레시(새 브랜드 · 29CM 알레시 브랜드관 11538 · 판매자 공식 수입사 (주)세보코리아 ·
+    상품 이름 끝 품번 'AAM01 R'처럼 모델과 색상 사이 빈칸 — r29_tok _alessi_tok · 색상이 없는 품번(A09)은 뒤에 색상 글자가 붙은 상품(A09 W)과 맞추지 않음 ·
+    색상 단위 r29_color) ② 브룩스(국내 공식몰이 리뉴얼 중·연결 안 됨 — 29CM 브룩스 러닝 브랜드관 59229 · 29CM 직접 판매 · 이름 끝 품번 1104421D020) ③ 미즈노(국내 공식몰 검색이
+    품번을 못 찾음 — 29CM 미즈노 브랜드관 11150 · 29CM 직접 판매 · 이름 끝 품번 D1GA333701) ④ 컨버스(국내 공식몰 검색에 없는 품번만 29CM 컨버스 브랜드관 1154 · 29CM 직접 판매 —
+    r29_after: 공식몰이 값을 주면 그것, 공식몰 검색에 없거나 정가를 못 읽으면 29CM · 공식몰 오류는 그대로 오류(이전 값) · 29CM이 오류면 공식몰 답 그대로) ·
+    값 m.KR.src "retail" · shop "29cm"(ERP에 알림 — v1.40과 같음) · 대표 결정 12/15(브랜드 공식 판매자·직접 판매 계약 판매처 정가는 씀)·11/23 3다 그대로 ·
+    시험해 보고 안 넣은 곳: 브랜드 자체 한국 몰 23곳(사이트맵·쇼피파이 목록 품번 대조 — 스포티앤리치 미국 몰 USD·제이린드버그 en-kr EUR·토템 USD·아스페시 en-kr EUR(바코드 품번) ·
+    마르니·자크뮈스·겐조·토즈·라코스테·디젤·오트리·휴먼메이드 HTTP 403 · 폴스미스 robots.txt가 막음 · 버켄스탁 한국 경로 없음) — 품번이 맞는 곳 0곳 ·
+    빠진 품번 판매처 진단(뉴발란스·아디다스·반스·어그·아식스·호카·언더아머·컨버스·노스페이스·팀버랜드·락포트·캠퍼·수부·리바이스 — 29CM·그랜드스테이지·ABC마트·슈마커 플러스 모두 0건이
+    대부분 · 지난 모델 품번).
 v1.53: (정기 차례 12/15 · SKU 12차) 못 받던 대표 상품 값 정리 + 닥터마틴 미국 칸 — 임시 시험(GitHub 서버)으로 확인:
     ① 수집 멈춘 사이트(브룩스 한국 연결 안 됨 · 언더아머 한국·영국·독일 봇 확인 화면 · 푸마 일본 403 — 지금 이름·11-23 전 이름 모두) 그대로 PAUSED ·
     ② 온러닝 클라우드틸트(12/08부터 한국·일본 몰에서 빠짐) → 클라우드소마 블랙(5개 나라 · 블프 검사 0.91~0.98배) · 브룩스 일본 글리세린 23·글리세린 GTS 23·하이페리온 3 뺌(일본 몰에서 빠짐) ·
@@ -2903,7 +2914,7 @@ SKU_ALIAS = {   # 목록의 브랜드 표기(띄어쓰기·기호·대소문자 
     "스투시": "stussy|stüssy|스투시", "아미": "ami|amiparis|ami paris|아미|아미파리스", "가니": "ganni|가니",
     "메종키츠네": "maisonkitsune|maison kitsune|maisonkitsuné|maison kitsuné|kitsune|메종키츠네|메종 키츠네", "팔로마울": "palomawool|paloma wool|팔로마울|팔로마 울",
     "어그": "ugg|어그", "수부": "subu|수부", "리바이스": "levi's|levis|levi strauss|리바이스", "락포트": "rockport|락포트", "젠틀몬스터": "gentlemonster|gentle monster|젠틀몬스터",
-    "캠퍼": "camper|캠퍼", "팀버랜드": "timberland|팀버랜드"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
+    "캠퍼": "camper|캠퍼", "팀버랜드": "timberland|팀버랜드", "알레시": "alessi|알레시"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
 _SKU_KEY = lambda s: re.sub(r"[\s\-_.'’()]+", "", str(s or "")).lower()
 _SKU_AL = {_SKU_KEY(a): k for k, v in SKU_ALIAS.items() for a in [k] + v.split("|")}
 CROCS_HOST = {"KR": "www.crocs.co.kr", "US": "www.crocs.com", "GB": "www.crocs.co.uk", "DE": "www.crocs.de", "JP": "www.crocs.co.jp"}
@@ -2937,6 +2948,15 @@ def _asics_model(c):
 def _seg1(c):
     """v1.45 품번의 첫 '-' 또는 '.' 앞부분(아미 UKC408-KN0150-185 → UKC408 · 가니 A1170016-683 → A1170016) — ERP 규칙 ②와 같은 자름(모델 단위 상품의 code)"""
     return re.split(r"[-.]", c)[0]
+def _alessi_tok(q):
+    """v1.54 알레시 품번(AAM01R · A09 · A09B) → 29CM 상품 이름 속 꼴 — 모델(영문+숫자 또는 숫자)과 색상 글자 사이 빈칸 하나 허용('AAM01 R') ·
+    색상 글자가 없는 품번(A09)은 뒤에 색상 글자가 붙은 상품(A09 W — 다른 색상)과 맞추지 않음"""
+    m = re.fullmatch(r"((?:[A-Z]{1,4}\d{1,4}|\d{3,5}))([A-Z]{0,3})", str(q).upper())
+    if not m:
+        return re.escape(str(q).upper())
+    return re.escape(m.group(1)) + (r"\s?" + re.escape(m.group(2)) if m.group(2) else r"(?!\s?[A-Z]{1,3}(?![0-9A-Z]))")
+
+
 SKU_BRANDS = {
     "나이키": {"slug": "nike", "cc": SKU_CC, "q": lambda c: c.split("-")[0], "norm": lambda c: re.sub(r"^[A-Z]{2,4}_", "", c), "mfill": True},
     "크록스": {"slug": "crocs", "cc": SKU_CC, "q": _sku_model, "rx": r"^\d{5,6}-[0-9A-Z]{3}$", "mfill": True},
@@ -2946,7 +2966,7 @@ SKU_BRANDS = {
     "닥터마틴": {"slug": "drm", "cc": ("KR", "US", "GB"), "q": lambda c: c, "rx": r"^\d{8}$", "idx": True},
     "살로몬": {"slug": "salomon", "cc": ("KR",), "q": lambda c: c, "idx": True},   # 해외(www.salomon.com)는 한 실행 8건 한도라 대표 상품에만
     "킨(KEEN)": {"slug": "keen", "cc": ("KR", "US", "GB", "DE", "JP"), "q": lambda c: c, "rx": r"^\d{7}$", "idx": True, "keep": ("KR",)},   # v1.35 한국 LF 몰 = 분류 목록 사진 주소의 품번 색인(_keen_kr_index) · 받아 둔 한국 상품 주소가 있으면 그 주소부터(keep)
-    "컨버스": {"slug": "converse", "cc": ("KR",), "q": lambda c: c, "rx": r"^[0-9A-Z]{4,7}C$"},   # v1.38 한국 공식몰(카페24) 품번 검색 → 상품 페이지 '스타일' 칸이 같을 때만(converse_price)
+    "컨버스": {"slug": "converse", "cc": ("KR",), "q": lambda c: c, "rx": r"^[0-9A-Z]{4,7}C$", "r29_after": ("CONVERSE", "1154", ("29CM",))},   # v1.54 공식몰 검색에 없는 품번만 29CM 컨버스 브랜드관(29CM 직접 판매)   # v1.38 한국 공식몰(카페24) 품번 검색 → 상품 페이지 '스타일' 칸이 같을 때만(converse_price)
     # v1.40 국내 판매처 정가(대표 결정 11/23 3다 '추천대로' — 공식몰이 우리 봇을 막은 브랜드는 우리 봇을 허용하는 국내 판매처 정가 · 값 m.KR.src "retail" · shop "29cm") ·
     # r29 = (29CM 영문 브랜드, 브랜드관 번호, 판매자(상호명) — 그 브랜드관·그 판매자 상품만: 뉴발란스 (주)이랜드 · 노스페이스 (주)영원 · 아디다스·반스 29CM 직접 판매 — 11/24 임시 시험)
     # v1.42 art = 그랜드스테이지·ABC마트(a-rt) 검색 결과의 영문 브랜드(BRAND_EN_NAME) — 29CM 브랜드는 29CM이 못 찾거나 못 받을 때만(KR_RETAIL 순서)
@@ -2984,6 +3004,10 @@ SKU_BRANDS = {
     # v1.51 캠퍼 = 국내 공식몰 한국 상품 사이트맵(_camper_index · camper_price) · 팀버랜드 = 국내 공식몰 /product/{품번}(timberland_price)
     "캠퍼": {"slug": "camper", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]\d{6}|\d{5})-\d{3}$", "idx": True},
     "팀버랜드": {"slug": "timberland", "cc": ("KR",), "q": lambda c: c, "rx": r"^TB[0-9A-Z]{10}$"},
+    # v1.54 29CM 브랜드관(대표 지시 12/15) — 알레시 = 판매자 공식 수입사 (주)세보코리아(이름 끝 'AAM01 R' 꼴 · 색상 단위) · 브룩스(국내 공식몰 리뉴얼 중·연결 안 됨)·미즈노(국내 공식몰 검색이 품번을 못 찾음) = 29CM 직접 판매
+    "알레시": {"slug": "alessi", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]{1,4}\d{1,4}|\d{3,5})[A-Z]{0,3}$", "r29": ("ALESSI", "11538", ("세보코리아",)), "r29_tok": _alessi_tok, "r29_color": True},
+    "브룩스": {"slug": "brooks", "cc": ("KR",), "q": lambda c: c, "rx": r"^1[12]\d{5}[A-Z]\d{3}$", "r29": ("BROOKS RUNNING", "59229", ("29CM",))},
+    "미즈노": {"slug": "mizuno", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]\d[A-Z]{2}\d{6}$", "r29": ("MIZUNO", "11150", ("29CM",))},
 }
 
 
@@ -4074,7 +4098,7 @@ class _HitL(list):
 def _r29c(brand):
     """v1.52 29CM 브랜드관 설정 — 국내 판매처 차례(r29) 또는 공식몰을 못 찾을 때만 쓰는 대신 길(r29_fb · 아크테릭스)"""
     h = SKU_BRANDS[brand]
-    return h.get("r29") or h.get("r29_fb")
+    return h.get("r29") or h.get("r29_fb") or h.get("r29_after")   # v1.54 r29_after — 공식몰에 없을 때만 묻는 29CM(컨버스)
 
 
 def _r29_tokp(brand, q):
@@ -4110,7 +4134,7 @@ def _r29_fetch(brand, q, codes):
             raise _NoConfirm("묶음·세트 상품만 있음 — 한 상품 정가가 아니라 안 씀")
         return {"__unread__": set(codes)}, True   # 판매처에 없음은 '국내 공식 판매 없음'이 아님 — 미확인(none으로 세지 않음)
     cps = {num(it.get("consumerPrice")) for it in single} - {None, 0}
-    mdl = bool(SKU_BRANDS[brand].get("model") or SKU_BRANDS[brand].get("r29_tok"))   # v1.51 언더아머 · v1.52 아크테릭스 — 모델 번호로 물어 그 모델 색상 상품들(아래 정가가 모두 같음)을 모델 단위로
+    mdl = bool(SKU_BRANDS[brand].get("model") or (SKU_BRANDS[brand].get("r29_tok") and not SKU_BRANDS[brand].get("r29_color")))   # v1.54 r29_color — 이름 속 꼴만 다르고 색상 단위(알레시)   # v1.51 언더아머 · v1.52 아크테릭스 — 모델 번호로 물어 그 모델 색상 상품들(아래 정가가 모두 같음)을 모델 단위로
     if not cps:
         raise _NoConfirm("검색 결과에 정가 칸이 없음")
     if max(cps) > min(cps) * 1.005:
@@ -4417,6 +4441,27 @@ def _kr_retail(brand, q, codes):
 
 
 def _sku_fetch(brand, cc, q, codes, idx):
+    """v1.54 묻는 열쇠 하나 → _sku_fetch_main 결과 · 한국 r29_after 브랜드(컨버스)는 공식몰이 값을 주지 않으면(검색에 없음·정가를 확실히 못 읽음) 29CM 브랜드관도 물음 —
+    29CM이 값을 주면 그것(src retail · shop 29cm — 나중에 공식몰이 값을 주면 sku_stage가 판매처 바뀜으로 새 값) · 29CM에 있는데 정가를 확실히 못 읽으면 미확인 ·
+    29CM에 없거나 29CM 오류(연결·막음·응답 이상)면 공식몰 답 그대로 · 공식몰 오류는 그대로 오류(이전 값 — 29CM으로 넘어가지 않음)"""
+    res = _sku_fetch_main(brand, cc, q, codes, idx)
+    if cc != "KR" or not SKU_BRANDS[brand].get("r29_after"):
+        return res
+    got, _none = res
+    if any(not k.startswith("__") for k in got) or set(R29_HOSTS) & _BLOCKED:
+        return res
+    try:
+        g2, _n2 = _r29_fetch(brand, q, codes)
+    except (_NoConfirm, _Mixed):
+        return {"__unread__": set(codes)}, False   # 29CM 브랜드관에 있는데 정가를 확실히 못 읽음(묶음·정가 다름·판매자 다름) — 국내에 있음(미확인)
+    except Exception:
+        if _STOP.is_set():
+            raise
+        return res
+    return (g2, False) if any(not k.startswith("__") for k in g2) else res
+
+
+def _sku_fetch_main(brand, cc, q, codes, idx):
     """묻는 열쇠 하나(나이키 스타일·크록스 모델·…)를 받아 → ({품번: (정가, extra, 이름, 분류 힌트, 주소 또는 None, lvl)}, 공식몰에 없음?)
     공식몰에 그 열쇠가 없으면 ({}, True) · 페이지는 있는데 어떤 품번이 없으면 그 품번만 결과에서 빠짐"""
     cur = MK[cc][2]
