@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 33차 — v1.55 브랜치 실제 수집 뒤 ERP 목록 국내 빈칸 다시 셈(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 34차 — 공식 총판 에스마켓·슈마커 본몰 검색·상품 페이지 정가 칸(공개 값 대조 · 빠진 품번 · 결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -126,10 +126,155 @@ def erp():
     return out
 
 
+from html import unescape
 import hashlib
-E = erp()
-B = E.get("brands") or {}
-P = json.load(open("docs/prices.json"))
-ks = collections.Counter(it.get("kr_status") for it in P.get("items") or [] if it.get("kind") == "sku")
-enc_out({"gap": {b: {k: e[k] for k in ("sell", "cov", "none")} | {"krst": e.get("krst")} for b, e in B.items()},
-         "kr_status": dict(ks), "n_tags": len((P.get("kr_none") or {}).get("tags") or []), "kc_ok": E.get("kc_ok")})
+H = lambda b: hashlib.sha256(b.encode()).hexdigest()[:16]
+KEY = lambda s: re.sub(r"[^0-9A-Z]", "", str(s or "").upper())
+RB = ("뉴발란스", "아디다스", "반스", "어그", "언더아머", "아식스", "호카", "노스페이스", "컨버스", "크록스", "나이키", "브룩스", "미즈노")
+
+
+def ctx(t, rx, n=8, w=220, back=120):
+    return [re.sub(r"\s+", " ", t[max(0, m.start() - back): m.end() + w]) for m in list(re.finditer(rx, t or "", re.I | re.S))[:n]]
+
+
+def known():
+    """공개 prices.json의 국내 판매처·공식몰 값(대조용) — 브랜드마다 몇 개"""
+    P = json.load(open("docs/prices.json"))
+    out = collections.defaultdict(list)
+    for it in P.get("items") or []:
+        kr = (it.get("m") or {}).get("KR") or {}
+        if it.get("kind") == "sku" and kr.get("p") and it.get("brand") in RB and not kr.get("stale_since") and kr.get("lvl") != "model":
+            if len(out[it["brand"]]) < 4:
+                out[it["brand"]].append((it["code"], kr["p"], kr.get("shop") or "official"))
+    return out
+
+
+# ---------- 에스마켓(고도몰) ----------
+SM = "https://www.smarket.co.kr"
+
+
+def sm_search(q):
+    t, u, st = T(f"{SM}/goods/goods_search.php?keyword={urllib.parse.quote(q)}")
+    links = list(dict.fromkeys(re.findall(r"goods_view\.php\?goodsNo=(\d+)", t or "")))
+    return {"st": st, "final": (u or "")[:120], "n": len(links), "links": links[:6],
+            "cnt": ctx(t, r"검색결과|총\s*<[^>]*>?\s*\d+|개의 상품", 2, 80, 40),
+            "names": [re.sub(r"\s+", " ", unescape(x))[:70] for x in re.findall(r'class="item_name"[^>]*>\s*([^<]{2,120})<', t or "")][:6]}, t
+
+
+def sm_page(no):
+    t, u, st = T(f"{SM}/goods/goods_view.php?goodsNo={no}")
+    hid = {}
+    for tag_ in re.findall(r"<input\b[^>]*>", t or ""):
+        at = dict(re.findall(r'\b(name|value|type)="([^"]*)"', tag_))
+        if at.get("name") in ("set_goods_fixedPrice", "set_goods_price", "goodsNo", "set_goods_mileage", "goodsDiscount", "set_goods_stock"):
+            hid.setdefault(at["name"], at.get("value"))
+    vis = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t or ""))
+    ld = [n for n in pf._ld_nodes(t or "") if pf._types(n) & {"product", "productgroup"}]
+    return {"no": no, "st": st, "hid": hid,
+            "code_fields": ctx(vis, r"자체상품코드|모델명|품번|상품코드|스타일", 6, 70, 10),
+            "brand": ctx(vis, r"브랜드", 2, 50, 5),
+            "price_txt": ctx(vis, r"정가|판매가|소비자가|할인가|혜택가", 6, 50, 10),
+            "seller": ctx(vis, r"상호명|판매자|수입자|수입원|제조자", 4, 60, 5),
+            "ld": [{k: str(n.get(k))[:200] for k in ("name", "sku", "mpn", "offers", "brand") if n.get(k)} for n in ld[:1]],
+            "meta": re.findall(r'(?:product:price:amount|og:price:amount|product:sale_price:amount)"\s+content="([^"]+)"', t or "")[:4]}
+
+
+# ---------- 슈마커 본몰(ASP) ----------
+SH = "https://www.shoemarker.co.kr"
+
+
+def sh_probe():
+    t, u, st = T(SH + "/")
+    o = {"home": st, "forms": ctx(t, r"<form[^>]*topSearchForm.*?</form>", 1, 1500, 0),
+         "searching_js": ctx(t, r"function\s+Searching\s*\(", 2, 1500, 0),
+         "js_srcs": list(dict.fromkeys(re.findall(r'<script[^>]+src="([^"]+)"', t or "")))[:25]}
+    # 검색 함수가 다른 스크립트 파일에 있으면 그 파일에서
+    if not o["searching_js"]:
+        for s_ in o["js_srcs"]:
+            if not re.search(r"(?i)common|search|front|ui", s_):
+                continue
+            uu = s_ if s_.startswith("http") else SH + (s_ if s_.startswith("/") else "/" + s_)
+            if urllib.parse.urlsplit(uu).netloc != urllib.parse.urlsplit(SH).netloc:
+                continue
+            time.sleep(2)
+            tt, _, st2 = T(uu)
+            hit = ctx(tt, r"function\s+Searching\s*\(|SearchProductList", 3, 1500, 50)
+            if hit:
+                o.setdefault("js_hits", []).append({"src": s_, "st": st2, "hit": hit}); break
+    return o
+
+
+def sh_search(q, variant):
+    u0 = {"a": f"{SH}/ASP/Product/SearchProductList.asp?SearchWord={urllib.parse.quote(q)}",
+          "b": f"{SH}/ASP/Product/SearchProductList.asp?SearchWord={urllib.parse.quote(q)}&SearchType=A",
+          "c": f"{SH}/ASP/Product/SearchProductList.asp?Keyword={urllib.parse.quote(q)}"}[variant]
+    t, u, st = T(u0)
+    links = list(dict.fromkeys(re.findall(r"ProductDetail\.asp\?ProductCode=(\d+)", t or "")))
+    return {"v": variant, "st": st, "n": len(links), "links": links[:6],
+            "cnt": ctx(t, r"검색결과|검색 결과|건의|개의 상품|결과가 없습니다", 3, 80, 40),
+            "ajax": ctx(t, r"\$\.ajax|url\s*:\s*['\"][^'\"]*(?:Search|Product)[^'\"]*['\"]|\.asp\?", 4, 200, 40)}, t
+
+
+def sh_page(no):
+    t, u, st = T(f"{SH}/ASP/Product/ProductDetail.asp?ProductCode={no}")
+    vis = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t or ""))
+    hid = {}
+    for tag_ in re.findall(r"<input\b[^>]*>", t or ""):
+        at = dict(re.findall(r'\b(name|value|type)="([^"]*)"', tag_))
+        if at.get("type", "").lower() == "hidden" and re.search(r"(?i)price|code|brand|name", at.get("name", "")):
+            hid.setdefault(at["name"], at.get("value", "")[:60])
+    return {"no": no, "st": st, "hid": hid, "code_fields": ctx(vis, r"스타일|품번|상품코드|모델", 6, 70, 10),
+            "price_txt": ctx(vis, r"정상가|판매가|소비자가|할인", 6, 50, 10), "seller": ctx(vis, r"수입|제조|판매자", 4, 60, 5)}
+
+
+def p34():
+    E = erp()
+    B = E.get("brands") or {}
+    K = known()
+    out = {"sh": {}, "sm": {}, "known": {b: len(v) for b, v in K.items()}}
+    try:
+        out["sh"]["probe"] = sh_probe()
+    except Exception as e:
+        out["sh"]["probe_err"] = f"{type(e).__name__}: {str(e)[:120]}"
+    t0 = time.time()
+    for b in RB:
+        e = B.get(b) or {}
+        tests = [("known", c, p, shop) for c, p, shop in K.get(b, [])[:3]] + [("miss", c, None, None) for c in (e.get("unc") or [])[:6]]
+        sm_r, sh_r = [], []
+        for kind, c, p, shop in tests:
+            if time.time() - t0 > 42 * 60:
+                out["cut"] = b; break
+            time.sleep(2)
+            try:
+                r, _t = sm_search(c)
+                rec = {"k": kind, "c": c, "p": p, "shop": shop, **r, "pages": []}
+                for no in r["links"][:2]:
+                    time.sleep(2)
+                    rec["pages"].append(sm_page(no))
+            except Exception as ex:
+                rec = {"k": kind, "c": c, "err": f"{type(ex).__name__}: {str(ex)[:100]}"}
+            sm_r.append(rec)
+            if kind == "known" or len(sh_r) < 4:
+                for v in ("a", "b", "c") if (b == RB[0] and len(sh_r) < 2) else ("a",):
+                    time.sleep(2)
+                    try:
+                        r2, _t2 = sh_search(c, v)
+                        rec2 = {"k": kind, "c": c, "p": p, **r2, "pages": []}
+                        for no in r2["links"][:1]:
+                            time.sleep(2)
+                            rec2["pages"].append(sh_page(no))
+                    except Exception as ex:
+                        rec2 = {"k": kind, "c": c, "v": v, "err": f"{type(ex).__name__}: {str(ex)[:100]}"}
+                    sh_r.append(rec2)
+        out["sm"][b] = sm_r
+        out["sh"][b] = sh_r
+        print(f"p34 {H(b)[:6]} sm{len(sm_r)} sh{len(sh_r)}", flush=True)
+    return out
+
+
+res = {}
+try:
+    res[TASK] = p34() if TASK == "p34" else {"err": "task?"}
+except Exception:
+    res[TASK + "_tb"] = traceback.format_exc()[-2500:]
+enc_out(res)
