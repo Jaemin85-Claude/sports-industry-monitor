@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 국내 SKU 읽기 진단 — 마켓(KREAM 공식 브랜드샵·컬리)에서 ERP 품번 찾기(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): KREAM 상품 페이지 가격 칸(발매가·지금 구매가·브랜드 배송 정가·할인) 확인(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -130,93 +130,62 @@ from html import unescape
 import hashlib
 
 
-# ---------- 27차: 마켓(KREAM 공식 브랜드샵 · 컬리)에서 ERP 품번 찾기 — robots.txt 허용 확인(26차) · 결과는 암호화 ----------
+# ---------- 28차: KREAM 상품 페이지 가격 칸 — 발매가 · 지금 구매가 · 브랜드 배송 정가·할인 표시(결과는 암호화) ----------
 H = lambda b: hashlib.sha256(b.encode()).hexdigest()[:16]
-KR_SLUG = {"9dd5f2c4266aafbc": ["WildDonkey", "Wild%20Donkey", "wilddonkey", "WILD%20DONKEY"], "a5c4e432dbbeef86": ["Howlin", "HOWLIN"], "dca76bccbe60cfac": ["Baserange", "BASERANGE"], "633bd754d00dc3da": ["HAI", "Hai"], "8ece57a4c7e836a9": ["Barebones"], "bef75b1897b874ea": ["Represent"], "8bc93f1a0a639d7a": ["CEP"], "12add55c61881a00": ["HouseofSunny", "House%20of%20Sunny", "houseofsunny"], "7e521bfe0e2a7416": ["Melissa", "MELISSA"]}
-KU_Q = {"e074bf9603013ee5": "스포티앤리치", "a08ddedcaa6a9c82": "이뮤", "40cb218a7a84cb88": "하이드로플라스크"}
+TG = set(["bef75b1897b874ea", "8bc93f1a0a639d7a", "7e521bfe0e2a7416", "12add55c61881a00", "9dd5f2c4266aafbc", "8ece57a4c7e836a9", "dca76bccbe60cfac", "633bd754d00dc3da", "a5c4e432dbbeef86"])
 PLINK = re.compile(r'/products/(\d{2,9})')
+KEYS = r'(?:original_price|release_price|sale_price|discount_rate|discount_price|discounted_price|price_before|list_price|retail_price|display_price|immediate_price|market_price|lowest_ask|brand_price|b2c_price|is_b2c|b2c|brand_delivery|delivery_type|price_type|display_type)'
 
 
-def kream(slugs, codes):
-    o = {"stores": [], "search": [], "pages": []}
-    pl = []
-    for sg in slugs:
-        time.sleep(4)
-        t, u, st = T(f"https://kream.co.kr/brand-stores/{sg}")
-        ps = list(dict.fromkeys(PLINK.findall(t or "")))
-        o["stores"].append({"slug": sg, "st": st, "final": u, "len": len(t or ""), "n": len(ps), "nuxt": bool(re.search(r"__NUXT|window\.__", t or "")),
-                            "names": [unescape(x) for x in re.findall(r'"(?:name|translated_name|style_code)"\s*:\s*"([^"]{2,90})"', t or "")][:20],
-                            "codes_in": [c for c in codes[:40] if c.upper() in (t or "").upper() or re.split(r"[-./_ ]", c)[0].upper() in (t or "").upper()][:10]})
-        if ps:
-            pl = ps
-            break
-    for c in codes[:3]:
-        time.sleep(4)
-        t, u, st = T(f"https://kream.co.kr/search?keyword={urllib.parse.quote(c)}&tab=products")
-        ps = list(dict.fromkeys(PLINK.findall(t or "")))
-        o["search"].append({"c": c, "st": st, "len": len(t or ""), "n": len(ps), "has": c.upper() in (t or "").upper(), "where": sn(t, re.escape(c), 2, 200, 120)})
-        if ps and not pl:
-            pl = ps
-    for pid in pl[:2]:
-        time.sleep(4)
-        t, u, st = T(f"https://kream.co.kr/products/{pid}")
-        ld = [n for n in pf._ld_nodes(t or "") if pf._types(n) & {"product", "productgroup"}]
-        o["pages"].append({"id": pid, "st": st, "len": len(t or ""), "title": sn(t, r"<title", 1, 160, 0),
-                           "ld": [{k: str(n.get(k))[:160] for k in ("name", "sku", "mpn", "model", "brand", "offers") if n.get(k)} for n in ld[:2]],
-                           "model": sn(t, r"모델번호|style_code|styleCode", 4, 200, 60), "price": sn(t, r"발매가|정가|브랜드 배송|브랜드배송|공식 브랜드|original_price|retail_price|display_price", 6, 200, 80),
-                           "codes_in": [c for c in codes[:40] if c.upper() in (t or "").upper()][:5]})
-    return o
+def ctx(t, rx, n=8, w=220, back=120):
+    return [re.sub(r"\s+", " ", t[max(0, m.start() - back): m.end() + w]) for m in list(re.finditer(rx, t or ""))[:n]]
 
 
-def kurly(q, codes):
-    o = {}
-    t, u, st = T("https://www.kurly.com/sitemap/index-sitemap.xml")
-    maps = [unescape(x) for x in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", t or "")]
-    o["index"] = {"st": st, "n": len(maps), "ex": maps[:8]}
-    time.sleep(3)
-    t, u, st = T(f"https://www.kurly.com/search?sword={urllib.parse.quote(q)}")
-    gl = list(dict.fromkeys(re.findall(r'/goods/(\d{4,12})', t or "")))
-    o["search"] = {"st": st, "len": len(t or ""), "n": len(gl), "next": bool(re.search(r"__NEXT_DATA__", t or "")),
-                   "names": [unescape(x) for x in re.findall(r'"(?:name|goodsName|productName)"\s*:\s*"([^"]{2,120})"', t or "")][:20]}
-    o["code_search"] = []
-    for c in codes[:3]:
-        time.sleep(3)
-        t2, u2, st2 = T(f"https://www.kurly.com/search?sword={urllib.parse.quote(c)}")
-        o["code_search"].append({"c": c, "st": st2, "n": len(set(re.findall(r'/goods/(\d{4,12})', t2 or ""))), "has": c.upper() in (t2 or "").upper()})
-    o["pages"] = []
-    for g in gl[:2]:
-        time.sleep(3)
-        t3, u3, st3 = T(f"https://www.kurly.com/goods/{g}")
-        o["pages"].append({"g": g, "st": st3, "len": len(t3 or ""), "title": sn(t3, r"<title", 1, 160, 0),
-                           "fields": sn(t3, r"품번|모델명|상품코드|제품코드|style", 4, 200, 60), "price": sn(t3, r'"(?:retailPrice|basePrice|discountedPrice|price)"\s*:', 5, 120, 20),
-                           "seller": sn(t3, r"판매자|수입자|제조자", 3, 160, 30), "codes_in": [c for c in codes[:40] if c.upper() in (t3 or "").upper()][:5]})
-    return o
+def page(pid):
+    t, u, st = T(f"https://kream.co.kr/products/{pid}")
+    ld = [n for n in pf._ld_nodes(t or "") if pf._types(n) & {"product", "productgroup"}]
+    vis = re.sub(r"<!--.*?-->", "", t or "", flags=re.S)
+    vis_txt = re.sub(r"<[^>]+>", " ", vis)
+    vis_txt = re.sub(r"\s+", " ", vis_txt)
+    return {"id": pid, "st": st, "len": len(t or ""),
+            "ld": [{k: str(n.get(k))[:400] for k in ("name", "sku", "offers") if n.get(k)} for n in ld[:1]],
+            "release": ctx(vis_txt, r"발매가", 2, 60, 10),
+            "vis_price": ctx(vis_txt, r"즉시 구매가|구매가|정가|할인|판매가|브랜드배송|브랜드 배송|%\s*할인|\d{1,2}%", 12, 80, 60),
+            "keys": ctx(t, KEYS, 20, 160, 40),
+            "strike": ctx(t, r"<(?:del|s|strike)\b|line-through|text-decoration-line", 5, 200, 60)}
 
 
-def p27():
+def p28():
     E = erp()
     B = E.get("brands") or {}
     R = {}
+    seen = set()
     for b, e in B.items():
         h = H(b)
-        codes = e.get("unc") or []
-        try:
-            if h in KR_SLUG:
-                R[h] = {"m": "kream", "sell": e.get("sell"), "n": len(codes), "shapes": e.get("shapes"), "r": kream(KR_SLUG[h], codes)}
-            elif h in KU_Q:
-                R[h] = {"m": "kurly", "sell": e.get("sell"), "n": len(codes), "shapes": e.get("shapes"), "r": kurly(KU_Q[h], codes)}
-            else:
-                continue
-        except Exception:
-            R[h] = {"tb": traceback.format_exc()[-1500:]}
-        print(f"p27 {h[:6]}", flush=True)
+        if h not in TG:
+            continue
+        o = {"tries": [], "pages": []}
+        for c in (e.get("unc") or [])[:6]:
+            time.sleep(4)
+            t, u, st = T(f"https://kream.co.kr/search?keyword={urllib.parse.quote(c)}&tab=products")
+            ps = list(dict.fromkeys(PLINK.findall(t or "")))
+            o["tries"].append({"c": c, "st": st, "n": len(ps)})
+            if len(ps) == 1 and ps[0] not in seen and len(o["pages"]) < 2:
+                seen.add(ps[0])
+                time.sleep(4)
+                pg = page(ps[0])
+                pg["c"] = c
+                pg["code_in"] = c.upper() in json.dumps(pg, ensure_ascii=False).upper()
+                o["pages"].append(pg)
+        R[h] = o
+        print(f"p28 {h[:6]}", flush=True)
     return R
 
 
 res = {}
-if TASK == "p27":
+if TASK == "p28":
     try:
-        res["p27"] = p27()
+        res["p28"] = p28()
     except Exception:
-        res["p27_tb"] = traceback.format_exc()[-2500:]
+        res["p28_tb"] = traceback.format_exc()[-2500:]
 enc_out(res)
