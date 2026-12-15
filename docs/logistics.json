@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15 23:41 KST",
+ "generated_at": "2026-12-15 23:55 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35534,6 +35534,13 @@
     "ok": false,
     "blocked": false,
     "at": "12-15 23:46"
+   },
+   {
+    "n": 2,
+    "where": "40.124.x.x · Texas · AS8075 Microsoft Corporation",
+    "ok": false,
+    "blocked": false,
+    "at": "12-15 23:55"
    }
   ],
   "since": "2026-12-14",
