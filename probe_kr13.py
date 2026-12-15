@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 34차 — 공식 총판 에스마켓·슈마커 본몰 검색·상품 페이지 정가 칸(공개 값 대조 · 빠진 품번 · 결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 35차 — 공식 총판 에스마켓 검색 적중 상품 페이지(자체상품코드·컬러·정가) · 빠진 품번 전체 · 슈마커 본몰 이름 검색(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -161,8 +161,12 @@ def sm_search(q):
             "names": [re.sub(r"\s+", " ", unescape(x))[:70] for x in re.findall(r'class="item_name"[^>]*>\s*([^<]{2,120})<', t or "")][:6]}, t
 
 
+_LAST = [None]
+
+
 def sm_page(no):
     t, u, st = T(f"{SM}/goods/goods_view.php?goodsNo={no}")
+    _LAST[0] = t
     hid = {}
     for tag_ in re.findall(r"<input\b[^>]*>", t or ""):
         at = dict(re.findall(r'\b(name|value|type)="([^"]*)"', tag_))
@@ -227,54 +231,98 @@ def sh_page(no):
             "price_txt": ctx(vis, r"정상가|판매가|소비자가|할인", 6, 50, 10), "seller": ctx(vis, r"수입|제조|판매자", 4, 60, 5)}
 
 
-def p34():
+def sm_hits(q, base):
+    r, t = sm_search(q)
+    hits = [x for x in dict.fromkeys(re.findall(r"goods_view\.php\?goodsNo=(\d+)", t or "")) if x not in base]
+    return r, hits, t
+
+
+def p35():
     E = erp()
     B = E.get("brands") or {}
     K = known()
-    out = {"sh": {}, "sm": {}, "known": {b: len(v) for b, v in K.items()}}
-    try:
-        out["sh"]["probe"] = sh_probe()
-    except Exception as e:
-        out["sh"]["probe_err"] = f"{type(e).__name__}: {str(e)[:120]}"
+    out = {"sm": {}, "sh": {}, "known": {b: len(v) for b, v in K.items()}}
+    rt, _, rst = T(SM + "/robots.txt")
+    out["sm_robots"] = {"st": rst, "t": (rt or "")[:1500]}
+    base = set()
+    for junk in ("ZQXJ9Z", "QQZ7XW"):
+        time.sleep(2)
+        r0, t0_ = sm_search(junk)
+        base |= set(re.findall(r"goods_view\.php\?goodsNo=(\d+)", t0_ or ""))
+        out.setdefault("sm_base", []).append({"n": len(base), "cnt": r0["cnt"]})
+    # 검색 결과 칸 모양(한 번)
+    first_html = None
+    brands_seen = {}
     t0 = time.time()
     for b in RB:
         e = B.get(b) or {}
-        tests = [("known", c, p, shop) for c, p, shop in K.get(b, [])[:3]] + [("miss", c, None, None) for c in (e.get("unc") or [])[:6]]
-        sm_r, sh_r = [], []
+        tests = [("known", c, p, shop) for c, p, shop in K.get(b, [])[:3]] + [("miss", c, None, None) for c in (e.get("unc") or [])[:40]]
+        rows = []
         for kind, c, p, shop in tests:
-            if time.time() - t0 > 42 * 60:
+            if time.time() - t0 > 40 * 60:
                 out["cut"] = b; break
-            time.sleep(2)
+            rec = {"k": kind, "c": c, "p": p, "shop": shop, "q": [], "pages": []}
             try:
-                r, _t = sm_search(c)
-                rec = {"k": kind, "c": c, "p": p, "shop": shop, **r, "pages": []}
-                for no in r["links"][:2]:
+                qs = [c]
+                sty = re.split(r"[-_./ ]", c)[0]
+                if sty != c and len(sty) >= 4:
+                    qs.append(sty)
+                hits = []
+                for q in qs:
                     time.sleep(2)
-                    rec["pages"].append(sm_page(no))
+                    r, h, t = sm_hits(q, base)
+                    rec["q"].append({"q": "full" if q == c else "style", "n": len(h), "cnt": re.findall(r"검색결과\s*([\d,]+)개", " ".join(r["cnt"]))})
+                    if h and first_html is None:
+                        k_ = (t or "").find("goods_view.php?goodsNo=" + h[0])
+                        first_html = (t or "")[max(0, k_ - 2500): k_ + 800]
+                    if h:
+                        hits = h; break
+                for no in hits[:3]:
+                    time.sleep(2)
+                    pg = sm_page(no)
+                    t2 = _LAST[0]
+                    vis = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t2 or ""))
+                    m1 = re.search(r"자체상품코드\s*(\S+)", vis); m2 = re.search(r"컬러\s*(.+?)\s*브랜드", vis)
+                    m3 = re.search(r"브랜드\s*(.+?)\s*\[브랜드", vis)
+                    bl = re.findall(r'href="([^"]*goods_list\.php\?brandCd=[^"]+)"', t2 or "")[:1]
+                    if m3 and bl:
+                        brands_seen.setdefault(m3.group(1)[:40], bl[0])
+                    nm = re.findall(r'<meta property="og:title" content="([^"]+)"', t2 or "")[:1]
+                    rec["pages"].append({"no": no, "own": m1 and m1.group(1), "col": m2 and m2.group(1)[:50], "brand": m3 and m3.group(1)[:40],
+                                         "name": nm, "fixed": pg["hid"].get("set_goods_fixedPrice"), "price": pg["hid"].get("set_goods_price"),
+                                         "stock": pg["hid"].get("set_goods_stock"), "seller": pg["seller"][:2], "ld": pg["ld"], "meta": pg["meta"]})
             except Exception as ex:
-                rec = {"k": kind, "c": c, "err": f"{type(ex).__name__}: {str(ex)[:100]}"}
-            sm_r.append(rec)
-            if kind == "known" or len(sh_r) < 4:
-                for v in ("a", "b", "c") if (b == RB[0] and len(sh_r) < 2) else ("a",):
-                    time.sleep(2)
-                    try:
-                        r2, _t2 = sh_search(c, v)
-                        rec2 = {"k": kind, "c": c, "p": p, **r2, "pages": []}
-                        for no in r2["links"][:1]:
-                            time.sleep(2)
-                            rec2["pages"].append(sh_page(no))
-                    except Exception as ex:
-                        rec2 = {"k": kind, "c": c, "v": v, "err": f"{type(ex).__name__}: {str(ex)[:100]}"}
-                    sh_r.append(rec2)
-        out["sm"][b] = sm_r
-        out["sh"][b] = sh_r
-        print(f"p34 {H(b)[:6]} sm{len(sm_r)} sh{len(sh_r)}", flush=True)
+                rec["err"] = f"{type(ex).__name__}: {str(ex)[:100]}"
+            rows.append(rec)
+        out["sm"][b] = rows
+        print(f"p35 {H(b)[:6]} {len(rows)}", flush=True)
+    out["sm_first_html"] = first_html
+    # 브랜드 목록 화면 상품 수
+    bl_out = {}
+    for nm, href in list(brands_seen.items())[:14]:
+        time.sleep(2)
+        uu = href if href.startswith("http") else SM + (href if href.startswith("/") else "/" + href.lstrip("./"))
+        uu = uu.replace("&amp;", "&")
+        t3, _, st3 = T(uu)
+        bl_out[nm] = {"u": uu[:140], "st": st3, "cnt": ctx(t3, r"총\s*<[^>]*>\s*[\d,]+|[\d,]+\s*개의\s*상품|상품\s*[\d,]+\s*개|total", 3, 60, 40),
+                      "n_links": len(set(re.findall(r"goods_view\.php\?goodsNo=(\d+)", t3 or "")) - base)}
+    out["sm_brands"] = bl_out
+    # 슈마커 본몰: 이름 검색이 되는지
+    for q in ("1906R", "SUPERSTAR", "척테일러", "M1906RA"):
+        time.sleep(2)
+        try:
+            r2, t2 = sh_search(q, "a")
+            out["sh"][q] = {"st": r2["st"], "n": r2["n"], "none": "결과가 없습니다" in (t2 or ""),
+                            "cnt": ctx(t2, r"search_cnt[^>]*>[^<]*<", 1, 40, 0),
+                            "xhr": ctx(t2, r"(?:url\s*:\s*['\"][^'\"]+['\"])|(?:\.load\(\s*['\"][^'\"]+)|(?:fetch\(\s*['\"][^'\"]+)", 8, 200, 40)}
+        except Exception as ex:
+            out["sh"][q] = {"err": f"{type(ex).__name__}: {str(ex)[:100]}"}
     return out
 
 
 res = {}
 try:
-    res[TASK] = p34() if TASK == "p34" else {"err": "task?"}
+    res[TASK] = p35() if TASK == "p35" else {"err": "task?"}
 except Exception:
     res[TASK + "_tb"] = traceback.format_exc()[-2500:]
 enc_out(res)
