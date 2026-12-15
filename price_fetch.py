@@ -1,6 +1,11 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.53: (정기 차례 12/15 · SKU 12차) 못 받던 대표 상품 값 정리 + 닥터마틴 미국 칸 — 임시 시험(GitHub 서버)으로 확인:
+    ① 수집 멈춘 사이트(브룩스 한국 연결 안 됨 · 언더아머 한국·영국·독일 봇 확인 화면 · 푸마 일본 403 — 지금 이름·11-23 전 이름 모두) 그대로 PAUSED ·
+    ② 온러닝 클라우드틸트(12/08부터 한국·일본 몰에서 빠짐) → 클라우드소마 블랙(5개 나라 · 블프 검사 0.91~0.98배) · 브룩스 일본 글리세린 23·글리세린 GTS 23·하이페리온 3 뺌(일본 몰에서 빠짐) ·
+    아크테릭스 노반 LD 4 GTX 영국·독일 뺌(두 나라 사이트맵에 없음) · 킨 재스퍼 자이오닉(마그넷) 영국 뺌(이 색상 없음) ·
+    ③ 닥터마틴 미국 칸 7개(2976 쿼드·1461 벡스·1461 쿼드 레트로·폴리·빈티지 1460·1461·2976 — 블프 검사 0.76~1.03배 · 1490 미국은 $124.99 세일가라 다음에) → 상품 281개 그대로
 v1.52: (대표 지시 12/13 '국내 SKU 계속 늘려주세요') 국내 정가 넓히기 — 임시 시험(GitHub 서버 · ERP 품번·결과는 암호화해서만 받음)으로 고름:
     ① 나이키 한국: nike.com 채널 스타일 조회(한 번에 50개)에 없는 색상은 발매(SNKRS) 채널 스타일 조회도 봄(NIKE_SNKRS — 같은 상품 정보 주소) — 두 채널 모두에 없고 결과가 50개 안이면
     '국내 공식몰에 없음'(none — 대표 결정 11/23 '1가' · 12/13 시험: 한국 값 없는 나이키 SKU 상품 모두 두 채널에 없음) · 발매 채널에 원화 정가가 있으면 그 값 ·
@@ -1199,7 +1204,7 @@ PRODUCTS = [
     {"id": "keen-seek", "cat": "shoe", "brand": "킨(KEEN)", "name": "시크(남성 · 사파리/블랙)", "code": "1032315", "src": "page", "hint": "seek",
      "urls": _keen("1000000588", "mens-seek-safari-black")},
     {"id": "keen-jzionic", "cat": "shoe", "brand": "킨(KEEN)", "name": "재스퍼 자이오닉(남성 · 마그넷/스틸 그레이)", "code": "1032646", "src": "page", "hint": "jasper zionic",
-     "urls": {cc: u for cc, u in _keen("1000000952", "mens-jasper-zionic-magnet-steel-grey").items() if cc != "GB"}},   # v1.53 영국 뺌: 영국 몰에서 이 색상 빠짐(12/08부터 HTTP 404 · 영국 products.json에 1032646 없음 — 다른 색만 12/15)   # 워터프루프(keen-jzwp)와 다른 모델 · 블랙(1029584)은 한국 품번이 달라 이 색으로
+     "urls": {cc: u for cc, u in _keen("1000000952", "mens-jasper-zionic-magnet-steel-grey").items() if cc != "GB"}},   # v1.53 영국 뺌: 영국 몰에서 이 색상 빠짐(12/08부터 HTTP 404 · 영국 products.json에 1032646 없음 — 다른 색만 12/15) · 워터프루프(keen-jzwp)와 다른 모델 · 블랙(1029584)은 한국 품번이 달라 이 색으로   # 워터프루프(keen-jzwp)와 다른 모델 · 블랙(1029584)은 한국 품번이 달라 이 색으로
     {"id": "keen-jnylonwp", "cat": "shoe", "brand": "킨(KEEN)", "name": "재스퍼 나일론 워터프루프(남성 · 블랙)", "code": "1032707", "src": "page", "hint": "jasper nylon waterproof",
      "urls": _keen("1000000986", "mens-jasper-nylon-waterproof-black-black")},
     {"id": "keen-howser2", "cat": "sandal", "brand": "킨(KEEN)", "name": "하우저 II(남성 · 트리플 블랙)", "code": "1023997", "src": "page", "hint": "howser ii",
