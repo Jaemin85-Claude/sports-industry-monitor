@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [p29r, p29s]
+        task: [p30a, p30b]
     steps:
       - name: Wait for update-dashboard
         env:
@@ -42,7 +42,8 @@ jobs:
           PROBE_TASK: ${{ matrix.task }}
           PYTHONUNBUFFERED: "1"
           PER_Q: "45"
-          P29_EXCL: '["01fb3ba7c2521145", "02888f1c47ac0694", "05b571d41fa561c8", "06fd1a1c103ea337", "0ac5d36cfa5b598c", "0b8d15cdc6d16340", "0be67e303cdab82b", "11bc0c3166062b47", "12add55c61881a00", "17bf4fdd633fb3d8", "18d3932844ba1926", "1b5f089cf5fffbf4", "1f6b81c6b432be30", "3dd256e397f11409", "5223453485487008", "567c6ec6fbae0b08", "5b182e2f5a6d974f", "5c3e2ebd4e961ade", "633bd754d00dc3da", "63d144a57698b28a", "68d2a63b9a3f2ffa", "6e08f3aae3eeef60", "7ef3a404ad198cca", "84423c2732b4c74b", "8bc93f1a0a639d7a", "951e50d19cdb0937", "9dd5f2c4266aafbc", "a426c2f6c26f79d1", "a5c4e432dbbeef86", "af096e6881394187", "af645a691d3bc667", "afabcec23b0da7b7", "bef75b1897b874ea", "d271f57219c86484", "dae1aa3503b9afd9", "db417b2f66815450", "dc0b774341ae1586", "dca76bccbe60cfac", "e33764e10091df21", "efbec9a0040f9053", "f7b1b4033563b0e9"]'
+          P30_CAND: '{"e074bf9603013ee5": ["https://sportyandrich.com"], "66d8f76b45caa4b6": ["https://www.jlindeberg.com"], "5ba0ccdf879fe827": ["https://www.ourlegacy.com"], "4576e8d50ead9ee4": ["https://www.jacquemus.com"], "62d53d6bed2dec7f": ["https://www.marni.com"], "a387ddee3eaca47d": ["https://www.autry-usa.com"], "ecd667cd1e6b5bbd": ["https://www.kenzo.com"], "88a9f3661286f546": ["https://www.aspesi.com"], "1091b80af341b8f5": ["https://www.birkenstock.com"], "40f4a806f3ee4a87": ["https://www.tods.com"], "a3be7ec4d843b259": ["https://kr.diesel.com"], "8b00f56a8c7c761d": ["https://www.lacoste.com"], "baf22cc9db67fd79": ["https://www.parajumpers.it"], "c795585fb1d72ccd": ["https://kr.toteme.com"], "a3c6598eb32f1244": ["https://www.colehaan.co.kr"], "0c89e30328515396": ["https://www.paulsmith.com"], "0cf3fe4bf5050d70": ["https://humanmade.jp"], "99319283a00eb546": ["https://auralee.jp"], "40cb218a7a84cb88": ["https://hydro-flask.co.kr"], "778dc32ae38a41e8": ["https://kangolkorea.com"], "2a51eadbc97d1be1": ["https://www.pxg.co.kr"], "2029de91cca32cd1": ["https://mulawear.com"], "856ae394fb10bcb8": ["https://www.bottegaveneta.com"]}'
+          P30_PART: ${{ matrix.task == 'p30b' && '1' || '0' }}
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
