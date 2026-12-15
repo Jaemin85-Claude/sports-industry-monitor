@@ -1,87 +1,77 @@
 [
  {
-  "t": "tryp",
-  "ids": [
-   {
-    "ids": [
-     "on-cloudsoma",
-     "arc-norvanld4gtx",
-     "keen-jzionic"
-    ]
-   },
-   {
-    "ids": [
-     "drm-2976quad",
-     "drm-1461bex",
-     "drm-1461quad",
-     "drm-polley",
-     "drm-vintage1460",
-     "drm-vintage1461",
-     "drm-vintage2976"
-    ],
-    "only": [
-     "US"
-    ]
-   }
+  "t": "robots",
+  "hosts": [
+   "www.onitsukatiger.com",
+   "kor.mizuno.com"
   ]
  },
  {
   "t": "codes",
-  "key": "ot",
-  "otnorm": true,
-  "rx": "/([0-9]{4}[a-z][0-9]{3}[._-][0-9]{3})(?:\\.html)?$",
+  "key": "cr",
+  "rx": "/p/[^/]+/(\\d{5,6})\\.html$",
   "base": "KR",
   "show": 0,
-  "max_maps": 12,
-  "per_host": 150,
+  "max_maps": 8,
+  "per_host": 120,
   "sites": {
    "KR": {
-    "host": "www.onitsukatiger.com",
-    "path": "/kr/ko-kr/",
-    "start": [
-     "https://www.onitsukatiger.com/kr/media/sitemap/sitemap.xml"
-    ]
+    "host": "www.crocs.co.kr"
+   },
+   "US": {
+    "host": "www.crocs.com"
    },
    "GB": {
-    "host": "www.onitsukatiger.com",
-    "path": "/gb/en-gb/",
-    "start": [
-     "https://www.onitsukatiger.com/gb/media/sitemap/sitemap.xml"
-    ]
+    "host": "www.crocs.co.uk"
    },
    "DE": {
-    "host": "www.onitsukatiger.com",
-    "path": "/de/de-de/",
-    "start": [
-     "https://www.onitsukatiger.com/de/media/sitemap/sitemap.xml"
-    ]
+    "host": "www.crocs.de"
+   },
+   "JP": {
+    "host": "www.crocs.co.jp"
    }
   }
  },
  {
   "t": "try",
-  "key": "ot",
-  "brand": "오니츠카타이거",
-  "cat": "shoe",
+  "key": "cr",
+  "brand": "크록스",
+  "cat": "sandal",
   "ccs": [
    "KR",
+   "US",
    "GB",
-   "DE"
+   "DE",
+   "JP"
   ],
   "auto": {
    "base": "KR",
-   "min": 2,
-   "max": 6,
-   "plen": 8,
+   "min": 3,
+   "max": 5,
+   "plen": 6,
    "exclude_prefix": [
-    "1183C102",
-    "1183A592",
-    "1183C015",
-    "1183C759",
-    "1183C429"
+    "10001",
+    "10126",
+    "11016",
+    "11033",
+    "203591",
+    "205089",
+    "205969",
+    "206340",
+    "206708",
+    "206750",
+    "208392",
+    "209964",
+    "211354",
+    "211753",
+    "212106",
+    "212810",
+    "214108",
+    "214289",
+    "214955"
    ],
-   "hint_rx": "/product/([a-z0-9-]+)/",
-   "not_rx": "kid|child|bag|cap|hat|sock|shirt|tee|jacket|pant|short|hoodie|wallet|pouch"
+   "hint_rx": "/p/([a-z0-9-]+)/",
+   "not_rx": "kid|toddler|infant|baby|jibbitz|charm|sock|lace|strap|pin|bag|backpack|hat"
   }
  }
 ]
