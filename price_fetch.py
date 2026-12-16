@@ -9,7 +9,10 @@ v1.56: (대표 지시 12/16 '국내 SKU 계속 늘려주세요' · 대표 확인
     분모에서 빼기') · 공식몰 혜택 페이지만·판매처 비슷한 상품·판매처 오류·받아 둔 공식몰 값 고정(KR_PIN_DAYS)이면 예전대로 · 슈마커 플러스 품번 칸은 '품번-색상 이름'(smk_cut) ·
     묶음은 그 브랜드 이름(판매처 요청은 같은 PACE 줄 · _kr_srcs) ② 한국 새로 묻기 순서: 판매 중 먼저(그대로) → 지난번 '없음'이라 답한 품번만인 일감은 뒤로(매일 묻기는 그대로 — 아직 답을 못 받은
     품번이 먼저 · 판매처 차례 브랜드는 품번 하나에 요청 3~4번이라 하루에 다 못 물음) ③ 뉴발란스 품번 꼴 넓힘(모자·의류 LAH00151-LIN · MT31541-WT · 폭 표시 SUF050A2-D · UXC72EB · MT10OPS · WFCXCJ4 —
-    전에는 '품번 모양이 다름'으로 묻지 않음).
+    전에는 '품번 모양이 다름'으로 묻지 않음 · 29CM 묶음 검사는 예전 꼴 + 모자·의류 꼴만 r29_rx — 'MADE990' 같은 낱말을 다른 품번으로 보지 않게) ·
+    독립 검토(12/16) 반영: 공식몰 '깨끗한 결과 없음'은 검색 결과에 상품이 하나도 없을 때만(다른 상품만 나옴·5개에서 잘림·품번 칸 꼴이 바뀜은 아님) · 공식몰 검색이 살아 있는지(_off_alive —
+    그 실행에 공식몰에서 값을 읽은 적이 없으면 받아 둔 공식몰 값 품번 2개까지로 한 번 검색 · 실행 끝 가드도) · 지난번 '없음' 품번도 품번 해시로 정한 날(7일에 하루 SKU_PN_EVERY)은
+    예전 순서로 · 판매처 정가 재확인은 공식몰 먼저 읽는 브랜드면 물은 열쇠로(락포트 폭 표시).
 v1.55: (대표 결정 12/15 '판매처에 없는 품번은 분모에서 빼기') 국내 판매처 차례 브랜드(KR_RETAIL — 공식몰이 우리 봇을 막아 29CM·그랜드스테이지·ABC마트·슈마커 플러스로 읽는
     뉴발란스·아디다스·반스·어그·언더아머·아식스·호카·노스페이스·수부·알레시·브룩스·미즈노)는 그 브랜드 차례의 판매처가 모두 깨끗이 '없음'이라고 답하면 국내 정가 없음
     (kr_status "none" · 파일에 없는 품번은 kr_none 꼬리표 — ERP는 그대로 none을 '국내 공식 판매 없음'으로 분모에서 뺌 · 전에는 미확인) · RETAIL_NONE(False면 예전처럼) ·
@@ -2885,6 +2888,7 @@ SKU_MAX = 8 * 60     # 초 — 한 실행 SKU 단계 최대(대표 상품을 받
 SKU_DAYS = 7         # 일 — 받은 값을 다시 받는 주기(오래된 것부터 · 한국 먼저) · v1.47 한국은 예외(할인 가드·via·보류·아크테릭스)만 — 그 밖 한국은 1월 일괄(SKU_KR_YEARLY)
 SKU_ASK_DAYS = 7     # 일 — 공식몰에서 아직 못 찾은 해외 값을 다시 물어보는 주기(상태 없이 품번 해시로 정한 날 — 파일에 기록 안 남김)
 SKU_STALE_EVERY = 3  # 일 — 전에 받았는데 이번에 못 받은 값(이전 값)을 다시 받는 주기
+SKU_PN_EVERY = 7     # v1.56 지난번 '없음'이라 답한 품번은 새로 묻기 뒤로 — 단 품번 해시로 정한 날(7일에 하루)은 예전 순서로(늘 뒤로 밀려 다시 못 묻는 일이 없게 · 검토 12/16)
 SKU_ASK_KR = 1       # 일 — 한국에서 아직 못 찾은 값을 다시 묻는 주기 · v1.47 매일(대표 결정 11-25 '추천안대로' — 국내 공식몰에 없음으로 답한 품번도)
 SKU_KR_YEARLY = True   # v1.47 받아 둔 한국 SKU 정가는 연 1회(1월 일괄) + 예외 — False면 예전처럼 7일마다
 SKU_KR_SWEEP = (1, 6)  # v1.47 (월, 일) 한국 SKU 정가 1월 일괄 시작 — 세일 기간(_sku_promo)이 1/5에 끝난 다음 날
@@ -2996,7 +3000,7 @@ SKU_BRANDS = {
     # v1.42 art = 그랜드스테이지·ABC마트(a-rt) 검색 결과의 영문 브랜드(BRAND_EN_NAME) — 29CM 브랜드는 29CM이 못 찾거나 못 받을 때만(KR_RETAIL 순서)
     # v1.44 smk = 슈마커 플러스 상품 페이지 브랜드(BrandName) — 29CM·a-rt가 못 찾거나 못 받을 때만 · smk_cut = 슈마커 플러스 품번 칸이 '품번-색상 이름'(아디다스 KC8050-BLACK · 반스 VN0A38ENMR2-… BLACK)이라 첫 '-' 앞으로 비교 ·
     #   smk_cm = 색상 단위 품번 모양(아니면 모델 단위)
-    "뉴발란스": {"slug": "nb", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]{1,3}\d{3,4}[A-Z0-9]{1,5}|[A-Z]{2,4}\d{2,5}[A-Z0-9]{0,4}(?:-[A-Z0-9]{1,3})?|[A-Z]{4,6}\d)$", "r29": ("NEW BALANCE", "2177", ("이랜드", "뉴발란스코리아")), "art": "NEW BALANCE", "smk": "NEW BALANCE"},   # v1.52 2027-01-01부터 뉴발란스코리아(유) 직접 운영(보도) — 판매자 이름이 바뀌어도
+    "뉴발란스": {"slug": "nb", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]{1,3}\d{3,4}[A-Z0-9]{1,5}|[A-Z]{2,4}\d{2,5}[A-Z0-9]{0,4}(?:-[A-Z0-9]{1,3})?|[A-Z]{4,6}\d)$", "r29_rx": r"^(?:[A-Z]{1,3}\d{3,4}[A-Z0-9]{1,5}|[A-Z]{2,4}\d{3,5}-[A-Z0-9]{1,3})$", "r29": ("NEW BALANCE", "2177", ("이랜드", "뉴발란스코리아")), "art": "NEW BALANCE", "smk": "NEW BALANCE"},   # v1.52 2027-01-01부터 뉴발란스코리아(유) 직접 운영(보도) — 판매자 이름이 바뀌어도
     "아디다스": {"slug": "adidas", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{1,2}\d{4,5}$", "r29": ("ADIDAS", "2178", ("29CM", "아디다스")), "art": "ADIDAS", "smk": "ADIDAS", "smk_cut": True},
     "반스": {"slug": "vans", "cc": ("KR",), "q": lambda c: c, "rx": r"^VN[0-9A-Z]{8,12}$", "r29": ("VANS", "2313", ("29CM", "브이에프", "VF")), "art": "VANS", "smk": "VANS", "smk_cut": True},
     "노스페이스": {"slug": "tnf", "cc": ("KR",), "q": lambda c: c, "rx": r"^N[A-Z0-9]{6,9}$", "r29": ("THE NORTH FACE", "7789", ("영원",))},   # a-rt에 없음(11/24 시험)
@@ -4530,6 +4534,31 @@ def _retail_alive(src):
         return _RETAIL_ALIVE[src]
 
 
+_OFF_SEEN = {}      # v1.56 브랜드 → 이번 실행에 공식몰(카페24 — 컨버스·락포트) 검색으로 값을 읽었는지
+_OFF_ALIVE = {}     # v1.56 브랜드 → 받아 둔 공식몰 값 품번으로 검색해 값이 나왔는지(실행마다 한 번)
+_OFF_CANARY = {}    # v1.56 브랜드 → [(묻는 열쇠, 품번)] 받아 둔 공식몰 한국 값(판매처 표시 없음 · 이전 값 아님) — sku_stage가 실행마다 채움
+
+
+def _off_alive(brand):
+    """v1.56 공식몰 먼저 읽는 브랜드(kr_official)의 공식몰 검색이 살아 있는지 — 이번 실행에 값을 읽은 적이 있으면 그대로, 없으면 받아 둔 공식몰 값 품번 2개까지로
+    한 번 검색해 값이 나와야 살아 있음(검색 화면·상품 주소 꼴이 바뀌면 모든 품번이 '결과 없음'으로 보여 '국내 정가 없음'이 되지 않게 — 나이키 _NIKE_KR_OK·가니 _GANNI_OK와 같은 뜻 · 검토 12/16)"""
+    if _OFF_SEEN.get(brand):
+        return True
+    with _RA_LOCK:
+        if brand not in _OFF_ALIVE:
+            ok = False
+            for q_, c_ in (_OFF_CANARY.get(brand) or [])[:2]:
+                try:
+                    g_, _n = _sku_fetch_main(brand, "KR", q_, [c_], None)
+                    ok = any(not k.startswith("__") for k in g_)
+                except Exception:
+                    ok = False
+                if ok:
+                    break
+            _OFF_ALIVE[brand] = ok or bool(_OFF_SEEN.get(brand))
+        return _OFF_ALIVE[brand]
+
+
 def _retail_guard(res, cnt):
     """v1.55 실행 끝 — 차례의 판매처 중 이번 실행에 검색 결과를 한 번도 못 돌려준 곳이 있으면(검색 고장·형식 바뀜일 수 있음) 그날 그 브랜드 '판매처 모두 없음'(__rnone__)은
     답이 아님(답 없음 __noans__ — 앞 상태 유지 · 나이키 _NIKE_KR_OK와 같게)"""
@@ -4537,7 +4566,7 @@ def _retail_guard(res, cnt):
         g_ = r_.get("got") if isinstance(r_.get("got"), dict) else None
         if g_ and g_.get("__rnone__"):
             h_ = SKU_BRANDS.get(k_[0]) or {}
-            if not all(_RETAIL_SEEN.get(x) or _RETAIL_ALIVE.get(x) for x in _kr_srcs(h_)):
+            if not all(_RETAIL_SEEN.get(x) or _RETAIL_ALIVE.get(x) for x in _kr_srcs(h_)) or (h_.get("kr_official") and not (_OFF_SEEN.get(k_[0]) or _OFF_ALIVE.get(k_[0]))):
                 r_["got"] = {"__noans__": set(g_["__rnone__"])}
                 cnt["none"] -= int(not r_.get("partial"))
 
@@ -4609,7 +4638,7 @@ def _sku_fetch(brand, cc, q, codes, idx):
         return res
     if any(not k.startswith("__") for k in g2):
         return g2, False
-    if g2.get("__rnone__") and clean_off:
+    if g2.get("__rnone__") and clean_off and (not h.get("kr_official") or _off_alive(brand)):
         return g2, True   # v1.56 공식몰 검색에도 판매처 모두에도 없음 — 국내 정가 없음(분모에서 뺌 · 실행 끝 가드 _retail_guard가 판매처 검색이 살았는지 다시 봄)
     return res
 
@@ -4816,10 +4845,11 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
                 raise errs[0]   # 못 읽은 페이지가 이 상품일 수 있음 — '검색에 없음'으로 보지 않음
             if deal:
                 return {"__unread__": set(codes)}, False   # v1.50 혜택 상품 페이지만 있음 — 국내 몰에 있으나 정가를 확실히 못 읽음(미확인)
-            return {"__noans__": set(codes)}, True   # 검색에 안 나옴 — 숨긴 상품일 수도 있어 '없음'으로 보지 않음(앞 상태 유지 · 처음이면 unread)
+            return {"__noans__": set(codes)}, not ls   # 검색에 안 나옴 — 숨긴 상품일 수도 있어 '없음'으로 보지 않음(앞 상태 유지 · 처음이면 unread) · v1.56 검색 결과에 상품이 하나도 없을 때만 '깨끗한 결과 없음'(True — 다른 상품만 나옴·5개에서 잘림·품번 칸 꼴이 바뀜은 False · 검토 12/16)
         if max(v[0] for v in vals) > min(v[0] for v in vals) * 1.005:
             raise RuntimeError(f"같은 품번 상품 페이지 {len(vals)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
         full, ex, nm, u = vals[0]
+        _OFF_SEEN[brand] = True   # v1.56 이번 실행에 공식몰 검색·상품 페이지로 값을 읽음 — 공식몰 검색이 살아 있음
         return {c: (full, ex, nm, None, u, None) for c in codes}, False
     if brand == "캠퍼":   # v1.51 국내 공식몰 — 한국 상품 사이트맵(색인)으로 고른 상품 페이지(JSON-LD sku = 품번)의 값
         us = (idx or {}).get(q) or []
@@ -5134,6 +5164,13 @@ AUDIT_R_MIN_LEFT = 90  # 초 — 남은 시간이 이보다 적으면 다음 실
 AUDIT_PAD = 75  # 초 — v1.47 SKU 단계가 마감을 넘는 몫(돌던 일감 · 묶음 기다림 마감 + 60초 · 뒤처리) — 검사 날 SKU 마감에서 검사 몫과 함께 한 번 뺌(몫이 검사 기준과 같으면 늘 조금 모자라 검사가 밀림 · 검토 2차 11/25)
 
 
+def _audit_code(it):
+    """v1.56 판매처 정가 재확인에 쓰는 품번 — 공식몰 먼저 읽는 브랜드(락포트 — 폭 표시 '-W'를 뗀 모델로 물음)는 받을 때 물은 열쇠로(검토 12/16) · 그 밖은 품번 그대로"""
+    c = str(it.get("code") or "")
+    h = SKU_BRANDS.get(it.get("brand")) or {}
+    return h["q"](c) if h.get("kr_official") and c else c
+
+
 def _retail_page_check(shop, html, code, url, p, brand=None):
     """v1.43 판매처 상품 페이지가 같은 상품인지 보고 그 상품 가격 칸에서만 정가를 대조(검토 11/24 — 다른 상품 값·'199,000' 안의 '99,000'에 맞지 않게) →
     (True 일치 · False 불일치 · None 대조 못 함, 까닭) · 29CM = JSON-LD 상품 이름에 품번이 낱말로 있는 상품의 판매가·정가 명세 · a-rt = 상품 번호(retailer_item_id)가 주소 prdtNo와 같을 때 보이는 가격"""
@@ -5256,13 +5293,13 @@ def audit_retail_stage(items_all, t0, today, td, old_ar):
                 if not u.startswith("http"):
                     raise RuntimeError("페이지 주소 없음")
                 v, why_ = _retail_page_check(sh, (_art_get(u) if SHOP_FAM.get(sh) == "a-rt" else _r29_get(u) if sh == "29cm" else get(u)).text,
-                                             str(it.get("code") or ""), u, p_, it.get("brand"))
+                                             _audit_code(it), u, p_, it.get("brand"))
             except Exception as e:
                 nf += 1; rec("unread", "페이지 못 받음 — " + re.sub(r"https?://\S+", "(주소)", str(e) if isinstance(e, (RuntimeError, Skip)) else type(e).__name__)[:80])
             if v is False and SHOP_FAM.get(sh) == "a-rt":   # a-rt 상품 페이지는 지금 판매가만 보임 — 그사이 할인이 시작됐는지 검색 자료로 봄(확인 못 하면 불일치로 세지 않음)
                 try:
                     pn_ = re.search(r"prdtNo=(\d+)", str(o.get("url") or ""))
-                    rows_, cerr_ = _art_search(it.get("brand"), str(it.get("code") or ""), sh)
+                    rows_, cerr_ = _art_search(it.get("brand"), _audit_code(it), sh)
                     row_ = [t_[0] for t_ in rows_ if pn_ and t_[2] == sh and str(t_[0].get("PRDT_NO")) == pn_.group(1)]
                     if row_ and num(row_[0].get("PRDT_DC_PRICE")) and num(row_[0]["PRDT_DC_PRICE"]) < p_ * 0.995 and abs((num(row_[0].get("NRMAL_AMT")) or 0) - p_) <= p_ * 0.005:
                         v, why_ = None, "지금 할인 중(페이지에 판매가만 · 검색 자료 정상가는 같음) — 대조 못 함"
@@ -5279,7 +5316,7 @@ def audit_retail_stage(items_all, t0, today, td, old_ar):
         if time.time() > deadline:
             continue
         try:
-            op, other = _other_retail_price(it.get("brand"), str(it.get("code") or ""), sh)
+            op, other = _other_retail_price(it.get("brand"), _audit_code(it), sh)
         except Exception:
             op, other = None, "다른 판매처 못 받음"
         if op:
@@ -5450,7 +5487,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                 kind, rk = "new", 2
             j = jobs.setdefault((b, cc, q), {"codes": set(), "st": 9, "ref": False, "age": 0, "rk": 2, "pn": True})
             j["codes"].add(c); j["ref"] = j["ref"] or kind == "ref"; j["rk"] = min(j["rk"], rk)
-            j["pn"] = j["pn"] and kind == "new" and cc == "KR" and was_none(b, c)   # v1.56 지난번에 '없음'이라 답한 품번만인 일감은 새로 묻기 뒤로(매일 묻기는 그대로 — 아직 답을 못 받은 품번이 먼저)
+            j["pn"] = j["pn"] and kind == "new" and cc == "KR" and was_none(b, c) and not _sku_slot(f"{key}|pn", SKU_PN_EVERY, today)   # v1.56 지난번에 '없음'이라 답한 품번만인 일감은 새로 묻기 뒤로(매일 묻기는 그대로 — 아직 답을 못 받은 품번이 먼저)
             j["st"] = min(j["st"], 1 if (cc == "KR" and iid(b, c) in old_items) else min(st, 1))   # v1.37 이미 파일에 있는 상품의 국내 묻기는 판매 상태와 상관없이 한 차례(예정과 같은 자리 — kr_status가 바뀐 날로 목록 순서가 드러나지 않게 · 아직 못 찾은 판매 중 품번이 먼저 · 검토 11/23)
             if kind == "ref":
                 j["age"] = max(j["age"], age(o.get("obs_date") or o.get("seen") or td))
@@ -5505,6 +5542,14 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
         want_by[(b_, cc_)].add(q_)
     _GANNI_OK[0] = False   # v1.45
     _RETAIL_SEEN.clear(); _RETAIL_ALIVE.clear(); _RETAIL_CANARY.clear()   # v1.55
+    _OFF_SEEN.clear(); _OFF_ALIVE.clear(); _OFF_CANARY.clear()   # v1.56
+    for it_ in old_items.values():   # v1.56 받아 둔 공식몰 한국 값(공식몰 먼저 읽는 브랜드 · 판매처 표시 없음 · 이전 값 아님) — 공식몰 검색이 살아 있는지 볼 품번
+        o_ = (it_.get("m") or {}).get("KR") or {}
+        b_ = it_.get("brand")
+        if SKU_BRANDS.get(b_, {}).get("kr_official") and o_.get("p") and not o_.get("shop") and not o_.get("stale_since") and it_.get("code"):
+            _OFF_CANARY.setdefault(b_, []).append((SKU_BRANDS[b_]["q"](str(it_["code"])), str(it_["code"])))
+    for b_ in _OFF_CANARY:
+        _OFF_CANARY[b_].sort()
     for it_ in old_items.values():   # 받아 둔 판매처 한국 값(이전 값 아님 · 색상 단위 먼저) — 판매처 검색이 살아 있는지 볼 품번
         o_ = (it_.get("m") or {}).get("KR") or {}
         src_ = "r29" if o_.get("shop") == "29cm" else "art" if SHOP_FAM.get(o_.get("shop")) == "a-rt" else "smk" if o_.get("shop") == "shoemarker" else None
