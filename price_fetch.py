@@ -1,6 +1,15 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.56: (대표 지시 12/16 '국내 SKU 계속 늘려주세요' · 대표 확인 12/15 ABC마트·그랜드스테이지·슈마커·에스마켓 = 공식 총판) 임시 시험 38차(GitHub 서버 · ERP 품번·결과는 암호화)로
+    스포츠 브랜드 국내 빈칸을 품번별로 진단 — 국내 판매처 브랜드(뉴발란스·아디다스·어그·반스·언더아머·노스페이스·수부·아식스)는 빈칸 거의 모두가 판매처 모두 없음(v1.55 — 국내 정가 없음)이나
+    값(브룩스·미즈노·알레시·어그)인데 하루 묻기 시간에 다 못 물어 남은 것 · 컨버스는 공식몰 검색에 없는 품번 중 일부가 슈마커 플러스·ABC마트에 있음 →
+    ① 공식몰 먼저 읽는 브랜드(kr_official — 컨버스·락포트)는 공식몰이 값을 주지 않으면 국내 판매처 차례(컨버스 29CM → 그랜드스테이지·ABC마트 → 슈마커 플러스 · 락포트는 29CM 없이)도 물음 —
+    값이면 그것(src retail · shop) · 공식몰 검색에 안 나오고(깨끗한 '결과 없음') 판매처도 모두 깨끗이 없으면(판매처 검색이 살아 있을 때) 국내 정가 없음(대표 결정 12/15 '판매처에 없는 품번은
+    분모에서 빼기') · 공식몰 혜택 페이지만·판매처 비슷한 상품·판매처 오류·받아 둔 공식몰 값 고정(KR_PIN_DAYS)이면 예전대로 · 슈마커 플러스 품번 칸은 '품번-색상 이름'(smk_cut) ·
+    묶음은 그 브랜드 이름(판매처 요청은 같은 PACE 줄 · _kr_srcs) ② 한국 새로 묻기 순서: 판매 중 먼저(그대로) → 지난번 '없음'이라 답한 품번만인 일감은 뒤로(매일 묻기는 그대로 — 아직 답을 못 받은
+    품번이 먼저 · 판매처 차례 브랜드는 품번 하나에 요청 3~4번이라 하루에 다 못 물음) ③ 뉴발란스 품번 꼴 넓힘(모자·의류 LAH00151-LIN · MT31541-WT · 폭 표시 SUF050A2-D · UXC72EB · MT10OPS · WFCXCJ4 —
+    전에는 '품번 모양이 다름'으로 묻지 않음).
 v1.55: (대표 결정 12/15 '판매처에 없는 품번은 분모에서 빼기') 국내 판매처 차례 브랜드(KR_RETAIL — 공식몰이 우리 봇을 막아 29CM·그랜드스테이지·ABC마트·슈마커 플러스로 읽는
     뉴발란스·아디다스·반스·어그·언더아머·아식스·호카·노스페이스·수부·알레시·브룩스·미즈노)는 그 브랜드 차례의 판매처가 모두 깨끗이 '없음'이라고 답하면 국내 정가 없음
     (kr_status "none" · 파일에 없는 품번은 kr_none 꼬리표 — ERP는 그대로 none을 '국내 공식 판매 없음'으로 분모에서 뺌 · 전에는 미확인) · RETAIL_NONE(False면 예전처럼) ·
@@ -2981,13 +2990,13 @@ SKU_BRANDS = {
     "닥터마틴": {"slug": "drm", "cc": ("KR", "US", "GB"), "q": lambda c: c, "rx": r"^\d{8}$", "idx": True},
     "살로몬": {"slug": "salomon", "cc": ("KR",), "q": lambda c: c, "idx": True},   # 해외(www.salomon.com)는 한 실행 8건 한도라 대표 상품에만
     "킨(KEEN)": {"slug": "keen", "cc": ("KR", "US", "GB", "DE", "JP"), "q": lambda c: c, "rx": r"^\d{7}$", "idx": True, "keep": ("KR",)},   # v1.35 한국 LF 몰 = 분류 목록 사진 주소의 품번 색인(_keen_kr_index) · 받아 둔 한국 상품 주소가 있으면 그 주소부터(keep)
-    "컨버스": {"slug": "converse", "cc": ("KR",), "q": lambda c: c, "rx": r"^[0-9A-Z]{4,7}C$", "r29_after": ("CONVERSE", "1154", ("29CM",))},   # v1.54 공식몰 검색에 없는 품번만 29CM 컨버스 브랜드관(29CM 직접 판매)   # v1.38 한국 공식몰(카페24) 품번 검색 → 상품 페이지 '스타일' 칸이 같을 때만(converse_price)
+    "컨버스": {"slug": "converse", "cc": ("KR",), "q": lambda c: c, "rx": r"^[0-9A-Z]{4,7}C$", "r29_after": ("CONVERSE", "1154", ("29CM",)), "kr_official": True, "art": "CONVERSE", "smk": "CONVERSE", "smk_cut": True},   # v1.56 공식몰 → 29CM → 그랜드스테이지·ABC마트 → 슈마커 플러스(공식 총판 — 대표 확인 12/15 · 슈마커 플러스 품번 칸 '166800C-BLACK/WHITE/GUM' = 품번-색상 이름)   # v1.54 공식몰 검색에 없는 품번만 29CM 컨버스 브랜드관(29CM 직접 판매)   # v1.38 한국 공식몰(카페24) 품번 검색 → 상품 페이지 '스타일' 칸이 같을 때만(converse_price)
     # v1.40 국내 판매처 정가(대표 결정 11/23 3다 '추천대로' — 공식몰이 우리 봇을 막은 브랜드는 우리 봇을 허용하는 국내 판매처 정가 · 값 m.KR.src "retail" · shop "29cm") ·
     # r29 = (29CM 영문 브랜드, 브랜드관 번호, 판매자(상호명) — 그 브랜드관·그 판매자 상품만: 뉴발란스 (주)이랜드 · 노스페이스 (주)영원 · 아디다스·반스 29CM 직접 판매 — 11/24 임시 시험)
     # v1.42 art = 그랜드스테이지·ABC마트(a-rt) 검색 결과의 영문 브랜드(BRAND_EN_NAME) — 29CM 브랜드는 29CM이 못 찾거나 못 받을 때만(KR_RETAIL 순서)
     # v1.44 smk = 슈마커 플러스 상품 페이지 브랜드(BrandName) — 29CM·a-rt가 못 찾거나 못 받을 때만 · smk_cut = 슈마커 플러스 품번 칸이 '품번-색상 이름'(아디다스 KC8050-BLACK · 반스 VN0A38ENMR2-… BLACK)이라 첫 '-' 앞으로 비교 ·
     #   smk_cm = 색상 단위 품번 모양(아니면 모델 단위)
-    "뉴발란스": {"slug": "nb", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{1,3}\d{3,4}[A-Z0-9]{1,5}$", "r29": ("NEW BALANCE", "2177", ("이랜드", "뉴발란스코리아")), "art": "NEW BALANCE", "smk": "NEW BALANCE"},   # v1.52 2027-01-01부터 뉴발란스코리아(유) 직접 운영(보도) — 판매자 이름이 바뀌어도
+    "뉴발란스": {"slug": "nb", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]{1,3}\d{3,4}[A-Z0-9]{1,5}|[A-Z]{2,4}\d{2,5}[A-Z0-9]{0,4}(?:-[A-Z0-9]{1,3})?|[A-Z]{4,6}\d)$", "r29": ("NEW BALANCE", "2177", ("이랜드", "뉴발란스코리아")), "art": "NEW BALANCE", "smk": "NEW BALANCE"},   # v1.52 2027-01-01부터 뉴발란스코리아(유) 직접 운영(보도) — 판매자 이름이 바뀌어도
     "아디다스": {"slug": "adidas", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{1,2}\d{4,5}$", "r29": ("ADIDAS", "2178", ("29CM", "아디다스")), "art": "ADIDAS", "smk": "ADIDAS", "smk_cut": True},
     "반스": {"slug": "vans", "cc": ("KR",), "q": lambda c: c, "rx": r"^VN[0-9A-Z]{8,12}$", "r29": ("VANS", "2313", ("29CM", "브이에프", "VF")), "art": "VANS", "smk": "VANS", "smk_cut": True},
     "노스페이스": {"slug": "tnf", "cc": ("KR",), "q": lambda c: c, "rx": r"^N[A-Z0-9]{6,9}$", "r29": ("THE NORTH FACE", "7789", ("영원",))},   # a-rt에 없음(11/24 시험)
@@ -3014,7 +3023,7 @@ SKU_BRANDS = {
              "smk_cm": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$"},
     "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{2}-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",))},
     "리바이스": {"slug": "levis", "cc": ("KR",), "q": _seg1, "rx": r"^\d{5}-\d{4}$", "idx": True},
-    "락포트": {"slug": "rockport", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{4,5}(?:-[A-Z]{1,2})?$"},
+    "락포트": {"slug": "rockport", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{4,5}(?:-[A-Z]{1,2})?$", "kr_official": True, "art": "ROCKPORT", "smk": "ROCKPORT", "smk_cut": True},   # v1.56 공식 수입사몰 → 그랜드스테이지·ABC마트 → 슈마커 플러스
     "젠틀몬스터": {"slug": "gm", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z][A-Z0-9.]{1,15}-[0-9A-Z]{1,4}$", "idx": True},
     # v1.51 캠퍼 = 국내 공식몰 한국 상품 사이트맵(_camper_index · camper_price) · 팀버랜드 = 국내 공식몰 /product/{품번}(timberland_price)
     "캠퍼": {"slug": "camper", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]\d{6}|\d{5})-\d{3}$", "idx": True},
@@ -4095,11 +4104,18 @@ def _sku_mput(got, mod, url):
         got["__mixed__"] = len(mod)
 
 
+def _kr_srcs(h):
+    """v1.56 그 브랜드 국내 판매처 차례 — kr_order 또는 KR_RETAIL 중 브랜드에 있는 것(29CM은 r29 · 공식몰 다음 대신 길 r29_after도)"""
+    return [x for x in (h.get("kr_order") or KR_RETAIL) if h.get(x) or (x == "r29" and h.get("r29_after"))]
+
+
 def _kr_lane(b):
     """v1.51 한국 SKU 일감 묶음 — 그 브랜드 국내 판매처 차례의 첫 판매처로(29CM 먼저면 '29cm' 한 묶음 · a-rt 먼저면 v1.42대로 'a-rt'(한국만 받는 브랜드)·'a-rt 브랜드'(해외 나라도 받는 브랜드) ·
     그 밖은 브랜드 이름) — 언더아머는 29CM이 뒤라 예전 'a-rt 언더아머' 묶음 그대로(검토 12/13)"""
     h = SKU_BRANDS[b]
-    srcs = [x for x in (h.get("kr_order") or KR_RETAIL) if h.get(x)]
+    if h.get("kr_official"):
+        return b   # v1.56 공식몰 먼저 읽는 브랜드(컨버스·락포트) — 그 브랜드 묶음(판매처 요청은 같은 PACE 줄)
+    srcs = _kr_srcs(h)
     first = srcs[0] if srcs else None
     if first == "r29":
         return "29cm"
@@ -4521,7 +4537,7 @@ def _retail_guard(res, cnt):
         g_ = r_.get("got") if isinstance(r_.get("got"), dict) else None
         if g_ and g_.get("__rnone__"):
             h_ = SKU_BRANDS.get(k_[0]) or {}
-            if not all(_RETAIL_SEEN.get(x) or _RETAIL_ALIVE.get(x) for x in (h_.get("kr_order") or KR_RETAIL) if h_.get(x)):
+            if not all(_RETAIL_SEEN.get(x) or _RETAIL_ALIVE.get(x) for x in _kr_srcs(h_)):
                 r_["got"] = {"__noans__": set(g_["__rnone__"])}
                 cnt["none"] -= int(not r_.get("partial"))
 
@@ -4535,7 +4551,7 @@ def _kr_retail(brand, q, codes):
     모델 단위로 묻는데 앞 판매처에서 정상가가 갈리면(_Mixed) 뒤 판매처로 넘어가지 않음"""
     h = SKU_BRANDS[brand]
     pref, pin_age = _KR_PREF.get((brand, q)) or (None, 0)
-    srcs = [x for x in (h.get("kr_order") or KR_RETAIL) if h.get(x)]   # v1.51 브랜드 차례(kr_order)
+    srcs = _kr_srcs(h)   # v1.51 브랜드 차례(kr_order) · v1.56 공식몰 다음 29CM(r29_after)도
     psrc = "r29" if pref == "29cm" else "art" if SHOP_FAM.get(pref) == "a-rt" else "smk" if pref == "shoemarker" else None
     pin = psrc in srcs and pin_age < KR_PIN_DAYS
     mdl = bool(h.get("model")) or bool(h.get("smk_cm") and not re.match(h["smk_cm"], q))
@@ -4569,31 +4585,40 @@ def _kr_retail(brand, q, codes):
 def _sku_fetch(brand, cc, q, codes, idx):
     """v1.54 묻는 열쇠 하나 → _sku_fetch_main 결과 · 한국 r29_after 브랜드(컨버스)는 공식몰이 값을 주지 않으면(검색에 없음·정가를 확실히 못 읽음) 29CM 브랜드관도 물음 —
     29CM이 값을 주면 그것(src retail · shop 29cm — 나중에 공식몰이 값을 주면 sku_stage가 판매처 바뀜으로 새 값) · 29CM에 있는데 정가를 확실히 못 읽으면 미확인 ·
-    29CM에 없거나 29CM 오류(연결·막음·응답 이상)면 공식몰 답 그대로 · 공식몰 오류는 그대로 오류(이전 값 — 29CM으로 넘어가지 않음)"""
+    29CM에 없거나 29CM 오류(연결·막음·응답 이상)면 공식몰 답 그대로 · 공식몰 오류는 그대로 오류(이전 값 — 29CM으로 넘어가지 않음) ·
+    v1.56 공식몰 먼저 읽는 브랜드(kr_official — 컨버스·락포트)는 공식몰 다음 국내 판매처 차례(29CM → 그랜드스테이지·ABC마트 → 슈마커 플러스 · 대표 확인 12/15 공식 총판) — 값이면 그것 ·
+    공식몰 검색에 안 나오고(깨끗한 검색 결과 없음) 판매처도 모두 깨끗이 없으면(판매처 검색이 살아 있을 때 — _kr_retail) 국내 정가 없음(대표 결정 12/15 '판매처에 없는 품번은 분모에서 빼기') ·
+    판매처에 있는데 정가를 확실히 못 읽으면 미확인 · 그 밖(판매처 오류·비슷한 상품·검색이 다 안 보임)은 공식몰 답 그대로"""
     res = _sku_fetch_main(brand, cc, q, codes, idx)
-    if cc != "KR" or not SKU_BRANDS[brand].get("r29_after"):
+    h = SKU_BRANDS[brand]
+    if cc != "KR" or not (h.get("r29_after") or h.get("kr_official")):
         return res
-    got, _none = res
-    if any(not k.startswith("__") for k in got) or set(R29_HOSTS) & _BLOCKED:
+    got, none_ = res
+    if any(not k.startswith("__") for k in got):
         return res
     if (brand, q) in _KR_OFF and _KR_OFF[(brand, q)] < KR_PIN_DAYS:
-        return res   # 받아 둔 공식몰 값 — 공식몰 검색에서 하루 빠져도 29CM으로 바꾸지 않음(실패한 지 KR_PIN_DAYS일까지 이전 값 · _kr_retail 판매처 고정과 같게 · 검토 12/15)
+        return res   # 받아 둔 공식몰 값 — 공식몰 검색에서 하루 빠져도 판매처로 바꾸지 않음(실패한 지 KR_PIN_DAYS일까지 이전 값 · _kr_retail 판매처 고정과 같게 · 검토 12/15)
+    clean_off = none_ is True and set(got) == {"__noans__"}   # v1.56 공식몰 검색에 안 나옴(깨끗한 '결과 없음')
     try:
-        g2, _n2 = _r29_fetch(brand, q, codes)
+        g2, n2 = (_kr_retail(brand, q, codes) if h.get("kr_official") else _r29_fetch(brand, q, codes))
     except (_NoConfirm, _Mixed):
-        return {"__unread__": set(codes)}, False   # 29CM 브랜드관에 있는데 정가를 확실히 못 읽음(묶음·정가 다름·판매자 다름) — 국내에 있음(미확인)
+        return {"__unread__": set(codes)}, False   # 판매처에 있는데 정가를 확실히 못 읽음(묶음·정가 다름·판매자 다름) — 국내에 있음(미확인)
     except Exception:
         if _STOP.is_set():
             raise
         return res
-    return (g2, False) if any(not k.startswith("__") for k in g2) else res
+    if any(not k.startswith("__") for k in g2):
+        return g2, False
+    if g2.get("__rnone__") and clean_off:
+        return g2, True   # v1.56 공식몰 검색에도 판매처 모두에도 없음 — 국내 정가 없음(분모에서 뺌 · 실행 끝 가드 _retail_guard가 판매처 검색이 살았는지 다시 봄)
+    return res
 
 
 def _sku_fetch_main(brand, cc, q, codes, idx):
     """묻는 열쇠 하나(나이키 스타일·크록스 모델·…)를 받아 → ({품번: (정가, extra, 이름, 분류 힌트, 주소 또는 None, lvl)}, 공식몰에 없음?)
     공식몰에 그 열쇠가 없으면 ({}, True) · 페이지는 있는데 어떤 품번이 없으면 그 품번만 결과에서 빠짐"""
     cur = MK[cc][2]
-    if cc == "KR" and any(SKU_BRANDS[brand].get(x) for x in KR_RETAIL):   # v1.42 국내 판매처(공식몰이 우리 봇을 막은 브랜드) — 29CM → 그랜드스테이지·ABC마트
+    if cc == "KR" and not SKU_BRANDS[brand].get("kr_official") and any(SKU_BRANDS[brand].get(x) for x in KR_RETAIL):   # v1.42 국내 판매처(공식몰이 우리 봇을 막은 브랜드) — 29CM → 그랜드스테이지·ABC마트 · v1.56 공식몰 먼저 읽는 브랜드는 _sku_fetch가 공식몰 다음에
         return _kr_retail(brand, q, codes)
     if brand == "나이키":
         m, l, _ = MK[cc]
@@ -5398,6 +5423,13 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     # 일감 = (브랜드, 나라, 묻는 열쇠) — 그 열쇠의 품번들을 한 번에 · 받을 때가 된 값이 있는 것만.
     # 받아 둔 값 다시 받기(ref)가 먼저(오래된 것부터 · 판매 상태와 상관없이 — 순서로 상태가 드러나지 않게), 아직 못 찾은 값 묻기(new)는 그 뒤(판매 중 먼저 · 날마다 돌아가는 순서)
     # v1.47 한국은 예외·연동(rk 0) → 1월 일괄(rk 1 — SKU_SWEEP_SHARE 시간까지) → 새로 묻기(rk 2 — SKU_NEW_SHARE 시간까지)
+    kkey = _kr_none_key(test)
+    okn = old.get("kr_none") if isinstance(old.get("kr_none"), dict) and old["kr_none"].get("v") == 1 else {}
+    old_tags, od = set(okn.get("tags") or ()), str(okn.get("d") or "")
+    def tagged(b, c): return bool(od) and any(_kr_tag(kkey, f"{od}|{r}") in old_tags for r in raws.get((b, c), ()))
+    def was_none(b, c):   # v1.56 지난번 국내 답이 '국내 공식몰·판매처에 없음'(파일 상품 kr_status · 파일 밖 품번 꼬리표)
+        it_ = old_items.get(iid(b, c))
+        return (it_ or {}).get("kr_status") == "none" or (not it_ and tagged(b, c))
     jobs = {}
     for (b, c), st in tgt.items():
         h = SKU_BRANDS[b]; q = h["q"](c); it = old_items.get(iid(b, c)) or {}
@@ -5416,8 +5448,9 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                 if fc_new and not os.environ.get(FC_ENV, "").strip():
                     continue   # v1.41 검색 키가 없으면 새로 찾지 않음(받아 둔 주소·대표 상품 주소만 받음)
                 kind, rk = "new", 2
-            j = jobs.setdefault((b, cc, q), {"codes": set(), "st": 9, "ref": False, "age": 0, "rk": 2})
+            j = jobs.setdefault((b, cc, q), {"codes": set(), "st": 9, "ref": False, "age": 0, "rk": 2, "pn": True})
             j["codes"].add(c); j["ref"] = j["ref"] or kind == "ref"; j["rk"] = min(j["rk"], rk)
+            j["pn"] = j["pn"] and kind == "new" and cc == "KR" and was_none(b, c)   # v1.56 지난번에 '없음'이라 답한 품번만인 일감은 새로 묻기 뒤로(매일 묻기는 그대로 — 아직 답을 못 받은 품번이 먼저)
             j["st"] = min(j["st"], 1 if (cc == "KR" and iid(b, c) in old_items) else min(st, 1))   # v1.37 이미 파일에 있는 상품의 국내 묻기는 판매 상태와 상관없이 한 차례(예정과 같은 자리 — kr_status가 바뀐 날로 목록 순서가 드러나지 않게 · 아직 못 찾은 판매 중 품번이 먼저 · 검토 11/23)
             if kind == "ref":
                 j["age"] = max(j["age"], age(o.get("obs_date") or o.get("seen") or td))
@@ -5444,7 +5477,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
         j["ref"] = True; j["rk"] = min(j["rk"], rk_); j["age"] = max(j["age"], age(o_.get("obs_date") or o_.get("seen") or td))
     ccr = {cc: i for i, cc in enumerate(SKU_CC)}
     rot = lambda k: hashlib.sha1(f"{k}|{td}".encode()).hexdigest()   # 못 찾은 값 묻는 순서 — 날마다 바뀜(뒤쪽 품번도 차례가 옴)
-    order = sorted(jobs, key=lambda k: (k[1] != "KR", jobs[k]["rk"], -jobs[k]["age"], ccr[k[1]], k) if jobs[k]["ref"] else (k[1] != "KR", 2, jobs[k]["st"], ccr[k[1]], rot(k)))   # 해외도 다시 받기(나라 상관없이 오래된 것부터)가 먼저 · v1.47 한국 예외 → 1월 일괄 → 새로 묻기
+    order = sorted(jobs, key=lambda k: (k[1] != "KR", jobs[k]["rk"], -jobs[k]["age"], ccr[k[1]], k) if jobs[k]["ref"] else (k[1] != "KR", 2, jobs[k]["st"], jobs[k].get("pn", False), ccr[k[1]], rot(k)))   # 해외도 다시 받기(나라 상관없이 오래된 것부터)가 먼저 · v1.47 한국 예외 → 1월 일괄 → 새로 묻기
     lanes = collections.OrderedDict()   # (단계, 브랜드) — 단계 0 = 한국 다시 받기(예외·1월 일괄), 1 = 한국 새로 묻기(그 묶음의 다시 받기가 끝난 뒤), 2 = 미국·영국·독일(그 브랜드 한국 묶음이 끝난 뒤에 시작)
     # v1.47 한국은 모든 묶음의 다시 받기를 먼저 맡기고 새로 묻기는 그 뒤 — 1월 일괄 진행이 다른 브랜드의 못 찾은 목록 품번 수(묶음 길이)에 따라 달라지지 않게(묶음 순서는 다시 받기 일감 수 — 공개 자료 · 검토 11/25)
     for k in order:
@@ -5487,7 +5520,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     _KR_URL.clear()
     _KR_OFF.clear()
     for (b_, cc_, q_), j_ in jobs.items():
-        if cc_ == "KR" and SKU_BRANDS[b_].get("r29_after"):   # v1.54 받아 둔 공식몰 값(판매처 표시 없음)이 있으면 그 값이 이전 값인 날 수
+        if cc_ == "KR" and (SKU_BRANDS[b_].get("r29_after") or SKU_BRANDS[b_].get("kr_official")):   # v1.56 kr_official도 · v1.54 받아 둔 공식몰 값(판매처 표시 없음)이 있으면 그 값이 이전 값인 날 수
             offs_ = [(c_, o_) for c_ in j_["codes"] for o_ in [(((old_items.get(iid(b_, c_)) or {}).get("m") or {}).get("KR")) or {}] if o_.get("p") and not o_.get("shop")]
             if offs_:
                 _KR_OFF[(b_, q_)] = max((pin_age(b_, c_, o_) for c_, o_ in offs_ if o_.get("stale_since")), default=0)
@@ -5652,10 +5685,6 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     med = {k: sorted(v)[len(v) // 2] for k, v in rat.items() if len(v) >= 3}
     # v1.39 국내 공식몰에 없음 꼬리표(kr_none — 대표 결정 11/23 '암호 꼬리표만 공개 (추천)' · ERP 요청 '파일에 없는 품번도 none을 알 수 있게'):
     # 파일에 없는 목록 품번(어느 나라 값도 없음)은 품번 대신 꼬리표만 — 지난 실행 꼬리표에 있으면 앞 상태 "none"(그날 묻지 않았거나 답을 못 받은 날은 그대로)
-    kkey = _kr_none_key(test)
-    okn = old.get("kr_none") if isinstance(old.get("kr_none"), dict) and old["kr_none"].get("v") == 1 else {}
-    old_tags, od = set(okn.get("tags") or ()), str(okn.get("d") or "")
-    def tagged(b, c): return bool(od) and any(_kr_tag(kkey, f"{od}|{r}") in old_tags for r in raws.get((b, c), ()))
     krs = {}   # (브랜드, 품번) → 이번 국내 상태(한국 값이 없을 때만)
     # v1.39 한국 정가가 있는 대표 상품 품번 — ERP가 그 품번으로 시작하는 목록 품번을 대표 상품 앞자리 대조(규칙 ③)로 이미 확보함 → 국내 상태·꼬리표를 달지 않음(두 신호가 겹치지 않게 · 검토 11/23)
     rep_kr = collections.defaultdict(set)

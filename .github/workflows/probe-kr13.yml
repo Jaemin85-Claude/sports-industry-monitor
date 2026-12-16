@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [p38a, p38b]
+        task: [run]
     steps:
       - name: Wait for update-dashboard
         env:
