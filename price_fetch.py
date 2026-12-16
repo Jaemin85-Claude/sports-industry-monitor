@@ -9,9 +9,9 @@ v1.56: (대표 지시 12/16 '국내 SKU 계속 늘려주세요' · 대표 확인
     분모에서 빼기') · 공식몰 혜택 페이지만·판매처 비슷한 상품·판매처 오류·받아 둔 공식몰 값 고정(KR_PIN_DAYS)이면 예전대로 · 슈마커 플러스 품번 칸은 '품번-색상 이름'(smk_cut) ·
     묶음은 그 브랜드 이름(판매처 요청은 같은 PACE 줄 · _kr_srcs) ② 한국 새로 묻기 순서: 판매 중 먼저(그대로) → 지난번 '없음'이라 답한 품번만인 일감은 뒤로(매일 묻기는 그대로 — 아직 답을 못 받은
     품번이 먼저 · 판매처 차례 브랜드는 품번 하나에 요청 3~4번이라 하루에 다 못 물음) ③ 뉴발란스 품번 꼴 넓힘(모자·의류 LAH00151-LIN · MT31541-WT · 폭 표시 SUF050A2-D · UXC72EB · MT10OPS · WFCXCJ4 —
-    전에는 '품번 모양이 다름'으로 묻지 않음 · 29CM 묶음 검사는 예전 꼴 + 모자·의류 꼴만 r29_rx — 'MADE990' 같은 낱말을 다른 품번으로 보지 않게) ·
-    독립 검토(12/16) 반영: 공식몰 '깨끗한 결과 없음'은 검색 결과에 상품이 하나도 없을 때만(다른 상품만 나옴·5개에서 잘림·품번 칸 꼴이 바뀜은 아님) · 공식몰 검색이 살아 있는지(_off_alive —
-    그 실행에 공식몰에서 값을 읽은 적이 없으면 받아 둔 공식몰 값 품번 2개까지로 한 번 검색 · 실행 끝 가드도) · 지난번 '없음' 품번도 품번 해시로 정한 날(7일에 하루 SKU_PN_EVERY)은
+    전에는 '품번 모양이 다름'으로 묻지 않음 · 29CM 묶음 검사는 예전 꼴 + 새로 묻는 꼴(모자·의류·UXC72EB·WFCXCJ4)만 r29_rx — 'MADE990' 같은 낱말을 다른 품번으로 보지 않게) ·
+    독립 검토(12/16) 반영: 공식몰 '깨끗한 결과 없음'은 검색 결과에 상품이 하나도 없고 검색 주소 그대로 '결과 없음' 표시가 있을 때만(_cafe24_empty — 컨버스 '일치하는 정보가 없습니다' · 락포트 숨기지 않은 noData '검색결과가 없습니다' — 12/16 GitHub 서버 시험 · 다른 상품만 나옴·5개에서 잘림·점검 화면은 아님) · 공식몰 검색이 살아 있는지(_off_alive —
+    그 실행에 공식몰에서 값을 읽은 적이 없으면 받아 둔 공식몰 값 품번 3개까지(가장 최근에 받은 값부터 — 판매처 확인 _retail_alive도)로 한 번 검색 · 실행 끝 가드도) · 지난번 '없음' 품번도 품번 해시로 정한 날(7일에 하루 SKU_PN_EVERY)은
     예전 순서로 · 판매처 정가 재확인은 공식몰 먼저 읽는 브랜드면 물은 열쇠로(락포트 폭 표시).
 v1.55: (대표 결정 12/15 '판매처에 없는 품번은 분모에서 빼기') 국내 판매처 차례 브랜드(KR_RETAIL — 공식몰이 우리 봇을 막아 29CM·그랜드스테이지·ABC마트·슈마커 플러스로 읽는
     뉴발란스·아디다스·반스·어그·언더아머·아식스·호카·노스페이스·수부·알레시·브룩스·미즈노)는 그 브랜드 차례의 판매처가 모두 깨끗이 '없음'이라고 답하면 국내 정가 없음
@@ -3000,7 +3000,7 @@ SKU_BRANDS = {
     # v1.42 art = 그랜드스테이지·ABC마트(a-rt) 검색 결과의 영문 브랜드(BRAND_EN_NAME) — 29CM 브랜드는 29CM이 못 찾거나 못 받을 때만(KR_RETAIL 순서)
     # v1.44 smk = 슈마커 플러스 상품 페이지 브랜드(BrandName) — 29CM·a-rt가 못 찾거나 못 받을 때만 · smk_cut = 슈마커 플러스 품번 칸이 '품번-색상 이름'(아디다스 KC8050-BLACK · 반스 VN0A38ENMR2-… BLACK)이라 첫 '-' 앞으로 비교 ·
     #   smk_cm = 색상 단위 품번 모양(아니면 모델 단위)
-    "뉴발란스": {"slug": "nb", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]{1,3}\d{3,4}[A-Z0-9]{1,5}|[A-Z]{2,4}\d{2,5}[A-Z0-9]{0,4}(?:-[A-Z0-9]{1,3})?|[A-Z]{4,6}\d)$", "r29_rx": r"^(?:[A-Z]{1,3}\d{3,4}[A-Z0-9]{1,5}|[A-Z]{2,4}\d{3,5}-[A-Z0-9]{1,3})$", "r29": ("NEW BALANCE", "2177", ("이랜드", "뉴발란스코리아")), "art": "NEW BALANCE", "smk": "NEW BALANCE"},   # v1.52 2027-01-01부터 뉴발란스코리아(유) 직접 운영(보도) — 판매자 이름이 바뀌어도
+    "뉴발란스": {"slug": "nb", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]{1,3}\d{3,4}[A-Z0-9]{1,5}|[A-Z]{2,4}\d{2,5}[A-Z0-9]{0,4}(?:-[A-Z0-9]{1,3})?|[A-Z]{4,6}\d)$", "r29_rx": r"^(?:[A-Z]{1,3}\d{3,4}[A-Z0-9]{1,5}|[A-Z]{2,4}\d{3,5}-[A-Z0-9]{1,3}|[A-Z]{2,3}\d{2}[A-Z]{2,3}|[A-Z]{4,6}\d)$", "r29": ("NEW BALANCE", "2177", ("이랜드", "뉴발란스코리아")), "art": "NEW BALANCE", "smk": "NEW BALANCE"},   # v1.52 2027-01-01부터 뉴발란스코리아(유) 직접 운영(보도) — 판매자 이름이 바뀌어도
     "아디다스": {"slug": "adidas", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{1,2}\d{4,5}$", "r29": ("ADIDAS", "2178", ("29CM", "아디다스")), "art": "ADIDAS", "smk": "ADIDAS", "smk_cut": True},
     "반스": {"slug": "vans", "cc": ("KR",), "q": lambda c: c, "rx": r"^VN[0-9A-Z]{8,12}$", "r29": ("VANS", "2313", ("29CM", "브이에프", "VF")), "art": "VANS", "smk": "VANS", "smk_cut": True},
     "노스페이스": {"slug": "tnf", "cc": ("KR",), "q": lambda c: c, "rx": r"^N[A-Z0-9]{6,9}$", "r29": ("THE NORTH FACE", "7789", ("영원",))},   # a-rt에 없음(11/24 시험)
@@ -3445,6 +3445,16 @@ def cafe24_full(html):
     full = max(lp or 0, p)
     cur = min(x for x in (s, sv, p) if x)
     return full, {"cur_price": cur, "lst": bool(lp and lp > p * 1.005) or bool(s and s < p * 0.995)}
+
+
+CAFE24_EMPTY = re.compile(r'일치하는 정보가 없습니다|class="noData\s*">\s*<h3[^>]*>\s*검색결과가 없습니다')   # v1.56 카페24 검색 '결과 없음' 화면 표시(12/16 GitHub 서버 시험 — 컨버스 '… 에 대한 일치하는 정보가 없습니다.' · 락포트 숨기지 않은 noData 칸 '검색결과가 없습니다.' · 결과가 있으면 noData displaynone)
+
+
+def _cafe24_empty(r):
+    """v1.56 카페24 공식몰 검색 응답이 '결과 없음' 화면인지 — 검색 주소 그대로(다른 곳으로 넘겨지지 않음)이고 '결과 없음' 표시가 있을 때만(점검 화면·상품 주소 꼴이 바뀐 화면을
+    '깨끗한 결과 없음'으로 보지 않게 · 검토 12/16)"""
+    pth = urllib.parse.urlsplit(str(getattr(r, "url", "") or "")).path
+    return (not pth or pth.endswith("/product/search.html")) and bool(CAFE24_EMPTY.search(r.text or ""))
 
 
 CAFE24_SKU = {"컨버스": (CONVERSE_KR, converse_price), "락포트": (ROCKPORT_KR, rockport_price)}   # v1.50 카페24 품번 검색으로 읽는 국내 몰 — (몰, 상품 페이지 읽는 법)
@@ -4523,7 +4533,7 @@ def _retail_alive(src):
     with _RA_LOCK:
         if src not in _RETAIL_ALIVE:
             ok = False
-            for b, q in (_RETAIL_CANARY.get(src) or [])[:2]:
+            for b, q in (_RETAIL_CANARY.get(src) or [])[:3]:
                 try:
                     ok = bool((_r29_search(b, q) if src == "r29" else _art_search(b, q) if src == "art" else _smk_search(b, q))[0])
                 except Exception:
@@ -4547,7 +4557,7 @@ def _off_alive(brand):
     with _RA_LOCK:
         if brand not in _OFF_ALIVE:
             ok = False
-            for q_, c_ in (_OFF_CANARY.get(brand) or [])[:2]:
+            for q_, c_ in (_OFF_CANARY.get(brand) or [])[:3]:
                 try:
                     g_, _n = _sku_fetch_main(brand, "KR", q_, [c_], None)
                     ok = any(not k.startswith("__") for k in g_)
@@ -4845,7 +4855,7 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
                 raise errs[0]   # 못 읽은 페이지가 이 상품일 수 있음 — '검색에 없음'으로 보지 않음
             if deal:
                 return {"__unread__": set(codes)}, False   # v1.50 혜택 상품 페이지만 있음 — 국내 몰에 있으나 정가를 확실히 못 읽음(미확인)
-            return {"__noans__": set(codes)}, not ls   # 검색에 안 나옴 — 숨긴 상품일 수도 있어 '없음'으로 보지 않음(앞 상태 유지 · 처음이면 unread) · v1.56 검색 결과에 상품이 하나도 없을 때만 '깨끗한 결과 없음'(True — 다른 상품만 나옴·5개에서 잘림·품번 칸 꼴이 바뀜은 False · 검토 12/16)
+            return {"__noans__": set(codes)}, (not ls) and _cafe24_empty(r)   # 검색에 안 나옴 — 숨긴 상품일 수도 있어 '없음'으로 보지 않음(앞 상태 유지 · 처음이면 unread) · v1.56 검색 결과에 상품이 하나도 없을 때만 '깨끗한 결과 없음'(True — 다른 상품만 나옴·5개에서 잘림·품번 칸 꼴이 바뀜은 False · 검토 12/16)
         if max(v[0] for v in vals) > min(v[0] for v in vals) * 1.005:
             raise RuntimeError(f"같은 품번 상품 페이지 {len(vals)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
         full, ex, nm, u = vals[0]
@@ -5547,16 +5557,16 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
         o_ = (it_.get("m") or {}).get("KR") or {}
         b_ = it_.get("brand")
         if SKU_BRANDS.get(b_, {}).get("kr_official") and o_.get("p") and not o_.get("shop") and not o_.get("stale_since") and it_.get("code"):
-            _OFF_CANARY.setdefault(b_, []).append((SKU_BRANDS[b_]["q"](str(it_["code"])), str(it_["code"])))
+            _OFF_CANARY.setdefault(b_, []).append((str(o_.get("obs_date") or o_.get("seen") or ""), SKU_BRANDS[b_]["q"](str(it_["code"])), str(it_["code"])))
     for b_ in _OFF_CANARY:
-        _OFF_CANARY[b_].sort()
+        _OFF_CANARY[b_] = [(q_, c_) for _d, q_, c_ in sorted(_OFF_CANARY[b_], reverse=True)]   # 가장 최근에 받은 값부터(내려간 상품이 늘 앞에 오지 않게 · 검토 12/16)
     for it_ in old_items.values():   # 받아 둔 판매처 한국 값(이전 값 아님 · 색상 단위 먼저) — 판매처 검색이 살아 있는지 볼 품번
         o_ = (it_.get("m") or {}).get("KR") or {}
         src_ = "r29" if o_.get("shop") == "29cm" else "art" if SHOP_FAM.get(o_.get("shop")) == "a-rt" else "smk" if o_.get("shop") == "shoemarker" else None
         if src_ and o_.get("p") and not o_.get("stale_since") and it_.get("brand") in SKU_BRANDS and it_.get("code"):
-            _RETAIL_CANARY.setdefault(src_, []).append((o_.get("lvl") == "model", it_["brand"], str(it_["code"])))
+            _RETAIL_CANARY.setdefault(src_, []).append((o_.get("lvl") == "model", str(o_.get("obs_date") or o_.get("seen") or ""), it_["brand"], str(it_["code"])))
     for src_, v_ in list(_RETAIL_CANARY.items()):
-        _RETAIL_CANARY[src_] = [(b_, SKU_BRANDS[b_]["q"](c_)) for _m, b_, c_ in sorted(v_)]
+        _RETAIL_CANARY[src_] = [(b_, SKU_BRANDS[b_]["q"](c_)) for _m, _d, b_, c_ in sorted(sorted(v_, key=lambda x: (x[1], x[2], x[3]), reverse=True), key=lambda x: x[0])]   # v1.56 색상 단위 먼저 · 가장 최근에 받은 값부터
     def pin_age(b, c, o):   # 받아 둔 판매처가 실패한 지 날 수(stale_since = 마지막으로 받은 날 · 다시 받기는 SKU_DAYS 뒤부터 — 검토 11/24)
         if yr(b, "KR") and o.get("fail_since"):   # v1.47 한국 1년 주기 — 처음 못 받은 날부터(1월 일괄·밀린 값·연중 연동 어느 날이든 한 번 실패로 판매처가 바뀌어 기록이 지워지지 않게 · 검토 11/25)
             return max(0, age(o["fail_since"]))
