@@ -1,6 +1,17 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.60: (대표 결정 12/17 '7일 연속이면 빼기') 지난 시즌 품번 — 끝까지 받은 국내 공식 사이트맵(가니 세계 사이트맵 · 메종키츠네·캠퍼·젠틀몬스터·온러닝 한국 — SKU_BRANDS smwait)에 없는 품번은
+    전에는 사이트맵이 늦게 바뀔 수 있어 늘 미확인이었음 → 없음을 확인한 날이 7일(KR_WAIT_DAYS — 날마다 한 번 · 끝까지 받은 정상 색인으로 확인한 날만 · 그 품번을 묻지 않은 날도 색인으로 셈) 쌓이면
+    국내 공식 판매 없음(kr_status none · 파일 밖 품번은 kr_none 꼬리표 — ERP는 그대로 분모에서 뺌) · 그 전에는 예전처럼 미확인(지난번 이미 none이면 그대로 — none·미확인이 오가지 않게) ·
+    그사이 끝까지 받은 오늘 색인에 그 열쇠가 나오면(값 · 상품 페이지 오류여도) 처음부터 다시 · 14일(KR_WAIT_KEEP) 넘게 다시 확인 못 한 기록은 처음부터 · 답을 못 받은 날(덜 끝난 색인·오류·늦게 끝난 일감)은 기록 그대로 ·
+    색인 확인(_sm_alive — 덜 끝남 아님 · 열쇠 200개 넘음 · 받아 둔 국내 값 품번(최근 10개 · 대표 상품) 절반 넘게 오늘 색인에 있음 · 최근 정상 크기(30일 안)의 80% 밑으로 줄지 않음)이 안 되면 답 없음 ·
+    메종키츠네는 그림 이름에 품번이 없는 상품(12/17 사이트맵 977개 중 59개 — 빌려 쓴 사진·그림 없음)의 스타일을 상품 페이지 품번(parent_sku)으로 확인(_mk_blank_resolve — 한 실행 20개까지 ·
+    결과 30일) · 다 확인하기 전에는 메종키츠네 '없음'을 세지 않음(답 없음) · 온러닝 한국 덜 끝난 사이트맵은 답 없음(전에는 미확인) · 날짜 기록(품번마다 처음 없던 날·마지막 확인 날·확인한 날 수 ·
+    정상 색인 크기 · 메종키츠네 확인 결과)은 품번이 공개 파일에 드러나지 않게 prices.json 최상위 kr_wait에 암호화(_kr_wait_seal — kr_none 열쇠에서 나눈 암호·확인 열쇠 · HMAC-SHA256 카운터 방식 +
+    확인값 · 4096바이트 단위로 채움 · 실행마다 무작위 값 — 앞 실행과 이어 볼 수 없음 · 목록 토큰이 짧으면 기록·전환 없이 예전처럼 미확인 · 토큰이 바뀌면 처음부터) · _sm_walk는 끝이 잘린 사이트맵 파일
+    (</urlset> 없음)도 덜 끝남으로(12/17 GitHub 서버 시험: 다섯 브랜드 한국 사이트맵·온러닝 해외 모두 끝까지 받음 · 한국 열쇠 656~1,436) · 독립 검토(12/17) 반영 · 요약 줄 '사이트맵 7일 확인 n(7일 넘어
+    국내 공식 판매 없음 m)' · 병합 뒤 첫 전환은 7일째(그 전 기록이 없음).
 v1.59: (대표 지시 12/17 '국내 SKU 계속 늘려주세요') 임시 시험 44~46차(GitHub 서버 · ERP 품번·결과는 암호화)로 읽는 브랜드의 남은 국내 빈칸을 품번별로 진단 —
     ① 두 번째 차례: 해외 묶음이 그 브랜드 한국 묶음을 기다리는 동안 한국 새로 묻기가 단계 시간의 60%(SKU_NEW_SHARE)에서 멈추고, 단계는 약 5분에 끝나 날마다 남은 차례 50~199가 생김
     (판매처 브랜드 빈칸 대부분은 지금 물으면 '판매처 모두 없음'인데 차례가 안 옴) → 첫 차례가 단계 마감 전에 끝나면 한국 묻기 마감에 걸려 건너뛴 한국 새로 묻기 일감만 단계 마감까지
@@ -3082,7 +3093,9 @@ SKU_META = ("sku_list_fail", "sku_list_told", "kr_none", "kr_wait")   # 파일 �
 KR_NONE_PAD = 50     # v1.39 '국내 공식몰에 없음' 목록 품번 꼬리표(kr_none) 개수를 이 단위로 채움 — 가짜 꼬리표를 섞어 실제 개수가 드러나지 않게
 KR_NONE_MIN_TOK = 20   # v1.39 목록 토큰이 이보다 짧으면 꼬리표를 쓰지 않음(공개 꼬리표로 짧은 토큰을 짐작해 볼 수 있어 — 검토 11/23)
 KR_WAIT_DAYS = 7     # v1.60 대표 결정 12/17 '7일 연속이면 빼기' — 끝까지 받은 국내 공식 사이트맵에 처음 없던 날부터 이만큼째 날(7일 연속)에 국내 공식 판매 없음
-KR_WAIT_KEEP = 60    # 일 — 이만큼 넘게 다시 확인 못 한(그 품번을 묻지 못한) 기록은 지움(다음에 없으면 처음부터 다시 셈)
+KR_WAIT_KEEP = 14    # 일 — 이만큼 넘게 다시 확인 못 한 기록은 지움(다음에 없으면 처음부터 다시 셈 — 띄엄띄엄 확인한 날로 7일을 채우지 않게)
+KR_WAIT_SZ = 0.8     # 오늘 색인 열쇠 수가 최근 정상 크기의 이 비율 밑이면 사이트맵이 줄었을 수 있어 '없음'을 세지 않음(답 없음)
+KR_WAIT_SZ_DAYS = 30  # 일 — 정상 크기 기록이 이만큼 지나면 새 크기를 받아들임(사이트맵이 실제로 줄어든 경우)
 KR_WAIT_PAD = 4096   # 바이트 — 사이트맵 7일 확인 기록(kr_wait · 암호화)의 크기를 이 단위로 채움(실제 품번 수가 드러나지 않게)
 KR_WAIT_MIN = 200    # 색인 열쇠가 이보다 적으면 사이트맵이 정상이 아닐 수 있어 '없음'을 세지 않음(답 없음)
 KR_WAIT_CANARY = 10  # 받아 둔 국내 값 품번 중 최근 이만큼 — 하나도 오늘 사이트맵에 없으면 사이트맵이 정상이 아닐 수 있어 '없음'을 세지 않음(답 없음)
@@ -3128,7 +3141,7 @@ def _kr_wait_seal(key, obj):
 
 
 def _kr_wait_open(key, blob):
-    """v1.60 암호 묶음 → {꼬리표: [처음 없던 날, 마지막으로 없던 날]} · 없으면 {} · 열쇠가 다르거나(토큰이 바뀜) 묶음이 상했으면 None"""
+    """v1.60 암호 묶음 → {꼬리표: [처음 없던 날, 마지막으로 없음을 확인한 날, 확인한 날 수] · "sz:브랜드": [정상 색인 크기, 날짜]} · 없으면 {} · 열쇠가 다르거나(토큰이 바뀜) 묶음이 상했으면 None"""
     if not blob:
         return {}
     try:
@@ -3139,9 +3152,40 @@ def _kr_wait_open(key, blob):
         if not hmac.compare_digest(hmac.new(km, b"kr-wait|v1|" + nonce + ct, hashlib.sha256).hexdigest(), str(blob.get("t") or "")):
             return None
         d = json.loads(bytes(a ^ b for a, b in zip(ct, _kw_stream(ke, nonce, len(ct)))).decode("ascii").rstrip(" "))
-        return {str(k): [str(v[0])[:10], str(v[1])[:10]] for k, v in d.items() if isinstance(v, list) and len(v) == 2} if isinstance(d, dict) else None
+        return {str(k): list(v) for k, v in d.items() if isinstance(v, list) and 2 <= len(v) <= 3} if isinstance(d, dict) else None   # 값 꼴 확인은 쓰는 곳에서(wrec · 크기 기록)
     except Exception:
         return None
+
+
+def _mk_blank_resolve(blank):
+    """v1.60 메종키츠네 — 그림 이름에 품번이 없는 한국 상품(사이트맵 주소)의 스타일을 상품 페이지 품번(dataLayer parent_sku)으로 확인 → ({스타일: [주소]}, 아직 확인 못 한 주소) ·
+    한 실행 MK_BLANK_MAX개까지(다음 실행에 이어서) · 404·410·상품 페이지가 아닌 곳으로 넘어감 = '-'(이 주소에 상품 없음) · 그 밖 오류·품번 칸 없음은 확인 못 함(다음 실행)"""
+    with _MK_LOCK:
+        day = (_SKU_DAY[0] or datetime.date.today()).isoformat()
+        for u in [u for u in blank if u not in _MK_BLANK]:
+            if _MK_BLANK_N[0] >= MK_BLANK_MAX:
+                break
+            _MK_BLANK_N[0] += 1
+            try:
+                r = get(u)
+            except RuntimeError as e:
+                if re.match(r"(?:넘겨진 주소: )?HTTP 4(?:04|10)", str(e)):
+                    _MK_BLANK[u] = ("-", day)
+                elif _STOP.is_set() or MK_HOST in _BLOCKED:
+                    raise
+                continue
+            fu = urllib.parse.urlsplit(r.url)
+            if fu.netloc != MK_HOST or not re.fullmatch(r"/kr/[^/?#]+\.html", fu.path):
+                _MK_BLANK[u] = ("-", day); continue
+            m = re.search(r'"parent_sku"\s*:\s*"([^"]+)"', r.text)
+            if m and m.group(1).strip():
+                _MK_BLANK[u] = (m.group(1).strip().upper().split("-")[0], day)
+        hit = {}
+        for u in blank:
+            s_ = (_MK_BLANK.get(u) or ("",))[0]
+            if s_ and s_ != "-":
+                hit.setdefault(s_, []).append(u)
+        return hit, [u for u in blank if u not in _MK_BLANK]
 
 
 def _sm_find(brand, ix, q):
@@ -3149,16 +3193,20 @@ def _sm_find(brand, ix, q):
     if brand == "젠틀몬스터":
         return bool(ix.get(re.sub(r"[^0-9A-Z]", "", str(q).upper())))
     if brand == "메종키츠네":
-        return bool(ix.get(q)) or any(str(q).lower() in nm for _, nm, _ in getattr(ix, "ents", ()))
+        return (bool(ix.get(q)) or any(str(q).lower() in nm for _, nm, _ in getattr(ix, "ents", ()))
+                or any(bl and (_MK_BLANK.get(u) or ("",))[0] == str(q).upper() for u, _, bl in getattr(ix, "ents", ())))   # v1.60 품번 없는 상품의 확인된 스타일
     return bool(ix.get(q))
 
 
 def _sm_alive(brand, ix, keys):
-    """v1.60 사이트맵 7일 확인에 쓸 만한 색인인지 — 끝까지 받았고(덜 끝남 아님) 열쇠가 KR_WAIT_MIN 넘게 있고, 받아 둔 국내 값 품번(최근 KR_WAIT_CANARY개 · 대표 상품 포함) 중
-    하나라도 오늘 색인에 있음(사이트맵이 바뀌거나 비면 '없음'이 쌓이지 않게 — 받아 둔 국내 값이 없는 브랜드는 확인 못 해 쓰지 않음)"""
+    """v1.60 사이트맵 7일 확인에 쓸 만한 색인인지 — 끝까지 받았고(덜 끝남 아님) 열쇠가 KR_WAIT_MIN 넘게 있고, 받아 둔 국내 값 품번(최근 KR_WAIT_CANARY개 · 대표 상품 포함)의
+    절반 넘게 오늘 색인에 있음(사이트맵이 바뀌거나 비면 '없음'이 쌓이지 않게 — 받아 둔 국내 값이 없는 브랜드는 확인 못 해 쓰지 않음) · 메종키츠네는 품번 없는 상품을 모두 확인한 날만"""
     if not isinstance(ix, _Idx) or getattr(ix, "partial", False) or len(ix) < KR_WAIT_MIN:
         return False
-    return any(_sm_find(brand, ix, k) for k in keys if k)
+    if brand == "메종키츠네" and any(bl and u not in _MK_BLANK for u, _, bl in getattr(ix, "ents", ())):
+        return False   # 품번 없는 상품을 아직 다 확인 못 함(검토 12/17)
+    keys = [k for k in keys if k]
+    return bool(keys) and sum(1 for k in keys if _sm_find(brand, ix, k)) * 2 >= len(keys)   # 받아 둔 국내 값 품번의 절반 넘게 오늘 색인에 있음(12/17 시험 9/10~10/10)
 
 
 def _sku_promo(d):
@@ -3505,6 +3553,11 @@ MK_HOST = "maisonkitsune.com"   # v1.46 메종키츠네 한국(/kr — 원화) �
 MK_SM_IDX = f"https://{MK_HOST}/media/sitemap/sitemap_kr_en_index.xml"
 MK_MAX = 6    # v1.46 한 스타일에서 받는 한국 상품 페이지 최대(색상마다 페이지 하나 — 넘으면 그 스타일의 다른 색상은 미확인 · 11/24 한국 1,005개 · 스타일 480개 · 색상 둘 넘는 스타일 드묾)
 MK_MIN = 300  # v1.46 한국 상품 사이트맵 주소가 이보다 적으면 덜 끝난 색인(사이트맵 고장일 수 있어 '없음'으로 보지 않음)
+MK_BLANK_MAX = 20   # v1.60 한 실행에서 그림 이름에 품번이 없는 메종키츠네 한국 상품 페이지를 이만큼까지 받아 스타일을 확인(12/17 사이트맵 977개 중 59개 · 다 확인하기 전에는 그 브랜드 '없음'을 세지 않음)
+MK_BLANK_DAYS = 30  # 일 — 품번 없는 상품의 스타일 확인 결과를 이만큼 씀(지나면 다시 받음)
+_MK_BLANK = {}      # v1.60 품번 없는 상품 주소 → (스타일 또는 '-'(상품 페이지 없음), 확인한 날) — sku_stage가 kr_wait에서 넣고 다시 씀
+_MK_BLANK_N = [0]   # 이번 실행에 받은 품번 없는 상품 페이지 수
+_MK_LOCK = threading.Lock()
 MK_FRESH = 1  # v1.46 한국 상품 사이트맵을 다시 만든 지(색인 lastmod) 이 일수가 넘으면 덜 끝난 색인(11/24 색인 lastmod는 그날 — 날마다 만듦 · 검토 11/24: 3일이면 새 색상이 빠진 채 '없음'이 될 수 있어 1일)
 
 
@@ -5223,7 +5276,12 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
         part = bool(getattr(idx, "partial", False))
         ents = list((idx or {}).get(q) or [])
         ents += [(u, None) for u, nm, _ in getattr(idx, "ents", ()) if q.lower() in nm]   # 그림 이름 꼴이 다른 상품(스타일-색상 사이 '_-' · 붙여 씀 등)도 스타일 글자로 — 늘 함께(검토 11/24)
-        if not ents:   # 사이트맵에서 이 스타일을 못 찾음 — 사이트맵은 늦게 바뀌고 그림 이름이 다를 수 있어 그날만으로는 '없음'이 아님(검토 11/24 · v1.60 사이트맵 7일 확인)
+        if not ents and not part:   # v1.60 그림 이름에 품번이 없는 상품(빌려 쓴 사진·그림 없음)의 스타일은 상품 페이지 품번으로(실행마다 MK_BLANK_MAX개까지 · 확인 결과는 kr_wait에 MK_BLANK_DAYS일)
+            hit, unres = _mk_blank_resolve([u for u, _, bl in getattr(idx, "ents", ()) if bl])
+            ents = [(u, None) for u in hit.get(q, ())]
+            if not ents and unres:
+                return {"__noans__": set(codes)}, False   # 품번 없는 상품을 아직 다 확인 못 함 — 이 스타일일 수 있어 답 없음(검토 12/17)
+        if not ents:   # 사이트맵에서 이 스타일을 못 찾음 — 사이트맵은 늦게 바뀌고 그림 이름이 다를 수 있어 그날만으로는 '없음'이 아님(검토 11/24 · v1.60 사이트맵 7일 확인 — 품번 없는 상품까지 모두 확인한 날만)
             return {("__noans__" if part else "__smiss__"): set(codes)}, False
         want, su = {c.split("-", 1)[1] for c in codes if "-" in c}, set()
         ents = sorted([e for e in ents if not (e[0] in su or su.add(e[0]))], key=lambda e: (e[1] not in want, e[1] is None, e[0]))   # 주소마다 한 번 · 찾는 색상 먼저
@@ -5302,7 +5360,9 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
     url = idx.get(q) if idx else None
     if not url:
         if brand == "온러닝":   # v1.37 사이트맵(products.xml)에 없음은 국내 공식몰의 확실한 답이 아님(사이트맵이 늦게 바뀔 수 있음) — unread(검토 11/23) · v1.60 한국은 사이트맵 7일 확인
-            return {("__smiss__" if cc == "KR" and not getattr(idx, "partial", False) else "__unread__"): set(codes)}, True
+            if cc == "KR":   # v1.60 한국 — 끝까지 받은 사이트맵이면 7일 확인, 덜 끝났으면 답 없음(검토 12/17 — 덜 끝난 날 none이 미확인으로 내려갔다 돌아오지 않게)
+                return {("__noans__" if getattr(idx, "partial", False) else "__smiss__"): set(codes)}, False
+            return {"__unread__": set(codes)}, True
         return {}, True
     got = {}
     if brand == "킨(KEEN)" and cc == "KR":   # v1.35 킨 한국 LF 몰(고도몰) — 색인 값은 [(주소, 목록 이름)] · 받아 둔 주소(keep)는 주소 하나
@@ -5778,6 +5838,21 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     # 받아 둔 값 다시 받기(ref)가 먼저(오래된 것부터 · 판매 상태와 상관없이 — 순서로 상태가 드러나지 않게), 아직 못 찾은 값 묻기(new)는 그 뒤(판매 중 먼저 · 날마다 돌아가는 순서)
     # v1.47 한국은 예외·연동(rk 0) → 1월 일괄(rk 1 — SKU_SWEEP_SHARE 시간까지) → 새로 묻기(rk 2 — SKU_NEW_SHARE 시간까지)
     kkey = _kr_none_key(test)
+    # v1.60 사이트맵 7일 확인 기록(kr_wait · 암호화) — 일감 전에 열어 메종키츠네 '품번 없는 상품' 확인 결과(mkb:)를 넘김
+    wkey = kkey if (test or len(_sku_token()) >= KR_NONE_MIN_TOK) else None
+    wst = _kr_wait_open(wkey, old.get("kr_wait")) if wkey else None
+    if wkey and wst is None:
+        log("SKU 정가: 사이트맵 7일 확인 기록을 못 읽어 처음부터 다시 셈(목록 토큰이 바뀌었을 수 있음)")
+        wst = {}
+    def wday(x):
+        try:
+            return datetime.date.fromisoformat(str(x)[:10])
+        except ValueError:
+            return None
+    _MK_BLANK.clear(); _MK_BLANK_N[0] = 0
+    for k_, v_ in (wst or {}).items():
+        if k_.startswith("mkb:") and len(v_) == 2 and isinstance(v_[0], str) and wday(v_[1]) and 0 <= (today - wday(v_[1])).days <= MK_BLANK_DAYS:
+            _MK_BLANK[k_[4:]] = (v_[0], v_[1])   # 품번 없는 상품 주소 → 스타일('-' = 상품 페이지 없음) · 확인한 날
     okn = old.get("kr_none") if isinstance(old.get("kr_none"), dict) and old["kr_none"].get("v") == 1 else {}
     old_tags, od = set(okn.get("tags") or ()), str(okn.get("d") or "")
     def tagged(b, c): return bool(od) and any(_kr_tag(kkey, f"{od}|{r}") in old_tags for r in raws.get((b, c), ()))
@@ -5991,7 +6066,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                 gx = {cd: v for cd, v in got.items() if not cd.startswith("__")}   # v1.32 __model__·__mixed__(모델 단위)는 품번이 아님
                 with rlock:
                     if _STOP.is_set():   # v1.55 실행 끝 가드(나이키·가니·판매처)가 돈 뒤에 끝난 일감 — 그 '없음'은 답이 아님(앞 상태 유지 · 검토 12/15)
-                        for z_ in ("__rnone__", "__nnone__", "__gnone__"):
+                        for z_ in ("__rnone__", "__nnone__", "__gnone__", "__smiss__"):   # v1.60 사이트맵 7일 확인도(검토 12/17)
                             if got.get(z_):
                                 got["__noans__"] = set(got.pop(z_)) | set(got.get("__noans__") or ())
                     part = bool(getattr(used, "partial", False)) or (used is not None and not used)
@@ -6070,28 +6145,43 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                 cnt["none"] -= int(not r_.get("partial"))   # 그 결과를 '없음'으로 센 경우만(덜 끝난 색인이면 세지 않았음 · 검토 11/24)
     _retail_guard(res, cnt)   # v1.55
     # v1.60 대표 결정 12/17 '7일 연속이면 빼기' — 끝까지 받은 국내 공식 사이트맵(SKU_BRANDS smwait: 가니 세계·메종키츠네·캠퍼·젠틀몬스터·온러닝 한국)에 없는 품번(__smiss__)은
-    # 처음 없던 날부터 KR_WAIT_DAYS일째(7일 연속)에 국내 공식 판매 없음(아래 국내 상태 none · 파일 밖 품번은 kr_none 꼬리표) — 그 전에는 예전처럼 미확인 ·
-    # 그사이 사이트맵에 나오면(값·정가 못 읽음 등 '사이트맵에 없음' 말고 어떤 답이든) 처음부터 다시 · 답을 못 받은 날(오류·덜 끝난 색인)은 기록 그대로 ·
-    # 색인이 정상인지 확인 못 하면(_sm_alive) 답 없음(앞 상태 유지) · 날짜 기록은 품번이 공개 파일에 드러나지 않게 암호화해 kr_wait에(_kr_wait_seal · kr_none과 같은 열쇠 —
-    # 토큰이 짧으면 기록·전환 없이 예전처럼 미확인)
-    wkey = kkey if (test or len(_sku_token()) >= KR_NONE_MIN_TOK) else None
-    wst = _kr_wait_open(wkey, old.get("kr_wait")) if wkey else None
-    if wkey and wst is None:
-        log("SKU 정가: 사이트맵 7일 확인 기록을 못 읽어 처음부터 다시 셈(목록 토큰이 바뀌었을 수 있음)")
-        wst = {}
+    # 없음을 확인한 날이 KR_WAIT_DAYS일(7일 — 날마다 한 번, 끝까지 받은 정상 색인으로 확인한 날만 셈) 쌓이면 국내 공식 판매 없음(아래 국내 상태 none · 파일 밖 품번은 kr_none 꼬리표) —
+    # 그 전에는 예전처럼 미확인(지난번 이미 none이면 그대로 — none·미확인이 오가지 않게) · 그사이 끝까지 받은 오늘 색인에 그 열쇠가 나오면(묻지 않은 날도 · 값·상품 페이지 오류여도) 처음부터 다시 ·
+    # 답을 못 받은 날(오류·덜 끝난 색인)은 기록 그대로 · 색인이 정상인지 확인 못 하면(_sm_alive · 최근 정상 크기보다 KR_WAIT_SZ 넘게 줄었으면) 답 없음(앞 상태 유지) ·
+    # 날짜 기록은 품번이 공개 파일에 드러나지 않게 암호화해 kr_wait에(_kr_wait_seal · kr_none과 같은 열쇠 — 토큰이 짧으면 기록·전환 없이 예전처럼 미확인)
     def wtag(b, c): return _kr_tag(wkey, f"wait|{b}|{c}")
-    def wday(x):
-        try:
-            return datetime.date.fromisoformat(str(x)[:10])
-        except ValueError:
+    def wrec(t_):   # 기록 [처음 없던 날, 마지막으로 없음을 확인한 날, 확인한 날 수] — 꼴이 다르거나 KR_WAIT_KEEP일 넘게 다시 확인 못 했으면 없는 것으로(처음부터 다시)
+        e = wst.get(t_)
+        if not (isinstance(e, list) and len(e) == 3 and isinstance(e[2], int) and e[2] >= 1):
             return None
+        a_, l_ = wday(e[0]), wday(e[1])
+        if a_ is None or l_ is None or a_ > l_ or l_ > today or (today - l_).days > KR_WAIT_KEEP:
+            return None
+        return [a_.isoformat(), l_.isoformat(), e[2]]
     def canary(b):   # 받아 둔 국내 값 품번(최근 KR_WAIT_CANARY개 · 이전 값 빼고) + 그 브랜드 대표 상품 한국 값
         qf = SKU_BRANDS[b]["q"]
         ok_ = lambda it: isinstance(it, dict) and it.get("brand") == b and ((it.get("m") or {}).get("KR") or {}).get("p") and not ((it.get("m") or {}).get("KR") or {}).get("stale_since") and it.get("code")
         xs = sorted((it for it in old_items.values() if ok_(it)), key=lambda it: str(it["m"]["KR"].get("obs_date") or it["m"]["KR"].get("seen") or ""), reverse=True)
         return [qf(str(it["code"])) for it in xs[:KR_WAIT_CANARY]] + [qf(str(it["code"])) for it in rep_items if ok_(it) and it.get("kind") != "sku"][:KR_WAIT_CANARY]
-    n_wait = n_wnone = 0
+    def wix(b):   # 끝까지 받은 오늘 색인(없거나 덜 끝났으면 None)
+        ix_ = idx.d.get(f"{b} KR")
+        return ix_ if isinstance(ix_, _Idx) and not getattr(ix_, "partial", False) else None
     sm_ok = {}
+    def alive_b(b):   # 오늘 색인으로 '없음'을 셀 수 있는지(실행에 한 번) — _sm_alive + 크기가 최근 정상 크기(KR_WAIT_SZ_DAYS일 안)의 KR_WAIT_SZ 밑으로 줄지 않음
+        if b not in sm_ok:
+            ix_ = wix(b)
+            ok_ = _sm_alive(b, ix_, canary(b))
+            if ok_:
+                sk = f"sz:{SKU_BRANDS[b]['slug']}"
+                ref = wst.get(sk)
+                rn, rd = (ref[0], wday(ref[1])) if isinstance(ref, list) and len(ref) == 2 and isinstance(ref[0], int) else (0, None)
+                if rd and 0 <= (today - rd).days <= KR_WAIT_SZ_DAYS and len(ix_) < rn * KR_WAIT_SZ:
+                    ok_ = False   # 사이트맵이 갑자기 줄었음(나뉨·일부만 실림 등) — 답 없음 · 정상 크기는 그대로(KR_WAIT_SZ_DAYS일 지나면 새 크기를 받아들임)
+                else:
+                    wst[sk] = [len(ix_), td]
+            sm_ok[b] = ok_
+        return sm_ok[b]
+    n_wait = n_wnone = 0
     for (b_, cc_, q_), r_ in sorted(res.items()):
         g_ = r_.get("got") if isinstance(r_.get("got"), dict) else None
         if cc_ != "KR" or not SKU_BRANDS.get(b_, {}).get("smwait") or wst is None:
@@ -6099,36 +6189,56 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                 g_.setdefault("__unread__", set()).update(g_.pop("__smiss__"))   # 예전처럼 미확인
             continue
         sm = set(g_.pop("__smiss__", None) or ()) if g_ is not None else set()
-        ix_ = idx.d.get(f"{b_} KR")
-        inx = isinstance(ix_, _Idx) and not getattr(ix_, "partial", False) and _sm_find(b_, ix_, q_)   # 끝까지 받은 오늘 색인에 이 열쇠가 있음
-        for c in r_.get("codes") or ():
-            if (g_ is not None and c in g_) or (inx and c not in sm):
-                wst.pop(wtag(b_, c), None)   # 사이트맵에 나옴(값 · 상품 페이지 오류·정가 못 읽음이어도 색인에 있음) — 처음부터 다시
         if g_ is None or "err" in r_ or not sm:
-            continue   # 답을 못 받았거나 '사이트맵에 없음'이 아님 — 기록 그대로
+            continue   # 답을 못 받았거나 '사이트맵에 없음'이 아님 — 기록은 아래 색인 확인에서
         noans = set(g_.get("__noans__") or ())
-        if b_ not in sm_ok:
-            sm_ok[b_] = _sm_alive(b_, idx.d.get(f"{b_} KR"), canary(b_))
-        if not sm_ok[b_]:
+        if not alive_b(b_):
             g_["__noans__"] = noans | sm   # 색인이 정상인지 확인 못 함 — 답 없음(앞 상태 유지 · 기록 그대로)
             continue
         for c in sorted(sm):
             t_ = wtag(b_, c)
-            e = wst.get(t_)
-            if not e or wday(e[0]) is None or wday(e[1]) is None or wday(e[0]) > today:
-                e = [td, td]
-            e = [e[0], td]
+            e = wrec(t_) or [td, td, 0]
+            if e[2] == 0 or e[1] != td:
+                e = [e[0], td, e[2] + 1]   # 오늘 없음을 확인(하루 한 번만 셈)
             wst[t_] = e
-            if (today - wday(e[0])).days >= KR_WAIT_DAYS - 1:
-                n_wnone += 1   # 7일 연속 없음 — 국내 공식 판매 없음(아래 국내 상태에서 none)
+            if e[2] >= KR_WAIT_DAYS:
+                n_wnone += 1   # 7일 없음 — 국내 공식 판매 없음(아래 국내 상태에서 none)
+            elif was_none(b_, c):
+                g_["__noans__"] = set(g_.get("__noans__") or ()) | {c}   # 지난번 이미 국내 공식 판매 없음(다른 근거·지난 기록) — 그대로(미확인으로 내려갔다 돌아오지 않게)
+                n_wait += 1
             else:
                 g_.setdefault("__unread__", set()).add(c); n_wait += 1   # 아직 7일이 안 됨 — 예전처럼 미확인
     if wst is not None:
-        live = {wtag(b, c) for (b, c) in tgt if SKU_BRANDS[b].get("smwait") and "KR" in SKU_BRANDS[b]["cc"]}
+        # 기록 있는 품번마다(오늘 묻지 않은 품번도) 끝까지 받은 오늘 색인으로 — 나오면 지우고, 없고 색인이 정상이면 오늘 없음을 셈 · 목록에서 빠졌거나 오래 확인 못 한 기록은 지움
+        live = {}
+        for (b, c) in tgt:
+            if SKU_BRANDS[b].get("smwait") and "KR" in SKU_BRANDS[b]["cc"]:
+                live[wtag(b, c)] = (b, c)
+        mk_ix = idx.d.get("메종키츠네 KR")   # 메종키츠네 품번 없는 상품 확인 결과 — 오늘 사이트맵에 있는 주소만(색인을 못 만든 날은 기한 안의 것 그대로)
+        bl_now = {u for u, _, bl in getattr(mk_ix, "ents", ()) if bl} if isinstance(mk_ix, _Idx) else None
+        for t_ in [t_ for t_ in wst if t_.startswith("mkb:")]:
+            wst.pop(t_)
+        for u_, (st_m, d_m) in _MK_BLANK.items():
+            if bl_now is None or u_ in bl_now:
+                wst[f"mkb:{u_}"] = [st_m, d_m]
         for t_ in list(wst):
-            d1 = wday(wst[t_][1])
-            if t_ not in live or d1 is None or (today - d1).days > KR_WAIT_KEEP:
-                wst.pop(t_)   # 목록에서 빠졌거나 오래 다시 확인 못 함 — 지움
+            if t_.startswith("mkb:"):
+                continue
+            if t_.startswith("sz:"):
+                if wday((wst[t_] + [None, None])[1]) is None or (today - wday(wst[t_][1])).days > KR_WAIT_SZ_DAYS * 2:
+                    wst.pop(t_)
+                continue
+            e = wrec(t_)
+            if t_ not in live or e is None:
+                wst.pop(t_); continue
+            b, c = live[t_]
+            ix_ = wix(b)
+            if ix_ is None:
+                continue
+            if _sm_find(b, ix_, SKU_BRANDS[b]["q"](c)):
+                wst.pop(t_)   # 사이트맵에 나옴 — 처음부터 다시
+            elif e[1] != td and alive_b(b):
+                wst[t_] = [e[0], td, e[2] + 1]   # 묻지 않은 날도 오늘 없음을 셈(국내 상태는 그 품번을 묻는 날에 바뀜)
         meta["kr_wait"] = _kr_wait_seal(wkey, wst)
     # 새 값 정가 확인 — 정가 표시(정가 명세·취소선·compare_at·나이키 fullPrice·크록스 retailPrice — lst)가 없는 새 값은 같은 상품의 다른 나라 값(이미 받아 둔 값·이번 정가 표시 값)과
     # 대표 상품의 나라 쌍 정가 비율 가운데값(브랜드별 · 3개 이상)으로 견줘 1.25배(SKU_BF) 넘게 싸 보이면 보류(할인가를 정가로 저장하지 않게 — 한국·해외 모두)
@@ -6265,8 +6375,8 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
             if own and r and c in r["codes"]:
                 g_ = r.get("got") or {}
                 part_ = r.get("partial") or bool(getattr(r.get("ix"), "partial", False))   # 일감이 끝난 뒤 색인이 덜 끝남으로 바뀐 것도(킨 사진·품번 불일치)
-                if "err" in r or c in (g_.get("__noans__") or ()):
-                    pass   # 못 받음 — 앞 상태 유지
+                if "err" in r or c in (g_.get("__noans__") or ()) or c in (g_.get("__smiss__") or ()):
+                    pass   # 못 받음 — 앞 상태 유지 · v1.60 사이트맵 7일 확인을 거치지 않은 표시(늦게 끝난 일감)도 답 없음(검토 12/17)
                 elif c in g_ or c in (g_.get("__unread__") or ()) or "KR" in held:
                     st_ = "unread"   # 국내 몰에 있음(정가를 확실히 못 읽음·보류)
                 elif part_:
