@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17 13:43 KST",
+ "generated_at": "2026-12-17 16:08 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35615,7 +35615,8 @@
   "missing": 0,
   "stay_cap": 96,
   "fetched": "2026-12-17",
-  "label": "부산 입항 선박"
+  "label": "부산 입항 선박",
+  "stale_since": "2026-12-17"
  },
  "status": {
   "ok": [
@@ -35625,27 +35626,30 @@
    "적출 거점 입항",
    "전 세계 정시율",
    "관세청 국가별 수입 물동량",
-   "관세청 국가별 수출 물동량",
-   "부산 입항 선박"
+   "관세청 국가별 수출 물동량"
   ],
   "kept": [
    "관세청 해상 수입",
    "관세청 해상 수출",
-   "관세청 항공 수입"
+   "관세청 항공 수입",
+   "부산 입항 선박"
   ],
   "failed": []
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "49977613538",
+  "run": "49997623099",
   "tries": [
    {
     "n": 1,
-    "where": "3.42.x.x · Oregon · AS16509 Amazon.com, Inc.",
-    "ok": true,
+    "where": "172.210.x.x · Virginia · AS8075 Microsoft Corporation",
+    "ok": false,
     "blocked": false,
-    "at": "12-17 13:44"
+    "at": "12-17 16:10"
    }
+  ],
+  "keys": [
+   "busan_calls"
   ]
  },
  "gap_told": {

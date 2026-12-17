@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17 13:41 KST",
+ "generated_at": "2026-12-17 16:06 KST",
  "items": [
   {
    "ticker": "NKE",
@@ -378,8 +378,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": 14.328770291562476,
    "q_inv_rev_yoy": 21.78289097756201,
-   "price": 3948.0,
-   "off_high_pct": -25.24143154705548,
+   "price": 3917.0,
+   "off_high_pct": -25.828441583033513,
    "earn_date": "2027-02-12",
    "error": null
   },
@@ -648,8 +648,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": 9.073560982770324,
    "q_inv_rev_yoy": 7.310257224515726,
-   "price": 3920.0,
-   "off_high_pct": -14.689880304679004,
+   "price": 3890.0,
+   "off_high_pct": -15.342763873775844,
    "earn_date": "2027-02-09",
    "error": null
   },
@@ -702,8 +702,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": 61.43928498048079,
    "q_inv_rev_yoy": 16.909466680108885,
-   "price": 2139.0,
-   "off_high_pct": -46.43783398238968,
+   "price": 2127.0,
+   "off_high_pct": -46.738322992306145,
    "earn_date": "2027-02-09",
    "error": null
   },
@@ -756,8 +756,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": 11.898107848078077,
    "q_inv_rev_yoy": 2.4944025732395625,
-   "price": 2066.5,
-   "off_high_pct": -22.753867607011703,
+   "price": 2059.5,
+   "off_high_pct": -23.01552883457082,
    "earn_date": "2027-02-03",
    "error": null
   },
@@ -810,8 +810,8 @@
    "q_inv_prev_date": "2025-06-30",
    "q_inv_yoy": -0.5570495582020718,
    "q_inv_rev_yoy": null,
-   "price": 79.69999694824219,
-   "off_high_pct": -4.949316161478212,
+   "price": 78.5999984741211,
+   "off_high_pct": -6.261180793724552,
    "earn_date": "2027-03-24",
    "error": null
   },
@@ -864,8 +864,8 @@
    "q_inv_prev_date": "2025-06-30",
    "q_inv_yoy": 11.25508073582644,
    "q_inv_rev_yoy": null,
-   "price": 13.220000267028809,
-   "off_high_pct": -26.986470176967348,
+   "price": 13.100000381469727,
+   "off_high_pct": -27.64922471902892,
    "earn_date": "2027-03-18",
    "error": null
   },
@@ -881,10 +881,10 @@
      "end": "2023-12-31",
      "rev": 8601700000.0,
      "gp": 3986600000.0,
-     "op": 621500000.0,
+     "op": 621600000.0,
      "rev_yoy": 1.6136844219206026,
      "gm_pct": 46.346652405919755,
-     "op_pct": 7.22531592592162
+     "op_pct": 7.2264784868107474
     },
     {
      "end": "2024-12-31",
@@ -899,10 +899,10 @@
      "end": "2025-12-31",
      "rev": 7296200000.0,
      "gp": 3279600000.0,
-     "op": -357400000.0,
+     "op": -357200000.0,
      "rev_yoy": -13.119790426291978,
      "gm_pct": 44.94942572846139,
-     "op_pct": -4.898440283983444
+     "op_pct": -4.8956991310545215
     }
    ],
    "latest_q_yoy": -5.021121865140898,
@@ -1233,8 +1233,8 @@
    "q_inv_prev_date": null,
    "q_inv_yoy": null,
    "q_inv_rev_yoy": null,
-   "price": 1795.0,
-   "off_high_pct": -17.28110599078341,
+   "price": 1806.0,
+   "off_high_pct": -16.774193548387096,
    "earn_date": null,
    "error": null
   },
@@ -1287,8 +1287,8 @@
    "q_inv_prev_date": "2025-06-30",
    "q_inv_yoy": 2.01737640020081,
    "q_inv_rev_yoy": null,
-   "price": 0.38999998569488525,
-   "off_high_pct": -23.805956027614762,
+   "price": 0.38499999046325684,
+   "off_high_pct": -24.782810608428406,
    "earn_date": null,
    "error": null
   },
@@ -1612,7 +1612,7 @@
    "q_inv_yoy": 8.998103648875965,
    "q_inv_rev_yoy": 23.170527761468772,
    "price": 128.22999572753906,
-   "off_high_pct": -45.352098919316894,
+   "off_high_pct": -45.352102472989266,
    "earn_date": "2027-03-09",
    "error": null,
    "q_src": "SEC",
@@ -2051,8 +2051,8 @@
    "q_inv_prev_date": null,
    "q_inv_yoy": null,
    "q_inv_rev_yoy": null,
-   "price": 3267.0,
-   "off_high_pct": -2.738910389997018,
+   "price": 3268.0,
+   "off_high_pct": -2.709139624888357,
    "earn_date": "2027-01-06",
    "error": null
   },
@@ -2105,8 +2105,8 @@
    "q_inv_prev_date": null,
    "q_inv_yoy": null,
    "q_inv_rev_yoy": null,
-   "price": 0.8450000286102295,
-   "off_high_pct": -65.51086476943615,
+   "price": 0.8399999737739563,
+   "off_high_pct": -65.71494472395648,
    "earn_date": "2027-05-19",
    "error": null
   },
@@ -2330,7 +2330,7 @@
    "q_inv_yoy": 4.9036431423299165,
    "q_inv_rev_yoy": 3.419724142891223,
    "price": 29300.0,
-   "off_high_pct": -43.12680785333498,
+   "off_high_pct": -43.126803541047984,
    "earn_date": "2027-03-17",
    "error": null
   },
@@ -2383,8 +2383,8 @@
    "q_inv_prev_date": "2025-06-30",
    "q_inv_yoy": 17.09328377665289,
    "q_inv_rev_yoy": null,
-   "price": 58100.0,
-   "off_high_pct": -32.52032520325203,
+   "price": 57800.0,
+   "off_high_pct": -32.86875725900116,
    "earn_date": null,
    "error": null
   },
@@ -2437,8 +2437,8 @@
    "q_inv_prev_date": "2025-06-30",
    "q_inv_yoy": -13.564779130703908,
    "q_inv_rev_yoy": -1.2342250852569125,
-   "price": 5060.0,
-   "off_high_pct": -42.63038548752834,
+   "price": 5000.0,
+   "off_high_pct": -43.31065759637188,
    "earn_date": null,
    "error": null
   },
@@ -2491,8 +2491,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": 1.4118427907608533,
    "q_inv_rev_yoy": 9.833187760131,
-   "price": 35400.0,
-   "off_high_pct": -64.3266557869475,
+   "price": 35650.0,
+   "off_high_pct": -64.07472538996267,
    "earn_date": null,
    "error": null
   },
@@ -2545,8 +2545,8 @@
    "q_inv_prev_date": "2025-06-30",
    "q_inv_yoy": 13.32062684920472,
    "q_inv_rev_yoy": -0.26291324448486364,
-   "price": 1699.0,
-   "off_high_pct": -69.57476394890317,
+   "price": 1724.0,
+   "off_high_pct": -69.12707065798061,
    "earn_date": null,
    "error": null
   },
@@ -2599,8 +2599,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": -25.704107264257225,
    "q_inv_rev_yoy": 167.15328412071307,
-   "price": 2295.0,
-   "off_high_pct": -50.43196544276458,
+   "price": 2365.0,
+   "off_high_pct": -48.92008639308856,
    "earn_date": null,
    "error": null
   },
@@ -2653,8 +2653,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": 15.693624522893934,
    "q_inv_rev_yoy": 18.989008208175196,
-   "price": 2785.0,
-   "off_high_pct": -60.85724962143529,
+   "price": 2850.0,
+   "off_high_pct": -59.94368453180989,
    "earn_date": null,
    "error": null
   },
@@ -2707,8 +2707,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": 187.68301662375646,
    "q_inv_rev_yoy": 100.31852357289273,
-   "price": 301500.0,
-   "off_high_pct": -35.09149623250807,
+   "price": 298500.0,
+   "off_high_pct": -35.737351991388586,
    "earn_date": "2027-02-03",
    "error": null
   },
@@ -2761,8 +2761,8 @@
    "q_inv_prev_date": "2025-06-30",
    "q_inv_yoy": 24.26438740837069,
    "q_inv_rev_yoy": 74.96398303460792,
-   "price": 3230.0,
-   "off_high_pct": -8.905880169060854,
+   "price": 3265.0,
+   "off_high_pct": -7.918792183276679,
    "earn_date": null,
    "error": null,
    "yf_ticker": "478560.KQ"
@@ -2816,8 +2816,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": -5.513035190338156,
    "q_inv_rev_yoy": 16.644505832266198,
-   "price": 9470.0,
-   "off_high_pct": -43.96449704142012,
+   "price": 9560.0,
+   "off_high_pct": -43.4319526627219,
    "earn_date": null,
    "error": null
   },
@@ -2870,8 +2870,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": -7.5923823740194685,
    "q_inv_rev_yoy": 4.88650063431284,
-   "price": 16640.0,
-   "off_high_pct": -40.46511627906977,
+   "price": 16950.0,
+   "off_high_pct": -39.35599284436494,
    "earn_date": null,
    "error": null
   },
@@ -2924,8 +2924,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": 0.41423284519253034,
    "q_inv_rev_yoy": 7.645024899494901,
-   "price": 23000.0,
-   "off_high_pct": -12.380952380952381,
+   "price": 24100.0,
+   "off_high_pct": -8.190476190476193,
    "earn_date": null,
    "error": null
   },
@@ -2978,8 +2978,8 @@
    "q_inv_prev_date": "2025-06-30",
    "q_inv_yoy": 20.927259890263382,
    "q_inv_rev_yoy": null,
-   "price": 291500.0,
-   "off_high_pct": -45.51401869158879,
+   "price": 293000.0,
+   "off_high_pct": -45.23364485981308,
    "earn_date": "2027-01-27",
    "error": null
   },
@@ -3086,8 +3086,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": -11.02735740795977,
    "q_inv_rev_yoy": -4.157561279074851,
-   "price": 1650.0,
-   "off_high_pct": -71.55172413793103,
+   "price": 1656.0,
+   "off_high_pct": -71.44827586206897,
    "earn_date": null,
    "error": null
   },
@@ -3140,8 +3140,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": 1.35422445627571,
    "q_inv_rev_yoy": 8.344467494601826,
-   "price": 7540.0,
-   "off_high_pct": -48.871694903155024,
+   "price": 7660.0,
+   "off_high_pct": -48.05798182469066,
    "earn_date": null,
    "error": null
   },
@@ -3194,8 +3194,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": -7.078162274813849,
    "q_inv_rev_yoy": 0.5105635060386637,
-   "price": 156700.0,
-   "off_high_pct": -35.0148634837808,
+   "price": 158400.0,
+   "off_high_pct": -34.30985562112877,
    "earn_date": null,
    "error": null
   },
@@ -3248,8 +3248,8 @@
    "q_inv_prev_date": "2025-09-30",
    "q_inv_yoy": -3.9241661445474807,
    "q_inv_rev_yoy": 7.1300631804277925,
-   "price": 71300.0,
-   "off_high_pct": -64.70046918547136,
+   "price": 71200.0,
+   "off_high_pct": -64.74997764383676,
    "earn_date": "2027-02-05",
    "error": null
   },
@@ -3302,8 +3302,8 @@
    "q_inv_prev_date": "2025-06-30",
    "q_inv_yoy": -2.0373876430405446,
    "q_inv_rev_yoy": null,
-   "price": 253000.0,
-   "off_high_pct": -66.98415329074932,
+   "price": 252000.0,
+   "off_high_pct": -67.11465070857243,
    "earn_date": null,
    "error": null
   },
@@ -3356,8 +3356,8 @@
    "q_inv_prev_date": "2025-06-30",
    "q_inv_yoy": 1.0759937295133026,
    "q_inv_rev_yoy": null,
-   "price": 79300.0,
-   "off_high_pct": -61.47963673730883,
+   "price": 79000.0,
+   "off_high_pct": -61.625363206146254,
    "earn_date": null,
    "error": null
   },
@@ -3427,9 +3427,9 @@
  "fx": {
   "EUR": {
    "name": "유로",
-   "rate": 1440.4,
+   "rate": 1436.7,
    "yago": 1728.9399,
-   "chg_pct": -16.69,
+   "chg_pct": -16.9,
    "asof": "2026-12-17",
    "via": null,
    "hist": [
@@ -4467,13 +4467,13 @@
     ],
     [
      "2026-12-17",
-     1440.4
+     1436.7
     ]
    ],
-   "avg1y": 1648.1469,
-   "dev_pct": -12.6,
-   "next_dn": 1433.8878,
-   "next_up": 1450.3692,
+   "avg1y": 1648.1326,
+   "dev_pct": -12.83,
+   "next_dn": 1433.8754,
+   "next_up": 1450.3567,
    "seen30": [
     -16.3,
     -9.14
@@ -4659,19 +4659,19 @@
   },
   "GBP": {
    "name": "파운드",
-   "rate": 1721.46,
+   "rate": 1717.11,
    "yago": 1975.7021,
-   "chg_pct": -12.87,
+   "chg_pct": -13.09,
    "asof": "2026-12-17",
    "via": null,
-   "avg1y": 1920.0534,
-   "dev_pct": -10.34
+   "avg1y": 1920.0366,
+   "dev_pct": -10.57
   },
   "USD": {
    "name": "달러",
-   "rate": 1349.48,
+   "rate": 1346.29,
    "yago": 1471.74,
-   "chg_pct": -8.31,
+   "chg_pct": -8.52,
    "asof": "2026-12-17",
    "via": null,
    "hist": [
@@ -5709,16 +5709,16 @@
     ],
     [
      "2026-12-17",
-     1349.48
+     1346.29
     ]
    ],
-   "avg1y": 1433.4336,
-   "dev_pct": -5.86,
-   "next_dn": 1347.4276,
-   "next_up": 1361.7619,
+   "avg1y": 1433.4213,
+   "dev_pct": -6.08,
+   "next_dn": 1333.0818,
+   "next_up": 1347.416,
    "seen30": [
     -8.74,
-    -5.86
+    -5.89
    ],
    "alerts": [
     {
@@ -5901,17 +5901,17 @@
   },
   "BRL": {
    "name": "브라질 헤알",
-   "rate": 234.2318,
+   "rate": 233.6782,
    "yago": 267.2247,
-   "chg_pct": -12.35,
+   "chg_pct": -12.55,
    "asof": "2026-12-17",
    "via": "달러 경유"
   },
   "JPY": {
    "name": "엔",
-   "rate": 8.302,
+   "rate": 8.28,
    "yago": 9.5084,
-   "chg_pct": -12.69,
+   "chg_pct": -12.92,
    "asof": "2026-12-17",
    "via": null,
    "hist": [
@@ -6949,12 +6949,12 @@
     ],
     [
      "2026-12-17",
-     8.302
+     8.28
     ]
    ],
-   "avg1y": 9.0394,
-   "dev_pct": -8.16,
-   "next_dn": 8.2259,
+   "avg1y": 9.0393,
+   "dev_pct": -8.4,
+   "next_dn": 8.2258,
    "next_up": 8.3162,
    "seen30": [
     -9.93,
@@ -7125,51 +7125,51 @@
   },
   "CHF": {
    "name": "스위스 프랑",
-   "rate": 1546.77,
+   "rate": 1542.35,
    "yago": 1850.3143,
-   "chg_pct": -16.41,
+   "chg_pct": -16.64,
    "asof": "2026-12-17",
    "via": null,
-   "avg1y": 1785.4631,
-   "dev_pct": -13.37
+   "avg1y": 1785.4461,
+   "dev_pct": -13.62
   },
   "CNY": {
    "name": "위안",
-   "rate": 200.977,
+   "rate": 200.5377,
    "yago": 209.0035,
-   "chg_pct": -3.84,
+   "chg_pct": -4.05,
    "asof": "2026-12-17",
    "via": "달러 경유"
   },
   "HKD": {
    "name": "홍콩 달러",
-   "rate": 171.86,
+   "rate": 171.46,
    "yago": 189.1759,
-   "chg_pct": -9.15,
+   "chg_pct": -9.36,
    "asof": "2026-12-17",
    "via": null
   },
   "SAR": {
    "name": "사우디 리얄",
-   "rate": 359.8613,
+   "rate": 359.0107,
    "yago": 392.464,
-   "chg_pct": -8.31,
+   "chg_pct": -8.52,
    "asof": "2026-12-17",
    "via": "달러 고정 3.75"
   },
   "MXN": {
    "name": "멕시코 페소",
-   "rate": 67.5747,
+   "rate": 67.5035,
    "yago": 81.9632,
-   "chg_pct": -17.55,
+   "chg_pct": -17.64,
    "asof": "2026-12-17",
    "via": "달러 경유"
   },
   "AED": {
    "name": "UAE 디르함",
-   "rate": 367.4554,
+   "rate": 366.5868,
    "yago": 400.7461,
-   "chg_pct": -8.31,
+   "chg_pct": -8.52,
    "asof": "2026-12-17",
    "via": "달러 고정 3.6725"
   }
