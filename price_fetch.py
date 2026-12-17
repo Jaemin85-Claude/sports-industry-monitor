@@ -1,6 +1,19 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.59: (대표 지시 12/17 '국내 SKU 계속 늘려주세요') 임시 시험 44~46차(GitHub 서버 · ERP 품번·결과는 암호화)로 읽는 브랜드의 남은 국내 빈칸을 품번별로 진단 —
+    ① 두 번째 차례: 해외 묶음이 그 브랜드 한국 묶음을 기다리는 동안 한국 새로 묻기가 단계 시간의 60%(SKU_NEW_SHARE)에서 멈추고, 단계는 약 5분에 끝나 날마다 남은 차례 50~199가 생김
+    (판매처 브랜드 빈칸 대부분은 지금 물으면 '판매처 모두 없음'인데 차례가 안 옴) → 첫 차례가 단계 마감 전에 끝나면 한국 묻기 마감에 걸려 건너뛴 한국 새로 묻기 일감만 단계 마감까지
+    한 번 더(SKU_LATE_MIN 30초 넘게 남을 때 · 같은 묶음 열쇠끼리 한 줄 — 사이트 간격·막힘 규칙 그대로 · 요약 줄 '두 번째 차례 n') · ② 팀버랜드 국내 공식몰이 그 품번 주소에서
+    '해당 상품은 판매 종료되었거나 현재 판매중이 아닙니다'라고 밝히면(상품 정보 칸 없음 · 다른 주소로 넘어가지 않음) 국내 정가 없음(대표 결정 11/23 '1가' — 404는 예전대로 미확인) ·
+    ③ 팔로마울 품번 꼴 넓힘(영문 2~4자 + 숫자 = 6자 · 색상 이름 2자도 — 코오롱몰 목록이 다 끝났으면 목록에 없는 스타일은 국내 공식몰에 없음) · ④ 리바이스 국내 공식몰 변형 품번
+    PC9 + 사이즈 2자리(+'-') 꼴도(목록 968개 중 13자리 꼴은 92개뿐 · 상품 주소 이름에 PC9가 있을 때만) · ⑤ 아크테릭스 29CM 대신 길 검색어를 모델 번호 다섯 자리로(r29_q —
+    '6756'은 못 찾고 '06756'은 한국 품번 AEQFU06756 상품을 찾음) · 독립 검토(12/17) 반영: 한국 묻기 마감(new_cut − 20초)에 맞춰 일찍 멈춘 색인(덜 끝남·못 만듦)을 멈출 시각이 더 늦은
+    일감(해외 일감을 다 시작한 뒤·두 번째 차례)이 쓰면 그 시각으로 한 실행에 한 번 다시 만듦(get_ix · ix_stop·ix_re — 킨 한국·가니·메종키츠네·팔로마울·젠틀몬스터 등 색인 브랜드가 덜 끝난 색인으로
+    남은 품번을 모두 미확인으로 두지 않게 · 새 색인을 못 만들면 앞 색인 그대로) · 팀버랜드 판매 종료는 보이는 글(스크립트·스타일 빼고)에 안내가 있고 이 상품 가격 자료(정가·판매가)가 없고
+    주소 경로가 그대로 /product/{품번}일 때만 · 팔로마울 코오롱몰 이름 안 품번 꼴도 목록 품번 꼴과 같게(영문 2~4 + 숫자 = 6자 + 색상 숫자 3) ·
+    진단만 하고 안 바꾼 것: 캠퍼 상품 페이지는 있는데 사이즈·가격 자료가 빈 품번(품절·판매 안 함 — 미확인 그대로) ·
+    지난 시즌 품번(가니 세계 사이트맵·메종키츠네 한국 사이트맵에 없음)은 대표 결정 뒤.
 v1.58: (대표 지시 12/17 '국내 SKU 계속 늘려주세요') 임시 시험 39~42차(GitHub 서버 · ERP 품번·결과는 암호화) — ① 크록스 지비츠(신발 장식 · 8자리 품번 — 전에는 '품번 모양이 다름'으로 묻지 않음) =
     모델 페이지와 같은 주소(/p/x/품번.html)의 화면 데이터 이 상품 묶음(slugUrl·id 다음 칸 차례가 늘 같음 — name · brand Jibbitz · currency · price · retailPrice · priceMax · variants "$undefined")의 정가 retailPrice
     (jibbitz_price · JSON-LD 상품이 모두 이 품번이고 판매가 = 묶음 지금 값 · 정가 칸 묶음이 한 가지 값 · 정가 칸 없는 같은 품번 묶음의 지금 값도 같음 · 지금 값 ≤ 정가 ≤ 5배 · 이름 값은 따옴표 없는 글만 —
@@ -3097,6 +3110,7 @@ SKU_MIN_LEFT = 90    # 초 — 대표 상품 뒤 남은 시간이 이보다 적�
 SKU_BF = 1.25        # 배 — 정가 표시가 없는 새 값은 대표 상품의 '한국 정가 ÷ 그 나라 정가' 가운데값(브랜드·나라별)에서 이만큼 넘게 싸 보이면 보류(할인가를 정가로 저장하지 않게 — 11/21 블프 검사 자동화)
 SKU_CC = ("KR", "US", "GB", "DE", "JP")   # 대표 결정 11-22 — 한국(최우선) + 미국·영국·독일 · v1.30 일본(11-23 — 맨 뒤 차례)
 SKU_LANES = 6
+SKU_LATE_MIN = 30   # 초 — v1.59 한 번 돈 뒤 남은 시간이 이보다 많으면 한국 묻기 마감(kr_cut)에 걸려 건너뛴 한국 새로 묻기 일감을 단계 마감까지 한 번 더
 SKU_ALIAS = {   # 목록의 브랜드 표기(띄어쓰기·기호·대소문자 무시) → 감시 브랜드 이름
     "나이키": "nike", "푸마": "puma", "온러닝": "on|onrunning|on running|온", "아크테릭스": "arcteryx|arc'teryx",
     "써코니": "saucony|사코니", "살로몬": "salomon", "킨(KEEN)": "keen|킨", "우포스": "oofos", "크록스": "crocs",
@@ -3176,7 +3190,8 @@ SKU_BRANDS = {
     "호카": {"slug": "hoka", "cc": ("KR",), "q": _hoka_q, "rx": r"^1\d{6}(?:[-_]?[A-Z]{2,5})?$", "smk": "HOKA", "smk_cm": r"^1\d{6}-[A-Z]{2,5}$"},   # v1.44 한국 공식 온라인몰 없음 · 29CM·a-rt에 없음 — 슈마커 플러스만(품번 1147833-BWHT · 목록 품번에 색상이 없으면 모델 단위)
     # v1.41 아크테릭스 한국(대표 결정 11/23 '2가') — 목록 품번 = 모델 번호(norm) · Firecrawl 검색으로 공식몰 상품 페이지 주소 → 우리 봇이 정가 · 찾은 주소는 keep
     "아크테릭스": {"slug": "arc", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{3,6}$", "norm": _arc_norm, "keep": ("KR",), "fc": True,
-              "r29_fb": ("ARCTERYX", "96786", ("29CM",)), "r29_tok": lambda q: r"[A-Z]{4,6}0*" + str(int(q)), "r29_rx": r"^[A-Z]{4,6}\d{3,6}$"},   # v1.52 공식몰 주소를 못 찾은 모델만 29CM 아크테릭스 브랜드관(29CM 직접 판매 — 제조자 아크테릭스 코리아) · 상품 이름 끝 한국 품번(AJQFM10276 = 영문 5자 + 모델 번호)
+              "r29_fb": ("ARCTERYX", "96786", ("29CM",)), "r29_tok": lambda q: r"[A-Z]{4,6}0*" + str(int(q)), "r29_rx": r"^[A-Z]{4,6}\d{3,6}$",
+              "r29_q": lambda q: q.zfill(5)},   # v1.52 공식몰 주소를 못 찾은 모델만 29CM 아크테릭스 브랜드관(29CM 직접 판매 — 제조자 아크테릭스 코리아) · 상품 이름 끝 한국 품번(AJQFM10276 = 영문 5자 + 모델 번호)
     # v1.45 감시 브랜드 밖 국내 공식 온라인몰(원화 · 대표 지시 11/23 '90% 이상') — 스투시 한국 몰(쇼피파이)은 목록 색상 코드(숫자)가 몰 색상 코드(글자)와 달라 모델(스타일) 단위 ·
     #   아미(한국 쇼피파이 /ko-kr)는 몰 품번 UKC408.KN0150.185 = 목록 UKC408-KN0150-185(구분 기호만 다름 — 색상 단위) · 가니(한국 /en-kr 상품 페이지)는 변형 품번 = 스타일 + 색상 3자리 + 사이즈 2자리 ·
     #   아미·가니는 같은 스타일 국내 색상 정가가 모두 같으면 모델 단위로 채움(mfill — code = 첫 '-' 앞 스타일 · ERP 규칙 ②) ·
@@ -3187,7 +3202,7 @@ SKU_BRANDS = {
     # v1.46 2차 — 메종키츠네 한국(maisonkitsune.com/kr · 한국 상품 사이트맵의 그림 파일 이름 = 상품 품번 '스타일-색상' → 상품 페이지 상품 품번·가격 칸 · 색상마다 상품 페이지 하나) ·
     #   팔로마울(코오롱몰 — 국내 수입사몰 · 목록 화면 상품 이름 안 품번 'TJ9005135' = 목록 TJ9005-135 · 정가 = 코오롱몰 정상가 wishPrice) · 둘 다 스타일 단위로 묻고 국내 색상 정가가 모두 같으면 모델 단위(mfill)
     "메종키츠네": {"slug": "kitsune", "cc": ("KR",), "q": _seg1, "rx": r"^[A-Z]{2,6}\d{2,5}[A-Z]{2}\d{4}-[A-Z]?\d{3,4}$", "idx": True, "mfill": True},
-    "팔로마울": {"slug": "palomawool", "cc": ("KR",), "q": _seg1, "rx": r"^[A-Z]{2}\d{4}(?:-(?:\d{3}|[A-Z]{3,12}))?$", "idx": True, "mfill": True},
+    "팔로마울": {"slug": "palomawool", "cc": ("KR",), "q": _seg1, "rx": r"^(?=[A-Z0-9]{6}(?:-|$))[A-Z]{2,4}\d{2,4}(?:-(?:\d{3}|[A-Z]{2,12}))?$", "idx": True, "mfill": True},   # v1.59 스타일 꼴 넓힘(영문 2~4 + 숫자 = 6자 · 색상 이름 2자도 — 12/17 임시 시험 44차: 코오롱몰 목록에 없는 스타일은 목록이 다 끝났으면 국내 공식몰에 없음 · 이름 안 품번 꼴이 다른 상품이 목록에 생기면 덜 끝난 색인이라 '없음'이 아님)
     # v1.50 국내 SKU 정가 5곳(대표 지시 12/13) — 어그·수부 = 국내 판매처(29CM 직접 판매 브랜드관 · 어그는 a-rt·슈마커 플러스도 · 대표 결정 11/23 3다) ·
     #   리바이스 = 국내 공식몰 쇼피파이 목록(SHOP_KR · 변형 품번 → PC9 SHOP_KR_SKU) · 락포트 = 국내 공식 수입사몰 카페24 품번 검색(CAFE24_SKU — 컨버스와 같은 길) ·
     #   젠틀몬스터 = 국내 공식몰 한국 상품 사이트맵 주소 이름 → 상품 페이지 JSON-LD(_gm_index · gm_price)
@@ -3404,7 +3419,7 @@ CONVERSE_DUP = 3   # 같은 품번 상품 페이지가 여럿이면 이만큼까
 # v1.45 감시 브랜드 밖 국내 공식 온라인몰 — (몰, 나라 경로, 쪽 크기): 스투시 한국 robots.txt가 '.*?limit=' 꼴로 쪽 크기 지정을 막으려 함(형식은 틀렸지만 뜻을 지킴 —
 #   몰 기본 쪽 크기 30개 · 11/24 1,211개 = 41쪽) · 아미는 한국 경로(/ko-kr)의 목록이 원화(11/24 GitHub 서버 시험)
 SHOP_KR = {"스투시": ("https://kr.stussy.com", "", None), "아미": ("https://www.amiparis.com", "/ko-kr", 250), "리바이스": ("https://levi.co.kr", "", 250)}   # v1.50 리바이스 국내 공식몰
-SHOP_KR_SKU = {"리바이스": lambda s: f"{s[:5]}-{s[5:9]}" if re.fullmatch(r"\d{13}", s) else ""}   # v1.50 변형 품번 → 목록 품번 꼴(리바이스 0050101347276 = PC9 00501-0134 + 사이즈 7276 · 12/13 시험) — 없으면 그대로
+SHOP_KR_SKU = {"리바이스": lambda s: f"{s[:5]}-{s[5:9]}" if re.fullmatch(r"\d{13}|[0-9A-Z]{9}\d{2}-?", s) else ""}   # v1.59 PC9 + 사이즈 2자리(+'-') 꼴도(29945003680- = 29945-0036 · 008C5000585- = 008C5-0005 — 12/17 임시 시험 45차: 목록 968개 중 13자리 꼴은 92개뿐)   # v1.50 변형 품번 → 목록 품번 꼴(리바이스 0050101347276 = PC9 00501-0134 + 사이즈 7276 · 12/13 시험) — 없으면 그대로
 ROCKPORT_KR = "https://rockportkorea.com"   # v1.50 락포트 국내 공식 수입사몰(카페24 · 브랜드웍스코리아) — 품번 검색 → 상품 페이지(컨버스와 같은 길)
 CAFE24_DEAL = re.compile(r"웰컴딜|신규\s*회원|회원\s*전용|첫\s*구매")   # v1.50 회원 전용 혜택 상품 페이지(이름) — 판매가가 누구나 사는 값이 아니고 소비자가 칸이 없을 수 있어 정가·지금 값에 모두 쓰지 않음(건너뜀 · 검토 12/13)
 GM_KR = "https://www.gentlemonster.com"   # v1.50 젠틀몬스터 국내 공식몰(/kr/ko) — 한국 상품 사이트맵(robots.txt에 적힌 색인)의 상품 주소 이름으로 색인
@@ -3442,7 +3457,7 @@ def _mk_slug(name):
     t = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 KOLON = "https://www.kolonmall.com"   # v1.46 코오롱몰(국내 수입사몰) 목록 화면 — 상품 자료(productSearchCodes results: 코오롱 상품 번호·색상·이름·판매처 브랜드 이름·판매가 price·정상가 wishPrice)
-KOLON_BRAND = {"팔로마울": ("/Brands/PALOMAWOOL/List/133020162660", "팔로마 울", re.compile(r"(?<![A-Z0-9])([A-Z]{2}\d{4})(\d{3})(?![0-9])"))}   # (목록 주소, 판매처 브랜드 이름, 이름 안 품번)
+KOLON_BRAND = {"팔로마울": ("/Brands/PALOMAWOOL/List/133020162660", "팔로마 울", re.compile(r"(?<![A-Z0-9])([A-Z]{2}\d{4}|[A-Z]{3}\d{3}|[A-Z]{4}\d{2})(\d{3})(?![0-9])"))}   # v1.59 스타일 꼴 넓힘(목록 품번 꼴과 같게 — 영문 2~4 + 숫자 = 6자 · 검토 12/17)   # (목록 주소, 판매처 브랜드 이름, 이름 안 품번)
 KOLON_PAGES = 10   # v1.46 목록 쪽 한도(쪽마다 60개 — 넘으면 덜 끝난 색인)
 SKU_KR_HOSTS = ("www.camper.com", "www.timberland.co.kr", "www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com")   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
 R29_SEARCH = "https://search-api.29cm.co.kr/api/v4/products?keyword={}"   # v1.40 29CM 화면이 부르는 검색 주소 — 품번으로 상품을 찾는 데만(대표 결정 11/23 '네' · robots.txt 없음(404) = 허용)
@@ -3714,6 +3729,7 @@ def _camper_index(stop=None):
     return out
 
 
+TB_ENDED = re.compile(r"해당\s*상품은\s*판매\s*종료되었거나\s*현재\s*판매\s*중이\s*아닙니다")   # v1.59 팀버랜드 국내 공식몰 판매 종료 안내(12/17 임시 시험 44차 — 상품 정보 칸 없이 이 글과 인기 상품만)
 TB_RETAIL = re.compile(r'(?:&quot;|")retailPrice(?:&quot;|")\s*:\s*(?:&quot;|")([\d,]+)\s*원(?:&quot;|")\s*,\s*(?:&quot;|")salePrice(?:&quot;|")\s*:\s*(?:&quot;|")([\d,]+)\s*원')
 
 
@@ -3849,7 +3865,8 @@ def _shop_kr_index(brand, stop=None):
         vs = [(tr(_sku_norm(v.get("sku"))), num(v.get("price")), num(v.get("compare_at_price"))) for v in p.get("variants") or [] if isinstance(v, dict)]
         if brand in SHOP_KR_SKU:   # v1.50 바꾼 품번의 스타일(첫 '-' 앞)이 상품 주소·이름 숫자에 있을 때만(13자리 바코드를 품번으로 잘못 읽지 않게 — 못 맞으면 품번 없는 상품으로 · 검토 12/13)
             hz = re.sub(r"[^0-9]", "", f"{h} {p.get('title') or ''}")
-            vs = [(x[0] if x[0] and _seg1(x[0]) in hz else "", x[1], x[2]) for x in vs]
+            hk = re.sub(r"[^0-9A-Z]", "", str(h).upper())   # v1.59 상품 주소 이름(…-299450036 · …-008c50005 = PC9)
+            vs = [(x[0] if x[0] and (_seg1(x[0]) in hz or x[0].replace("-", "") in hk) else "", x[1], x[2]) for x in vs]
         ks = {_seg1(x[0]) for x in vs if x[0]}
         if vs and not ks:
             out.partial = True   # 품번을 못 읽은 상품이 있음 — 색인에 없는 품번을 '국내 공식몰에 없음'으로 보지 않음
@@ -4354,7 +4371,8 @@ def _r29_search(brand, q):
     if set(R29_HOSTS) & _BLOCKED:
         raise RuntimeError("이번 실행에서 29CM이 막음 — 더 요청 안 함")   # 두 주소 중 하나라도 막으면 둘 다 멈춤(검토 11/24)
     tok = re.compile(r"(?<![0-9A-Z])" + _r29_tokp(brand, q) + r"(?![0-9A-Z])")
-    d = _json(get(R29_SEARCH.format(urllib.parse.quote(q))))
+    kw = (SKU_BRANDS[brand].get("r29_q") or (lambda x: x))(q)   # v1.59 검색어 꼴(아크테릭스 = 모델 번호 다섯 자리 — 29CM 검색은 '6756'으로 못 찾고 '06756'으로 한국 품번 AEQFU06756 상품을 찾음 · 12/17 임시 시험 46차)
+    d = _json(get(R29_SEARCH.format(urllib.parse.quote(kw))))
     if d.get("result") not in (None, "SUCCESS"):
         raise RuntimeError("29CM 검색 응답이 성공이 아님")   # v1.42 200인데 오류 응답 — '판매처에 없음'으로 보지 않음(검토 11/24)
     if not isinstance(d.get("data"), list) and not (d.get("data") is None and d.get("result") == "SUCCESS"):
@@ -5094,6 +5112,10 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
         try:
             full, ex, nm = timberland_price(r.text, q)
         except _NoConfirm:
+            vis = re.sub(r"<(script|style)\b.*?</\1\s*>", " ", r.text, flags=re.S | re.I)   # 보이는 글만(스크립트·안내 문구 묶음 속 글은 빼고 — 검토 12/17)
+            if (TB_ENDED.search(vis) and not re.search(r'class="style-code"', r.text) and not TB_RETAIL.search(r.text)
+                    and urllib.parse.urlsplit(str(r.url)).path.rstrip("/").lower() == f"/product/{q}".lower()):   # 주소 경로가 그대로일 때만(검색·다른 품번 주소로 넘어가면 아님)
+                return {}, True   # v1.59 국내 공식몰이 이 품번 주소에서 '판매 종료되었거나 현재 판매중이 아닙니다'라고 밝힘(상품 정보 칸 없음) — 국내 공식몰이 팔지 않는 상품(대표 결정 11/23 '1가' · 다시 팔면 값이 생겨 상태가 지워짐)
             return {"__unread__": set(codes)}, False   # 국내 몰에 페이지는 있는데 가격 칸이 없음(품절 등)
         return {c: (full, ex, nm, None, u, None) for c in codes}, False
     if brand == "젠틀몬스터":   # v1.50 국내 공식몰 — 한국 상품 사이트맵 주소 이름(색인)으로 고른 상품 페이지의 JSON-LD 값
@@ -5817,8 +5839,9 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     s0 = time.time()
     new_cut = s0 + (deadline - s0) * SKU_NEW_SHARE   # 한국 '아직 못 찾은 값 묻기'는 이 시각까지만 — 나머지 시간은 해외·다시 받기 몫
     oth = [sum(1 for (ph_, _b), ks_ in lanes.items() for k_ in ks_ if not (ph_ < 2 and not jobs[k_]["ref"]))]   # v1.52 아직 시작 안 한 해외·다시 받기 일감 수
+    late_mode, late_by, ix_stop, ix_re = [False], {}, {}, set()   # v1.59 두 번째 차례(한국 묻기 마감에 걸려 건너뛴 한국 새로 묻기 일감 — 묶음 열쇠별)
     def kr_cut():
-        return new_cut if oth[0] > 0 else deadline   # v1.52 해외·다시 받기 일감을 모두 시작했으면 한국 묻기는 단계 마감까지(남는 시간을 버리지 않게 — 12/13 SKU 단계 약 5분에 끝나 남은 차례 50~199)
+        return deadline if late_mode[0] else (new_cut if oth[0] > 0 else deadline)   # v1.52 해외·다시 받기 일감을 모두 시작했으면 한국 묻기는 단계 마감까지(남는 시간을 버리지 않게 — 12/13 SKU 단계 약 5분에 끝나 남은 차례 50~199)
     sweep_cut = s0 + (deadline - s0) * SKU_SWEEP_SHARE   # v1.47 한국 1월 일괄 다시 받기는 이 시각까지만(못 한 것은 다음 실행 — 진행이 목록 크기와 상관없게)
     def lane(ph, b, ks):
         c = _TL.c = _Ctx()
@@ -5833,7 +5856,10 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                 if not (ph < 2 and not j["ref"]):
                     with rlock: oth[0] -= 1   # v1.52 해외·다시 받기 일감을 시작함(건너뛰어도)
                 if time.time() > deadline or _STOP.is_set() or (ph < 2 and not j["ref"] and time.time() > kr_cut()) or (ph < 2 and j["rk"] == 1 and time.time() > sweep_cut):
-                    with rlock: cnt["left"] += 1
+                    with rlock:
+                        cnt["left"] += 1
+                        if ph < 2 and not j["ref"] and not late_mode[0] and time.time() <= deadline and not _STOP.is_set():
+                            late_by.setdefault((ph, lb), []).append(k)   # v1.59 한국 묻기 마감에만 걸림 — 단계 시간이 남으면 두 번째 차례에
                     continue
                 _, cc, q = k
                 ik = f"{b} {cc}"
@@ -5843,7 +5869,22 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                         web = idx.get("닥터마틴 web", _sku_idx_web)
                         ix_ = None if web is None else web.get(cc)
                     else:
-                        ix_ = idx.get(ik, lambda: _sku_index(b, cc, want_by.get((b, cc)), stop_))
+                        ix_ = idx.get(ik, lambda: (ix_stop.__setitem__(ik, stop_), _sku_index(b, cc, want_by.get((b, cc)), stop_))[1])   # v1.59 색인을 만든 멈출 시각을 적어 둠
+                        if (ix_ is None or getattr(ix_, "partial", False)) and ix_stop.get(ik, stop_) < stop_ - 25 and time.time() < stop_ - 25:
+                            # v1.59 한국 묻기 마감(new_cut)에 맞춰 일찍 멈춘 색인(덜 끝남·못 만듦)인데 지금은 멈출 시각이 더 늦음(해외 일감을 다 시작해 단계 마감까지 · 두 번째 차례)
+                            # — 한 실행에 한 번만 다시 만듦(덜 끝난 색인으로 남은 품번을 모두 '미확인'으로 두지 않게 · 검토 12/17)
+                            with rlock:
+                                again = ik not in ix_re; ix_re.add(ik)
+                            if again:
+                                ix_stop[ik] = stop_
+                                try:
+                                    nx_ = _sku_index(b, cc, want_by.get((b, cc)), stop_)
+                                except Exception as e:
+                                    idx.say(f"  SKU 색인 {ik}: 다시 못 만듦 — {type(e).__name__}"); nx_ = None
+                                if nx_ is not None:
+                                    with idx.lock:
+                                        idx.d[ik] = nx_
+                                    ix_ = nx_
                     if test and ix_ is not None and (b, cc) not in shown:
                         shown.add((b, cc)); say(f"  SKU 색인 {b} {cc}: {len(ix_)}개")
                     return ix_
@@ -5936,6 +5977,24 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     ths = [threading.Thread(target=worker, daemon=True) for _ in range(min(SKU_LANES, len(q_)))]
     for th in ths: th.start()
     for th in ths: th.join(max(0.0, deadline + 60 - time.time()))
+    if late_by and not _STOP.is_set() and not any(th.is_alive() for th in ths) and time.time() < deadline - SKU_LATE_MIN:
+        # v1.59 두 번째 차례 — 첫 차례가 단계 마감 전에 끝났는데(해외 묶음이 한국 묶음을 기다려 한국 묻기 마감이 60%에 묶임 · 12/17 SKU 단계 약 5분에 끝나 남은 차례 50~199)
+        # 한국 묻기 마감에 걸려 건너뛴 한국 새로 묻기 일감만 단계 마감까지 한 번 더(같은 묶음 열쇠끼리 한 줄 — 사이트 간격·막힘 규칙 그대로)
+        late_mode[0] = True   # 첫 차례에서 일찍 멈춘 색인은 get_ix가 단계 마감 기준으로 한 번 다시 만듦
+        q2 = sorted(late_by.items(), key=lambda x: (x[0][0], -len(x[1])))
+        with rlock:
+            cnt["left"] -= sum(len(v) for _, v in q2)
+            cnt["late"] = sum(len(v) for _, v in q2)
+        def worker2():
+            while True:
+                with qlock:
+                    if not q2:
+                        return
+                    (ph2, b2), ks2 = q2.pop(0)
+                lane(ph2, b2, ks2)
+        ths2 = [threading.Thread(target=worker2, daemon=True) for _ in range(min(SKU_LANES, len(q2)))]
+        for th in ths2: th.start()
+        for th in ths2: th.join(max(0.0, deadline + 60 - time.time()))
     _STOP.set()
     with rlock:
         pass   # v1.55 여기서부터 끝나는 일감은 위에서 '없음'을 답 없음으로 바꿔 씀 — 아래 가드와 엇갈리지 않게(검토 12/15)
@@ -6191,7 +6250,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
         + (f" · 모델 색상 정가가 달라 모델 값 안 씀 {band(n_mixed)}" if n_mixed else "")
         + (f" · 원단이 국내 몰에 없어 모델 값 안 씀 {band(n_fab)}" if n_fab else "")
         + f" · 이번 실행 요청 {band(cnt['req'] + cnt['fail'])}번" + (f"(+ 색인 목록 화면 {band(_IDX_PAGES[0])}쪽)" if _IDX_PAGES[0] else "") + (f" · Firecrawl 검색 {band(_FC['n'])}번" + (f"({_FC['stop']})" if _FC["stop"] else "") if _FC["n"] or _FC["stop"] else "") + _retail_net() + f" · 받음 {n_ok}(새 값 {n_new} · 한국 {n_kr}) · 못 받음 {band(cnt['fail'])} · 공식몰에 없음 {band(cnt['none'])}묶음"
-        + (f" · 정가 확인 보류 {band(n_hold)}" if n_hold else "") + (f" · 남은 차례 {band(cnt['left'])}(다음 실행)" if cnt["left"] else "")
+        + (f" · 정가 확인 보류 {band(n_hold)}" if n_hold else "") + (f" · 두 번째 차례 {band(cnt['late'])}" if cnt["late"] else "") + (f" · 남은 차례 {band(cnt['left'])}(다음 실행)" if cnt["left"] else "")
         + (lambda ks: f" · 한국 값 없는 상품 {len(ks)}(국내 공식몰에 없음 {ks.count('none')} · 미확인 {ks.count('unread')})" if ks else "")([it["kr_status"] for it in out if it.get("kr_status")])
         + (f" · 색인 못 만듦 {band(cnt['noidx'])}" if cnt["noidx"] else "") + f" · 약 {-(-int(time.time() - s0) // 60)}분" + (" · 시험 목록" if test else ""))
     return out, meta
