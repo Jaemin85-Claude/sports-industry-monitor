@@ -8,7 +8,11 @@ v1.59: (대표 지시 12/17 '국내 SKU 계속 늘려주세요') 임시 시험 4
     '해당 상품은 판매 종료되었거나 현재 판매중이 아닙니다'라고 밝히면(상품 정보 칸 없음 · 다른 주소로 넘어가지 않음) 국내 정가 없음(대표 결정 11/23 '1가' — 404는 예전대로 미확인) ·
     ③ 팔로마울 품번 꼴 넓힘(영문 2~4자 + 숫자 = 6자 · 색상 이름 2자도 — 코오롱몰 목록이 다 끝났으면 목록에 없는 스타일은 국내 공식몰에 없음) · ④ 리바이스 국내 공식몰 변형 품번
     PC9 + 사이즈 2자리(+'-') 꼴도(목록 968개 중 13자리 꼴은 92개뿐 · 상품 주소 이름에 PC9가 있을 때만) · ⑤ 아크테릭스 29CM 대신 길 검색어를 모델 번호 다섯 자리로(r29_q —
-    '6756'은 못 찾고 '06756'은 한국 품번 AEQFU06756 상품을 찾음) · 진단만 하고 안 바꾼 것: 캠퍼 상품 페이지는 있는데 사이즈·가격 자료가 빈 품번(품절·판매 안 함 — 미확인 그대로) ·
+    '6756'은 못 찾고 '06756'은 한국 품번 AEQFU06756 상품을 찾음) · 독립 검토(12/17) 반영: 한국 묻기 마감(new_cut − 20초)에 맞춰 일찍 멈춘 색인(덜 끝남·못 만듦)을 멈출 시각이 더 늦은
+    일감(해외 일감을 다 시작한 뒤·두 번째 차례)이 쓰면 그 시각으로 한 실행에 한 번 다시 만듦(get_ix · ix_stop·ix_re — 킨 한국·가니·메종키츠네·팔로마울·젠틀몬스터 등 색인 브랜드가 덜 끝난 색인으로
+    남은 품번을 모두 미확인으로 두지 않게 · 새 색인을 못 만들면 앞 색인 그대로) · 팀버랜드 판매 종료는 보이는 글(스크립트·스타일 빼고)에 안내가 있고 이 상품 가격 자료(정가·판매가)가 없고
+    주소 경로가 그대로 /product/{품번}일 때만 · 팔로마울 코오롱몰 이름 안 품번 꼴도 목록 품번 꼴과 같게(영문 2~4 + 숫자 = 6자 + 색상 숫자 3) ·
+    진단만 하고 안 바꾼 것: 캠퍼 상품 페이지는 있는데 사이즈·가격 자료가 빈 품번(품절·판매 안 함 — 미확인 그대로) ·
     지난 시즌 품번(가니 세계 사이트맵·메종키츠네 한국 사이트맵에 없음)은 대표 결정 뒤.
 v1.58: (대표 지시 12/17 '국내 SKU 계속 늘려주세요') 임시 시험 39~42차(GitHub 서버 · ERP 품번·결과는 암호화) — ① 크록스 지비츠(신발 장식 · 8자리 품번 — 전에는 '품번 모양이 다름'으로 묻지 않음) =
     모델 페이지와 같은 주소(/p/x/품번.html)의 화면 데이터 이 상품 묶음(slugUrl·id 다음 칸 차례가 늘 같음 — name · brand Jibbitz · currency · price · retailPrice · priceMax · variants "$undefined")의 정가 retailPrice
@@ -3453,7 +3457,7 @@ def _mk_slug(name):
     t = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 KOLON = "https://www.kolonmall.com"   # v1.46 코오롱몰(국내 수입사몰) 목록 화면 — 상품 자료(productSearchCodes results: 코오롱 상품 번호·색상·이름·판매처 브랜드 이름·판매가 price·정상가 wishPrice)
-KOLON_BRAND = {"팔로마울": ("/Brands/PALOMAWOOL/List/133020162660", "팔로마 울", re.compile(r"(?<![A-Z0-9])([A-Z]{2}\d{4})(\d{3})(?![0-9])"))}   # (목록 주소, 판매처 브랜드 이름, 이름 안 품번)
+KOLON_BRAND = {"팔로마울": ("/Brands/PALOMAWOOL/List/133020162660", "팔로마 울", re.compile(r"(?<![A-Z0-9])([A-Z]{2}\d{4}|[A-Z]{3}\d{3}|[A-Z]{4}\d{2})(\d{3})(?![0-9])"))}   # v1.59 스타일 꼴 넓힘(목록 품번 꼴과 같게 — 영문 2~4 + 숫자 = 6자 · 검토 12/17)   # (목록 주소, 판매처 브랜드 이름, 이름 안 품번)
 KOLON_PAGES = 10   # v1.46 목록 쪽 한도(쪽마다 60개 — 넘으면 덜 끝난 색인)
 SKU_KR_HOSTS = ("www.camper.com", "www.timberland.co.kr", "www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com")   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
 R29_SEARCH = "https://search-api.29cm.co.kr/api/v4/products?keyword={}"   # v1.40 29CM 화면이 부르는 검색 주소 — 품번으로 상품을 찾는 데만(대표 결정 11/23 '네' · robots.txt 없음(404) = 허용)
@@ -5108,7 +5112,9 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
         try:
             full, ex, nm = timberland_price(r.text, q)
         except _NoConfirm:
-            if TB_ENDED.search(r.text) and not re.search(r'class="style-code"', r.text) and f"/product/{q}".lower() in str(r.url).lower():
+            vis = re.sub(r"<(script|style)\b.*?</\1\s*>", " ", r.text, flags=re.S | re.I)   # 보이는 글만(스크립트·안내 문구 묶음 속 글은 빼고 — 검토 12/17)
+            if (TB_ENDED.search(vis) and not re.search(r'class="style-code"', r.text) and not TB_RETAIL.search(r.text)
+                    and urllib.parse.urlsplit(str(r.url)).path.rstrip("/").lower() == f"/product/{q}".lower()):   # 주소 경로가 그대로일 때만(검색·다른 품번 주소로 넘어가면 아님)
                 return {}, True   # v1.59 국내 공식몰이 이 품번 주소에서 '판매 종료되었거나 현재 판매중이 아닙니다'라고 밝힘(상품 정보 칸 없음) — 국내 공식몰이 팔지 않는 상품(대표 결정 11/23 '1가' · 다시 팔면 값이 생겨 상태가 지워짐)
             return {"__unread__": set(codes)}, False   # 국내 몰에 페이지는 있는데 가격 칸이 없음(품절 등)
         return {c: (full, ex, nm, None, u, None) for c in codes}, False
@@ -5833,7 +5839,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     s0 = time.time()
     new_cut = s0 + (deadline - s0) * SKU_NEW_SHARE   # 한국 '아직 못 찾은 값 묻기'는 이 시각까지만 — 나머지 시간은 해외·다시 받기 몫
     oth = [sum(1 for (ph_, _b), ks_ in lanes.items() for k_ in ks_ if not (ph_ < 2 and not jobs[k_]["ref"]))]   # v1.52 아직 시작 안 한 해외·다시 받기 일감 수
-    late_mode, late_by = [False], {}   # v1.59 두 번째 차례(한국 묻기 마감에 걸려 건너뛴 한국 새로 묻기 일감 — 묶음 열쇠별)
+    late_mode, late_by, ix_stop, ix_re = [False], {}, {}, set()   # v1.59 두 번째 차례(한국 묻기 마감에 걸려 건너뛴 한국 새로 묻기 일감 — 묶음 열쇠별)
     def kr_cut():
         return deadline if late_mode[0] else (new_cut if oth[0] > 0 else deadline)   # v1.52 해외·다시 받기 일감을 모두 시작했으면 한국 묻기는 단계 마감까지(남는 시간을 버리지 않게 — 12/13 SKU 단계 약 5분에 끝나 남은 차례 50~199)
     sweep_cut = s0 + (deadline - s0) * SKU_SWEEP_SHARE   # v1.47 한국 1월 일괄 다시 받기는 이 시각까지만(못 한 것은 다음 실행 — 진행이 목록 크기와 상관없게)
@@ -5863,7 +5869,22 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                         web = idx.get("닥터마틴 web", _sku_idx_web)
                         ix_ = None if web is None else web.get(cc)
                     else:
-                        ix_ = idx.get(ik, lambda: _sku_index(b, cc, want_by.get((b, cc)), stop_))
+                        ix_ = idx.get(ik, lambda: (ix_stop.__setitem__(ik, stop_), _sku_index(b, cc, want_by.get((b, cc)), stop_))[1])   # v1.59 색인을 만든 멈출 시각을 적어 둠
+                        if (ix_ is None or getattr(ix_, "partial", False)) and ix_stop.get(ik, stop_) < stop_ - 25 and time.time() < stop_ - 25:
+                            # v1.59 한국 묻기 마감(new_cut)에 맞춰 일찍 멈춘 색인(덜 끝남·못 만듦)인데 지금은 멈출 시각이 더 늦음(해외 일감을 다 시작해 단계 마감까지 · 두 번째 차례)
+                            # — 한 실행에 한 번만 다시 만듦(덜 끝난 색인으로 남은 품번을 모두 '미확인'으로 두지 않게 · 검토 12/17)
+                            with rlock:
+                                again = ik not in ix_re; ix_re.add(ik)
+                            if again:
+                                ix_stop[ik] = stop_
+                                try:
+                                    nx_ = _sku_index(b, cc, want_by.get((b, cc)), stop_)
+                                except Exception as e:
+                                    idx.say(f"  SKU 색인 {ik}: 다시 못 만듦 — {type(e).__name__}"); nx_ = None
+                                if nx_ is not None:
+                                    with idx.lock:
+                                        idx.d[ik] = nx_
+                                    ix_ = nx_
                     if test and ix_ is not None and (b, cc) not in shown:
                         shown.add((b, cc)); say(f"  SKU 색인 {b} {cc}: {len(ix_)}개")
                     return ix_
@@ -5959,7 +5980,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     if late_by and not _STOP.is_set() and not any(th.is_alive() for th in ths) and time.time() < deadline - SKU_LATE_MIN:
         # v1.59 두 번째 차례 — 첫 차례가 단계 마감 전에 끝났는데(해외 묶음이 한국 묶음을 기다려 한국 묻기 마감이 60%에 묶임 · 12/17 SKU 단계 약 5분에 끝나 남은 차례 50~199)
         # 한국 묻기 마감에 걸려 건너뛴 한국 새로 묻기 일감만 단계 마감까지 한 번 더(같은 묶음 열쇠끼리 한 줄 — 사이트 간격·막힘 규칙 그대로)
-        late_mode[0] = True
+        late_mode[0] = True   # 첫 차례에서 일찍 멈춘 색인은 get_ix가 단계 마감 기준으로 한 번 다시 만듦
         q2 = sorted(late_by.items(), key=lambda x: (x[0][0], -len(x[1])))
         with rlock:
             cnt["left"] -= sum(len(v) for _, v in q2)
