@@ -24081,9 +24081,8 @@
    },
    "odd_seen": []
   },
-  "fetched": "2026-12-17",
-  "label": "관세청 국가별 수입 물동량",
-  "stale_since": "2026-12-17"
+  "fetched": "2026-12-18",
+  "label": "관세청 국가별 수입 물동량"
  },
  "vol_out": {
   "dataset": "15151809",
@@ -29490,9 +29489,8 @@
    },
    "odd_seen": []
   },
-  "fetched": "2026-12-17",
-  "label": "관세청 국가별 수출 물동량",
-  "stale_since": "2026-12-17"
+  "fetched": "2026-12-18",
+  "label": "관세청 국가별 수출 물동량"
  },
  "busan_calls": {
   "days": [
@@ -35626,14 +35624,14 @@
    "해협 통과",
    "항만 입항",
    "적출 거점 입항",
-   "전 세계 정시율"
+   "전 세계 정시율",
+   "관세청 국가별 수입 물동량",
+   "관세청 국가별 수출 물동량"
   ],
   "kept": [
    "관세청 해상 수입",
    "관세청 해상 수출",
    "관세청 항공 수입",
-   "관세청 국가별 수입 물동량",
-   "관세청 국가별 수출 물동량",
    "부산 입항 선박"
   ],
   "failed": []
@@ -35655,15 +35653,17 @@
     "ok": false,
     "blocked": true,
     "at": "12-18 08:03"
+   },
+   {
+    "n": 3,
+    "where": "4.242.x.x · Washington · AS8075 Microsoft Corporation",
+    "ok": false,
+    "blocked": false,
+    "at": "12-18 08:04"
    }
   ],
   "since": "2026-12-17",
   "keys": [
-   "kcs_sea_import",
-   "kcs_sea_export",
-   "kcs_air_import",
-   "vol_in",
-   "vol_out",
    "busan_calls"
   ]
  },
