@@ -1,6 +1,15 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.58: (대표 지시 12/17 '국내 SKU 계속 늘려주세요') 임시 시험 39~42차(GitHub 서버 · ERP 품번·결과는 암호화) — ① 크록스 지비츠(신발 장식 · 8자리 품번 — 전에는 '품번 모양이 다름'으로 묻지 않음) =
+    모델 페이지와 같은 주소(/p/x/품번.html)의 화면 데이터 이 상품 묶음(slugUrl·id 다음 칸 차례가 늘 같음 — name · brand Jibbitz · currency · price · retailPrice · priceMax · variants "$undefined")의 정가 retailPrice
+    (jibbitz_price · JSON-LD 상품이 모두 이 품번이고 판매가 = 묶음 지금 값 · 정가 칸 묶음이 한 가지 값 · 정가 칸 없는 같은 품번 묶음의 지금 값도 같음 · 지금 값 ≤ 정가 ≤ 5배 · 이름 값은 따옴표 없는 글만 —
+    다른 묶음으로 넘어가지 않게 · 이름 안 '[작은 사이즈]' 괄호 때문에 묶음 괄호 세기(_jobj)는 안 씀) · 한국·미국·영국·독일·일본 몰 같은 꼴(12/17 시험 — 한국 지금 3,000 · 정가 5,000) · 모델 단위 채우기 없음 ·
+    이 상품 묶음은 있는데 정가를 못 읽으면 미확인, 묶음이 없으면 답 없음(404는 예전대로 없음) · ② 어그 슈마커 플러스 품번 칸은 색상 이름(1122550-CHESTNUT)이라 목록 색상 약자(1122550-CHE)와 맞추는 표
+    smk_col(CHE·BLK·SAN·ESP·NAT — 12/17 시험 CHE·BLK 확인 · 표에 있는 약자만 — _smk_same · 판매처 정가 재확인도) · 독립 검토(12/17) 반영: 지비츠 품번은 대표 상품 앞자리 대조(rep_cov)에서 같은 품번만
+    (10001xxx가 클래식 클로그 10001로 덮이지 않게 — ERP 규칙 ③도 크록스 8자리는 같은 품번만이 맞음) · 지비츠 SKU 상품 분류 칸(cat)은 크록스 기본값(sandal — SKU 상품 분류는 쓰지 않음) · 시험해 보고 안 넣은 곳: 29CM 브랜드관에 공식 판매자 상품은 있으나 상품 이름에 품번이 없는
+    브랜드(품번 검색 0건 — 이름 맞추기는 안 함) · 국내 공식몰 상품 페이지에 몰 자체 코드만 있는 곳(카페24 P0000…) · 판매가 회원공개 몰 · 품번 체계가 다른 몰(상품 이름 괄호 안 8자리) · 해외 접속 차단 화면 몰 ·
+    코오롱몰 브랜드 목록 이름에 품번 없음 · 판매자가 공식 판매자가 아닌 29CM 브랜드관 상품.
 v1.57: (대표 지시 12/17 '살로몬 원인 확인'·'새 쇼핑몰 읽기 추가') 살로몬 한국 공식몰(salomon.co.kr · 아머스포츠코리아)이 12/15 무렵 쇼피파이에서 위사(WISA Wing) 몰로 옮겨
     옛 상품 .json 주소가 모두 첫 화면으로 넘어감(12/15 뒤 한국 값 5개 JSONDecodeError → 12/17 '한국 값을 하나도 못 받음' 알림 · 우리 봇 차단 아님 — robots.txt 모두 허용 · 지금 이름·11-23 전 이름 같은 결과) ·
     임시 시험 5차례(GitHub 서버): 옛 상품 주소(/products/{handle} · .json 없음)는 새 상품 페이지(/shop/detail.php?pno=…)로 넘어감(대표 상품 5 · SKU 상품 5 모두 같은 이름 상품 · 없는 주소는 첫 화면) ·
@@ -5961,7 +5970,10 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     for it in rep_items:
         if isinstance(it, dict) and it.get("kind") != "sku" and ((it.get("m") or {}).get("KR") or {}).get("p"):
             rep_kr[it.get("brand")].add(_sku_norm(it.get("code")))
-    def rep_cov(b, c): return any(r and c.startswith(r) for r in rep_kr.get(b, ()))
+    def rep_cov(b, c):
+        if b == "크록스" and re.fullmatch(JIB_RX, c):
+            return c in rep_kr.get(b, ())   # v1.58 지비츠 8자리 품번은 같은 품번만(대표 상품 모델 번호 10001 등으로 시작해도 그 모델 값이 아님 — 검토 12/17)
+        return any(r and c.startswith(r) for r in rep_kr.get(b, ()))
     # 합치기 — 그 일감에서 물은 품번만(같은 열쇠의 다른 품번은 그대로 · 이전 값 표시 안 함)
     items, kept = {}, {it["id"]: it for it in keep}
     n_new = n_ok = n_kr = n_hold = 0
