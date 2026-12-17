@@ -1,6 +1,6 @@
 name: probe-kr13
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 국내 SKU 40차: 공식몰 품번 칸·29CM 판매자(결과는 암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 국내 SKU 41차: 공식몰 상품 페이지 품번 칸·지비츠(결과는 암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [p40a, p40b]
+        task: [p41a, p41b]
     steps:
       - name: Wait for update-dashboard
         env:
