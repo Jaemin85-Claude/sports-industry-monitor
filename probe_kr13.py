@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 44차 — 읽는 브랜드 국내 빈칸 품번별 진단 · 지난 시즌 확인(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 45차 — 아크테릭스 국내몰 색인 길·리바이스 목록 품번·캠퍼 사이즈 가격 진단(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -125,246 +125,106 @@ def erp():
                      for b, e in sorted(by.items(), key=lambda kv: -kv[1]["sell"])}
     return out
 from html import unescape
-import hashlib, gzip
+import hashlib
 H = lambda b: hashlib.sha256(b.encode()).hexdigest()[:16]
 KEY = lambda s: re.sub(r"[^0-9A-Z]", "", str(s or "").upper())
-RET = ("뉴발란스", "아디다스", "언더아머", "어그", "반스", "노스페이스", "아식스", "알레시", "미즈노")
-OFF = ("리바이스", "캠퍼", "팀버랜드", "젠틀몬스터", "크록스", "컨버스", "팔로마울", "아크테릭스", "락포트")
-LIM = int(os.environ.get("P44_LIM", "40"))
 
 
-def setup():
-    for h_ in set(pf.SKU_KR_HOSTS) | set(pf.R29_HOSTS) | set(pf.ART_HOSTS) | {pf.SMK_HOST}:
-        pf.HOST_GAP[h_] = max(pf.HOST_GAP.get(h_, 0), pf.KR_GAP)
-    P = json.load(open("docs/prices.json"))
-    pf._RETAIL_SEEN.clear(); pf._RETAIL_ALIVE.clear(); pf._RETAIL_CANARY.clear()
-    for it_ in P.get("items") or []:
-        if it_.get("kind") != "sku":
-            continue
-        o_ = (it_.get("m") or {}).get("KR") or {}
-        src_ = "r29" if o_.get("shop") == "29cm" else "art" if pf.SHOP_FAM.get(o_.get("shop")) == "a-rt" else "smk" if o_.get("shop") == "shoemarker" else None
-        if src_ and o_.get("p") and not o_.get("stale_since") and it_.get("brand") in pf.SKU_BRANDS and it_.get("code"):
-            pf._RETAIL_CANARY.setdefault(src_, []).append((o_.get("lvl") == "model", it_["brand"], str(it_["code"])))
-    for src_, v_ in list(pf._RETAIL_CANARY.items()):
-        pf._RETAIL_CANARY[src_] = [(b_, pf.SKU_BRANDS[b_]["q"](c_)) for _m, b_, c_ in sorted(v_)]
-    return P
+def gap(h):
+    pf.HOST_GAP[h] = max(pf.HOST_GAP.get(h, 0), pf.KR_GAP)
 
 
-def summ(got, none):
-    return {"vals": {k: [v[0], (v[1] or {}).get("shop"), v[5]] for k, v in got.items() if not k.startswith("__")},
-            "keys": sorted(k for k in got if k.startswith("__")), "none": none}
-
-
-def r29_raw(q):
+def arc(unc):
+    gap("arcteryx.co.kr")
+    o = {"unc": unc[:30]}
+    models = sorted({re.split(r"-", c)[0] for c in unc})
+    o["models"] = models
+    for u in ("https://arcteryx.co.kr/robots.txt", "https://arcteryx.co.kr/sitemap.xml", "https://arcteryx.co.kr/sitemap_index.xml"):
+        t, fu, st = T(u)
+        o[u.rsplit("/", 1)[-1]] = {"st": st, "final": str(fu)[-60:], "len": len(t or ""), "head": (t or "")[:300], "locs": len(re.findall(r"<loc>", t or ""))}
+    t, fu, st = T("https://arcteryx.co.kr/")
+    lps = list(dict.fromkeys(re.findall(r'href="((?:https://arcteryx\.co\.kr)?/lp/[^"#?]+)"', t or "")))
+    cats = list(dict.fromkeys(re.findall(r'href="((?:https://arcteryx\.co\.kr)?/(?:category|products/list|shop)[^"#]*)"', t or "")))[:10]
+    o["home"] = {"st": st, "lps": lps[:30], "n_lps": len(lps), "cats": cats, "img_pairs": len(re.findall(r"products/(\d{5,7})/[A-Z0-9]*_?X0000(\d{4,6})", t or ""))}
+    idx = collections.defaultdict(set)
+    for m in re.finditer(r"products/(\d{5,7})/[A-Za-z0-9]*_?X0*(\d{3,6})", t or ""):
+        idx[str(int(m.group(2)))].add(m.group(1))
+    for l in lps[:25]:
+        u = l if l.startswith("http") else "https://arcteryx.co.kr" + l
+        tt, fu2, st2 = T(u)
+        for m in re.finditer(r"products/(\d{5,7})/[A-Za-z0-9]*_?X0*(\d{3,6})", tt or ""):
+            idx[str(int(m.group(2)))].add(m.group(1))
+    for l in cats[:6]:
+        u = l if l.startswith("http") else "https://arcteryx.co.kr" + l
+        tt, fu2, st2 = T(u)
+        o.setdefault("cat_pages", []).append([l[-50:], st2, len(tt or ""), len(re.findall(r"products/(\d{5,7})/", tt or "")), "__NEXT_DATA__" in (tt or "")])
+        for m in re.finditer(r"products/(\d{5,7})/[A-Za-z0-9]*_?X0*(\d{3,6})", tt or ""):
+            idx[str(int(m.group(2)))].add(m.group(1))
+    o["idx_models"] = len(idx)
+    o["hit"] = {m: sorted(idx.get(str(int(m)), []))[:3] for m in models if m.isdigit()}
+    # 29CM 아크테릭스 브랜드관 — 한국 품번 꼴 예(이름 끝)
     try:
-        d = pf._json(pf.get(pf.R29_SEARCH.format(urllib.parse.quote(q))))
+        d = pf._json(pf.get(pf.R29_SEARCH.format(urllib.parse.quote("아크테릭스"))))
+        its = [it for it in (d.get("data") or []) if isinstance(it, dict)]
+        o["r29_names"] = [str(it.get("itemName"))[-40:] for it in its[:20]]
+        o["r29_codes"] = sorted({m for it in its for m in re.findall(r"[A-Z]{4,6}\d{4,6}", str(it.get("itemName")).upper())})[:40]
     except Exception as e:
-        return {"err": f"{type(e).__name__}: {str(e)[:100]}"}
-    its = d.get("data") if isinstance(d.get("data"), list) else []
-    tk = KEY(q); m = KEY(re.split(r"[-.\s]", q.upper())[0])
-    hit = [it for it in its if isinstance(it, dict) and (tk in KEY(it.get("itemName")) or (len(m) >= 4 and m in KEY(it.get("itemName"))))]
-    return {"n": len(its), "hit": [{"b": it.get("frontBrandNameEng"), "bno": it.get("frontBrandNo"), "cp": it.get("consumerPrice"), "nm": str(it.get("itemName"))[:80]} for it in hit[:4]]}
-
-
-def art_raw(q):
-    res = []
-    for ch, host, shop in pf.ART_CH:
-        try:
-            d = pf._json(pf.get(pf.ART_SEARCH.format(h=host, q=urllib.parse.quote(q), ch=ch)))
-        except Exception as e:
-            res.append({"ch": shop, "err": f"{type(e).__name__}: {str(e)[:100]}"}); continue
-        rows = d.get("SEARCH") if isinstance(d.get("SEARCH"), list) else []
-        tk = KEY(q); m = KEY(re.split(r"[-.\s]", q.upper())[0])
-        res.append({"ch": shop, "n": len(rows), "cnt": d.get("SEARCH_COUNT"),
-                    "rows": [{k: str(r.get(k))[:40] for k in ("STYLE_INFO", "BRAND_EN_NAME", "NRMAL_AMT", "PRDT_DC_PRICE")}
-                             for r in rows if isinstance(r, dict) and (tk in KEY(r.get("STYLE_INFO")) or (len(m) >= 4 and KEY(r.get("STYLE_INFO")).startswith(m)))][:4]})
-        if not (isinstance(d.get("GROUP_COUNT_CHNNL_NO"), dict) and pf.num(d["GROUP_COUNT_CHNNL_NO"].get("10001"))):
-            break
-    return res
-
-
-def smk_raw(q):
-    try:
-        t = pf.get(pf.SMK_SEARCH.format(q=urllib.parse.quote(q))).text
-    except Exception as e:
-        return {"err": f"{type(e).__name__}: {str(e)[:100]}"}
-    cards = pf._SMK_CARD.findall(t)
-    o = {"cards": [[a, unescape(b_), unescape(c_)[:40]] for a, b_, c_ in cards[:4]], "pages": []}
-    for pc, br, nm in cards[:3]:
-        try:
-            code, brd, name, hid = pf._smk_head(pf.get(pf.SMK_PAGE.format(n=pc)).text)
-            o["pages"].append([code, brd, hid.get("TagPrice"), hid.get("SalePrice")])
-        except Exception as e:
-            o["pages"].append([pc, type(e).__name__])
+        o["r29_err"] = f"{type(e).__name__}"
     return o
 
 
-def diag(lst, B, t_end, raw=True):
-    out = {}
-    for b in lst:
-        e = B.get(b) or {}
-        unc = e.get("unc") or []
-        h = pf.SKU_BRANDS.get(b) or {}
-        rx = h.get("rx")
-        o = {"sell": e.get("sell"), "cov": e.get("cov"), "none": e.get("none"), "n_unc": len(unc), "shapes": e.get("shapes"),
-             "bad": [c for c in unc if rx and not re.match(rx, h["norm"](c) if h.get("norm") else c)][:40], "r": []}
-        ok = [c for c in unc if not rx or re.match(rx, h["norm"](c) if h.get("norm") else c)][:LIM]
-        idx = None
-        if h.get("idx"):
+def levis(unc):
+    base, pre, lim = pf.SHOP_KR["리바이스"]
+    gap("levi.co.kr")
+    o = {"unc": unc}
+    try:
+        ps = pf._shop_all(base + pre, pages=12, lim=lim, stop=time.time() + 300)
+        o["n"] = len(ps); o["partial"] = bool(getattr(ps, "partial", False))
+        un = []
+        mapped = 0
+        for p in ps:
+            h = p.get("handle") or ""
+            skus = [pf._sku_norm(v.get("sku")) for v in p.get("variants") or [] if isinstance(v, dict)]
+            tr = [pf.SHOP_KR_SKU["리바이스"](s) for s in skus]
+            hz = re.sub(r"[^0-9]", "", f"{h} {p.get('title') or ''}")
+            ok = [x for x in tr if x and pf._seg1(x) in hz]
+            if ok:
+                mapped += 1
+            else:
+                un.append([h[:60], str(p.get("title"))[:50], skus[:2], tr[:1]])
+        o["mapped"] = mapped; o["unmapped_n"] = len(un); o["unmapped"] = un[:25]
+        allsku = {pf.SHOP_KR_SKU["리바이스"](pf._sku_norm(v.get("sku"))) for p in ps for v in p.get("variants") or [] if isinstance(v, dict)}
+        o["unc_in_any_sku"] = [c for c in unc if c in allsku]
+    except Exception as e:
+        o["err"] = f"{type(e).__name__}: {str(e)[:150]}"
+    return o
+
+
+def camper(codes):
+    gap("www.camper.com")
+    o = []
+    try:
+        ix = pf._camper_index(time.time() + 120)
+    except Exception as e:
+        return {"err": f"{type(e).__name__}"}
+    for c in codes:
+        us = ix.get(c) or []
+        if not us:
+            o.append({"c": c, "in": False}); continue
+        t, fu, st = T(us[0])
+        dec = json.JSONDecoder(); sheet = None
+        for m in re.finditer(r'"productSheet"\s*:\s*', t or ""):
             try:
-                want = {h["q"](h["norm"](c) if h.get("norm") else c) for c in ok}
-                idx = pf._sku_index(b, "KR", want, time.time() + 240)
-                o["idx"] = {"n": len(idx), "partial": bool(getattr(idx, "partial", False))}
-            except Exception as ex:
-                o["idx"] = {"err": f"{type(ex).__name__}: {str(ex)[:120]}"}
-        for c in ok:
-            if time.time() > t_end:
-                o["cut"] = True; break
-            cn = h["norm"](c) if h.get("norm") else c
-            q = h["q"](cn)
-            r = {"c": c, "q": q}
-            if idx is not None:
-                try:
-                    r["in_idx"] = bool(idx.get(q)) if hasattr(idx, "get") else None
-                except Exception:
-                    r["in_idx"] = None
-            try:
-                r.update(summ(*pf._sku_fetch(b, "KR", q, [c], idx)))
-            except Exception as ex:
-                r["ex"] = f"{type(ex).__name__}: {str(ex)[:160]}"
-            done = bool(r.get("vals")) or "__rnone__" in (r.get("keys") or []) or r.get("none") is True
-            if raw and not done and b in RET:
-                r["raw"] = {"r29": r29_raw(q), "art": art_raw(q), "smk": smk_raw(q)}
-            if b == "팀버랜드" and not r.get("vals"):
-                t, fu, st = T(f"https://www.timberland.co.kr/product/{c}")
-                r["page"] = {"st": st, "final": str(fu)[-60:], "len": len(t or ""),
-                             "state": sn(re.sub(r"<[^>]+>", " ", t or ""), r"판매\s*종료|품절|일시\s*품절|SOLD\s*OUT|재입고", 3, 60, 20),
-                             "style": re.findall(r'data-model="([^"]+)"', t or "")[:3], "price": re.findall(r'data-price="([^"]*)"', t or "")[:3]}
-            o["r"].append(r)
-        out[b] = o
-        print(f"diag {H(b)[:6]} {len(o['r'])}", flush=True)
-    return out
-
-
-def body(u, cap=6000000):
-    r = pf.get(u)
-    c = r.content
-    if c[:2] == b"\x1f\x8b":
-        try:
-            c = gzip.decompress(c)
-        except Exception:
-            pass
-    return c.decode("utf-8", "replace")[:cap]
-
-
-def past(B, t_end):
-    out = {}
-    # 가니 — 세계 사이트맵 색인
-    e = B.get("가니") or {}
-    unc = e.get("unc") or []
-    try:
-        ix = pf._ganni_index(time.time() + 200)
-        sty = lambda c: pf.SKU_BRANDS["가니"]["q"](c)
-        out["가니"] = {"n_unc": len(unc), "idx": len(ix), "partial": bool(getattr(ix, "partial", False)),
-                      "in_world": sum(1 for c in unc if ix.get(sty(c))), "not_world": [c for c in unc if not ix.get(sty(c))][:80]}
-    except Exception as ex:
-        out["가니"] = {"err": f"{type(ex).__name__}: {str(ex)[:150]}"}
-    print("past ganni", flush=True)
-    # 메종키츠네 — 다른 나라 사이트맵
-    e = B.get("메종키츠네") or {}
-    unc = e.get("unc") or []
-    o = {"n_unc": len(unc), "maps": []}
-    try:
-        rb = body(f"https://{pf.MK_HOST}/robots.txt")
-        o["robots_maps"] = [l.split(":", 1)[1].strip() for l in rb.splitlines() if l.lower().startswith("sitemap:")][:30]
-    except Exception as ex:
-        o["robots_err"] = f"{type(ex).__name__}"
-    cand = [u for u in o.get("robots_maps", []) if re.search(r"(?i)us_en|fr_fr|eu_en|gb_en|jp_ja|en_index", u) and "kr_" not in u][:3] or \
-           [f"https://{pf.MK_HOST}/media/sitemap/sitemap_{x}_index.xml" for x in ("us_en", "eu_en", "fr_fr")]
-    names = set()
-    for u in cand:
-        if time.time() > t_end:
-            break
-        try:
-            t0 = body(u)
-            kids = [unescape(k) for k in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", t0) if "product" in k.rsplit("/", 1)[-1]][:3]
-            got = 0
-            for k in kids:
-                tx = body(k)
-                for im in re.findall(r"<image:loc>\s*([^<\s]+)\s*</image:loc>", tx):
-                    names.add(im.rsplit("/", 1)[-1].lower())
-                for lc in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", tx):
-                    names.add(lc.rsplit("/", 1)[-1].lower())
-                got += 1
-            o["maps"].append([u[-50:], len(kids), got])
-        except Exception as ex:
-            o["maps"].append([u[-50:], f"{type(ex).__name__}: {str(ex)[:80]}"])
-    blob = " ".join(names)
-    def mk_sty(c):
-        return re.sub(r"[^a-z0-9]", "", c.split("-")[0].lower())
-    blobk = re.sub(r"[^a-z0-9]", "", blob)
-    o["n_names"] = len(names)
-    o["style_glob"] = sum(1 for c in unc if mk_sty(c) and mk_sty(c) in blobk)
-    o["full_glob"] = sum(1 for c in unc if re.sub(r"[^a-z0-9]", "", c.lower()) in blobk)
-    o["not_glob"] = [c for c in unc if mk_sty(c) not in blobk][:80]
-    try:
-        kx = pf._mk_index(time.time() + 200)
-        o["kr_idx"] = len(kx); o["kr_partial"] = bool(getattr(kx, "partial", False))
-        o["style_kr"] = sum(1 for c in unc if kx.get(pf.SKU_BRANDS["메종키츠네"]["q"](c)))
-    except Exception as ex:
-        o["kr_err"] = f"{type(ex).__name__}: {str(ex)[:120]}"
-    out["메종키츠네"] = o
-    print("past mk", flush=True)
-    # 캠퍼 — 다른 나라 사이트맵
-    e = B.get("캠퍼") or {}
-    unc = e.get("unc") or []
-    o = {"n_unc": len(unc), "unc": unc[:20]}
-    for loc in ("en_US", "en_GB", "es_ES"):
-        if time.time() > t_end:
-            break
-        try:
-            tx = body(f"{pf.CAMPER_KR}/{loc}/products.xml")
-            locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", tx)
-            codes = {m.group(1) for u in locs for m in [pf.CAMPER_CODE.search(urllib.parse.urlsplit(unescape(u)).path)] if m}
-            o[loc] = {"n": len(codes), "end": "</urlset>" in tx[-2000:], "in": sum(1 for c in unc if c in codes), "mod_in": sum(1 for c in unc if any(x.startswith(c.split("-")[0]) for x in codes))}
-        except Exception as ex:
-            o[loc] = {"err": f"{type(ex).__name__}: {str(ex)[:100]}"}
-    try:
-        kx = pf._camper_index(time.time() + 120)
-        o["kr"] = {"n": len(kx), "partial": bool(getattr(kx, "partial", False)), "in": sum(1 for c in unc if kx.get(c)), "mod_in": sum(1 for c in unc if any(k.startswith(c.split("-")[0]) for k in kx))}
-    except Exception as ex:
-        o["kr"] = {"err": f"{type(ex).__name__}: {str(ex)[:100]}"}
-    out["캠퍼"] = o
-    print("past camper", flush=True)
-    # 드래곤디퓨전 · 톰브라운 — 감시 브랜드(대표 상품만 읽음)
-    for b in ("드래곤디퓨전", "톰브라운"):
-        e = B.get(b) or {}
-        out[b] = {"n_unc": len(e.get("unc") or []), "unc": (e.get("unc") or [])[:20], "shapes": e.get("shapes"), "sell": e.get("sell"), "cov": e.get("cov")}
-    try:
-        t, fu, st = T(pf.KOLON + "/Brands/DRAGON_DIFFUSION")
-        tt = (t or "").replace('\\"', '"')
-        dec = json.JSONDecoder()
-        for mm in re.finditer(r'"productSearchCodes":\s*', tt):
-            try:
-                d, _ = dec.raw_decode(tt, mm.end())
+                d, _ = dec.raw_decode(t, m.end())
             except ValueError:
                 continue
-            if isinstance(d, dict) and isinstance(d.get("results"), list):
-                res = d["results"]
-                out["드래곤디퓨전"]["kolon"] = {"total": (d.get("page") or {}).get("totalCount"),
-                                           "names": [[str(r.get("code")), str(r.get("name"))[:80], str(r.get("color"))[:15], (r.get("price") or {}).get("wishPrice")] for r in res[:30]]}
-                break
-        out["드래곤디퓨전"]["kolon_lists"] = list(dict.fromkeys(re.findall(r'/Brands/DRAGON_DIFFUSION/List/\d+', t or "")))[:4]
-    except Exception as ex:
-        out["드래곤디퓨전"]["kolon_err"] = f"{type(ex).__name__}"
-    try:
-        dd = [p for p in pf.PRODUCTS if p["brand"] == "드래곤디퓨전"]
-        out["드래곤디퓨전"]["rep"] = [[p["id"], p.get("code"), str(p.get("alt"))[:60], str((p.get("urls") or {}).get("KR"))[-60:]] for p in dd][:10]
-        tb = [p for p in pf.PRODUCTS if p["brand"] == "톰브라운"]
-        out["톰브라운"]["rep"] = [[p["id"], p.get("code"), str((p.get("urls") or {}).get("KR"))[-80:]] for p in tb][:4]
-    except Exception as ex:
-        out["rep_err"] = f"{type(ex).__name__}: {str(ex)[:100]}"
-    return out
+            if isinstance(d, dict) and str(d.get("code") or "").upper() == c.upper():
+                sheet = d; break
+        o.append({"c": c, "st": st, "sheet": None if sheet is None else {"exists": sheet.get("exists"), "keys": sorted(sheet.keys())[:30],
+                  "sizes": [[(s or {}).get("value") or (s or {}).get("name"), (s or {}).get("available"), (s or {}).get("price")] for s in (sheet.get("sizes") or [])][:14],
+                  "prices": sheet.get("prices"), "price": sheet.get("price")},
+                  "ld": [str(n.get("offers"))[:200] for n in pf._ld_nodes(t or "") if "product" in pf._types(n)][:1]})
+    return o
 
 
 res = {}
@@ -374,9 +234,11 @@ try:
         res["err"] = E["err"]
     else:
         B = dict(E.get("brands") or {})
-        setup()
-        t_end = time.time() + 46 * 60
-        res[TASK] = diag(RET, B, t_end) if TASK == "p44a" else diag(OFF, B, t_end) if TASK == "p44b" else past(B, t_end) if TASK == "p44c" else {"err": "task?"}
+        if TASK == "p45a":
+            res[TASK] = {"arc": arc((B.get("아크테릭스") or {}).get("unc") or [])}
+        else:
+            res[TASK] = {"levis": levis((B.get("리바이스") or {}).get("unc") or []),
+                         "camper": camper(["K201486-005", "K201486-007", "K201629-002", "K201643-001", "K400299-001"])}
 except Exception:
     res[TASK + "_tb"] = traceback.format_exc()[-2500:]
 enc_out(res)
