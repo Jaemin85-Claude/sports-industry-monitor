@@ -1,6 +1,15 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.57: (대표 지시 12/17 '살로몬 원인 확인'·'새 쇼핑몰 읽기 추가') 살로몬 한국 공식몰(salomon.co.kr · 아머스포츠코리아)이 12/15 무렵 쇼피파이에서 위사(WISA Wing) 몰로 옮겨
+    옛 상품 .json 주소가 모두 첫 화면으로 넘어감(12/15 뒤 한국 값 5개 JSONDecodeError → 12/17 '한국 값을 하나도 못 받음' 알림 · 우리 봇 차단 아님 — robots.txt 모두 허용 · 지금 이름·11-23 전 이름 같은 결과) ·
+    임시 시험 3차례(GitHub 서버): 옛 상품 주소(/products/{handle} · .json 없음)는 새 상품 페이지(/shop/detail.php?pno=…)로 넘어감(대표 상품 5 · SKU 상품 5 모두 같은 이름 상품) ·
+    새 페이지·사이트맵·검색에는 글로벌 품번이 없음(국내 수입사 자체 코드 S…뿐 · 검색은 품번과 상관없는 목록) → 대표 상품 한국 주소 = 새 상품 번호(pno)로 고정 +
+    상품 이름에 모델명(hint)이 낱말로 있어야 · 넘겨지면(첫 화면·다른 상품 번호) 실패(이전 값 — 대응표 확인) · 가격 = wisa_page: JSON-LD 상품 하나의 판매가가 이 상품 가격 칸(price_top 안 div.price)의
+    판매가 칸(sell)과 같을 때만 · 할인 전 칸(discount)이 같으면 정가(12/17 상품 모두 — 할인 상품은 아직 못 봄) · 높고 5배 안이면 그 값이 정가(지금 값 = 판매가) · 낮거나 못 읽으면 실패
+    (할인가를 정가로 저장하지 않음 · 기존 할인 가드도 그대로) · SKU = 묻는 품번마다 옛 쇼피파이 주소(L·LC 색상 품번 앞 9자리 · 여섯 자리 모델 번호는 L…00 — _sal_kr_index · 요청 없음 ·
+    늘 덜 끝난 색인)를 넘김만 보고(get follow=False — 첫 화면으로 넘기면 첫 화면을 받지 않음) 새 상품 페이지면 그 정가 · 옛 주소가 없는 품번은 답 없음(새 몰에만 있을 수 있어 '없음'이 아님 ·
+    앞 상태 그대로 — 옛 색인으로 '국내 공식몰에 없음'이던 품번도 그대로) · 한계: 새 몰에만 올라온 상품은 찾을 길이 없음(품번 없는 몰) · 쇼피파이 플랫폼 줄(PACE)에서 빠지고 한국 몰 간격 KR_GAP 그대로.
 v1.56: (대표 지시 12/16 '국내 SKU 계속 늘려주세요' · 대표 확인 12/15 ABC마트·그랜드스테이지·슈마커·에스마켓 = 공식 총판) 임시 시험 38차(GitHub 서버 · ERP 품번·결과는 암호화)로
     스포츠 브랜드 국내 빈칸을 품번별로 진단 — 국내 판매처 브랜드(뉴발란스·아디다스·어그·반스·언더아머·노스페이스·수부·아식스)는 빈칸 거의 모두가 판매처 모두 없음(v1.55 — 국내 정가 없음)이나
     값(브룩스·미즈노·알레시·어그)인데 하루 묻기 시간에 다 못 물어 남은 것 · 컨버스는 공식몰 검색에 없는 품번 중 일부가 슈마커 플러스·ABC마트에 있음 →
@@ -485,6 +494,9 @@ CAFE24_ID_LIST = {"kor.mizuno.com"}   # v1.27 카페24 기본 상품 정보 칸(
                                       # 브룩스 한국(CAFE24_LIST · 다른 칸 꼴)과 따로 — 브룩스 읽는 법은 그대로
 BIGC_LIST = {"usa.mizuno.com"}   # v1.27 빅커머스 몰 — 할인 중이면 JSON-LD에 판매가만 → 이 상품 가격 칸의 할인 전 가격(data-product-non-sale-price-without-tax)을 정가로
                                  # (11/21 미즈노 미국: 라이더 29 $99 · 할인 전 $150 · 리벨리온 프로 3 $160 · 할인 전 $250 — 할인 없으면 그 칸이 비어 있음)
+SAL_KR = "https://salomon.co.kr"
+WISA_LIST = {"salomon.co.kr"}   # v1.57 위사(WISA Wing) 몰 — 살로몬 한국 공식몰(아머스포츠코리아)이 12/15 무렵 쇼피파이에서 옮김 · 상품 페이지 JSON-LD 가격 = 판매가 →
+                                # 이 상품 가격 칸(price_top 안 discount·sell 칸 — 할인 아니면 둘 다 판매가)으로 정가 확인(wisa_page · 12/17 임시 시험 3차례 — 할인 상품은 아직 못 봄)
 SFRA_LIST = {"www.nike.ae": "NK", "www.underarmour.ae": "UA"}   # v1.17 두바이 SFCC(SFRA) 몰 → 이 상품 품번 표시(data-variation-group-id) 앞 글자 — sfra_list로 정가 확인
 CROCS = {"www.crocs.co.kr", "www.crocs.com", "www.crocs.co.uk", "www.crocs.co.jp", "www.crocs.de"}   # v1.27 크록스 공식몰(한국·미국·영국·일본·독일 — 같은 Next.js 몰 · Vercel)
                                     # → JSON-LD 가격은 지금 판매가 하나뿐(11/21 블프 확인)이라 화면 데이터의 이 상품 변형 정가(retailPrice)로 읽음(crocs_list)
@@ -533,8 +545,8 @@ def _on(slug, ae=None):   # 온러닝 — 나라별 몰 주소(상품 주소 꼴
     return u
 
 
-def _sal(kr, slug):   # 살로몬 — 한국 쇼피파이 상품(.json, 색상 품번) + 해외 모델 페이지(미국·영국·독일, 모델 기본가)
-    return {"KR": f"https://salomon.co.kr/products/{kr}.json", **{cc: f"https://www.salomon.com/{loc}/product/{slug}" for cc, loc in (("US", "en-us"), ("GB", "en-gb"), ("DE", "de-de"))}}
+def _sal(pno, slug):   # 살로몬 — 한국 공식몰 상품 페이지(v1.57 새 쇼핑몰(위사) 상품 번호 pno — 12/15 전 쇼피파이 .json) + 해외 모델 페이지(미국·영국·독일, 모델 기본가)
+    return {"KR": f"{SAL_KR}/shop/detail.php?pno={pno}", **{cc: f"https://www.salomon.com/{loc}/product/{slug}" for cc, loc in (("US", "en-us"), ("GB", "en-gb"), ("DE", "de-de"))}}
 
 
 def _arc(kr, slug, jp=None, g="mens/"):   # 아크테릭스 — 한국 시즌 상품 페이지(시즌마다 번호·한국 품번이 바뀜) + 미국·영국·독일(같은 주소 꼴) + 일본 쇼피파이 페이지
@@ -770,14 +782,14 @@ PRODUCTS = [
     {"id": "on-cloudmonster3w", "cat": "shoe", "brand": "온러닝", "name": "클라우드몬스터 3(여성)", "code": "3WG10031043", "src": "page", "hint": "cloudmonster 3", "urls": _on("cloudmonster-3-w-3wg1003/womens/black-black-shoes-3WG10031043", "cloudmonster-3")},
     {"id": "on-cloudrunner3w", "cat": "shoe", "brand": "온러닝", "name": "클라우드러너 3(여성)", "code": "3WG10051043", "src": "page", "hint": "cloudrunner 3", "urls": _on("cloudrunner-3-w-3wg1005/womens/black-black-shoes-3WG10051043", "cloudrunner-3")},
     {"id": "salomon-xt6", "cat": "shoe", "brand": "살로몬", "name": "XT-6 고어텍스", "code": "L47450600", "alt": ["LG9333"], "src": "page", "hint": "xt-6", "urls": {
-        "KR": "https://salomon.co.kr/products/l47450600.json",
+        "KR": "https://salomon.co.kr/shop/detail.php?pno=C4F796AFBC6267501964B46427B3F6BA",   # v1.57 새 쇼핑몰 — 옛 쇼피파이 주소 /products/l47450600이 넘겨 주는 상품(12/17 시험 · 이름 XT-6 GTX)
         "US": "https://www.salomon.com/en-us/product/xt-6-gore-tex-lg9333",
         "GB": "https://www.salomon.com/en-gb/product/xt-6-gore-tex-lg9333",
         "DE": "https://www.salomon.com/de-de/product/xt-6-gore-tex-lg9333"}},
-    {"id": "salomon-xt6base", "cat": "shoe", "brand": "살로몬", "name": "XT-6", "code": "L41086600", "alt": ["LG4239"], "src": "page", "hint": "xt-6", "urls": _sal("l41086600", "xt-6-lg4239")},
-    {"id": "salomon-xt4og", "cat": "shoe", "brand": "살로몬", "name": "XT-4 OG", "code": "L47132900", "alt": ["LI3335"], "src": "page", "hint": "xt-4", "urls": _sal("l47132900", "xt-4-og-li3335")},
-    {"id": "salomon-xt6expanse", "cat": "shoe", "brand": "살로몬", "name": "XT-6 익스팬스", "code": "L41741300", "alt": ["LG9334"], "src": "page", "hint": "xt-6", "urls": _sal("l41741300", "xt-6-expanse-lg9334")},
-    {"id": "salomon-xt4oggtx", "cat": "shoe", "brand": "살로몬", "name": "XT-4 OG 고어텍스", "code": "L49210800", "alt": ["LI8806"], "src": "page", "hint": "xt-4", "urls": _sal("l49210800", "xt-4-og-gore-tex-li8806")},
+    {"id": "salomon-xt6base", "cat": "shoe", "brand": "살로몬", "name": "XT-6", "code": "L41086600", "alt": ["LG4239"], "src": "page", "hint": "xt-6", "urls": _sal("BE53EE61104935234B174E62A07E53CF", "xt-6-lg4239")},   # v1.57 옛 /products/l41086600 → 새 상품 페이지(이름 XT-6)
+    {"id": "salomon-xt4og", "cat": "shoe", "brand": "살로몬", "name": "XT-4 OG", "code": "L47132900", "alt": ["LI3335"], "src": "page", "hint": "xt-4", "urls": _sal("CDF1035C34EC380218A8CC9A43D438F9", "xt-4-og-li3335")},   # v1.57 옛 /products/l47132900 → 새 상품 페이지(이름 XT-4 OG)
+    {"id": "salomon-xt6expanse", "cat": "shoe", "brand": "살로몬", "name": "XT-6 익스팬스", "code": "L41741300", "alt": ["LG9334"], "src": "page", "hint": "xt-6", "urls": _sal("A14AC55A4F27472C5D894EC1C3C743D2", "xt-6-expanse-lg9334")},   # v1.57 옛 /products/l41741300 → 새 상품 페이지(이름 XT-6 익스펜스)
+    {"id": "salomon-xt4oggtx", "cat": "shoe", "brand": "살로몬", "name": "XT-4 OG 고어텍스", "code": "L49210800", "alt": ["LI8806"], "src": "page", "hint": "xt-4", "urls": _sal("29586CB449C90E249F1F09A0A4EE245A", "xt-4-og-gore-tex-li8806")},   # v1.57 옛 /products/l49210800 → 새 상품 페이지(이름 XT-4 OG GTX)
     {"id": "drm-1461", "cat": "shoe", "brand": "닥터마틴", "name": "1461 스무스", "code": "11838002", "src": "page", "hint": "1461", "urls": {
         "KR": "https://www.drmartens.co.kr/products/boots-1461-black-smooth.json",
         "US": f"{DM}/us/en/1461-smooth-leather-oxford-shoes-black/p/11838002",
@@ -1976,7 +1988,7 @@ def _challenge(r):
     return bool(CHALLENGE.search(getattr(r, "text", "") or ""))
 
 
-def get(url, hops=5):
+def get(url, hops=5, follow=True):
     """주소 → 응답. 넘겨짐(3xx)은 직접 따라가며 매번 막힘·robots.txt를 먼저 확인(막힌 주소는 요청하지 않음).
     v1.12 그 사이트 자물쇠 안에서 확인·기다림·요청(같은 사이트는 묶음과 상관없이 한 번에 한 요청) — 기다림 = 묶음 안 GAP과
     같은 사이트 GAP(살로몬 해외 HOST_GAP) 중 긴 것, 플랫폼(PACE)이면 플랫폼 자물쇠 안에서 플랫폼 GAP도(그 몰의 robots.txt도 ·
@@ -2025,6 +2037,8 @@ def get(url, hops=5):
                     raise
             _DOWN.pop(host, None)
             loc = (getattr(r, "headers", None) or {}).get("Location") if 300 <= r.status_code < 400 else None
+            if loc and not follow:   # v1.57 넘겨짐을 따라가지 않고 그 응답 그대로(살로몬 한국 옛 주소 — 첫 화면으로 넘기면 첫 화면을 받지 않게)
+                return r
             if not loc:
                 if r.status_code in (403, 429, 430):   # v1.12 430 = 쇼피파이가 우리 서버(IP)를 거절
                     _BLOCKED.add(host)   # 실제로 막은 사이트
@@ -2309,6 +2323,59 @@ def bigc_list(html, sale):
         if lp and sale < lp <= sale * 5:
             return lp, sale
     raise RuntimeError(f"할인 전 가격 칸을 확인 못 함({' · '.join(lv for lv, _ in mine if lv.strip())[:60]} · 판매가 {sale:g}) — 할인가를 정가로 저장하지 않음")
+
+
+WISA_TOP = re.compile(r'class="price_top(?:\s[^"]*)?"[^>]*>\s*<div class="price(?:\s[^"]*)?"[^>]*>(.*?)</div>', re.S)   # v1.57 이 상품 가격 칸(추천 상품 카드는 prc_after·prc_before)
+WISA_SPAN = re.compile(r'<span class="(discount|sell)(?:\s[^"]*)?"[^>]*>')
+
+
+def _wisa_pno(u):
+    """v1.57 위사 몰 상품 페이지 주소의 상품 번호(pno — 32자리 16진) · 상품 페이지가 아니면 None"""
+    p = urllib.parse.urlsplit(str(u or ""))
+    if p.netloc not in WISA_LIST or p.path != "/shop/detail.php":
+        return None
+    v = (urllib.parse.parse_qs(p.query).get("pno") or [""])[0]
+    return v.upper() if re.fullmatch(r"[0-9A-Fa-f]{32}", v) else None
+
+
+def wisa_page(html, cur):
+    """v1.57 위사 몰(살로몬 한국) 상품 페이지 → (정가, extra, 이름). JSON-LD 상품(관련 상품 칸 빼고)이 하나이고 그 가격(판매가 · KRW)이
+    이 상품 가격 칸(price_top 안 div.price — 한 개)의 판매가 칸(sell — 한 개)과 같을 때만 · 할인 전 칸(discount)이 없으면 판매가 = 정가(정가 표시 없음 lst False) ·
+    할인 전 칸 = 판매가면 정가(lst True — 12/17 시험 상품 모두 이 꼴) · 판매가보다 높고 5배 안이면 그 값이 정가(할인 중 — 지금 값 = 판매가) ·
+    그 밖(할인 전 칸이 판매가보다 낮음·여러 개·숫자를 못 읽음 · 가격 칸 없음·여러 개)은 RuntimeError(할인 상품을 아직 못 봐서 — 할인가를 정가로 저장하지 않게)"""
+    if cur != "KRW":
+        raise RuntimeError(f"{cur} 가격 없음")
+    nodes = [n for n in _ld_nodes(html, REL) if _types(n) & {"product", "productgroup"}]
+    if len(nodes) != 1:
+        raise RuntimeError(f"JSON-LD 상품이 {len(nodes)}개 — 이 상품을 못 가림")
+    offs = nodes[0].get("offers")
+    offs = offs if isinstance(offs, list) else [offs]
+    ps = {num(o.get("price")) for o in offs if isinstance(o, dict) and str(o.get("priceCurrency", cur)) == cur} - {None}
+    if len(ps) != 1:
+        raise RuntimeError(f"JSON-LD 판매가가 {len(ps)}가지 — 이 상품 판매가를 못 정함")
+    sale = ps.pop()
+    tops = WISA_TOP.findall(html)
+    if len(tops) != 1:
+        raise RuntimeError(f"이 상품 가격 칸(price_top)이 {len(tops)}개 — 할인 여부를 몰라 저장하지 않음")
+    box, vals = tops[0], {"discount": [], "sell": []}
+    ms = list(WISA_SPAN.finditer(box))
+    for i, m in enumerate(ms):
+        seg = re.sub(r"<[^>]*>", " ", box[m.end():ms[i + 1].start() if i + 1 < len(ms) else len(box)])
+        nums = re.findall(r"\d{1,3}(?:,\d{3})+|\d+", seg)
+        vals[m.group(1)].append(num(nums[0]) if len(nums) == 1 else None)
+    if len(vals["sell"]) != 1 or not vals["sell"][0] or abs(vals["sell"][0] - sale) > 0.5:
+        raise RuntimeError(f"가격 칸 판매가({vals['sell']})가 JSON-LD 판매가({sale:g})와 다름 — 할인 여부를 몰라 저장하지 않음")
+    name = _clean_name(nodes[0].get("name"))
+    if not vals["discount"]:
+        return sale, {"cur_price": sale, "lst": False}, name
+    if len(vals["discount"]) != 1 or not vals["discount"][0]:
+        raise RuntimeError(f"할인 전 칸을 못 읽음({vals['discount']}) — 할인가를 정가로 저장하지 않음")
+    lp = vals["discount"][0]
+    if abs(lp - sale) <= 0.5:
+        return sale, {"cur_price": sale, "lst": True}, name
+    if sale < lp <= sale * 5:
+        return lp, {"cur_price": sale, "lst": True}, name
+    raise RuntimeError(f"할인 전 칸({lp:g})이 판매가({sale:g})보다 낮거나 너무 큼 — 칸 뜻을 확인 못 해 저장하지 않음")
 
 
 SFRA_BOX = re.compile(r'b-pdp__priceline|product-detail__priceline|b-microproduct__price|product-tile')   # v1.17 가격 칸 표시 — 뒤 것(추천 상품 칸)은 이 상품 아님
@@ -2721,6 +2788,15 @@ def fetch_one(prod, cc):
         mod = lambda pth: pth.split("/products/", 1)[1].split("/", 1)[0] if "/products/" in pth else ""
         if mod(fp) != mod(urllib.parse.urlsplit(url).path):   # 같은 모델 다른 색상으로 넘어간 것은 예전처럼(온러닝 정가는 모델마다 같음 — 이름으로 찾음)
             raise RuntimeError(f"다른 모델 페이지({mod(fp)})로 넘어감 — 이 상품({mod(urllib.parse.urlsplit(url).path)})이 그 나라 몰에서 빠짐")
+    if urllib.parse.urlsplit(url).netloc in WISA_LIST:   # v1.57 위사 몰(살로몬 한국 새 쇼핑몰) — 페이지에 글로벌 품번이 없어 상품 번호(pno) 고정 + 이름의 모델명으로 확인
+        if _wisa_pno(r.url) != _wisa_pno(url):
+            raise RuntimeError(f"상품 페이지가 다른 곳({urllib.parse.urlsplit(r.url).path or '/'})으로 넘어감 — 새 쇼핑몰에서 상품 번호가 바뀜(대응표 확인)")
+        full, extra, nm = wisa_page(r.text, cur)
+        hint = str(prod.get("hint") or "").lower()
+        if not hint or not re.search(rf"(?<![\w-]){re.escape(hint)}(?![\w-])", str(nm or "").lower()):
+            raise RuntimeError(f"상품 이름({nm})에 모델명({hint or '없음'})이 없음 — 다른 상품으로 바뀜(대응표 확인)")
+        extra["by"] = "이름"
+        return (full, extra), url
     if prod.get("code_in_page") and code.lower() not in r.text.lower():   # 품번이 JSON-LD 밖에만 있는 몰 — 페이지에 품번이 없으면 다른 상품
         raise RuntimeError(f"페이지에 품번({code}) 없음 — 다른 상품으로 바뀜(대응표 확인)")
     if 'name="set_goods_fixedPrice"' in r.text:   # 고도몰형 한국 몰(킨·우포스) — JSON-LD 없음, 상품 정보 칸 품번으로 확인
@@ -4014,6 +4090,27 @@ def kolon_page(html, kcode):
     return P, W, _ld_name(html)
 
 
+def _sal_handle(c):
+    """v1.57 살로몬 품번 → 옛 쇼피파이 한국 상품 주소 이름(handle) — 색상 품번 L·LC + 8자리(앞 9자리) · 여섯 자리 모델 번호는 L…00(옛 색인의 s[1:7] 열쇠와 같은 상품 · 다른 꼴은 None)"""
+    c = _sku_norm(c)
+    if re.match(r"L[0-9A-Z]{8}", c):
+        return c[:9].lower()
+    if re.fullmatch(r"\d{6}", c):
+        return f"l{c}00"
+    return None
+
+
+def _sal_kr_index(want):
+    """v1.57 살로몬 한국 — 묻는 품번마다 옛 쇼피파이 상품 주소(/products/{handle} · 몰이 새 상품 페이지로 넘겨 둠 — 12/17 시험 옛 상품 10개 모두 같은 이름 상품) ·
+    요청 없음 · 늘 덜 끝난 색인(partial — 옛 주소가 없는 품번·꼴이 다른 품번을 '국내 공식몰에 없음'으로 보지 않음: 새 몰에만 있는 상품일 수 있음)"""
+    out = _Idx(); out.partial = True
+    for k in want or ():
+        h = _sal_handle(k)
+        if h:
+            out[k] = f"{SAL_KR}/products/{h}"
+    return out
+
+
 def _sku_index(brand, cc, want=None, stop=None):
     """색인 → {묻는 열쇠: 주소} · want = 이번에 찾는 열쇠 · stop = 멈출 시각(킨 한국만 — 다 찾거나 그 시각이면 목록 넘기기를 멈춤)"""
     if brand == "킨(KEEN)" and cc == "KR":
@@ -4061,19 +4158,8 @@ def _sku_index(brand, cc, want=None, stop=None):
         return out
     if brand == "닥터마틴":   # 미국·영국은 같은 사이트 — 사이트맵을 한 번만 돌고 나라 경로로 나눔(_sku_idx_web)
         raise RuntimeError("닥터마틴 미국·영국은 _sku_idx_web")
-    if brand == "살로몬":
-        out, ps = _Idx(), _shop_all("https://salomon.co.kr")
-        out.partial = ps.partial
-        for p in ps:
-            h = p.get("handle")
-            if not h:
-                continue
-            for v in p.get("variants") or []:
-                s = _sku_norm(v.get("sku"))
-                for k in {s, s[:9], s[1:7] if s[:1] == "L" else ""} - {""}:
-                    out.setdefault(k, f"https://salomon.co.kr/products/{h}.json")
-            out.setdefault(str(h).upper(), f"https://salomon.co.kr/products/{h}.json")
-        return out
+    if brand == "살로몬":   # v1.57 새 쇼핑몰(위사)은 상품 목록·사이트맵·상품 페이지에 글로벌 품번이 없어 색인을 만들 수 없음 → 묻는 품번마다 옛 쇼피파이 상품 주소
+        return _sal_kr_index(want)
     if brand == "킨(KEEN)":
         base, out = KEEN_SHOP[cc], _Idx()
         ps = _shop_all(base)
@@ -5038,6 +5124,19 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
                 got.setdefault("__unread__", set()).add(c)   # 이 상품에 그 품번 변형이 없거나 못 읽음 — v1.37 색인이 이 상품에 이 품번이 있다고 했으니 '공식몰에 없음'으로 보지 않음
                 continue
             got[c] = (full, ex, name, None, url[:-5], None)
+        return got, False
+    if brand == "살로몬" and cc == "KR":   # v1.57 새 쇼핑몰(위사) — 옛 쇼피파이 주소가 넘겨 주는 곳만 보고(따라가기 전에) 상품 페이지면 그 페이지 정가
+        r0 = get(url, follow=False)
+        loc = (r0.headers.get("Location") or "") if 300 <= r0.status_code < 400 else ""
+        dest = urllib.parse.urljoin(url, loc) if loc else url
+        if not _wisa_pno(dest):
+            return {"__noans__": set(codes)}, False   # 옛 주소가 첫 화면 등으로 넘어감 — 옛 몰에 없던 주소(새 몰에만 있을 수 있어 '없음'이 아님 · 앞 상태 그대로)
+        r = get(dest) if loc else r0
+        if _wisa_pno(r.url) != _wisa_pno(dest):
+            raise RuntimeError("상품 페이지가 다른 곳으로 넘어감")
+        full, ex, name = wisa_page(r.text, cur)
+        for c in codes:
+            got[c] = (full, ex, name, None, r.url, None)
         return got, False
     r = get(url)
     if brand == "온러닝":
