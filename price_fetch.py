@@ -1,6 +1,15 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.58: (대표 지시 12/17 '국내 SKU 계속 늘려주세요') 임시 시험 39~42차(GitHub 서버 · ERP 품번·결과는 암호화) — ① 크록스 지비츠(신발 장식 · 8자리 품번 — 전에는 '품번 모양이 다름'으로 묻지 않음) =
+    모델 페이지와 같은 주소(/p/x/품번.html)의 화면 데이터 이 상품 묶음(slugUrl·id 다음 칸 차례가 늘 같음 — name · brand Jibbitz · currency · price · retailPrice · priceMax · variants "$undefined")의 정가 retailPrice
+    (jibbitz_price · JSON-LD 상품이 모두 이 품번이고 판매가 = 묶음 지금 값 · 정가 칸 묶음이 한 가지 값 · 정가 칸 없는 같은 품번 묶음의 지금 값도 같음 · 지금 값 ≤ 정가 ≤ 5배 · 이름 값은 따옴표 없는 글만 —
+    다른 묶음으로 넘어가지 않게 · 이름 안 '[작은 사이즈]' 괄호 때문에 묶음 괄호 세기(_jobj)는 안 씀) · 한국·미국·영국·독일·일본 몰 같은 꼴(12/17 시험 — 한국 지금 3,000 · 정가 5,000) · 모델 단위 채우기 없음 ·
+    이 상품 묶음은 있는데 정가를 못 읽으면 미확인, 묶음이 없으면 답 없음(404는 예전대로 없음) · ② 어그 슈마커 플러스 품번 칸은 색상 이름(1122550-CHESTNUT)이라 목록 색상 약자(1122550-CHE)와 맞추는 표
+    smk_col(CHE·BLK·SAN·ESP·NAT — 12/17 시험 CHE·BLK 확인 · 표에 있는 약자만 — _smk_same · 판매처 정가 재확인도) · 독립 검토(12/17) 반영: 지비츠 품번은 대표 상품 앞자리 대조(rep_cov)에서 같은 품번만
+    (10001xxx가 클래식 클로그 10001로 덮이지 않게 — ERP 규칙 ③도 크록스 8자리는 같은 품번만이 맞음) · 지비츠 SKU 상품 분류 칸(cat)은 크록스 기본값(sandal — SKU 상품 분류는 쓰지 않음) · 시험해 보고 안 넣은 곳: 29CM 브랜드관에 공식 판매자 상품은 있으나 상품 이름에 품번이 없는
+    브랜드(품번 검색 0건 — 이름 맞추기는 안 함) · 국내 공식몰 상품 페이지에 몰 자체 코드만 있는 곳(카페24 P0000…) · 판매가 회원공개 몰 · 품번 체계가 다른 몰(상품 이름 괄호 안 8자리) · 해외 접속 차단 화면 몰 ·
+    코오롱몰 브랜드 목록 이름에 품번 없음 · 판매자가 공식 판매자가 아닌 29CM 브랜드관 상품.
 v1.57: (대표 지시 12/17 '살로몬 원인 확인'·'새 쇼핑몰 읽기 추가') 살로몬 한국 공식몰(salomon.co.kr · 아머스포츠코리아)이 12/15 무렵 쇼피파이에서 위사(WISA Wing) 몰로 옮겨
     옛 상품 .json 주소가 모두 첫 화면으로 넘어감(12/15 뒤 한국 값 5개 JSONDecodeError → 12/17 '한국 값을 하나도 못 받음' 알림 · 우리 봇 차단 아님 — robots.txt 모두 허용 · 지금 이름·11-23 전 이름 같은 결과) ·
     임시 시험 5차례(GitHub 서버): 옛 상품 주소(/products/{handle} · .json 없음)는 새 상품 페이지(/shop/detail.php?pno=…)로 넘어감(대표 상품 5 · SKU 상품 5 모두 같은 이름 상품 · 없는 주소는 첫 화면) ·
@@ -2587,6 +2596,55 @@ def crocs_list(html, code, cur, color=None):
     return full, {"cur_price": low if low < full * 0.995 else full, "by": "품번"}
 
 
+
+JIB_RX = r"^\d{8}$"   # v1.58 크록스 지비츠(신발 장식 참) 품번 — 8자리 숫자 하나(색상·사이즈 변형 없음)
+
+
+def jibbitz_price(html, code, cur):
+    """v1.58 크록스 지비츠 정가 — 화면 데이터의 이 상품 묶음 {"slugUrl":…,"id":"품번","name":…,"brand":"Jibbitz","currency":…,"price":지금 값,"retailPrice":정가,…,"variants":"$undefined"}
+    (12/17 임시 시험: 한국·미국·영국·독일·일본 몰 같은 꼴 · 한 페이지에 이 상품 묶음 3개 — 정가 칸은 그중 하나 · 한국 10008182 지금 3,000 · 정가 5,000 · JSON-LD는 지금 값뿐).
+    ① JSON-LD 상품(추천 상품 칸 빼고)이 모두 이 품번이고 판매가가 이 나라 통화 한 값 ② 이 품번 묶음(주소 칸 slugUrl이 있는 것) 중 정가 칸이 있는 것이 하나 이상 —
+    모두 브랜드 Jibbitz · 이 나라 통화 · 변형 없음("$undefined") · 같은 정가·지금 값 ③ 묶음 지금 값 = JSON-LD 판매가 · 지금 값 ≤ 정가 ≤ 지금 값 × 5 — 하나라도 아니면 실패(할인가·다른 상품 값을 정가로 쓰지 않음)"""
+    nodes = [n for n in _ld_nodes(html, REL) if _types(n) & {"product", "productgroup"}]
+    if not nodes or any(str(n.get("sku") or n.get("productID") or "").strip() != code for n in nodes):
+        raise RuntimeError("JSON-LD 품번이 다름 — 다른 상품 페이지")
+    ld, st = set(), [n.get("offers") for n in nodes]
+    while st:
+        x = st.pop()
+        if isinstance(x, list):
+            st.extend(x)
+        elif isinstance(x, dict):
+            if num(x.get("price")):
+                if str(x.get("priceCurrency") or "") != cur:
+                    raise RuntimeError(f"{cur} 가격 없음(통화 {x.get('priceCurrency')})")
+                ld.add(num(x.get("price")))
+            if x.get("offers"):
+                st.append(x.get("offers"))
+    if len(ld) != 1:
+        raise RuntimeError(f"JSON-LD 판매가 {len(ld)}개 — 이 상품 값을 몰라 안 씀")
+    now_ld = ld.pop()
+    q_ = lambda k: rf'{_JQ}{k}{_JQ}\s*:\s*'
+    sv = lambda: rf'{_JQ}([^"\\]*){_JQ}'   # 따옴표 글 값(따옴표·역슬래시 없는 값만)
+    nv = r'(-?[0-9][0-9.]*)'
+    head = (q_("slugUrl") + rf'{_JQ}[^"\\]*{_JQ}\s*,\s*' + q_("id") + rf'{_JQ}{re.escape(code)}{_JQ}\s*,\s*' + q_("name") + rf'{_JQ}[^"]{{0,300}}?{_JQ}\s*,\s*' + q_("brand") + sv() + r'\s*,\s*' + q_("currency") + sv() + r'\s*,\s*' + q_("price") + nv)
+    # 이 상품 묶음은 칸 차례가 늘 같음(12/17 시험 — 이름 안 '[작은 사이즈]' 같은 괄호 때문에 묶음 괄호 세기(_jobj)를 쓰지 않음 · 이름 값은 따옴표 없는 글만 — 다른 묶음으로 넘어가지 않게) · 정가 칸이 있는 묶음은 price 바로 뒤 retailPrice·priceMax·variants
+    nows = [(m.group(1).upper(), m.group(2), num(m.group(3))) for m in re.finditer(head, html)]
+    rows = {(m.group(1).upper(), m.group(2), num(m.group(3)), num(m.group(4)), m.group(5)) for m in re.finditer(
+        head + r'\s*,\s*' + q_("retailPrice") + nv + r'\s*,\s*' + q_("priceMax") + r'[^,]{0,40},\s*' + q_("variants") + rf'(?:{_JQ}([^"\\]*){_JQ}|(null))', html)}
+    if not rows:
+        raise RuntimeError("화면 데이터에 이 상품 정가 칸(retailPrice) 없음 — 정가 확인 안 됨")
+    if len(rows) > 1:
+        raise RuntimeError(f"이 상품 묶음 {len(rows)}가지 값 — 어느 것이 정가인지 몰라 안 씀")
+    br, c_, now, full, var = rows.pop()
+    if br != "JIBBITZ" or c_ != cur or var != "$undefined" or any(x != (br, c_, now) for x in nows):
+        raise RuntimeError("지비츠 한 상품 묶음이 아님(브랜드·통화·변형·묶음끼리 지금 값이 다름) — 안 씀")
+    if not now or not full or abs(now - now_ld) > now_ld * 0.005:
+        raise RuntimeError("화면 데이터 지금 값이 JSON-LD 판매가와 다름 — 안 씀")
+    if not now * 0.995 <= full <= now * 5:
+        raise RuntimeError("정가가 지금 값보다 낮거나 너무 높음 — 안 씀")
+    return full, {"cur_price": now, "lst": True}
+
+
 def shopify_price(url, code, cur):
     return _shop_price_p(_json(get(url)).get("product") or {}, url, code, cur)
 
@@ -3097,7 +3155,7 @@ def _alessi_tok(q):
 
 SKU_BRANDS = {
     "나이키": {"slug": "nike", "cc": SKU_CC, "q": lambda c: c.split("-")[0], "norm": lambda c: re.sub(r"^[A-Z]{2,4}_", "", c), "mfill": True},
-    "크록스": {"slug": "crocs", "cc": SKU_CC, "q": _sku_model, "rx": r"^\d{5,6}-[0-9A-Z]{3}$", "mfill": True},
+    "크록스": {"slug": "crocs", "cc": SKU_CC, "q": _sku_model, "rx": r"^(?:\d{5,6}-[0-9A-Z]{3}|\d{8})$", "mfill": True},   # v1.58 지비츠 8자리 품번도(jibbitz_price)
     "푸마": {"slug": "puma", "cc": ("KR", "US", "GB", "DE"), "q": _sku_model, "rx": r"^\d{6}(-\d{2})?$", "model": True},   # 일본 몰은 접속 막음(PAUSED jp.puma.com)
     "언더아머": {"slug": "ua", "cc": ("KR", "US"), "q": _sku_model, "rx": r"^\d{7}(-\d{3})?$", "model": True, "art": "UNDER ARMOUR", "r29": ("UNDERARMOUR", "37578", ("언더아머코리아",)), "kr_order": ("art", "r29")},   # v1.51 a-rt에 없는 모델만 29CM 공식 판매자(언더아머코리아(유)) — 받아 둔 a-rt 값·a-rt 정상가 갈림(_Mixed) 확인은 그대로(검토 12/13)   # 한국·영국·독일 공식몰은 접속 막음(수집 멈춤) — v1.42 한국은 국내 판매처 a-rt(모델 단위)
     "온러닝": {"slug": "on", "cc": SKU_CC, "q": lambda c: c, "idx": True},
@@ -3134,6 +3192,7 @@ SKU_BRANDS = {
     #   리바이스 = 국내 공식몰 쇼피파이 목록(SHOP_KR · 변형 품번 → PC9 SHOP_KR_SKU) · 락포트 = 국내 공식 수입사몰 카페24 품번 검색(CAFE24_SKU — 컨버스와 같은 길) ·
     #   젠틀몬스터 = 국내 공식몰 한국 상품 사이트맵 주소 이름 → 상품 페이지 JSON-LD(_gm_index · gm_price)
     "어그": {"slug": "ugg", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$", "r29": ("UGG", "18684", ("29CM",)), "art": "UGG", "smk": "UGG",
+             "smk_col": {"CHE": "CHESTNUT", "BLK": "BLACK", "SAN": "SAND", "ESP": "ESPRESSO", "NAT": "NATURAL"},   # v1.58 슈마커 플러스 품번 칸은 색상 이름(1122550-CHESTNUT = 목록 1122550-CHE)
              "smk_cm": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$"},
     "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{2}-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",))},
     "리바이스": {"slug": "levis", "cc": ("KR",), "q": _seg1, "rx": r"^\d{5}-\d{4}$", "idx": True},
@@ -4471,6 +4530,16 @@ _smk_key = lambda c: re.sub(r"[^0-9A-Z]", "", str(c or "").upper())   # 품번 �
 _smk_mdl = lambda c: re.split(r"[-.\s]", str(c or "").strip().upper())[0]   # 모델 번호 — 품번의 첫 '-'·'.' 앞(ERP 규칙 ②와 같게 · 아식스 1203B049-021 → 1203B049 · 호카 1147833-AFF → 1147833)
 
 
+def _smk_same(h, code, q):
+    """v1.58 슈마커 플러스 품번 칸(code)이 이 품번(q)인지 — 구분 기호 무시 같음 · smk_cut(품번-색상 이름 — 첫 '-' 앞: 아디다스 KC8050-BLACK = KC8050) ·
+    smk_col(목록 색상 약자 ↔ 슈마커 플러스 색상 이름 — 어그 1122550-CHE = 1122550-CHESTNUT · 12/17 임시 시험: 1122550·20496 CHE → CHESTNUT · 20955 BLK → BLACK · 표에 있는 약자만)"""
+    if _smk_key(code) == _smk_key(q) or (h.get("smk_cut") and _smk_key(str(code or "").split("-")[0]) == _smk_key(q)):
+        return True
+    col = h.get("smk_col") or {}
+    qa, ca = str(q or "").strip().upper().split("-", 1), str(code or "").strip().upper().split("-", 1)
+    return bool(col) and len(qa) == 2 and len(ca) == 2 and _smk_key(qa[0]) == _smk_key(ca[0]) and bool(col.get(qa[1].strip())) and col.get(qa[1].strip()) == re.sub(r"[^A-Z]", "", ca[1])
+
+
 def _smk_search(brand, q):
     """v1.44 슈마커 플러스 검색 화면(홈 화면 검색 칸의 공개 화면 · robots.txt 허용)으로 품번 → (그 브랜드 상품 [(상품 번호, 이름)], 검색 결과 수, 이 쪽 상품 수) ·
     화면 형식이 다르면(결과 수·'결과 없음' 글이 모두 없음 · 결과 수는 있는데 상품 칸을 못 읽음) 오류 — '판매처에 없음'으로 보지 않음"""
@@ -4562,7 +4631,7 @@ def _smk_fetch(brand, q, codes, pref=None):
         raise _NoConfirm("검색 결과가 많아 모델 색상을 다 못 봄 — 모델 값 안 씀")
     tok = re.compile(r"(?<![0-9A-Z])" + re.escape(q.upper()) + r"(?![0-9A-Z])")
     want = ((lambda c_: _smk_mdl(c_) == _smk_mdl(q)) if mdl
-            else (lambda c_: _smk_key(c_) == _smk_key(q) or bool(h.get("smk_cut")) and _smk_key(c_.split("-")[0]) == _smk_key(q)))   # 뉴발란스 M1080-4O2 = M10804O2 · 아디다스 KC8050-BLACK = KC8050
+            else (lambda c_: _smk_same(h, c_, q)))   # 뉴발란스 M1080-4O2 = M10804O2 · 아디다스 KC8050-BLACK = KC8050 · v1.58 어그 1122550-CHESTNUT = 1122550-CHE(smk_col)
     todo = cards if mdl else sorted(cards, key=lambda x: not tok.search(x[1].upper()))[:SMK_OPEN]   # 이름에 품번이 있는 상품부터(뉴발란스 '모델 | 품번')
     pages, unk, near, bun = [], 0, False, False
     for pc, _nm, cp in todo:
@@ -4859,6 +4928,14 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
             raise
         got, name = {}, _ld_name(r.text)
         fin = r.url if q in r.url else url
+        if brand == "크록스" and re.fullmatch(JIB_RX, q):   # v1.58 지비츠 — 8자리 품번 한 상품(색상·사이즈 없음 · 모델 단위 채우기 없음)
+            try:
+                full, ex = jibbitz_price(r.text, q, cur)
+            except RuntimeError as e:
+                if re.search(rf'{_JQ}slugUrl{_JQ}\s*:\s*{_JQ}[^"\\]*{_JQ}\s*,\s*{_JQ}id{_JQ}\s*:\s*{_JQ}{re.escape(q)}{_JQ}', r.text):
+                    return {"__unread__": set(codes)}, False   # 이 상품 묶음은 있는데 정가를 확실히 못 읽음 — 그 나라 몰에 있음(미확인)
+                return {"__noans__": set(codes)}, False   # 이 상품 묶음이 없음(화면 데이터 꼴 바뀜·점검 화면) — 답을 못 받음(앞 상태 유지)
+            return {c: (full, ex, name, None, fin, None) for c in codes}, False
         if brand == "크록스":
             any_v = re.search(rf'{_JQ}productId{_JQ}\s*:\s*{_JQ}{re.escape(q)}-', r.text, re.I)   # v1.37 이 모델 변형이 페이지에 하나도 없으면(화면 데이터 꼴 바뀜·점검 화면) '없음'이 아니라 못 읽음
             for c in codes:
@@ -5336,7 +5413,8 @@ def _retail_page_check(shop, html, code, url, p, brand=None):
         except _NoConfirm as e:
             return None, f"{e} — 대조 못 함"
         k_ = _smk_key(code)
-        if not re.search(r"ProductCode=\d+", url or "") or not (_smk_key(pg["code"]) == k_ or _smk_key(pg["code"].split("-")[0]) == k_ or _smk_mdl(pg["code"]) == str(code).upper()):
+        if not re.search(r"ProductCode=\d+", url or "") or not (_smk_key(pg["code"]) == k_ or _smk_key(pg["code"].split("-")[0]) == k_ or _smk_mdl(pg["code"]) == str(code).upper()
+                                                                or _smk_same(SKU_BRANDS.get(brand) or {}, pg["code"], code)):   # v1.58 어그 색상 이름(smk_col)
             return None, "상품 페이지가 다른 상품이거나 품번 칸이 다름(내려감·넘겨짐) — 대조 못 함"
         return abs(pg["tag"] - p) <= p * 0.005, ""
     if SHOP_FAM.get(shop) == "a-rt":
@@ -5892,7 +5970,10 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     for it in rep_items:
         if isinstance(it, dict) and it.get("kind") != "sku" and ((it.get("m") or {}).get("KR") or {}).get("p"):
             rep_kr[it.get("brand")].add(_sku_norm(it.get("code")))
-    def rep_cov(b, c): return any(r and c.startswith(r) for r in rep_kr.get(b, ()))
+    def rep_cov(b, c):
+        if b == "크록스" and re.fullmatch(JIB_RX, c):
+            return c in rep_kr.get(b, ())   # v1.58 지비츠 8자리 품번은 같은 품번만(대표 상품 모델 번호 10001 등으로 시작해도 그 모델 값이 아님 — 검토 12/17)
+        return any(r and c.startswith(r) for r in rep_kr.get(b, ()))
     # 합치기 — 그 일감에서 물은 품번만(같은 열쇠의 다른 품번은 그대로 · 이전 값 표시 안 함)
     items, kept = {}, {it["id"]: it for it in keep}
     n_new = n_ok = n_kr = n_hold = 0
