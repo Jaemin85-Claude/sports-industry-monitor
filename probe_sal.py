@@ -1,11 +1,17 @@
 # -*- coding: utf-8 -*-
-# 임시 시험 4차 — price_fetch v1.57 살로몬 한국 새 쇼핑몰 읽기를 GitHub 서버에서 그대로 · 브랜치 전용 · PR 전에 지움
+# 임시 시험 5차(검토 반영 뒤) — price_fetch v1.57 살로몬 한국 새 쇼핑몰 읽기를 GitHub 서버에서 그대로 · 브랜치 전용 · PR 전에 지움
 import sys, time
 sys.path.insert(0, ".")
 import price_fetch as pf
 
 pf.HOST_GAP["salomon.co.kr"] = pf.KR_GAP
 t0 = time.time()
+import requests
+r = requests.get("https://salomon.co.kr/shop/detail.php?pno=C4F796AFBC6267501964B46427B3F6BA", headers=pf.HDR, timeout=25)
+m = pf.WISA_TOP.search(r.text)
+cl = pf._elem_close(r.text, m.end(), m.group(1)) if m else None
+print("price_top 원문:", repr(r.text[m.start():cl[1]])[:1500] if cl else "못 찾음")
+time.sleep(3)
 for p in pf.PRODUCTS:
     if p["brand"] != "살로몬":
         continue

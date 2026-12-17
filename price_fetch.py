@@ -2325,8 +2325,9 @@ def bigc_list(html, sale):
     raise RuntimeError(f"할인 전 가격 칸을 확인 못 함({' · '.join(lv for lv, _ in mine if lv.strip())[:60]} · 판매가 {sale:g}) — 할인가를 정가로 저장하지 않음")
 
 
-WISA_TOP = re.compile(r'class="price_top(?:\s[^"]*)?"[^>]*>\s*<div class="price(?:\s[^"]*)?"[^>]*>(.*?)</div>', re.S)   # v1.57 이 상품 가격 칸(추천 상품 카드는 prc_after·prc_before)
+WISA_TOP = re.compile(r'<(\w+)\b[^>]*\sclass="price_top(?:\s[^"]*)?"[^>]*>')   # v1.57 이 상품 가격 칸(추천 상품 카드는 prc_after·prc_before)
 WISA_SPAN = re.compile(r'<span class="(discount|sell)(?:\s[^"]*)?"[^>]*>')
+WISA_NUM = re.compile(r"\d{1,3}(?:,\d{3})+|\d+")
 
 
 def _wisa_pno(u):
@@ -2338,11 +2339,28 @@ def _wisa_pno(u):
     return v.upper() if re.fullmatch(r"[0-9A-Fa-f]{32}", v) else None
 
 
+def _elem_close(html, start, tag):
+    """v1.57 여는 태그 바로 뒤(start)부터 같은 이름 태그의 짝 닫는 태그 → (닫는 태그 시작, 끝) · 못 찾으면 None"""
+    depth = 1
+    for m in re.finditer(rf"<(/?){re.escape(tag)}\b[^>]*>", html[start:], re.I):
+        if m.group(0).endswith("/>"):
+            continue
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            return start + m.start(), start + m.end()
+    return None
+
+
+def _wisa_txt(x):
+    return unescape(re.sub(r"<[^>]*>", " ", x))
+
+
 def wisa_page(html, cur):
     """v1.57 위사 몰(살로몬 한국) 상품 페이지 → (정가, extra, 이름). JSON-LD 상품(관련 상품 칸 빼고)이 하나이고 그 가격(판매가 · KRW)이
-    이 상품 가격 칸(price_top 안 div.price — 한 개)의 판매가 칸(sell — 한 개)과 같을 때만 · 할인 전 칸(discount)이 없으면 판매가 = 정가(정가 표시 없음 lst False) ·
-    할인 전 칸 = 판매가면 정가(lst True — 12/17 시험 상품 모두 이 꼴) · 판매가보다 높고 5배 안이면 그 값이 정가(할인 중 — 지금 값 = 판매가) ·
-    그 밖(할인 전 칸이 판매가보다 낮음·여러 개·숫자를 못 읽음 · 가격 칸 없음·여러 개)은 RuntimeError(할인 상품을 아직 못 봐서 — 할인가를 정가로 저장하지 않게)"""
+    이 상품 가격 칸(class price_top 요소 전체 — 한 개)의 판매가 칸(span.sell — 한 개)과 같을 때만 · 가격 칸 안에 두 칸(discount·sell) 밖의 숫자·%·취소선(del·s·strike)이
+    있으면 실패(할인 전 가격·할인율을 다른 칸에 보여 주는 꼴일 수 있음 — 12/17에 할인 상품을 아직 못 봐 칸 뜻을 모름 · 독립 검토 12/17) ·
+    할인 전 칸(span.discount)이 없거나 판매가와 같으면 판매가 = 정가(정가 표시 아님 lst False — 쇼피파이 때처럼 SKU 새 값은 nolst 다시 확인) ·
+    판매가보다 높고 5배 안이면 그 값이 정가(lst True · 지금 값 = 판매가) · 낮거나 칸 안 숫자를 하나로 못 읽으면 실패(할인가를 정가로 저장하지 않게)"""
     if cur != "KRW":
         raise RuntimeError(f"{cur} 가격 없음")
     nodes = [n for n in _ld_nodes(html, REL) if _types(n) & {"product", "productgroup"}]
@@ -2354,15 +2372,29 @@ def wisa_page(html, cur):
     if len(ps) != 1:
         raise RuntimeError(f"JSON-LD 판매가가 {len(ps)}가지 — 이 상품 판매가를 못 정함")
     sale = ps.pop()
-    tops = WISA_TOP.findall(html)
+    tops = list(WISA_TOP.finditer(html))
     if len(tops) != 1:
         raise RuntimeError(f"이 상품 가격 칸(price_top)이 {len(tops)}개 — 할인 여부를 몰라 저장하지 않음")
-    box, vals = tops[0], {"discount": [], "sell": []}
-    ms = list(WISA_SPAN.finditer(box))
-    for i, m in enumerate(ms):
-        seg = re.sub(r"<[^>]*>", " ", box[m.end():ms[i + 1].start() if i + 1 < len(ms) else len(box)])
-        nums = re.findall(r"\d{1,3}(?:,\d{3})+|\d+", seg)
-        vals[m.group(1)].append(num(nums[0]) if len(nums) == 1 else None)
+    cl = _elem_close(html, tops[0].end(), tops[0].group(1))
+    if not cl or cl[0] - tops[0].end() > 5000:
+        raise RuntimeError("이 상품 가격 칸(price_top)의 끝을 못 찾음 — 할인 여부를 몰라 저장하지 않음")
+    box = html[tops[0].end():cl[0]]
+    vals, rest, pos = {"discount": [], "sell": []}, [], 0
+    for m in WISA_SPAN.finditer(box):
+        if m.start() < pos:
+            continue
+        sc = _elem_close(box, m.end(), "span")
+        if not sc:
+            raise RuntimeError("가격 칸의 span 끝을 못 찾음 — 할인 여부를 몰라 저장하지 않음")
+        rest.append(box[pos:m.start()])
+        t = _wisa_txt(box[m.end():sc[0]])
+        ns = WISA_NUM.findall(t)
+        vals[m.group(1)].append(num(ns[0]) if len(ns) == 1 and "%" not in t else None)
+        pos = sc[1]
+    rest.append(box[pos:])
+    other = _wisa_txt("".join(rest))
+    if re.search(r"<(?:del|s|strike)\b", box, re.I) or "%" in other or WISA_NUM.search(other):
+        raise RuntimeError(f"가격 칸에 판매가·할인 전 칸 밖의 값·할인율·취소선이 있음({' '.join(other.split())[:40]}) — 칸 뜻을 확인 못 해 저장하지 않음")
     if len(vals["sell"]) != 1 or not vals["sell"][0] or abs(vals["sell"][0] - sale) > 0.5:
         raise RuntimeError(f"가격 칸 판매가({vals['sell']})가 JSON-LD 판매가({sale:g})와 다름 — 할인 여부를 몰라 저장하지 않음")
     name = _clean_name(nodes[0].get("name"))
@@ -2372,7 +2404,7 @@ def wisa_page(html, cur):
         raise RuntimeError(f"할인 전 칸을 못 읽음({vals['discount']}) — 할인가를 정가로 저장하지 않음")
     lp = vals["discount"][0]
     if abs(lp - sale) <= 0.5:
-        return sale, {"cur_price": sale, "lst": True}, name
+        return sale, {"cur_price": sale, "lst": False}, name
     if sale < lp <= sale * 5:
         return lp, {"cur_price": sale, "lst": True}, name
     raise RuntimeError(f"할인 전 칸({lp:g})이 판매가({sale:g})보다 낮거나 너무 큼 — 칸 뜻을 확인 못 해 저장하지 않음")
@@ -3068,7 +3100,7 @@ SKU_BRANDS = {
     "언더아머": {"slug": "ua", "cc": ("KR", "US"), "q": _sku_model, "rx": r"^\d{7}(-\d{3})?$", "model": True, "art": "UNDER ARMOUR", "r29": ("UNDERARMOUR", "37578", ("언더아머코리아",)), "kr_order": ("art", "r29")},   # v1.51 a-rt에 없는 모델만 29CM 공식 판매자(언더아머코리아(유)) — 받아 둔 a-rt 값·a-rt 정상가 갈림(_Mixed) 확인은 그대로(검토 12/13)   # 한국·영국·독일 공식몰은 접속 막음(수집 멈춤) — v1.42 한국은 국내 판매처 a-rt(모델 단위)
     "온러닝": {"slug": "on", "cc": SKU_CC, "q": lambda c: c, "idx": True},
     "닥터마틴": {"slug": "drm", "cc": ("KR", "US", "GB"), "q": lambda c: c, "rx": r"^\d{8}$", "idx": True},
-    "살로몬": {"slug": "salomon", "cc": ("KR",), "q": lambda c: c, "idx": True},   # 해외(www.salomon.com)는 한 실행 8건 한도라 대표 상품에만
+    "살로몬": {"slug": "salomon", "cc": ("KR",), "q": lambda c: c, "idx": True, "keep": ("KR",), "keep_first": True},   # 해외(www.salomon.com)는 한 실행 8건 한도라 대표 상품에만 · v1.57 한국 새 쇼핑몰(위사) — 받아 둔 새 상품 페이지(keep)부터(색인이 옛 주소뿐이라 이번 실행에 색인을 만들었어도 keep_first · 옛 주소 넘김이 없어져도 받아 둔 값은 그대로 받게 — 독립 검토 12/17)
     "킨(KEEN)": {"slug": "keen", "cc": ("KR", "US", "GB", "DE", "JP"), "q": lambda c: c, "rx": r"^\d{7}$", "idx": True, "keep": ("KR",)},   # v1.35 한국 LF 몰 = 분류 목록 사진 주소의 품번 색인(_keen_kr_index) · 받아 둔 한국 상품 주소가 있으면 그 주소부터(keep)
     "컨버스": {"slug": "converse", "cc": ("KR",), "q": lambda c: c, "rx": r"^[0-9A-Z]{4,7}C$", "r29_after": ("CONVERSE", "1154", ("29CM",)), "kr_official": True, "art": "CONVERSE", "smk": "CONVERSE", "smk_cut": True},   # v1.56 공식몰 → 29CM → 그랜드스테이지·ABC마트 → 슈마커 플러스(공식 총판 — 대표 확인 12/15 · 슈마커 플러스 품번 칸 '166800C-BLACK/WHITE/GUM' = 품번-색상 이름)   # v1.54 공식몰 검색에 없는 품번만 29CM 컨버스 브랜드관(29CM 직접 판매)   # v1.38 한국 공식몰(카페24) 품번 검색 → 상품 페이지 '스타일' 칸이 같을 때만(converse_price)
     # v1.40 국내 판매처 정가(대표 결정 11/23 3다 '추천대로' — 공식몰이 우리 봇을 막은 브랜드는 우리 봇을 허용하는 국내 판매처 정가 · 값 m.KR.src "retail" · shop "29cm") ·
@@ -4100,10 +4132,23 @@ def _sal_handle(c):
     return None
 
 
+class _SalIdx(_Idx):
+    """v1.57 살로몬 한국 색인 — 열쇠(품번)마다 옛 쇼피파이 상품 주소를 그때그때 만듦(만들 때 묻는 품번 밖 열쇠도 — 받아 둔 새 상품 페이지가 없어졌을 때
+    옛 주소로 한 번 더 묻는 길이 이번 실행 색인에 없는 품번이어도 되게 · 검토 12/17)"""
+    partial = True
+
+    def get(self, k, d=None):
+        v = dict.get(self, k)
+        if v is None:
+            h = _sal_handle(k)
+            v = f"{SAL_KR}/products/{h}" if h else None
+        return d if v is None else v
+
+
 def _sal_kr_index(want):
     """v1.57 살로몬 한국 — 묻는 품번마다 옛 쇼피파이 상품 주소(/products/{handle} · 몰이 새 상품 페이지로 넘겨 둠 — 12/17 시험 옛 상품 10개 모두 같은 이름 상품) ·
     요청 없음 · 늘 덜 끝난 색인(partial — 옛 주소가 없는 품번·꼴이 다른 품번을 '국내 공식몰에 없음'으로 보지 않음: 새 몰에만 있는 상품일 수 있음)"""
-    out = _Idx(); out.partial = True
+    out = _SalIdx()
     for k in want or ():
         h = _sal_handle(k)
         if h:
@@ -5723,8 +5768,8 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                         shown.add((b, cc)); say(f"  SKU 색인 {b} {cc}: {len(ix_)}개")
                     return ix_
                 pre = pre_by.get(k)   # v1.35 받아 둔 그 나라 상품 주소(keep — 킨 한국): 있으면 색인 없이 그 주소부터 · 이번 실행에 색인을 이미 만들었고 그 열쇠가 있으면 색인으로(같은 품번 여러 페이지 정가 대조)
-                if pre is not None and idx.has(ik) and ((idx.get(ik, dict) or {}).get(q)):
-                    pre = None
+                if pre is not None and not SKU_BRANDS[b].get("keep_first") and idx.has(ik) and ((idx.get(ik, dict) or {}).get(q)):
+                    pre = None   # v1.57 살로몬 한국은 색인이 옛 주소뿐이라 받아 둔 새 상품 페이지가 먼저
                 ix = None
                 if SKU_BRANDS[b].get("idx") and pre is None:
                     ix = get_ix()
