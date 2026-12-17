@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17 17:40 KST",
+ "generated_at": "2026-12-18 07:50 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -6023,7 +6023,7 @@
    ]
   ],
   "latest": "2026-12-14",
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "label": "KCCI 부산발 운임"
  },
  "choke": {
@@ -8525,7 +8525,7 @@
     "last_date": "2026-12-13"
    }
   ],
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "label": "해협 통과"
  },
  "ports": {
@@ -11027,7 +11027,7 @@
     "last_date": "2026-12-11"
    }
   ],
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "label": "항만 입항"
  },
  "hubs": {
@@ -18513,7 +18513,7 @@
     "last_date": "2026-12-11"
    }
   ],
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "label": "적출 거점 입항"
  },
  "glp": {
@@ -18673,7 +18673,7 @@
   "fmt_skip": {
    "https://www.sea-intelligence.com/press-room/268-global-schedule-reliability-dropped-back-to-january-2024-levels": 2
   },
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "label": "전 세계 정시율"
  },
  "vol_in": {
@@ -24082,7 +24082,8 @@
    "odd_seen": []
   },
   "fetched": "2026-12-17",
-  "label": "관세청 국가별 수입 물동량"
+  "label": "관세청 국가별 수입 물동량",
+  "stale_since": "2026-12-17"
  },
  "vol_out": {
   "dataset": "15151809",
@@ -29490,7 +29491,8 @@
    "odd_seen": []
   },
   "fetched": "2026-12-17",
-  "label": "관세청 국가별 수출 물동량"
+  "label": "관세청 국가별 수출 물동량",
+  "stale_since": "2026-12-17"
  },
  "busan_calls": {
   "days": [
@@ -35624,46 +35626,37 @@
    "해협 통과",
    "항만 입항",
    "적출 거점 입항",
-   "전 세계 정시율",
-   "관세청 국가별 수입 물동량",
-   "관세청 국가별 수출 물동량"
+   "전 세계 정시율"
   ],
   "kept": [
    "관세청 해상 수입",
    "관세청 해상 수출",
    "관세청 항공 수입",
+   "관세청 국가별 수입 물동량",
+   "관세청 국가별 수출 물동량",
    "부산 입항 선박"
   ],
   "failed": []
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "50009501758",
+  "run": "50176408401",
   "tries": [
    {
     "n": 1,
-    "where": "20.12.x.x · Iowa · AS8075 Microsoft Corporation",
+    "where": "40.80.x.x · Texas · AS8075 Microsoft Corporation",
     "ok": false,
-    "blocked": false,
-    "at": "12-17 17:27"
-   },
-   {
-    "n": 2,
-    "where": "172.208.x.x · Virginia · AS8075 Microsoft Corporation",
-    "ok": false,
-    "blocked": false,
-    "at": "12-17 17:40"
-   },
-   {
-    "n": 3,
-    "where": "48.200.x.x · Washington · AS8075 Microsoft Corporation",
-    "ok": false,
-    "blocked": false,
-    "at": "12-17 17:41"
+    "blocked": true,
+    "at": "12-18 07:50"
    }
   ],
   "since": "2026-12-17",
   "keys": [
+   "kcs_sea_import",
+   "kcs_sea_export",
+   "kcs_air_import",
+   "vol_in",
+   "vol_out",
    "busan_calls"
   ]
  },
