@@ -1,4 +1,4 @@
-# 임시 시험(PR 전에 지움) — 국내 공식몰 사이트맵 색인 크기·덜 끝남 여부(공개 자료만)
+# 임시 시험(PR 전에 지움) — 국내 공식몰 사이트맵 색인 크기·덜 끝남 여부(공개 자료만) · 2차: v1.60 끝 잘림 확인 포함
 import time, datetime
 import price_fetch as pf
 pf._SKU_DAY[0] = datetime.date.today()

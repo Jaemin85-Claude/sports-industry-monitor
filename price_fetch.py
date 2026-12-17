@@ -468,7 +468,7 @@ v1: (대표 지시 2026-10-21 '국가별 브랜드 대표상품 소비자가격 
     weekly_digest CC_KO·CUR_SYM + (새 통화면) fetch_data FX·build_dashboard FX_LBL를 함께 고친다.
     (v1.17 나이키 상품 정보에 없는 나라는 MK 첫 칸을 None으로 두고 나이키 상품 urls에 그 나라 페이지 주소)
 """
-import collections, contextlib, datetime, hashlib, hmac, json, os, re, sys, threading, time, traceback, unicodedata, urllib.error, urllib.parse, urllib.request
+import base64, collections, contextlib, datetime, hashlib, hmac, json, os, re, sys, threading, time, traceback, unicodedata, urllib.error, urllib.parse, urllib.request
 from html import unescape
 import requests
 
@@ -3078,9 +3078,14 @@ SKU_SWEEP_SHARE = 0.35   # v1.47 1월 일괄 다시 받기는 SKU 단계 시간�
 SKU_NOLST_DAYS = 42    # v1.47 일 — 정가 표시 없이 처음 받은 한국 값(nolst)은 같은 정가가 이만큼 이어지거나 정가 표시를 볼 때까지 7일마다 다시 받음(1주 넘는 세일가가 1월까지 정가로 남지 않게)
 SKU_NEW_SHARE = 0.6  # 한국 '아직 못 찾은 값 묻기'는 SKU 단계 시간의 이만큼까지만 — 나머지는 해외·다시 받기 몫(목록에 공식몰에 없는 품번이 많아도)
 SKU_HOLD_DAYS = 21   # 일 — 정가 확인 보류 값이 같은 값(5% 안)으로 이만큼 넘게 이어지고 세일 기간(_sku_promo) 밖이면 정가로 받아들임
-SKU_META = ("sku_list_fail", "sku_list_told", "kr_none")   # 파일 최상위에 두는 SKU 단계 상태(단계를 건너뛴 날은 그대로 이어 씀)
+SKU_META = ("sku_list_fail", "sku_list_told", "kr_none", "kr_wait")   # 파일 최상위에 두는 SKU 단계 상태(단계를 건너뛴 날은 그대로 이어 씀 · v1.60 kr_wait)
 KR_NONE_PAD = 50     # v1.39 '국내 공식몰에 없음' 목록 품번 꼬리표(kr_none) 개수를 이 단위로 채움 — 가짜 꼬리표를 섞어 실제 개수가 드러나지 않게
 KR_NONE_MIN_TOK = 20   # v1.39 목록 토큰이 이보다 짧으면 꼬리표를 쓰지 않음(공개 꼬리표로 짧은 토큰을 짐작해 볼 수 있어 — 검토 11/23)
+KR_WAIT_DAYS = 7     # v1.60 대표 결정 12/17 '7일 연속이면 빼기' — 끝까지 받은 국내 공식 사이트맵에 처음 없던 날부터 이만큼째 날(7일 연속)에 국내 공식 판매 없음
+KR_WAIT_KEEP = 60    # 일 — 이만큼 넘게 다시 확인 못 한(그 품번을 묻지 못한) 기록은 지움(다음에 없으면 처음부터 다시 셈)
+KR_WAIT_PAD = 4096   # 바이트 — 사이트맵 7일 확인 기록(kr_wait · 암호화)의 크기를 이 단위로 채움(실제 품번 수가 드러나지 않게)
+KR_WAIT_MIN = 200    # 색인 열쇠가 이보다 적으면 사이트맵이 정상이 아닐 수 있어 '없음'을 세지 않음(답 없음)
+KR_WAIT_CANARY = 10  # 받아 둔 국내 값 품번 중 최근 이만큼 — 하나도 오늘 사이트맵에 없으면 사이트맵이 정상이 아닐 수 있어 '없음'을 세지 않음(답 없음)
 KR_NONE_ITER = 200000   # v1.39 꼬리표 열쇠를 만드는 PBKDF2 반복 수(느리게 — 공개 꼬리표로 토큰을 짐작해 보기 어렵게 · 검토 11/23)
 
 
@@ -3100,6 +3105,60 @@ def _kr_tag(key, msg):
     """v1.39 꼬리표 = HMAC-SHA256(열쇠, "날짜|품번")(품번은 빈칸 모두 빼고 대문자) 16진 앞 16자리 — 열쇠 없이는 품번을 알 수 없고,
     날마다 날짜가 바뀌어 어제 꼬리표와 이어 볼 수 없음(가짜 꼬리표 "날짜|pad|n"·확인값 "날짜|check"도 같은 식 — 검토 11/23)"""
     return hmac.new(key, msg.encode("utf-8"), hashlib.sha256).hexdigest()[:16]
+
+
+def _kw_stream(key, nonce, n):
+    """v1.60 암호 흐름 — HMAC-SHA256(열쇠, 무작위 값 + 블록 번호)를 이어 붙인 n바이트(HMAC을 의사난수 함수로 쓰는 카운터 방식 · 표준 라이브러리만)"""
+    out, i = bytearray(), 0
+    while len(out) < n:
+        out += hmac.new(key, nonce + i.to_bytes(8, "big"), hashlib.sha256).digest(); i += 1
+    return bytes(out[:n])
+
+
+def _kr_wait_seal(key, obj):
+    """v1.60 사이트맵 7일 확인 기록 → 공개 파일에 둘 암호 묶음 {"v": 1, "n": 무작위 값, "c": 암호문, "t": 확인값} — 열쇠는 kr_none 열쇠(목록 토큰에서 만듦)에서 나눔(암호·확인 따로) ·
+    암호화한 뒤 확인값(encrypt-then-MAC) · 평문은 KR_WAIT_PAD 단위로 빈칸을 채움(품번 수가 드러나지 않게) · 실행마다 무작위 값이 바뀌어 앞 실행과 이어 볼 수 없음"""
+    ke = hmac.new(key, b"kr-wait|enc", hashlib.sha256).digest(); km = hmac.new(key, b"kr-wait|mac", hashlib.sha256).digest()
+    pt = json.dumps(obj, ensure_ascii=True, separators=(",", ":"), sort_keys=True).encode("ascii")
+    pt += b" " * (max(KR_WAIT_PAD, -(-len(pt) // KR_WAIT_PAD) * KR_WAIT_PAD) - len(pt))
+    nonce = os.urandom(16)
+    ct = bytes(a ^ b for a, b in zip(pt, _kw_stream(ke, nonce, len(pt))))
+    return {"v": 1, "n": nonce.hex(), "c": base64.b64encode(ct).decode("ascii"),
+            "t": hmac.new(km, b"kr-wait|v1|" + nonce + ct, hashlib.sha256).hexdigest()}
+
+
+def _kr_wait_open(key, blob):
+    """v1.60 암호 묶음 → {꼬리표: [처음 없던 날, 마지막으로 없던 날]} · 없으면 {} · 열쇠가 다르거나(토큰이 바뀜) 묶음이 상했으면 None"""
+    if not blob:
+        return {}
+    try:
+        if not isinstance(blob, dict) or blob.get("v") != 1:
+            return None
+        ke = hmac.new(key, b"kr-wait|enc", hashlib.sha256).digest(); km = hmac.new(key, b"kr-wait|mac", hashlib.sha256).digest()
+        nonce, ct = bytes.fromhex(blob["n"]), base64.b64decode(blob["c"], validate=True)
+        if not hmac.compare_digest(hmac.new(km, b"kr-wait|v1|" + nonce + ct, hashlib.sha256).hexdigest(), str(blob.get("t") or "")):
+            return None
+        d = json.loads(bytes(a ^ b for a, b in zip(ct, _kw_stream(ke, nonce, len(ct)))).decode("ascii").rstrip(" "))
+        return {str(k): [str(v[0])[:10], str(v[1])[:10]] for k, v in d.items() if isinstance(v, list) and len(v) == 2} if isinstance(d, dict) else None
+    except Exception:
+        return None
+
+
+def _sm_find(brand, ix, q):
+    """v1.60 국내 공식 사이트맵 색인에 이 열쇠가 있는지 — 읽는 길(_sku_fetch_main)과 같은 찾기(젠틀몬스터 = 기호 뺀 글자 · 메종키츠네 = 그림 품번 또는 그림·주소 이름의 스타일 글자)"""
+    if brand == "젠틀몬스터":
+        return bool(ix.get(re.sub(r"[^0-9A-Z]", "", str(q).upper())))
+    if brand == "메종키츠네":
+        return bool(ix.get(q)) or any(str(q).lower() in nm for _, nm, _ in getattr(ix, "ents", ()))
+    return bool(ix.get(q))
+
+
+def _sm_alive(brand, ix, keys):
+    """v1.60 사이트맵 7일 확인에 쓸 만한 색인인지 — 끝까지 받았고(덜 끝남 아님) 열쇠가 KR_WAIT_MIN 넘게 있고, 받아 둔 국내 값 품번(최근 KR_WAIT_CANARY개 · 대표 상품 포함) 중
+    하나라도 오늘 색인에 있음(사이트맵이 바뀌거나 비면 '없음'이 쌓이지 않게 — 받아 둔 국내 값이 없는 브랜드는 확인 못 해 쓰지 않음)"""
+    if not isinstance(ix, _Idx) or getattr(ix, "partial", False) or len(ix) < KR_WAIT_MIN:
+        return False
+    return any(_sm_find(brand, ix, k) for k in keys if k)
 
 
 def _sku_promo(d):
@@ -3172,7 +3231,7 @@ SKU_BRANDS = {
     "크록스": {"slug": "crocs", "cc": SKU_CC, "q": _sku_model, "rx": r"^(?:\d{5,6}-[0-9A-Z]{3}|\d{8})$", "mfill": True},   # v1.58 지비츠 8자리 품번도(jibbitz_price)
     "푸마": {"slug": "puma", "cc": ("KR", "US", "GB", "DE"), "q": _sku_model, "rx": r"^\d{6}(-\d{2})?$", "model": True},   # 일본 몰은 접속 막음(PAUSED jp.puma.com)
     "언더아머": {"slug": "ua", "cc": ("KR", "US"), "q": _sku_model, "rx": r"^\d{7}(-\d{3})?$", "model": True, "art": "UNDER ARMOUR", "r29": ("UNDERARMOUR", "37578", ("언더아머코리아",)), "kr_order": ("art", "r29")},   # v1.51 a-rt에 없는 모델만 29CM 공식 판매자(언더아머코리아(유)) — 받아 둔 a-rt 값·a-rt 정상가 갈림(_Mixed) 확인은 그대로(검토 12/13)   # 한국·영국·독일 공식몰은 접속 막음(수집 멈춤) — v1.42 한국은 국내 판매처 a-rt(모델 단위)
-    "온러닝": {"slug": "on", "cc": SKU_CC, "q": lambda c: c, "idx": True},
+    "온러닝": {"slug": "on", "cc": SKU_CC, "q": lambda c: c, "idx": True, "smwait": True},
     "닥터마틴": {"slug": "drm", "cc": ("KR", "US", "GB"), "q": lambda c: c, "rx": r"^\d{8}$", "idx": True},
     "살로몬": {"slug": "salomon", "cc": ("KR",), "q": lambda c: c, "idx": True, "keep": ("KR",), "keep_first": True},   # 해외(www.salomon.com)는 한 실행 8건 한도라 대표 상품에만 · v1.57 한국 새 쇼핑몰(위사) — 받아 둔 새 상품 페이지(keep)부터(색인이 옛 주소뿐이라 이번 실행에 색인을 만들었어도 keep_first · 옛 주소 넘김이 없어져도 받아 둔 값은 그대로 받게 — 독립 검토 12/17)
     "킨(KEEN)": {"slug": "keen", "cc": ("KR", "US", "GB", "DE", "JP"), "q": lambda c: c, "rx": r"^\d{7}$", "idx": True, "keep": ("KR",)},   # v1.35 한국 LF 몰 = 분류 목록 사진 주소의 품번 색인(_keen_kr_index) · 받아 둔 한국 상품 주소가 있으면 그 주소부터(keep)
@@ -3198,10 +3257,10 @@ SKU_BRANDS = {
     #   fab = 품번 가운데 칸이 원단(아미) — 국내 값이 없는 목록 품번의 원단이 모두 국내 몰에 있을 때만 모델 값(원단이 다르면 정가가 다를 수 있어 · sku_stage에서 판단 · 검토 11/24)
     "스투시": {"slug": "stussy", "cc": ("KR",), "q": _sku_model, "rx": r"^\d{6,7}[A-Z]?(-[0-9A-Z]{2,5})?$", "model": True, "idx": True},
     "아미": {"slug": "ami", "cc": ("KR",), "q": _seg1, "rx": r"^[A-Z]{3,5}\d{3}[-.](?:[A-Z]{2})?\d{3,4}[-.][A-Z]?\d{3,4}$", "idx": True, "mfill": True, "fab": True},
-    "가니": {"slug": "ganni", "cc": ("KR",), "q": _seg1, "rx": r"^[A-Z]\d{4}(?:\d{3})?-[0-9A-Z]{3}$", "idx": True, "mfill": True},
+    "가니": {"slug": "ganni", "cc": ("KR",), "q": _seg1, "rx": r"^[A-Z]\d{4}(?:\d{3})?-[0-9A-Z]{3}$", "idx": True, "smwait": True, "mfill": True},
     # v1.46 2차 — 메종키츠네 한국(maisonkitsune.com/kr · 한국 상품 사이트맵의 그림 파일 이름 = 상품 품번 '스타일-색상' → 상품 페이지 상품 품번·가격 칸 · 색상마다 상품 페이지 하나) ·
     #   팔로마울(코오롱몰 — 국내 수입사몰 · 목록 화면 상품 이름 안 품번 'TJ9005135' = 목록 TJ9005-135 · 정가 = 코오롱몰 정상가 wishPrice) · 둘 다 스타일 단위로 묻고 국내 색상 정가가 모두 같으면 모델 단위(mfill)
-    "메종키츠네": {"slug": "kitsune", "cc": ("KR",), "q": _seg1, "rx": r"^[A-Z]{2,6}\d{2,5}[A-Z]{2}\d{4}-[A-Z]?\d{3,4}$", "idx": True, "mfill": True},
+    "메종키츠네": {"slug": "kitsune", "cc": ("KR",), "q": _seg1, "rx": r"^[A-Z]{2,6}\d{2,5}[A-Z]{2}\d{4}-[A-Z]?\d{3,4}$", "idx": True, "smwait": True, "mfill": True},
     "팔로마울": {"slug": "palomawool", "cc": ("KR",), "q": _seg1, "rx": r"^(?=[A-Z0-9]{6}(?:-|$))[A-Z]{2,4}\d{2,4}(?:-(?:\d{3}|[A-Z]{2,12}))?$", "idx": True, "mfill": True},   # v1.59 스타일 꼴 넓힘(영문 2~4 + 숫자 = 6자 · 색상 이름 2자도 — 12/17 임시 시험 44차: 코오롱몰 목록에 없는 스타일은 목록이 다 끝났으면 국내 공식몰에 없음 · 이름 안 품번 꼴이 다른 상품이 목록에 생기면 덜 끝난 색인이라 '없음'이 아님)
     # v1.50 국내 SKU 정가 5곳(대표 지시 12/13) — 어그·수부 = 국내 판매처(29CM 직접 판매 브랜드관 · 어그는 a-rt·슈마커 플러스도 · 대표 결정 11/23 3다) ·
     #   리바이스 = 국내 공식몰 쇼피파이 목록(SHOP_KR · 변형 품번 → PC9 SHOP_KR_SKU) · 락포트 = 국내 공식 수입사몰 카페24 품번 검색(CAFE24_SKU — 컨버스와 같은 길) ·
@@ -3212,9 +3271,9 @@ SKU_BRANDS = {
     "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{2}-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",))},
     "리바이스": {"slug": "levis", "cc": ("KR",), "q": _seg1, "rx": r"^\d{5}-\d{4}$", "idx": True},
     "락포트": {"slug": "rockport", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{4,5}(?:-[A-Z]{1,2})?$", "kr_official": True, "art": "ROCKPORT", "smk": "ROCKPORT", "smk_cut": True},   # v1.56 공식 수입사몰 → 그랜드스테이지·ABC마트 → 슈마커 플러스
-    "젠틀몬스터": {"slug": "gm", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z][A-Z0-9.]{1,15}-[0-9A-Z]{1,4}$", "idx": True},
+    "젠틀몬스터": {"slug": "gm", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z][A-Z0-9.]{1,15}-[0-9A-Z]{1,4}$", "idx": True, "smwait": True},
     # v1.51 캠퍼 = 국내 공식몰 한국 상품 사이트맵(_camper_index · camper_price) · 팀버랜드 = 국내 공식몰 /product/{품번}(timberland_price)
-    "캠퍼": {"slug": "camper", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]\d{6}|\d{5})-\d{3}$", "idx": True},
+    "캠퍼": {"slug": "camper", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]\d{6}|\d{5})-\d{3}$", "idx": True, "smwait": True},
     "팀버랜드": {"slug": "timberland", "cc": ("KR",), "q": lambda c: c, "rx": r"^TB[0-9A-Z]{10}$"},
     # v1.54 29CM 브랜드관(대표 지시 12/15) — 알레시 = 판매자 공식 수입사 (주)세보코리아(이름 끝 'AAM01 R' 꼴 · 색상 단위) · 브룩스(국내 공식몰 리뉴얼 중·연결 안 됨)·미즈노(국내 공식몰 검색이 품번을 못 찾음) = 29CM 직접 판매
     "알레시": {"slug": "alessi", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]{1,4}\d{1,4}|\d{3,5})[A-Z]{0,3}$", "r29": ("ALESSI", "11538", ("세보코리아",)), "r29_tok": _alessi_tok, "r29_color": True, "mdl": lambda c: (re.fullmatch(r"((?:[A-Z]{1,4}\d{1,4}|\d{3,5}))([A-Z]{0,3})", c) or [None, None])[1]},
@@ -3377,7 +3436,7 @@ class _IdxL(list):
 def _sm_walk(start, host, pre, max_maps=20, budget=90):
     """사이트맵 → 그 사이트·경로 주소 목록(색인 · 공개 주소만) · v1.37 한도로 남은 사이트맵이 있으면 partial"""
     import gzip as _gz
-    queue, out, seen, t0 = list(start), _IdxL(), 0, time.time()
+    queue, out, seen, t0, cut = list(start), _IdxL(), 0, time.time(), False
     while queue and seen < max_maps and time.time() - t0 < budget:
         r = get(queue.pop(0)); seen += 1
         c = r.content
@@ -3388,7 +3447,9 @@ def _sm_walk(start, host, pre, max_maps=20, budget=90):
             kids.sort(key=lambda u: (not any(x in u.lower() for x in ("product", "pdp", "prod")), u))
             queue = kids + queue; continue
         out += [u for u in locs if urllib.parse.urlsplit(u).netloc == host and urllib.parse.urlsplit(u).path.startswith(pre)]
-    out.partial = bool(queue)
+        if "</urlset>" not in txt[-2000:]:
+            cut = True   # v1.60 끝이 잘린 사이트맵(다시 쓰는 중 등) — 뒤 상품이 빠졌을 수 있음(메종키츠네·캠퍼와 같게)
+    out.partial = bool(queue) or cut
     return out
 
 
@@ -5091,8 +5152,8 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
         return {c: (full, ex, nm, None, u, None) for c in codes}, False
     if brand == "캠퍼":   # v1.51 국내 공식몰 — 한국 상품 사이트맵(색인)으로 고른 상품 페이지(JSON-LD sku = 품번)의 값
         us = (idx or {}).get(q) or []
-        if not us:   # 사이트맵에 없음 — 늦게 바뀔 수 있어 '국내 공식몰에 없음'이 아님(미확인 · 덜 끝난 사이트맵이면 답 없음)
-            return {("__noans__" if getattr(idx, "partial", False) else "__unread__"): set(codes)}, False
+        if not us:   # 사이트맵에 없음 — 늦게 바뀔 수 있어 그날만으로는 '국내 공식몰에 없음'이 아님(v1.60 사이트맵 7일 확인 __smiss__ · 덜 끝난 사이트맵이면 답 없음)
+            return {("__noans__" if getattr(idx, "partial", False) else "__smiss__"): set(codes)}, False
         vals = []
         for u in us[:GM_DUP]:
             full, ex, nm = camper_price(get(u).text, q)
@@ -5120,8 +5181,8 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
         return {c: (full, ex, nm, None, u, None) for c in codes}, False
     if brand == "젠틀몬스터":   # v1.50 국내 공식몰 — 한국 상품 사이트맵 주소 이름(색인)으로 고른 상품 페이지의 JSON-LD 값
         us = (idx or {}).get(re.sub(r"[^0-9A-Z]", "", q.upper())) or []   # 색인 열쇠 = 기호를 뺀 글자
-        if not us:   # 사이트맵에 없음 — 사이트맵은 늦게 바뀔 수 있어 '국내 공식몰에 없음'이 아님(온러닝·가니와 같게) · 덜 끝난 사이트맵이면 답 없음
-            return {("__noans__" if getattr(idx, "partial", False) else "__unread__"): set(codes)}, False
+        if not us:   # 사이트맵에 없음 — 사이트맵은 늦게 바뀔 수 있어 그날만으로는 '국내 공식몰에 없음'이 아님(v1.60 사이트맵 7일 확인 __smiss__) · 덜 끝난 사이트맵이면 답 없음
+            return {("__noans__" if getattr(idx, "partial", False) else "__smiss__"): set(codes)}, False
         vals = []
         for u in us[:GM_DUP]:
             r = get(u)
@@ -5141,7 +5202,7 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
         if not url:
             if getattr(idx, "partial", False):
                 return {"__noans__": set(codes)}, False   # 덜 끝난 사이트맵에 없음 — 답이 아님(앞 상태 유지 · 검토 11/24)
-            return {"__unread__": set(codes)}, False   # 세계 사이트맵에 없는 스타일 — 한국 몰에 없다는 답이 아님(미확인)
+            return {"__smiss__": set(codes)}, False   # 세계 사이트맵에 없는 스타일 — 그날만으로는 한국 몰에 없다는 답이 아님(v1.60 사이트맵 7일 확인)
         try:
             r = get(url)
         except RuntimeError as e:
@@ -5162,8 +5223,8 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
         part = bool(getattr(idx, "partial", False))
         ents = list((idx or {}).get(q) or [])
         ents += [(u, None) for u, nm, _ in getattr(idx, "ents", ()) if q.lower() in nm]   # 그림 이름 꼴이 다른 상품(스타일-색상 사이 '_-' · 붙여 씀 등)도 스타일 글자로 — 늘 함께(검토 11/24)
-        if not ents:   # 사이트맵에서 이 스타일을 못 찾음 — 사이트맵은 늦게 바뀌고 그림 이름이 다를 수 있어 '없음'이 아님(온러닝·가니와 같게 · 검토 11/24)
-            return {("__noans__" if part else "__unread__"): set(codes)}, False
+        if not ents:   # 사이트맵에서 이 스타일을 못 찾음 — 사이트맵은 늦게 바뀌고 그림 이름이 다를 수 있어 그날만으로는 '없음'이 아님(검토 11/24 · v1.60 사이트맵 7일 확인)
+            return {("__noans__" if part else "__smiss__"): set(codes)}, False
         want, su = {c.split("-", 1)[1] for c in codes if "-" in c}, set()
         ents = sorted([e for e in ents if not (e[0] in su or su.add(e[0]))], key=lambda e: (e[1] not in want, e[1] is None, e[0]))   # 주소마다 한 번 · 찾는 색상 먼저
         pages, errs, done = {}, 0, set()
@@ -5240,8 +5301,8 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
     # 색인으로 찾는 브랜드
     url = idx.get(q) if idx else None
     if not url:
-        if brand == "온러닝":   # v1.37 사이트맵(products.xml)에 없음은 국내 공식몰의 확실한 답이 아님(사이트맵이 늦게 바뀔 수 있음) — unread(검토 11/23)
-            return {"__unread__": set(codes)}, True
+        if brand == "온러닝":   # v1.37 사이트맵(products.xml)에 없음은 국내 공식몰의 확실한 답이 아님(사이트맵이 늦게 바뀔 수 있음) — unread(검토 11/23) · v1.60 한국은 사이트맵 7일 확인
+            return {("__smiss__" if cc == "KR" and not getattr(idx, "partial", False) else "__unread__"): set(codes)}, True
         return {}, True
     got = {}
     if brand == "킨(KEEN)" and cc == "KR":   # v1.35 킨 한국 LF 몰(고도몰) — 색인 값은 [(주소, 목록 이름)] · 받아 둔 주소(keep)는 주소 하나
@@ -5935,10 +5996,10 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                                 got["__noans__"] = set(got.pop(z_)) | set(got.get("__noans__") or ())
                     part = bool(getattr(used, "partial", False)) or (used is not None and not used)
                     cnt["req"] += 1; res[k] = {"got": got, "codes": set(j["codes"]), "partial": part, "ix": used if isinstance(used, _Idx) else None}
-                    isnone = bool(none or not gx) and "__model__" not in got and not got.get("__unread__") and not got.get("__noans__") and not part
+                    isnone = bool(none or not gx) and "__model__" not in got and not got.get("__unread__") and not got.get("__noans__") and not got.get("__smiss__") and not part
                     cnt["none"] += int(isnone)
                 say(f"  SKU {b} {cc} {q}: " + (" · ".join(f"{cd} {v[0]:,g}" + (f"(지금 {v[1]['cur_price']:,g})" if v[1].get("cur_price") and v[1]["cur_price"] < v[0] else "") for cd, v in sorted(gx.items()))
-                                               or ("공식몰에 없음" if isnone else "미확인(" + ("덜 끝난 색인" if part else "정가를 확실히 못 읽음·확인 못 함") + ")"))
+                                               or ("공식몰에 없음" if isnone else "사이트맵에 없음(7일 확인)" if got.get("__smiss__") and not part else "미확인(" + ("덜 끝난 색인" if part else "정가를 확실히 못 읽음·확인 못 함") + ")"))
                     + (f" · 미확인 {len(got['__unread__'])}" if gx and got.get("__unread__") else "")
                     + (f" · 모델 단위 {got['__model__'][0]:,g}" if "__model__" in got else (f" · 모델 색상 정가가 서로 다름({got['__mixed__']}색)" if got["__mixed__"] > 0 else " · 정가를 확실히 못 읽은 색상이 있어 모델 값 안 정함") if "__mixed__" in got else ""))
         finally:
@@ -6008,6 +6069,69 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                 r_["got"] = {"__noans__": set(r_["got"]["__gnone__"])}
                 cnt["none"] -= int(not r_.get("partial"))   # 그 결과를 '없음'으로 센 경우만(덜 끝난 색인이면 세지 않았음 · 검토 11/24)
     _retail_guard(res, cnt)   # v1.55
+    # v1.60 대표 결정 12/17 '7일 연속이면 빼기' — 끝까지 받은 국내 공식 사이트맵(SKU_BRANDS smwait: 가니 세계·메종키츠네·캠퍼·젠틀몬스터·온러닝 한국)에 없는 품번(__smiss__)은
+    # 처음 없던 날부터 KR_WAIT_DAYS일째(7일 연속)에 국내 공식 판매 없음(아래 국내 상태 none · 파일 밖 품번은 kr_none 꼬리표) — 그 전에는 예전처럼 미확인 ·
+    # 그사이 사이트맵에 나오면(값·정가 못 읽음 등 '사이트맵에 없음' 말고 어떤 답이든) 처음부터 다시 · 답을 못 받은 날(오류·덜 끝난 색인)은 기록 그대로 ·
+    # 색인이 정상인지 확인 못 하면(_sm_alive) 답 없음(앞 상태 유지) · 날짜 기록은 품번이 공개 파일에 드러나지 않게 암호화해 kr_wait에(_kr_wait_seal · kr_none과 같은 열쇠 —
+    # 토큰이 짧으면 기록·전환 없이 예전처럼 미확인)
+    wkey = kkey if (test or len(_sku_token()) >= KR_NONE_MIN_TOK) else None
+    wst = _kr_wait_open(wkey, old.get("kr_wait")) if wkey else None
+    if wkey and wst is None:
+        log("SKU 정가: 사이트맵 7일 확인 기록을 못 읽어 처음부터 다시 셈(목록 토큰이 바뀌었을 수 있음)")
+        wst = {}
+    def wtag(b, c): return _kr_tag(wkey, f"wait|{b}|{c}")
+    def wday(x):
+        try:
+            return datetime.date.fromisoformat(str(x)[:10])
+        except ValueError:
+            return None
+    def canary(b):   # 받아 둔 국내 값 품번(최근 KR_WAIT_CANARY개 · 이전 값 빼고) + 그 브랜드 대표 상품 한국 값
+        qf = SKU_BRANDS[b]["q"]
+        ok_ = lambda it: isinstance(it, dict) and it.get("brand") == b and ((it.get("m") or {}).get("KR") or {}).get("p") and not ((it.get("m") or {}).get("KR") or {}).get("stale_since") and it.get("code")
+        xs = sorted((it for it in old_items.values() if ok_(it)), key=lambda it: str(it["m"]["KR"].get("obs_date") or it["m"]["KR"].get("seen") or ""), reverse=True)
+        return [qf(str(it["code"])) for it in xs[:KR_WAIT_CANARY]] + [qf(str(it["code"])) for it in rep_items if ok_(it) and it.get("kind") != "sku"][:KR_WAIT_CANARY]
+    n_wait = n_wnone = 0
+    sm_ok = {}
+    for (b_, cc_, q_), r_ in sorted(res.items()):
+        g_ = r_.get("got") if isinstance(r_.get("got"), dict) else None
+        if g_ is None:
+            continue
+        if cc_ != "KR" or not SKU_BRANDS.get(b_, {}).get("smwait") or wst is None:
+            if "__smiss__" in g_:
+                g_.setdefault("__unread__", set()).update(g_.pop("__smiss__"))   # 예전처럼 미확인
+            continue
+        if "err" in r_:
+            continue   # 답을 못 받음 — 기록 그대로
+        sm = set(g_.pop("__smiss__", None) or ())
+        noans = set(g_.get("__noans__") or ())
+        part_ = bool(r_.get("partial")) or bool(getattr(r_.get("ix"), "partial", False))
+        for c in {c for c in r_["codes"] if c in g_} | (set(r_["codes"]) - sm - noans if not part_ else set()):
+            wst.pop(wtag(b_, c), None)   # 사이트맵에 나옴(값 · 끝까지 받은 색인에 있는데 정가 못 읽음·한국 몰에 없음 등) — 처음부터 다시 · 덜 끝난 색인의 답은 나옴으로 보지 않음
+        if not sm:
+            continue
+        if b_ not in sm_ok:
+            sm_ok[b_] = _sm_alive(b_, idx.d.get(f"{b_} KR"), canary(b_))
+        if not sm_ok[b_]:
+            g_["__noans__"] = noans | sm   # 색인이 정상인지 확인 못 함 — 답 없음(앞 상태 유지 · 기록 그대로)
+            continue
+        for c in sorted(sm):
+            t_ = wtag(b_, c)
+            e = wst.get(t_)
+            if not e or wday(e[0]) is None or wday(e[1]) is None or wday(e[0]) > today:
+                e = [td, td]
+            e = [e[0], td]
+            wst[t_] = e
+            if (today - wday(e[0])).days >= KR_WAIT_DAYS - 1:
+                n_wnone += 1   # 7일 연속 없음 — 국내 공식 판매 없음(아래 국내 상태에서 none)
+            else:
+                g_.setdefault("__unread__", set()).add(c); n_wait += 1   # 아직 7일이 안 됨 — 예전처럼 미확인
+    if wst is not None:
+        live = {wtag(b, c) for (b, c) in tgt if SKU_BRANDS[b].get("smwait") and "KR" in SKU_BRANDS[b]["cc"]}
+        for t_ in list(wst):
+            d1 = wday(wst[t_][1])
+            if t_ not in live or d1 is None or (today - d1).days > KR_WAIT_KEEP:
+                wst.pop(t_)   # 목록에서 빠졌거나 오래 다시 확인 못 함 — 지움
+        meta["kr_wait"] = _kr_wait_seal(wkey, wst)
     # 새 값 정가 확인 — 정가 표시(정가 명세·취소선·compare_at·나이키 fullPrice·크록스 retailPrice — lst)가 없는 새 값은 같은 상품의 다른 나라 값(이미 받아 둔 값·이번 정가 표시 값)과
     # 대표 상품의 나라 쌍 정가 비율 가운데값(브랜드별 · 3개 이상)으로 견줘 1.25배(SKU_BF) 넘게 싸 보이면 보류(할인가를 정가로 저장하지 않게 — 한국·해외 모두)
     rat = collections.defaultdict(list)
@@ -6250,6 +6374,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
         + (f" · 모델 색상 정가가 달라 모델 값 안 씀 {band(n_mixed)}" if n_mixed else "")
         + (f" · 원단이 국내 몰에 없어 모델 값 안 씀 {band(n_fab)}" if n_fab else "")
         + f" · 이번 실행 요청 {band(cnt['req'] + cnt['fail'])}번" + (f"(+ 색인 목록 화면 {band(_IDX_PAGES[0])}쪽)" if _IDX_PAGES[0] else "") + (f" · Firecrawl 검색 {band(_FC['n'])}번" + (f"({_FC['stop']})" if _FC["stop"] else "") if _FC["n"] or _FC["stop"] else "") + _retail_net() + f" · 받음 {n_ok}(새 값 {n_new} · 한국 {n_kr}) · 못 받음 {band(cnt['fail'])} · 공식몰에 없음 {band(cnt['none'])}묶음"
+        + (f" · 사이트맵 7일 확인 {band(n_wait + n_wnone)}(7일 넘어 국내 공식 판매 없음 {band(n_wnone)})" if n_wait + n_wnone else "")
         + (f" · 정가 확인 보류 {band(n_hold)}" if n_hold else "") + (f" · 두 번째 차례 {band(cnt['late'])}" if cnt["late"] else "") + (f" · 남은 차례 {band(cnt['left'])}(다음 실행)" if cnt["left"] else "")
         + (lambda ks: f" · 한국 값 없는 상품 {len(ks)}(국내 공식몰에 없음 {ks.count('none')} · 미확인 {ks.count('unread')})" if ks else "")([it["kr_status"] for it in out if it.get("kr_status")])
         + (f" · 색인 못 만듦 {band(cnt['noidx'])}" if cnt["noidx"] else "") + f" · 약 {-(-int(time.time() - s0) // 60)}분" + (" · 시험 목록" if test else ""))
