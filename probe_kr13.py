@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 41차 — 국내 공식몰 상품 페이지 품번 칸·크록스 지비츠 정가 칸 진단(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 42차 — v1.58 크록스 지비츠·어그 슈마커 플러스 색상 이름 실제 페이지 확인(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -124,99 +124,51 @@ def erp():
                          "shapes": e["shapes"].most_common(10), "krst": dict(e["krst"]), "raw_names": dict(e["raw_names"].most_common(5))}
                      for b, e in sorted(by.items(), key=lambda kv: -kv[1]["sell"])}
     return out
-from html import unescape
 import hashlib
 H = lambda b: hashlib.sha256(b.encode()).hexdigest()[:16]
-KEY = lambda s: re.sub(r"[^0-9A-Z]", "", str(s or "").upper())
-D = lambda s: base64.b64decode(s).decode()
-HF, PY, FJ = D("aHR0cHM6Ly93d3cuaHlkcm8tZmxhc2suY28ua3I="), D("aHR0cHM6Ly9weXJlbmV4LWZhc2hpb24ua3I="), D("aHR0cHM6Ly93d3cuZmphbGxyYXZlbi5jby5rcg==")
-HHF, HPY, HFJ = "40cb218a7a84cb88", "474f8309e9821eed", "5dc5916efd517ede"
-GAPH = set()
 
 
-def gap(host):
-    if host not in GAPH:
-        pf.HOST_GAP[host] = max(pf.HOST_GAP.get(host, 0), pf.KR_GAP); GAPH.add(host)
+def summ(got, none):
+    return {"vals": {k: [v[0], (v[1] or {}).get("cur_price"), (v[1] or {}).get("shop"), v[5], str(v[4])[-60:]] for k, v in got.items() if not k.startswith("__")},
+            "keys": sorted(k for k in got if k.startswith("__")), "none": none}
 
 
-def dump(u, rxs, unc):
-    t, fu, st = T(u)
-    if not t:
-        return {"u": u[-80:], "err": fu}
-    ld = [n for n in pf._ld_nodes(t) if pf._types(n) & {"product", "productgroup"}]
-    o = {"u": u[-80:], "st": st, "final": str(fu)[-80:], "len": len(t),
-         "ld": [{k: str(n.get(k))[:100] for k in ("name", "sku", "mpn", "productID", "model", "gtin13") if n.get(k)} | {"offers": str(n.get("offers"))[:300]} for n in ld[:2]],
-         "meta": re.findall(r'<meta[^>]+(?:price|sku|product)[^>]*>', t)[:8]}
-    for nm, rx in rxs.items():
-        ms = list(re.finditer(rx, t))
-        o[nm] = {"n": len(ms), "vals": list(dict.fromkeys(m.group(0) for m in ms))[:10], "ctx": [re.sub(r"\s+", " ", t[max(0, m.start() - 150): m.end() + 150]) for m in ms[:3]]}
-    o["unc_hit"] = [c for c in unc if KEY(c) in KEY(t)][:5]
-    return o
-
-
-def p41a(B):
-    out = {}
-    gap(urllib.parse.urlsplit(HF).netloc); gap("hydro-flask.co.kr")
-    unc = (B.get(HHF) or {}).get("unc") or []
-    rx = {"erp": r"(?<![A-Z0-9])(?:HF)?(?:[A-Z]\d{2}[A-Z]{2,4}\d{3}|\d{2}-\d{2}-\d{4})(?![A-Z0-9])", "fld": r"상품코드|자체상품코드|모델명|모델번호|품번|제품코드|product_code|custom_product_code|model_name",
-          "price": r"product_price|product_custom|소비자가|판매가|정가"}
-    o = {"lists": {}, "pages": []}
-    links = []
-    for cn in ("24", "170", "157"):
-        t, fu, st = T(HF + "/product/list.html?cate_no=" + cn)
-        ls = list(dict.fromkeys(re.findall(r'href="(/product/[^"?#]+?/\d+/(?:category/\d+/display/\d+/)?)"', t or "")))
-        ls2 = list(dict.fromkeys(re.findall(r'product_no=(\d+)', t or "")))
-        o["lists"][cn] = {"st": st, "final": str(fu)[-60:], "n": len(ls), "ex": ls[:3], "pno": ls2[:6], "erp_hits": list(dict.fromkeys(re.findall(rx["erp"], t or "")))[:10]}
-        links += ls
-    links = list(dict.fromkeys(links))
-    for l_ in links[:5]:
-        o["pages"].append(dump(HF + l_, rx, unc))
-    pno = [re.search(r"/(\d+)/", l_).group(1) for l_ in links[:2] if re.search(r"/(\d+)/", l_)]
-    for n in pno[:1]:
-        o["pages"].append(dump(HF + "/product/detail.html?product_no=" + n, rx, unc))
-    o["unc_ex"] = unc[:5]
-    out["hf"] = o
-    print("p41a hf", flush=True)
-    # 피레넥스
-    gap(urllib.parse.urlsplit(PY).netloc)
-    unc = (B.get(HPY) or {}).get("unc") or []
-    rx = {"erp": r"(?<![A-Z0-9])H[A-Z]{2}\d{3}[A-Z](?:-\d{4}[A-Z])?(?![A-Z0-9])", "fld": r"상품코드|자체상품코드|모델명|품번|prod_code|product_code|\"code\"|sku",
-          "member": r"회원공개|회원\s*전용|로그인\s*후|member_only|is_member"}
-    o = {"pages": []}
-    for n in (437, 443, 300, 200):
-        o["pages"].append(dump(f"{PY}/shop_view/{n}", rx, unc))
-    t, fu, st = T(PY + "/search?keyword=" + urllib.parse.quote(unc[0] if unc else "HMY026P"))
-    o["search"] = {"st": st, "erp": list(dict.fromkeys(re.findall(rx["erp"], t or "")))[:10], "shop_view": list(dict.fromkeys(re.findall(r"/shop_view/\?idx=\d+|/shop_view/\d+", t or "")))[:10],
-                   "cards": sn(t or "", r"shop-item|item-wrap|_item|prod_list", 3, 200, 20)}
-    o["unc_ex"] = unc[:7]
-    out["py"] = o
-    print("p41a py", flush=True)
-    # 피엘라벤
-    gap(urllib.parse.urlsplit(FJ).netloc)
-    unc = (B.get(HFJ) or {}).get("unc") or []
-    rx = {"erp": r"(?<![0-9])\d{5}-\d{3}(?![0-9])", "erp2": r"(?<![0-9A-Z])F?\d{5}(?![0-9])", "fld": r"품번|모델|상품코드|스타일|STYLE|style_no|goods_code|prd_code", "price": r"정가|판매가|소비자가|price"}
-    o = {"pages": [dump(f"{FJ}/app/product/detail/{n}/0", rx, unc) for n in (134531, 134508)]}
-    t, fu, st = T(FJ + "/app/category/lists/007001002001")
-    o["list"] = {"st": st, "len": len(t or ""), "erp": list(dict.fromkeys(re.findall(rx["erp"], t or "")))[:10], "det": list(dict.fromkeys(re.findall(r"/app/product/detail/\d+/\d+", t or "")))[:6],
-                 "api": sn(t or "", r"/api/|axios|fetch\(", 4, 120, 40)}
-    o["unc_ex"] = unc
-    out["fj"] = o
-    return out
-
-
-def p41b(B):
-    out = {}
-    for host, cur in (("www.crocs.com", "USD"), ("www.crocs.co.uk", "GBP"), ("www.crocs.de", "EUR"), ("www.crocs.co.jp", "JPY"), ("www.crocs.co.kr", "KRW")):
-        gap(host)
-        for c in ("10008179", "10008182", "10006803"):
-            t, fu, st = T(f"https://{host}/p/x/{c}.html")
-            if not t:
-                out[f"{host}|{c}"] = {"err": fu}; continue
-            tt = t.replace('\\"', '"')
-            ms = [tt[m.start(): m.start() + 600] for m in re.finditer(r'"product":\{"slugUrl":"[^"]*","id":"' + c + '"', tt)]
-            ld = [{"sku": n.get("sku"), "offers": n.get("offers")} for n in pf._ld_nodes(t) if "product" in pf._types(n)]
-            out[f"{host}|{c}"] = {"st": st, "final": str(fu)[-70:], "blocks": ms[:2], "n_blocks": len(ms), "ld": ld[:2],
-                                  "other_ids": list(dict.fromkeys(re.findall(r'"product":\{"slugUrl":"[^"]*","id":"(\d+)"', tt)))[:6]}
+def p42(B):
+    for h_ in set(pf.SKU_KR_HOSTS) | set(pf.R29_HOSTS) | set(pf.ART_HOSTS) | {pf.SMK_HOST, "www.crocs.co.kr"}:
+        pf.HOST_GAP[h_] = max(pf.HOST_GAP.get(h_, 0), pf.KR_GAP)
+    out = {"jib": {}, "ugg": [], "crocs_unc": []}
+    for cc in pf.SKU_BRANDS["크록스"]["cc"]:
+        for c in ("10008179", "10008182"):
+            try:
+                out["jib"][f"{cc}|{c}"] = summ(*pf._sku_fetch("크록스", cc, c, [c], None))
+            except Exception as e:
+                out["jib"][f"{cc}|{c}"] = {"ex": f"{type(e).__name__}: {str(e)[:150]}"}
+    cr = (B.get("크록스") or {}).get("unc") or []
+    for c in cr[:6]:
+        if not re.match(pf.SKU_BRANDS["크록스"]["rx"], c):
+            out["crocs_unc"].append({"c": c, "shape": "x"}); continue
+        q = pf.SKU_BRANDS["크록스"]["q"](c)
+        try:
+            out["crocs_unc"].append({"c": c, **summ(*pf._sku_fetch("크록스", "KR", q, [c], None))})
+        except Exception as e:
+            out["crocs_unc"].append({"c": c, "ex": f"{type(e).__name__}: {str(e)[:150]}"})
+    ug = (B.get("어그") or {}).get("unc") or []
+    for c in list(dict.fromkeys(["1122550-CHE", "20496-CHE", "20955-BLK"] + ug))[:30]:
+        r = {"c": c}
+        try:
+            r.update(summ(*pf._sku_fetch("어그", "KR", c, [c], None)))
+        except Exception as e:
+            r["ex"] = f"{type(e).__name__}: {str(e)[:150]}"
+        try:
+            g2, n2 = pf._smk_fetch("어그", c, [c])
+            r["smk"] = summ(g2, n2)
+            for k, v in g2.items():
+                if not k.startswith("__") and v[4]:
+                    ok, why = pf._retail_page_check("shoemarker", pf.get(v[4]).text, c, v[4], v[0], "어그")
+                    r["audit"] = [ok, why]
+        except Exception as e:
+            r["smk_ex"] = f"{type(e).__name__}: {str(e)[:150]}"
+        out["ugg"].append(r)
     return out
 
 
@@ -226,10 +178,8 @@ try:
     if E.get("err"):
         res["err"] = E["err"]
     else:
-        B = {}
-        for b, e in (E.get("brands") or {}).items():
-            B[H(b)] = e; B[b] = e
-        res[TASK] = p41a(B) if TASK == "p41a" else p41b(B) if TASK == "p41b" else {"err": "task?"}
+        B = {b: e for b, e in (E.get("brands") or {}).items()}
+        res[TASK] = p42(B)
 except Exception:
     res[TASK + "_tb"] = traceback.format_exc()[-2500:]
 enc_out(res)
