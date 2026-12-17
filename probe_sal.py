@@ -1,103 +1,104 @@
 # -*- coding: utf-8 -*-
-# 임시 시험 — 살로몬 한국 공식몰(salomon.co.kr) 응답 진단 · 브랜치 전용 · PR 전에 지움
-import json, re, socket, sys, time, urllib.parse, urllib.robotparser
+# 임시 시험 2차 — 살로몬 한국 공식몰 새 쇼핑몰(상품 페이지 구조) 진단 · 브랜치 전용 · PR 전에 지움
+import json, re, sys, time, urllib.robotparser
+from html import unescape
 import requests
 sys.path.insert(0, ".")
 import price_fetch as pf
 
-UAS = [("지금 이름", pf.UA), ("11-23 전 이름", pf.OLD_UA)]
-HOSTS = ["salomon.co.kr", "www.salomon.co.kr"]
-PATHS = ["/robots.txt", "/", "/products/l47450600.json", "/products/l47450600", "/products/l41086600.json",
-         "/products.json?limit=1", "/sitemap.xml", "/collections/all", "/search?q=L47450600"]
-KEYS = ["shopify", "cdn.shopify", "cafe24", "echosting", "godomall", "makeshop", "imweb", "sixshop", "salesforce", "demandware",
-        "magento", "next.js", "__next_data__", "vtex", "cloudflare", "just a moment", "challenge", "captcha", "perimeterx", "px-captcha",
-        "akamai", "access denied", "점검", "리뉴얼", "오픈", "maintenance", "coming soon", "password", "amer sports", "아머스포츠"]
-HK = ["Content-Type", "Content-Length", "Server", "Location", "X-Shopify-Stage", "X-Sorting-Hat-ShopId", "X-Shopid", "Powered-By",
-      "X-Powered-By", "CF-Ray", "Via", "X-Cache", "X-Request-Id", "Set-Cookie", "Cache-Control", "X-Frame-Options", "Link"]
+B = "https://salomon.co.kr"
+s = requests.Session()
+HD = dict(pf.HDR)
+rt = s.get(B + "/robots.txt", headers=HD, timeout=25).text
+print("robots.txt 전체:\n" + rt)
+rp = urllib.robotparser.RobotFileParser(); rp.parse(rt.splitlines())
 
 
-def show(lbl, r, t0):
-    b = r.content or b""
-    txt = r.text if b else ""
-    title = re.search(r"<title[^>]*>(.*?)</title>", txt, re.S | re.I)
-    print(f"    HTTP {r.status_code} · {len(b)}바이트 · {time.time()-t0:.1f}초 · 제목 {title.group(1).strip()[:120] if title else '-'}")
-    for k in HK:
-        v = r.headers.get(k)
-        if v:
-            if k == "Set-Cookie":
-                v = " ".join(sorted(set(re.findall(r"(?:^|,\s*)([A-Za-z0-9_\-]+)=", v))))   # 쿠키 이름만
-            print(f"      {k}: {v[:200]}")
-    low = txt.lower()
-    hits = [k for k in KEYS if k in low]
-    print(f"      표식: {', '.join(hits) or '-'}")
-    try:
-        d = r.json()
-        print(f"      JSON: {type(d).__name__} 키 {list(d)[:8] if isinstance(d, dict) else len(d)}")
-        if isinstance(d, dict) and "product" in d:
-            p = d["product"]; v = (p.get("variants") or [{}])[0]
-            print(f"      상품: {p.get('title')} · 변형 {len(p.get('variants') or [])} · 첫 변형 sku {v.get('sku')} price {v.get('price')} compare {v.get('compare_at_price')}")
-        if isinstance(d, dict) and "products" in d:
-            print(f"      products {len(d['products'])}")
-    except Exception as e:
-        head = re.sub(r"\s+", " ", txt[:700])
-        print(f"      JSON 아님({type(e).__name__}) · 앞부분: {head}")
-        # 메타 넘김·스크립트 넘김
-        m = re.findall(r'(?:http-equiv=["\']refresh["\'][^>]*content=["\'][^"\']*url=([^"\']+))|(?:location\.(?:href|replace)\s*[=(]\s*["\']([^"\']+))', txt, re.I)
-        if m:
-            print(f"      넘김 단서: {m[:3]}")
-        links = sorted(set(re.findall(r'https?://([a-z0-9.\-]+)', low)))[:25]
-        print(f"      본문 속 주소(호스트): {', '.join(links)}")
-
-
-for h in HOSTS:
-    try:
-        print(f"[DNS] {h}: {sorted(set(a[4][0] for a in socket.getaddrinfo(h, 443)))}")
-    except Exception as e:
-        print(f"[DNS] {h}: 실패 {type(e).__name__}")
-    try:
-        print(f"[CNAME 추정] {h}: {socket.gethostbyname_ex(h)}")
-    except Exception as e:
-        print(f"[CNAME 추정] {h}: 실패 {type(e).__name__}")
-
-for lbl, ua in UAS:
-    s = requests.Session()
-    hd = dict(pf.HDR); hd["User-Agent"] = ua
-    for h in HOSTS:
-        base = f"https://{h}"
-        rp, rtxt = None, None
-        print(f"\n=== {lbl} · {h} ===")
-        for path in PATHS:
-            url = base + path
-            if path != "/robots.txt" and rp is not None:
-                bot = pf.BOT if ua == pf.UA else "sports-industry-monitor"
-                if not (rp.can_fetch(bot, url) and rp.can_fetch("*", url)):
-                    print(f"  {path}: robots.txt가 막음 — 요청 안 함"); continue
-            t0 = time.time()
-            try:
-                r = s.get(url, headers=hd, timeout=25, allow_redirects=False)
-            except Exception as e:
-                print(f"  {path}: 요청 실패 {type(e).__name__}: {str(e)[:200]}")
-                time.sleep(3); continue
-            print(f"  {path}:")
-            show(lbl, r, t0)
-            if path == "/robots.txt" and r.status_code == 200:
-                rtxt = r.text
-                rp = urllib.robotparser.RobotFileParser(); rp.parse(rtxt.splitlines())
-                print("      robots.txt 앞 40줄:")
-                for ln in rtxt.splitlines()[:40]:
-                    print("        " + ln[:160])
-            time.sleep(3)
-
-print("\n=== price_fetch get() 그대로(지금 이름) ===")
-for u in ["https://salomon.co.kr/products/l47450600.json", "https://salomon.co.kr/products.json?limit=1&page=1"]:
-    t0 = time.time()
-    try:
-        r = pf.get(u)
-        print(f"  {u}"); show("get", r, t0)
-        try:
-            pf._json(r); print("      _json OK")
-        except Exception as e:
-            print(f"      _json 오류 {type(e).__name__}: {e}")
-    except Exception as e:
-        print(f"  {u}: get 오류 {type(e).__name__}: {str(e)[:300]}")
+def fetch(url, follow=False):
+    if not (rp.can_fetch(pf.BOT, url) and rp.can_fetch("*", url)):
+        print(f"  robots.txt가 막음: {url}"); return None
     time.sleep(3)
+    r = s.get(url, headers=HD, timeout=25, allow_redirects=follow)
+    return r
+
+
+def ctx(t, pat, n=4, w=180):
+    out = []
+    for m in re.finditer(pat, t, re.I):
+        a, b = max(0, m.start() - w), min(len(t), m.end() + w)
+        out.append(re.sub(r"\s+", " ", t[a:b]))
+        if len(out) >= n: break
+    return out
+
+
+def dump(lbl, t):
+    tm = re.search(r'<title[^>]*>(.*?)</title>', t, re.S)
+    print(f"  [{lbl}] {len(t)}자 · 제목 {tm.group(1).strip()[:100] if tm else '-'}")
+    for i, j in enumerate(re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', t, re.S)):
+        print(f"    JSON-LD {i}: {re.sub(chr(10), ' ', j.strip())[:1500]}")
+    for m in re.findall(r'<meta[^>]+(?:property|name)=["\'](?:og:[^"\']*|product:[^"\']*|twitter:data[^"\']*)["\'][^>]*>', t)[:20]:
+        print(f"    meta: {m[:220]}")
+    for k in ["소비자가", "정상가", "판매가", "할인", "sell_prc", "normal_prc", "consumer", "org_price", "o_price", "price", "품번", "모델", "상품코드", "스타일", "style", "code"]:
+        for c in ctx(t, re.escape(k), n=2, w=160):
+            print(f"    '{k}' 곁: {c[:360]}")
+    hid = re.findall(r'<input[^>]+type=["\']hidden["\'][^>]*>', t)
+    print(f"    hidden input {len(hid)}개:")
+    for h in hid[:45]:
+        nm = re.search(r'name=["\']([^"\']+)', h); vl = re.search(r'value=["\']([^"\']*)', h)
+        print(f"      {nm.group(1) if nm else '?'} = {(vl.group(1) if vl else '')[:80]}")
+    for v in re.findall(r'(?:var|let|const)\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([^;\n]{1,160})', t)[:40]:
+        if re.search(r'pr[ic]|prc|sell|normal|consumer|sale|code|pno|stock|opt', v[0], re.I):
+            print(f"    변수 {v[0]} = {v[1][:160]}")
+
+
+HANDLES = {"l47450600": ("L47450600", "LG9333"), "l41086600": ("L41086600", "LG4239"), "l47132900": ("L47132900", "LI3335"),
+           "l41741300": ("L41741300", "LG9334"), "l49210800": ("L49210800", "LI8806")}
+for h, (code, alt) in HANDLES.items():
+    print(f"\n=== {h} ===")
+    r = fetch(f"{B}/products/{h}")
+    if r is None: continue
+    loc = r.headers.get("Location")
+    print(f"  /products/{h} → HTTP {r.status_code} · {loc}")
+    if not loc or "detail.php" not in loc: continue
+    r2 = fetch(B + loc if loc.startswith("/") else loc)
+    if r2 is None: continue
+    t = r2.text
+    print(f"  상품 페이지 HTTP {r2.status_code} · {len(r2.content)}바이트 · 넘김 {r2.headers.get('Location')}")
+    print(f"  품번 {code} 나옴 {t.count(code)}번 · 소문자 {t.lower().count(code.lower())} · 글로벌 {alt} {t.count(alt)}번")
+    for c in ctx(t, code, n=4):
+        print(f"    품번 곁: {c[:360]}")
+    if h == "l47450600":
+        dump("상품 페이지", t)
+    else:
+        for k in ["소비자가", "정상가", "판매가"]:
+            for c in ctx(t, k, n=1, w=140):
+                print(f"    '{k}' 곁: {c[:300]}")
+        for i, j in enumerate(re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', t, re.S)):
+            print(f"    JSON-LD {i}: {re.sub(chr(10), ' ', j.strip())[:700]}")
+
+print("\n=== 검색 ===")
+for q in ["L47450600", "L4745060", "LG9333"]:
+    r = fetch(f"{B}/shop/search_result.php?search_str={q}")
+    if r is None: continue
+    t = r.text
+    pn = sorted(set(re.findall(r'detail\.php\?pno=([0-9A-F]{32})', t)))
+    RX = r'검색결과|결과가 없|총\s*[0-9]+'
+    rg = ctx(t, RX, n=3, w=60)
+    print(f"  {q}: HTTP {r.status_code} · {len(t)}자 · 상품 {len(pn)}개 · 품번 나옴 {t.count(q)}번 · 결과 글: {rg}")
+    for c in ctx(t, q, n=3, w=220):
+        print(f"    곁: {c[:440]}")
+
+print("\n=== 분류 목록(남성 ALL) ===")
+r = fetch(f"{B}/shop/big_section.php?cno1=1771")
+if r is not None:
+    t = r.text
+    pn = re.findall(r'detail\.php\?pno=([0-9A-F]{32})', t)
+    print(f"  HTTP {r.status_code} · {len(t)}자 · 상품 링크 {len(pn)}개(서로 다른 {len(set(pn))}) · 쪽 단서 {ctx(t, 'page=|paging|pageRes|더보기', n=3, w=80)}")
+    i = t.find("detail.php?pno=")
+    if i > 0:
+        print(f"    첫 상품 카드: {re.sub(chr(10), ' ', t[max(0, i-700):i+1300])[:2000]}")
+print("\n=== 사이트맵 상품 주소 ===")
+r = fetch(f"{B}/sitemap.xml")
+if r is not None:
+    locs = re.findall(r'<loc>([^<]+)</loc>', r.text)
+    print(f"  loc {len(locs)}개 · detail {sum('detail.php' in l for l in locs)}개 · 예: {locs[:3]} … {locs[-3:]}")
