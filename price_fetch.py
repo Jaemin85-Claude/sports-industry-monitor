@@ -6094,21 +6094,19 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     sm_ok = {}
     for (b_, cc_, q_), r_ in sorted(res.items()):
         g_ = r_.get("got") if isinstance(r_.get("got"), dict) else None
-        if g_ is None:
-            continue
         if cc_ != "KR" or not SKU_BRANDS.get(b_, {}).get("smwait") or wst is None:
-            if "__smiss__" in g_:
+            if g_ and "__smiss__" in g_:
                 g_.setdefault("__unread__", set()).update(g_.pop("__smiss__"))   # 예전처럼 미확인
             continue
-        if "err" in r_:
-            continue   # 답을 못 받음 — 기록 그대로
-        sm = set(g_.pop("__smiss__", None) or ())
+        sm = set(g_.pop("__smiss__", None) or ()) if g_ is not None else set()
+        ix_ = idx.d.get(f"{b_} KR")
+        inx = isinstance(ix_, _Idx) and not getattr(ix_, "partial", False) and _sm_find(b_, ix_, q_)   # 끝까지 받은 오늘 색인에 이 열쇠가 있음
+        for c in r_.get("codes") or ():
+            if (g_ is not None and c in g_) or (inx and c not in sm):
+                wst.pop(wtag(b_, c), None)   # 사이트맵에 나옴(값 · 상품 페이지 오류·정가 못 읽음이어도 색인에 있음) — 처음부터 다시
+        if g_ is None or "err" in r_ or not sm:
+            continue   # 답을 못 받았거나 '사이트맵에 없음'이 아님 — 기록 그대로
         noans = set(g_.get("__noans__") or ())
-        part_ = bool(r_.get("partial")) or bool(getattr(r_.get("ix"), "partial", False))
-        for c in {c for c in r_["codes"] if c in g_} | (set(r_["codes"]) - sm - noans if not part_ else set()):
-            wst.pop(wtag(b_, c), None)   # 사이트맵에 나옴(값 · 끝까지 받은 색인에 있는데 정가 못 읽음·한국 몰에 없음 등) — 처음부터 다시 · 덜 끝난 색인의 답은 나옴으로 보지 않음
-        if not sm:
-            continue
         if b_ not in sm_ok:
             sm_ok[b_] = _sm_alive(b_, idx.d.get(f"{b_} KR"), canary(b_))
         if not sm_ok[b_]:
