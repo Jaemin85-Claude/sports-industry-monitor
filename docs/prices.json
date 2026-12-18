@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-18 16:24 KST",
+ "generated_at": "2026-12-19 07:48 KST",
  "fetched": "2026-12-18",
  "attempt": "2026-12-18",
  "cfg": "36ee655101f5",
- "kr_fetched": "2026-12-18",
+ "kr_fetched": "2026-12-19",
  "status": "ok",
  "items": [
   {
@@ -15,10 +15,10 @@
     "KR": {
      "p": 149000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(CW2288-111)",
      "obs": 149000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -98,10 +98,10 @@
     "KR": {
      "p": 139000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(DD1391-100)",
      "obs": 139000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -233,10 +233,10 @@
     "KR": {
      "p": 159000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(CN8490-100)",
      "obs": 159000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -309,10 +309,10 @@
     "KR": {
      "p": 129000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(BQ6806-100)",
      "obs": 129000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -418,10 +418,10 @@
     "KR": {
      "p": 119000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(DM4044-108)",
      "obs": 119000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -519,10 +519,10 @@
     "KR": {
      "p": 149000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(553558-161)",
      "obs": 149000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -610,10 +610,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(BV1358-003)",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -722,10 +722,10 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(604133-139)",
      "obs": 229000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -805,10 +805,10 @@
     "KR": {
      "p": 119000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(432997-107)",
      "obs": 119000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -912,10 +912,10 @@
     "KR": {
      "p": 99000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(DH2987-101)",
      "obs": 99000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -925,7 +925,7 @@
       ]
      ],
      "sp": 84100.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 85.0,
@@ -1016,10 +1016,10 @@
     "KR": {
      "p": 59000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(FD4116-001)",
      "obs": 59000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -1110,10 +1110,10 @@
     "KR": {
      "p": 39000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(CN9675-002)",
      "obs": 39000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -1123,7 +1123,7 @@
       ]
      ],
      "sp": 33100.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 37.0,
@@ -1217,10 +1217,10 @@
     "KR": {
      "p": 109000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(DA6364-101)",
      "obs": 109000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -1230,7 +1230,7 @@
       ]
      ],
      "sp": 81700.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 90.0,
@@ -1336,10 +1336,10 @@
     "KR": {
      "p": 149000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(FD0736-100)",
      "obs": 149000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -1446,10 +1446,10 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(921826-101)",
      "obs": 229000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -1513,10 +1513,10 @@
     "KR": {
      "p": 99000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(CW4555-002)",
      "obs": 99000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -1607,10 +1607,10 @@
     "KR": {
      "p": 39000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(343880-090)",
      "obs": 39000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -1620,7 +1620,7 @@
       ]
      ],
      "sp": 33100.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 30.0,
@@ -1663,10 +1663,10 @@
     "KR": {
      "p": 139000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(CN0149-001)",
      "obs": 139000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -1728,10 +1728,10 @@
     "KR": {
      "p": 159000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(CW2289-111)",
      "obs": 159000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -1818,10 +1818,10 @@
     "KR": {
      "p": 45000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://api.nike.com/product_feed/threads/v3/?filter=marketplace(KR)&filter=language(ko)&filter=channelId(d9a5bc42-4b9c-4976-858a-f159cf99c647)&filter=productInfo.merchProduct.styleColor(DC4244-010)",
      "obs": 45000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -1921,10 +1921,10 @@
     "KR": {
      "p": 149000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%EC%8A%A4%ED%94%BC%EB%93%9C%EC%BA%A3-og-%3Cbr%3Espeedcat-og/398846.html",
      "obs": 149000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -2096,10 +2096,10 @@
     "KR": {
      "p": 119000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%ED%8C%94%EB%A0%88%EB%A5%B4%EB%AA%A8-%3Cbr%3Epalermo/396463.html",
      "obs": 119000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -2232,10 +2232,10 @@
     "KR": {
      "p": 179000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%EB%AA%A8%EC%8A%A4%ED%8A%B8%EB%A1%9C-og-%3Cbr%3Emostro-og/397330.html",
      "obs": 179000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -2419,10 +2419,10 @@
     "KR": {
      "p": 119000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%EC%8A%A4%EC%9B%A8%EC%9D%B4%EB%93%9C-%ED%81%B4%EB%9E%98%EC%8B%9D%3Cbr%3Esuede-classic/399781.html",
      "obs": 119000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -2546,10 +2546,10 @@
     "KR": {
      "p": 289000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%EC%97%98%EB%A6%AC%ED%8A%B8-4-%3Cbr%3Edeviate-nitro-elite-4/312127.html",
      "obs": 289000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -2579,7 +2579,7 @@
       ]
      ],
      "sp": 109000.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 250.0,
@@ -2698,10 +2698,10 @@
     "KR": {
      "p": 119000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%EC%8A%A4%ED%94%BC%EB%93%9C%EC%BA%A3-go-%EC%9A%B0%EB%A8%BC%EC%8A%A4-%3Cbr%3Espeedcat-go-wns/403589.html",
      "obs": 119000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -2718,7 +2718,7 @@
       ]
      ],
      "sp": 95200.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 90.0,
@@ -2816,10 +2816,10 @@
     "KR": {
      "p": 329000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%EC%97%98%EB%A6%AC%ED%8A%B8-%ED%8A%B8%EB%A0%88%EC%9D%BC-%3Cbr%3Edeviate-nitro-elite-trail/310034.html",
      "obs": 329000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -2829,7 +2829,7 @@
       ]
      ],
      "sp": 230300.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 250.0,
@@ -2870,10 +2870,10 @@
     "KR": {
      "p": 99000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/t7-always-on-%EC%88%8F-%EA%B8%B0%EC%9E%A5-%ED%8A%B8%EB%9E%99-%EC%9E%90%EC%BC%93-%3Cbr%3Et7-always-on-short-track-jacket/629796.html",
      "obs": 99000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -2883,7 +2883,7 @@
       ]
      ],
      "sp": 49500.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 70.0,
@@ -3023,10 +3023,10 @@
     "KR": {
      "p": 329000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%EC%97%98%EB%A6%AC%ED%8A%B8-%ED%8A%B8%EB%A0%88%EC%9D%BC-%EC%9A%B0%EB%A8%BC%EC%8A%A4-%3Cbr%3Edeviate-nitro-elite-trail-wn/310468.html",
      "obs": 329000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -3099,10 +3099,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-2-%3Cbr%3Eforeverrun-nitro-2/310109.html",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -3120,7 +3120,7 @@
       ]
      ],
      "sp": 111440.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 150.0,
@@ -3205,10 +3205,10 @@
     "KR": {
      "p": 169000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%ED%82%B9-%EC%9D%B8%EB%8F%84%EC%96%B4-%3Cbr%3Eking-indoor/401683.html",
      "obs": 169000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -3301,10 +3301,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-2-%EC%9A%B0%EB%A8%BC%EC%8A%A4-%3Cbr%3Eforeverrun-nitro-2-wn/310471.html",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -3322,7 +3322,7 @@
       ]
      ],
      "sp": 111440.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 150.0,
@@ -3406,10 +3406,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-3-%3Cbr%3Eforeverrun-nitro-3/312942.html",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -3427,7 +3427,7 @@
       ]
      ],
      "sp": 159200.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 150.0,
@@ -3505,10 +3505,10 @@
     "KR": {
      "p": 219000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-4-%3Cbr%3Edeviate-nitro-4/312123.html",
      "obs": 219000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -3530,7 +3530,7 @@
       ]
      ],
      "sp": 137970.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 170.0,
@@ -3624,10 +3624,10 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%EB%A7%A4%EA%B7%B8%EB%A7%A5%EC%8A%A4-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-2-%3Cbr%3Emagmax-nitro-2/312125.html",
      "obs": 239000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -3670,10 +3670,14 @@
       [
        "2026-12-18",
        99000.0
+      ],
+      [
+       "2026-12-19",
+       172080.0
       ]
      ],
-     "sp": 99000.0,
-     "sp_date": "2026-12-18"
+     "sp": 172080.0,
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 180.0,
@@ -3786,10 +3790,10 @@
     "KR": {
      "p": 129000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/h-street-og/403692.html",
      "obs": 129000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -3807,7 +3811,7 @@
       ]
      ],
      "sp": 72240.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 85.0,
@@ -3917,10 +3921,10 @@
     "KR": {
      "p": 119000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%EC%8A%A4%ED%94%BC%EB%93%9C%EC%BA%A3-%EB%B0%9C%EB%A0%9B-sd-%EC%9A%B0%EB%A8%BC%EC%8A%A4-%3Cbr%3Espeedcat-ballet-sd-wns/401287.html",
      "obs": 119000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -3942,7 +3946,7 @@
       ]
      ],
      "sp": 39000.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 90.0,
@@ -4020,10 +4024,10 @@
     "KR": {
      "p": 109000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/t7-%EC%98%AC%EC%9B%A8%EC%9D%B4%EC%A6%88-%EC%98%A8-%ED%8A%B8%EB%9E%99-%EC%9E%90%EC%BC%93-%3Cbr%3Et7-always-on-track-jacket-dk/629587.html",
      "obs": 109000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -4041,7 +4045,7 @@
       ]
      ],
      "sp": 61040.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 75.0,
@@ -4147,10 +4151,10 @@
     "KR": {
      "p": 179000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%EB%B2%A8%EB%A1%9C%EC%8B%9C%ED%8B%B0-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-5-%3Cbr%3Evelocity-nitro-5/312944.html",
      "obs": 179000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -4172,7 +4176,7 @@
       ]
      ],
      "sp": 128880.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 140.0,
@@ -4252,10 +4256,10 @@
     "KR": {
      "p": 39000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.puma.com/kr/ko/pd/%EC%97%AC%EC%84%B1-%EB%9F%B0-%EB%B2%A8%EB%A1%9C%EC%8B%9C%ED%8B%B0-%ED%8B%B0%EC%85%94%EC%B8%A0(poly)-%3Cbr%3Ew-run-velocity-tee-(poly)/526578.html",
      "obs": 39000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -4273,7 +4277,7 @@
       ]
      ],
      "sp": 21840.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 23.0,
@@ -4327,10 +4331,10 @@
     "KR": {
      "p": 219000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudmonster-1-m-3mf3074/mens/black-shoes-3MF30740553",
      "obs": 219000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -4372,10 +4376,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloud-6-m-3mf1007/mens/white-white-shoes-3MF10071200",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -4437,10 +4441,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudsurfer-2-3mf1012/mens/black-black-shoes-3MF10121043",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -4538,10 +4542,10 @@
     "KR": {
      "p": 219000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudsoma-m-3mf3065/mens/black-black-shoes-3MF30651043",
      "obs": 219000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -4592,10 +4596,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/the-roger-advantage-m-3mf3064/mens/white-white-shoes-3MF30641200",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -4657,10 +4661,10 @@
     "KR": {
      "p": 249000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudmonster-1-wp-m-3mg1070/mens/black-black-shoes-3MG10701043",
      "obs": 249000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -4711,10 +4715,10 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudmonster-3-m-3mg1005/mens/black-black-shoes-3MG10051043",
      "obs": 229000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -4776,10 +4780,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudrunner-3-m-3mg1007/mens/black-black-shoes-3MG10071043",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -4841,10 +4845,10 @@
     "KR": {
      "p": 209000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloud-x-5-m-3mg3008/mens/black-black-shoes-3MG30081043",
      "obs": 209000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -4906,10 +4910,10 @@
     "KR": {
      "p": 219000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloud-6-wp-3mf1006/mens/black-black-shoes-3MF10061043",
      "obs": 219000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -4971,10 +4975,10 @@
     "KR": {
      "p": 209000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloud-6-coast-3mf1003/mens/black-rock-shoes-3MF10030080",
      "obs": 209000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5036,10 +5040,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudzone-3mf1008/mens/black-eclipse-shoes-3MF10080106",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5101,10 +5105,10 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudrock-low-wp-3mf1025/mens/black-black-shoes-3MF10251043",
      "obs": 239000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5166,10 +5170,10 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudultra-3-m-3mf3023/mens/black-black-shoes-3MF30231043",
      "obs": 229000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5253,10 +5257,10 @@
     "KR": {
      "p": 329000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudboom-strike-2-u-3ug3005/unisex/white-lime-shoes-3UG30052929",
      "obs": 329000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5307,10 +5311,10 @@
     "KR": {
      "p": 189000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudsurfer-next-3me3002/mens/white-white-shoes-3ME30021200",
      "obs": 189000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5407,10 +5411,10 @@
     "KR": {
      "p": 219000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudsurfer-max-m-3mf3043/mens/white-white-shoes-3MF30431200",
      "obs": 219000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5472,10 +5476,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloud-6-3wf1006/womens/black-black-shoes-3WF10061043",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5537,10 +5541,10 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudmonster-3-w-3wg1003/womens/black-black-shoes-3WG10031043",
      "obs": 229000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5602,10 +5606,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.on.com/ko-kr/products/cloudrunner-3-w-3wg1005/womens/black-black-shoes-3WG10051043",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5667,10 +5671,10 @@
     "KR": {
      "p": 295000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://salomon.co.kr/shop/detail.php?pno=C4F796AFBC6267501964B46427B3F6BA",
      "obs": 295000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5712,10 +5716,10 @@
     "KR": {
      "p": 280000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://salomon.co.kr/shop/detail.php?pno=BE53EE61104935234B174E62A07E53CF",
      "obs": 280000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5757,10 +5761,10 @@
     "KR": {
      "p": 290000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://salomon.co.kr/shop/detail.php?pno=CDF1035C34EC380218A8CC9A43D438F9",
      "obs": 290000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5784,13 +5788,11 @@
     "DE": {
      "p": 190.0,
      "cur": "EUR",
-     "seen": "2026-12-11",
+     "seen": "2026-12-19",
      "url": "https://www.salomon.com/de-de/product/xt-4-og-li3335",
      "obs": 190.0,
-     "obs_date": "2026-12-11",
-     "sale": false,
-     "stale_since": "2026-12-11",
-     "why": "HTTP 403(접속 차단 — 우회하지 않음)"
+     "obs_date": "2026-12-19",
+     "sale": false
     }
    },
    "cat": "shoe"
@@ -5804,44 +5806,38 @@
     "KR": {
      "p": 240000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://salomon.co.kr/shop/detail.php?pno=A14AC55A4F27472C5D894EC1C3C743D2",
      "obs": 240000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
      "p": 165.0,
      "cur": "USD",
-     "seen": "2026-12-11",
+     "seen": "2026-12-19",
      "url": "https://www.salomon.com/en-us/product/xt-6-expanse-lg9334",
      "obs": 165.0,
-     "obs_date": "2026-12-11",
-     "sale": false,
-     "stale_since": "2026-12-11",
-     "why": "이번 실행에서 이 사이트가 막음 — 더 요청 안 함"
+     "obs_date": "2026-12-19",
+     "sale": false
     },
     "GB": {
      "p": 150.0,
      "cur": "GBP",
-     "seen": "2026-12-11",
+     "seen": "2026-12-19",
      "url": "https://www.salomon.com/en-gb/product/xt-6-expanse-lg9334",
      "obs": 150.0,
-     "obs_date": "2026-12-11",
-     "sale": false,
-     "stale_since": "2026-12-11",
-     "why": "이번 실행에서 이 사이트가 막음 — 더 요청 안 함"
+     "obs_date": "2026-12-19",
+     "sale": false
     },
     "DE": {
      "p": 165.0,
      "cur": "EUR",
-     "seen": "2026-12-11",
+     "seen": "2026-12-19",
      "url": "https://www.salomon.com/de-de/product/xt-6-expanse-lg9334",
      "obs": 165.0,
-     "obs_date": "2026-12-11",
-     "sale": false,
-     "stale_since": "2026-12-11",
-     "why": "이번 실행에서 이 사이트가 막음 — 더 요청 안 함"
+     "obs_date": "2026-12-19",
+     "sale": false
     }
    },
    "cat": "shoe"
@@ -5855,44 +5851,38 @@
     "KR": {
      "p": 320000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://salomon.co.kr/shop/detail.php?pno=29586CB449C90E249F1F09A0A4EE245A",
      "obs": 320000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
      "p": 220.0,
      "cur": "USD",
-     "seen": "2026-12-11",
+     "seen": "2026-12-19",
      "url": "https://www.salomon.com/en-us/product/xt-4-og-gore-tex-li8806",
      "obs": 220.0,
-     "obs_date": "2026-12-11",
-     "sale": false,
-     "stale_since": "2026-12-11",
-     "why": "이번 실행에서 이 사이트가 막음 — 더 요청 안 함"
+     "obs_date": "2026-12-19",
+     "sale": false
     },
     "GB": {
      "p": 195.0,
      "cur": "GBP",
-     "seen": "2026-12-11",
+     "seen": "2026-12-19",
      "url": "https://www.salomon.com/en-gb/product/xt-4-og-gore-tex-li8806",
      "obs": 195.0,
-     "obs_date": "2026-12-11",
-     "sale": false,
-     "stale_since": "2026-12-11",
-     "why": "이번 실행에서 이 사이트가 막음 — 더 요청 안 함"
+     "obs_date": "2026-12-19",
+     "sale": false
     },
     "DE": {
      "p": 210.0,
      "cur": "EUR",
-     "seen": "2026-12-11",
+     "seen": "2026-12-19",
      "url": "https://www.salomon.com/de-de/product/xt-4-og-gore-tex-li8806",
      "obs": 210.0,
-     "obs_date": "2026-12-11",
-     "sale": false,
-     "stale_since": "2026-12-11",
-     "why": "이번 실행에서 이 사이트가 막음 — 더 요청 안 함"
+     "obs_date": "2026-12-19",
+     "sale": false
     }
    },
    "cat": "shoe"
@@ -5906,10 +5896,10 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/boots-1461-black-smooth",
      "obs": 229000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5942,10 +5932,10 @@
     "KR": {
      "p": 309000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/boots-jadon-black-15265001",
      "obs": 309000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -5978,10 +5968,10 @@
     "KR": {
      "p": 279000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/boots-1460-cherry-red-11822600",
      "obs": 279000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -6034,10 +6024,10 @@
     "KR": {
      "p": 279000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/boots-2976ys-black-smooth",
      "obs": 279000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -6070,10 +6060,10 @@
     "KR": {
      "p": 289000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/boots-1460-bex-black-smooth",
      "obs": 289000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -6090,7 +6080,7 @@
       ]
      ],
      "sp": 231200.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 180.0,
@@ -6142,10 +6132,10 @@
     "KR": {
      "p": 279000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/1460-mofalse",
      "obs": 279000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -6188,10 +6178,10 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/adeurian",
      "obs": 239000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -6208,7 +6198,7 @@
       ]
      ],
      "sp": 203150.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 160.0,
@@ -6250,10 +6240,10 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/shoes-8065-maryjane-black-smooth-12916001",
      "obs": 229000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -6270,7 +6260,7 @@
       ]
      ],
      "sp": 171750.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 150.0,
@@ -6312,10 +6302,10 @@
     "KR": {
      "p": 299000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/singkeulreeo",
      "obs": 299000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -6348,10 +6338,10 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/shoes-1461-mono-black-14345001",
      "obs": 229000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -6394,10 +6384,10 @@
     "KR": {
      "p": 319000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/boots-2976-quad-black-polished-smooth",
      "obs": 319000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -6440,10 +6430,10 @@
     "KR": {
      "p": 249000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/shoes-1461-bex-black-smooth",
      "obs": 249000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -6486,10 +6476,10 @@
     "KR": {
      "p": 269000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/shoes-1461-quad-retro-25567001",
      "obs": 269000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -6507,7 +6497,7 @@
       ]
      ],
      "sp": 201750.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 175.0,
@@ -6549,10 +6539,10 @@
     "KR": {
      "p": 229000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/14852001",
      "obs": 229000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -6570,7 +6560,7 @@
       ]
      ],
      "sp": 171750.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 145.0,
@@ -6612,10 +6602,10 @@
     "KR": {
      "p": 299000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/core-1490-black-virgina",
      "obs": 299000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -6633,7 +6623,7 @@
       ]
      ],
      "sp": 164450.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 180.0,
@@ -6666,10 +6656,10 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/boots-church-black-16054001",
      "obs": 239000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -6712,10 +6702,10 @@
     "KR": {
      "p": 349000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/bintiji-1460",
      "obs": 349000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -6748,10 +6738,10 @@
     "KR": {
      "p": 299000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/bintiji-1461",
      "obs": 299000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -6784,10 +6774,10 @@
     "KR": {
      "p": 279000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/boots-1460-virginia-13512006",
      "obs": 279000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -6820,10 +6810,10 @@
     "KR": {
      "p": 349000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.drmartens.co.kr/products/boots-2976-black-quillon-25747001",
      "obs": 349000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -6856,10 +6846,10 @@
     "KR": {
      "p": 785000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/DRAGON_DIFFUSION/Product/W2BAS26025DBR",
      "obs": 785000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -6933,10 +6923,10 @@
     "KR": {
      "p": 745000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/DRAGON_DIFFUSION/Product/W2BAS26026BKX",
      "obs": 745000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -7004,10 +6994,10 @@
     "KR": {
      "p": 560000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/DRAGON_DIFFUSION/Product/W2BAS26029BKX",
      "obs": 560000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -7068,10 +7058,10 @@
     "KR": {
      "p": 530000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/DRAGON_DIFFUSION/Product/W2BAS26024BKX",
      "obs": 530000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -7126,10 +7116,10 @@
     "KR": {
      "p": 745000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/DRAGON_DIFFUSION/Product/W2BAS26027DBR",
      "obs": 745000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -7202,10 +7192,10 @@
     "KR": {
      "p": 830000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/DRAGON_DIFFUSION/Product/W2BAS26030DBR",
      "obs": 830000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -7283,10 +7273,10 @@
     "KR": {
      "p": 450000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/DRAGON_DIFFUSION/Product/W2BAS26028DBR",
      "obs": 450000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -7310,10 +7300,10 @@
     "KR": {
      "p": 209000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760508652696038BK01",
      "obs": 209000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -7355,10 +7345,10 @@
     "KR": {
      "p": 195000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760507742896066BK01",
      "obs": 195000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -7400,10 +7390,10 @@
     "KR": {
      "p": 169000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760508641433091BK01",
      "obs": 169000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -7445,10 +7435,10 @@
     "KR": {
      "p": 189000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760510634046010NO01",
      "obs": 189000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -7481,10 +7471,10 @@
     "KR": {
      "p": 149000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760066476268098BK01",
      "obs": 149000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -7517,10 +7507,10 @@
     "KR": {
      "p": 209000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760508619617098BK01",
      "obs": 209000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -7569,10 +7559,10 @@
     "KR": {
      "p": 195000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760507733522065BK01",
      "obs": 195000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -7605,10 +7595,10 @@
     "KR": {
      "p": 219000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760507760063021BK01",
      "obs": 219000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -7641,10 +7631,10 @@
     "KR": {
      "p": 180000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760084797358063BK01",
      "obs": 180000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -7683,10 +7673,10 @@
     "KR": {
      "p": 289000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760508591697023BK01",
      "obs": 289000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -7725,10 +7715,10 @@
     "KR": {
      "p": 259000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1792133875939070BK01",
      "obs": 259000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -7752,10 +7742,10 @@
     "KR": {
      "p": 289000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1792133666918092BK01",
      "obs": 289000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -7779,10 +7769,10 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760508601844067BK01",
      "obs": 239000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -7806,10 +7796,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1785476517288037BK01",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -7833,10 +7823,10 @@
     "KR": {
      "p": 189000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760508683714035NO01",
      "obs": 189000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -7860,10 +7850,10 @@
     "KR": {
      "p": 259000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760084986999013BK01",
      "obs": 259000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -7905,10 +7895,10 @@
      "seen": "2026-11-26",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1789969305240016BK01",
      "obs": 236980.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 236980.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-11-27",
@@ -7937,10 +7927,10 @@
     "KR": {
      "p": 269000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1774579934235020BK01",
      "obs": 269000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -7967,10 +7957,10 @@
      "seen": "2026-11-30",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760084821690065BK01",
      "obs": 236980.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 236980.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-01",
@@ -7999,10 +7989,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.kolonmall.com/Brands/HUNTER/Product/K1784599846737092BK01",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -9165,10 +9155,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EB%9D%BC%EC%9D%B4%EB%93%9C-19-whitecrimson/210/",
      "obs": 107400.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 107400.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9256,10 +9246,10 @@
      "seen": "2026-11-30",
      "url": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%97%94%EB%8F%8C%ED%95%80-%EC%8A%A4%ED%94%BC%EB%93%9C-5-whitecrimson/220/",
      "obs": 153300.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 153300.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9318,10 +9308,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%97%94%EB%8F%8C%ED%95%80-%ED%94%84%EB%A1%9C-5-whiteblack/302/",
      "obs": 239200.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 239200.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9405,10 +9395,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84-24-triple-black/418/",
      "obs": 156750.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 156750.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9462,10 +9452,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C-19-fossilcarbon/372/",
      "obs": 107400.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 107400.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9535,10 +9525,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%ED%97%88%EB%A6%AC%EC%BC%80%EC%9D%B8-26-triple-black/535/",
      "obs": 156750.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 156750.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9608,10 +9598,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%ED%82%A8%EB%B0%94%EB%9D%BC-16-blackwhite/153/",
      "obs": 95400.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 95400.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9643,10 +9633,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%97%94%EB%8F%8C%ED%95%80-%EC%95%84%EC%A3%BC%EB%9D%BC-whitecrimson/314/",
      "obs": 132300.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 132300.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9714,10 +9704,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EC%97%AC%EC%84%B1-%EC%97%94%EB%8F%8C%ED%95%80-%EC%95%84%EC%A3%BC%EB%9D%BC-ivorywhite/307/",
      "obs": 132300.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 132300.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9785,10 +9775,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EC%97%AC%EC%84%B1-%EC%97%94%EB%8F%8C%ED%95%80-%ED%94%84%EB%A1%9C-5-whiteblack/298/",
      "obs": 239200.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 239200.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9854,10 +9844,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%98%B4%EB%8B%88-st-23-triple-black/289/",
      "obs": 119400.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 119400.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9893,10 +9883,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EA%B3%B5%EC%9A%A9-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%84%88-80-blackwhite/222/",
      "obs": 83300.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 83300.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9964,10 +9954,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EA%B3%B5%EC%9A%A9-%EB%A6%AC%EC%BB%A4%EB%B2%84%EB%A6%AC-%ED%9B%84%EB%94%94-light-grey-heather/275/",
      "obs": 95200.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 95200.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -9999,10 +9989,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%ED%97%88%EB%A6%AC%EC%BC%80%EC%9D%B8-%EC%9B%8C%ED%84%B0%ED%94%84%EB%A3%A8%ED%94%84-%EC%9E%AC%ED%82%B7-white-black/278/",
      "obs": 269100.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 269100.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -10039,10 +10029,10 @@
     "KR": {
      "p": 59000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%8A%A4%ED%86%B1%EC%9B%8C%EC%B9%98-%EB%A1%B1-%EC%8A%AC%EB%A6%AC%EB%B8%8C-ivory-heather/271/",
      "obs": 59000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -10098,10 +10088,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EB%82%A8%EC%84%B1-%EC%95%84%EC%9B%83%ED%8E%98%EC%9D%B4%EC%8A%A4-5%EC%9D%B8%EC%B9%98-%EC%87%BC%EC%B8%A0-black/250/",
      "obs": 48300.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 48300.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -10148,10 +10138,10 @@
     "KR": {
      "p": 369000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://saucony.co.kr/product/%EA%B3%B5%EC%9A%A9-%EC%97%94%EB%8F%8C%ED%95%80-%EC%97%98%EB%A6%AC%ED%8A%B8-3-whiteblack/478/",
      "obs": 369000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -10196,10 +10186,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EC%97%AC%EC%84%B1-%ED%97%88%EB%A6%AC%EC%BC%80%EC%9D%B8-26-triple-black/531/",
      "obs": 156750.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 156750.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -10269,10 +10259,10 @@
      "seen": "2026-12-01",
      "url": "https://saucony.co.kr/product/%EA%B3%B5%EC%9A%A9-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%A6%AC%EB%93%9C-%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%97%84%ED%94%84-4-blacksilver/190/",
      "obs": 135850.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sp": 135850.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-03",
@@ -10630,10 +10620,10 @@
     "KR": {
      "p": 480000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686241",
      "obs": 480000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -10715,10 +10705,10 @@
     "KR": {
      "p": 430000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686749",
      "obs": 430000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -10780,10 +10770,10 @@
     "KR": {
      "p": 330000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686323",
      "obs": 330000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -10865,10 +10855,10 @@
     "KR": {
      "p": 310000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686259",
      "obs": 310000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -10950,10 +10940,10 @@
     "KR": {
      "p": 690000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686764",
      "obs": 690000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11007,10 +10997,10 @@
     "KR": {
      "p": 290000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686432",
      "obs": 290000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11091,10 +11081,10 @@
     "KR": {
      "p": 350000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686729",
      "obs": 350000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11138,10 +11128,10 @@
     "KR": {
      "p": 380000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686215",
      "obs": 380000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11195,10 +11185,10 @@
     "KR": {
      "p": 250000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686681",
      "obs": 250000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11252,10 +11242,10 @@
     "KR": {
      "p": 490000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686731",
      "obs": 490000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11309,10 +11299,10 @@
     "KR": {
      "p": 710000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686750",
      "obs": 710000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11366,10 +11356,10 @@
     "KR": {
      "p": 290000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686685",
      "obs": 290000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11413,10 +11403,10 @@
     "KR": {
      "p": 280000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686986",
      "obs": 280000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11470,10 +11460,10 @@
     "KR": {
      "p": 310000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686680",
      "obs": 310000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -11518,10 +11508,10 @@
     "KR": {
      "p": 250000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686228",
      "obs": 250000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11575,10 +11565,10 @@
     "KR": {
      "p": 380000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686229",
      "obs": 380000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11623,10 +11613,10 @@
     "KR": {
      "p": 490000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686738",
      "obs": 490000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11680,10 +11670,10 @@
     "KR": {
      "p": 170000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/687008",
      "obs": 170000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11737,10 +11727,10 @@
     "KR": {
      "p": 170000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686883",
      "obs": 170000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11824,10 +11814,10 @@
     "KR": {
      "p": 170000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://arcteryx.co.kr/products/view/686342",
      "obs": 170000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11872,10 +11862,10 @@
     "KR": {
      "p": 169000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000673",
      "obs": 169000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -11953,10 +11943,10 @@
     "KR": {
      "p": 169000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000679",
      "obs": 169000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12034,10 +12024,10 @@
     "KR": {
      "p": 169000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000653",
      "obs": 169000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12098,10 +12088,10 @@
     "KR": {
      "p": 209000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000996",
      "obs": 209000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12174,10 +12164,10 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000580",
      "obs": 239000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12262,10 +12252,10 @@
     "KR": {
      "p": 169000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000804",
      "obs": 169000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12317,10 +12307,10 @@
     "KR": {
      "p": 149000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000001043",
      "obs": 149000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12393,10 +12383,10 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000868",
      "obs": 239000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12467,10 +12457,10 @@
     "KR": {
      "p": 219000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000001054",
      "obs": 219000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12548,10 +12538,10 @@
     "KR": {
      "p": 269000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000945",
      "obs": 269000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12594,10 +12584,10 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000638",
      "obs": 239000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12669,10 +12659,10 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000860",
      "obs": 239000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -12732,10 +12722,10 @@
     "KR": {
      "p": 279000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000890",
      "obs": 279000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12796,10 +12786,10 @@
     "KR": {
      "p": 279000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000588",
      "obs": 279000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12881,10 +12871,10 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000952",
      "obs": 239000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -12937,10 +12927,10 @@
     "KR": {
      "p": 209000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000986",
      "obs": 209000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13012,10 +13002,10 @@
     "KR": {
      "p": 159000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000001045",
      "obs": 159000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13087,10 +13077,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000585",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -13100,7 +13090,7 @@
       ]
      ],
      "sp": 159200.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 165.0,
@@ -13171,10 +13161,10 @@
     "KR": {
      "p": 239000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000073",
      "obs": 239000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13225,10 +13215,10 @@
     "KR": {
      "p": 179000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000991",
      "obs": 179000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13270,10 +13260,10 @@
     "KR": {
      "p": 69000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000050",
      "obs": 69000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13301,10 +13291,10 @@
     "KR": {
      "p": 69000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000084",
      "obs": 69000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13332,10 +13322,10 @@
     "KR": {
      "p": 89000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000159",
      "obs": 89000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13363,10 +13353,10 @@
     "KR": {
      "p": 99000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000062",
      "obs": 99000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13394,10 +13384,10 @@
     "KR": {
      "p": 99000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000058",
      "obs": 99000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13425,10 +13415,10 @@
     "KR": {
      "p": 89000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000087",
      "obs": 89000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    },
@@ -13446,10 +13436,10 @@
     "KR": {
      "p": 109000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000031",
      "obs": 109000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13477,10 +13467,10 @@
     "KR": {
      "p": 119000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000055",
      "obs": 119000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13508,10 +13498,10 @@
     "KR": {
      "p": 179000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000018",
      "obs": 179000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13549,10 +13539,10 @@
     "KR": {
      "p": 89000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000063",
      "obs": 89000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13590,10 +13580,10 @@
     "KR": {
      "p": 99000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000054",
      "obs": 99000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13621,10 +13611,10 @@
     "KR": {
      "p": 159000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000148",
      "obs": 159000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13663,10 +13653,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000145",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13707,10 +13697,10 @@
     "KR": {
      "p": 199000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000149",
      "obs": 199000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13749,10 +13739,10 @@
     "KR": {
      "p": 169000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000153",
      "obs": 169000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13791,10 +13781,10 @@
     "KR": {
      "p": 179000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000151",
      "obs": 179000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13822,10 +13812,10 @@
     "KR": {
      "p": 109000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000075",
      "obs": 109000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13864,10 +13854,10 @@
     "KR": {
      "p": 79000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000073",
      "obs": 79000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13895,10 +13885,10 @@
     "KR": {
      "p": 109000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000067",
      "obs": 109000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13937,10 +13927,10 @@
     "KR": {
      "p": 179000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.oofos.co.kr/goods/goods_view.php?goodsNo=1000000027",
      "obs": 179000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -13979,10 +13969,10 @@
     "KR": {
      "p": 2700000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/merino-wool-4-bar-milano-stitch-cardigan-mkc160a-00014-415",
      "obs": 2700000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -14044,10 +14034,10 @@
     "KR": {
      "p": 2820000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/wool-4-bar-v-neck-cardigan-fkc207a-00014-415",
      "obs": 2820000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -14109,10 +14099,10 @@
     "KR": {
      "p": 2470000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/milano-stitch-merino-wool-4-bar-pullover-fka239a-00014-415",
      "obs": 2470000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -14174,10 +14164,10 @@
     "KR": {
      "p": 2380000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/merino-wool-4-bar-classic-v-neck-cardigan-mkc002a-y1014-415",
      "obs": 2380000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -14239,10 +14229,10 @@
     "KR": {
      "p": 2080000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/fine-merino-wool-4-bar-pullover-mka002a-y1014-415",
      "obs": 2080000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -14304,10 +14294,10 @@
     "KR": {
      "p": 2430000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/wool-4-bar-pullover-mka189a-00014-415",
      "obs": 2430000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -14369,10 +14359,10 @@
     "KR": {
      "p": 2040000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/waffle-4-bar-sweatpants-mjq082a-06452-035",
      "obs": 2040000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -14381,7 +14371,7 @@
       ]
      ],
      "sp": 1428000.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 1250.0,
@@ -14466,10 +14456,10 @@
     "KR": {
      "p": 1030000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/oxford-shirt-mwl001a-f0313-100",
      "obs": 1030000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -14531,10 +14521,10 @@
     "KR": {
      "p": 1780000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/pebble-grain-leather-longwing-brogues-with-rubber-soles-mfd002h-00198-001",
      "obs": 1780000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -14596,10 +14586,10 @@
     "KR": {
      "p": 1840000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/pebble-grain-leather-penny-loafers-with-rubber-soles-mfd054g-00198-001",
      "obs": 1840000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -14661,10 +14651,10 @@
     "KR": {
      "p": 4810000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/hector-bag-in-pebble-grain-leather-mag050a-00198-001",
      "obs": 4810000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -14726,10 +14716,10 @@
     "KR": {
      "p": 7250000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/pebble-grain-mr-thom-bag-mag001l-00198-001",
      "obs": 7250000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -14791,10 +14781,10 @@
     "KR": {
      "p": 3330000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/merino-wool-milano-v-neck-long-cardigan-fkc289a-00014-415",
      "obs": 3330000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -14856,10 +14846,10 @@
     "KR": {
      "p": 2400000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/wool-fresco-pleated-mini-skirt-fgc402v-00473-035",
      "obs": 2400000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -14868,7 +14858,7 @@
       ]
      ],
      "sp": 1440000.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 1450.0,
@@ -14953,10 +14943,10 @@
     "KR": {
      "p": 5220000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/wool-fresco-sportcoat-fbc010i-00473-001",
      "obs": 5220000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15009,10 +14999,10 @@
     "KR": {
      "p": 1860000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/spazzolato-pleated-varsity-loafer-fff173a-l0043-001",
      "obs": 1860000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15074,10 +15064,10 @@
     "KR": {
      "p": 1920000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/pebble-grain-leather-wingtip-boots-with-rubber-soles-mfr016m-00198-001",
      "obs": 1920000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15139,10 +15129,10 @@
     "KR": {
      "p": 2560000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/pebble-grain-reporter-bag-mag143b-00198-001",
      "obs": 2560000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15204,10 +15194,10 @@
     "KR": {
      "p": 1680000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/tech-nylon-alumni-sneakers-mfd271b-f0488-001",
      "obs": 1680000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15269,10 +15259,10 @@
     "KR": {
      "p": 5580000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.thombrowne.com/ko-kr/products/pebble-grain-large-duet-tote-mag228a-00198-001",
      "obs": 5580000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15334,10 +15324,10 @@
     "KR": {
      "p": 4150000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/mid-length-gabardine-kensington-trench-coat-p81332441",
      "obs": 4150000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15399,10 +15389,10 @@
     "KR": {
      "p": 6180000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/long-cashmere-kensington-trench-coat-p81361201",
      "obs": 6180000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15464,10 +15454,10 @@
     "KR": {
      "p": 3950000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/long-gabardine-lakefield-trench-coat-p81354831",
      "obs": 3950000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15529,10 +15519,10 @@
     "KR": {
      "p": 850000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/check-cashmere-scarf-p81250011",
      "obs": 850000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15594,10 +15584,10 @@
     "KR": {
      "p": 3720000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/mid-length-kensington-heritage-trench-coat-p81172291",
      "obs": 3720000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15659,10 +15649,10 @@
     "KR": {
      "p": 3720000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/mid-length-chelsea-heritage-trench-coat-p81172391",
      "obs": 3720000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15724,10 +15714,10 @@
     "KR": {
      "p": 3720000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/long-waterloo-heritage-trench-coat-p81172521",
      "obs": 3720000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15789,10 +15779,10 @@
     "KR": {
      "p": 3750000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/long-gabardine-hoxton-trench-coat-p81330281",
      "obs": 3750000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15854,10 +15844,10 @@
     "KR": {
      "p": 940000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/gradient-check-cashmere-scarf-p81348721",
      "obs": 940000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15919,10 +15909,10 @@
     "KR": {
      "p": 900000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/knight-cashmere-scarf-p81316191",
      "obs": 900000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -15984,10 +15974,10 @@
     "KR": {
      "p": 1000000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/reversible-check-cashmere-scarf-p81345821",
      "obs": 1000000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -16049,10 +16039,10 @@
     "KR": {
      "p": 1080000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/wide-check-cashmere-scarf-p80859311",
      "obs": 1080000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -16114,10 +16104,10 @@
     "KR": {
      "p": 750000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/narrow-check-cashmere-scarf-p81302831",
      "obs": 750000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -16179,10 +16169,10 @@
     "KR": {
      "p": 2210000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/small-check-tote-p81314921",
      "obs": 2210000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -16244,10 +16234,10 @@
     "KR": {
      "p": 1820000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/small-city-check-clip-messenger-bag-p81315271",
      "obs": 1820000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -16309,10 +16299,10 @@
     "KR": {
      "p": 3100000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/detachable-gilet-bloomsbury-harrington-jacket-p81311511",
      "obs": 3100000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -16374,10 +16364,10 @@
     "KR": {
      "p": 2340000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/nylon-quilted-jacket-p81270131",
      "obs": 2340000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -16439,10 +16429,10 @@
     "KR": {
      "p": 870000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/classic-fit-check-cotton-shirt-p80705771",
      "obs": 870000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -16493,10 +16483,10 @@
     "KR": {
      "p": 370000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/check-collar-cotton-polo-shirt-p81055701",
      "obs": 370000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -16547,10 +16537,10 @@
     "KR": {
      "p": 880000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kr.burberry.com/check-sneakers-p80497451",
      "obs": 880000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -16604,7 +16594,7 @@
      "seen": "2026-12-18",
      "url": "https://www.crocs.co.kr/p/classic-clog/10001.html",
      "obs": 69900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -16641,7 +16631,7 @@
       ]
      ],
      "sp": 29900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 49.99,
@@ -16763,10 +16753,10 @@
     "KR": {
      "p": 84900.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/classic-lined-clog/203591.html",
      "obs": 84900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -16783,7 +16773,7 @@
       ]
      ],
      "sp": 39900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 59.99,
@@ -16896,7 +16886,7 @@
      "seen": "2026-12-18",
      "url": "https://www.crocs.co.kr/p/baya-clog/10126.html",
      "obs": 69900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -16920,7 +16910,7 @@
       ]
      ],
      "sp": 69900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 49.99,
@@ -17000,10 +16990,10 @@
     "KR": {
      "p": 84900.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/baya-lined-clog/205969.html",
      "obs": 84900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -17037,7 +17027,7 @@
       ]
      ],
      "sp": 44900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 59.99,
@@ -17155,10 +17145,10 @@
     "KR": {
      "p": 99900.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/classic-unfurgettable-vegan-suede-clog/212106.html",
      "obs": 99900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -17171,7 +17161,7 @@
       ]
      ],
      "sp": 69900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 69.99,
@@ -17289,10 +17279,10 @@
     "KR": {
      "p": 109000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/unfurgettable-platform-clog/214108.html",
      "obs": 109000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -17313,7 +17303,7 @@
       ]
      ],
      "sp": 74900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 74.99,
@@ -17379,7 +17369,7 @@
      "seen": "2026-12-18",
      "url": "https://www.crocs.co.kr/p/crocband-clog/11016.html",
      "obs": 74900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -17416,7 +17406,7 @@
       ]
      ],
      "sp": 39900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 54.99,
@@ -17533,7 +17523,7 @@
      "seen": "2026-12-18",
      "url": "https://www.crocs.co.kr/p/classic-platform-clog/206750.html",
      "obs": 79900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -17574,7 +17564,7 @@
       ]
      ],
      "sp": 44900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 59.99,
@@ -17684,10 +17674,10 @@
     "KR": {
      "p": 139000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/chalet-clog/214955.html",
      "obs": 139000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -17700,7 +17690,7 @@
       ]
      ],
      "sp": 99900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 79.99,
@@ -17779,10 +17769,10 @@
     "KR": {
      "p": 109000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/bae-lined-clog/211753.html",
      "obs": 109000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -17816,7 +17806,7 @@
       ]
      ],
      "sp": 54900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 79.99,
@@ -17899,7 +17889,7 @@
      "seen": "2026-12-18",
      "url": "https://www.crocs.co.kr/p/classic-crafted-clog/211354.html",
      "obs": 79900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "ph": [
       [
@@ -17909,7 +17899,7 @@
       ]
      ],
      "sp": 79900.0,
-     "sp_date": "2026-12-18",
+     "sp_date": "2026-12-19",
      "sh": [
       [
        "2026-12-18",
@@ -18016,7 +18006,7 @@
      "seen": "2026-12-18",
      "url": "https://www.crocs.co.kr/p/bayaband-clog/205089.html",
      "obs": 74900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -18065,7 +18055,7 @@
       ]
      ],
      "sp": 39900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 54.99,
@@ -18149,10 +18139,10 @@
     "KR": {
      "p": 79900.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/all-terrain-clog/206340.html",
      "obs": 79900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -18182,7 +18172,7 @@
       ]
      ],
      "sp": 39900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 59.99,
@@ -18232,10 +18222,10 @@
     "KR": {
      "p": 39900.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/crocband-flip/11033.html",
      "obs": 39900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -18261,7 +18251,7 @@
       ]
      ],
      "sp": 29900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 34.99,
@@ -18343,10 +18333,10 @@
     "KR": {
      "p": 64900.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/mellow-recovery-slide/208392.html",
      "obs": 64900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -18432,10 +18422,10 @@
     "KR": {
      "p": 119000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/x/212810.html",
      "obs": 119000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -18449,7 +18439,7 @@
       ]
      ],
      "sp": 79900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 74.99,
@@ -18525,10 +18515,10 @@
     "KR": {
      "p": 89900.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/x/214289.html",
      "obs": 89900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -18542,7 +18532,7 @@
       ]
      ],
      "sp": 59900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 54.99,
@@ -18618,10 +18608,10 @@
     "KR": {
      "p": 94900.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/x/209964.html",
      "obs": 94900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -18639,7 +18629,7 @@
       ]
      ],
      "sp": 49900.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 69.99,
@@ -18698,10 +18688,10 @@
     "KR": {
      "p": 89900.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.kr/p/x/206708.html",
      "obs": 89900.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -18738,10 +18728,10 @@
     "KR": {
      "p": 196000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.onitsukatiger.com/kr/ko-kr/product/mexico-66/1183c102.001",
      "obs": 196000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -18774,10 +18764,10 @@
     "KR": {
      "p": 220000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.onitsukatiger.com/kr/ko-kr/product/mexico-66-sd/1183a592.200",
      "obs": 220000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -18810,10 +18800,10 @@
     "KR": {
      "p": 250000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.onitsukatiger.com/kr/ko-kr/product/mexico-66-sd-vin/1183c015.207",
      "obs": 250000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -18846,10 +18836,10 @@
     "KR": {
      "p": 200000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.onitsukatiger.com/kr/ko-kr/product/tai-chi-og/1183c759.100",
      "obs": 200000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -18882,10 +18872,10 @@
     "KR": {
      "p": 210000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://www.onitsukatiger.com/kr/ko-kr/product/tokuten/1183c429.250",
      "obs": 210000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -18918,10 +18908,10 @@
     "KR": {
      "p": 179000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kor.mizuno.com/product/wave-rider-30/12026/",
      "obs": 179000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -18930,7 +18920,7 @@
       ]
      ],
      "sp": 143200.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "JP": {
      "p": 18700.0,
@@ -18965,10 +18955,10 @@
     "KR": {
      "p": 219000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kor.mizuno.com/product/mizuno-neo-vista-3/12065/",
      "obs": 219000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -18977,7 +18967,7 @@
       ]
      ],
      "sp": 175200.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "JP": {
      "p": 24200.0,
@@ -19012,10 +19002,10 @@
     "KR": {
      "p": 169000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kor.mizuno.com/product/wave-inspire-22/11361/",
      "obs": 169000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -19025,7 +19015,7 @@
       ]
      ],
      "sp": 135200.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "JP": {
      "p": 16500.0,
@@ -19073,10 +19063,10 @@
     "KR": {
      "p": 189000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kor.mizuno.com/product/wave-sky-9/11346/",
      "obs": 189000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -19086,7 +19076,7 @@
       ]
      ],
      "sp": 151200.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "JP": {
      "p": 19800.0,
@@ -19134,10 +19124,10 @@
     "KR": {
      "p": 259000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kor.mizuno.com/product/wave-rebellion-pro-3/10605/",
      "obs": 259000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -19147,7 +19137,7 @@
       ]
      ],
      "sp": 181300.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "JP": {
      "p": 29700.0,
@@ -19191,10 +19181,10 @@
     "KR": {
      "p": 259000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kor.mizuno.com/product/wave-prophecy-15/11371/",
      "obs": 259000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -19204,7 +19194,7 @@
       ]
      ],
      "sp": 181300.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "JP": {
      "p": 26400.0,
@@ -19247,10 +19237,10 @@
     "KR": {
      "p": 169000.0,
      "cur": "KRW",
-     "seen": "2026-12-18",
+     "seen": "2026-12-19",
      "url": "https://kor.mizuno.com/product/mizuno-neo-zen-2/12338/",
      "obs": 169000.0,
-     "obs_date": "2026-12-18",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -19260,7 +19250,7 @@
       ]
      ],
      "sp": 135200.0,
-     "sp_date": "2026-12-18"
+     "sp_date": "2026-12-19"
     },
     "JP": {
      "p": 18700.0,
@@ -20468,9 +20458,9 @@
     "GB": {
      "p": 79.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 79.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -20873,9 +20863,9 @@
     "GB": {
      "p": 19.95,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 19.95,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -20932,9 +20922,9 @@
     "US": {
      "p": 20.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 20.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -20944,7 +20934,7 @@
       ]
      ],
      "sp": 16.97,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -21071,9 +21061,9 @@
     "US": {
      "p": 155.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 155.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -21083,7 +21073,7 @@
       ]
      ],
      "sp": 98.97,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -21166,9 +21156,9 @@
     "US": {
      "p": 155.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 155.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -21178,7 +21168,7 @@
       ]
      ],
      "sp": 108.97,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -21384,9 +21374,9 @@
     "US": {
      "p": 30.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 30.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -21396,7 +21386,7 @@
       ]
      ],
      "sp": 22.97,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "DE": {
      "p": 24.99,
@@ -21997,9 +21987,9 @@
     "US": {
      "p": 45.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 45.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -22009,7 +21999,7 @@
       ]
      ],
      "sp": 38.97,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 39.99,
@@ -22111,9 +22101,9 @@
     "GB": {
      "p": 49.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 49.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -22123,7 +22113,7 @@
       ]
      ],
      "sp": 29.99,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    },
    "kr_status": "none"
@@ -22173,9 +22163,9 @@
     "JP": {
      "p": 10232.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 10232.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -22278,9 +22268,9 @@
     "DE": {
      "p": 44.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 44.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -22290,7 +22280,7 @@
       ]
      ],
      "sp": 22.47,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    },
    "kr_status": "none"
@@ -22416,9 +22406,9 @@
     "US": {
      "p": 37.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 37.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    },
@@ -22468,17 +22458,17 @@
     "US": {
      "p": 75.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 75.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "DE": {
      "p": 74.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 74.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -22488,7 +22478,7 @@
       ]
      ],
      "sp": 56.47,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -22675,9 +22665,9 @@
     "JP": {
      "p": 11000.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 11000.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -22687,7 +22677,7 @@
       ]
      ],
      "sp": 7999.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    },
    "kr_status": "none"
@@ -23020,9 +23010,9 @@
     "JP": {
      "p": 4620.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 4620.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -23054,17 +23044,17 @@
     "US": {
      "p": 115.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 115.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "DE": {
      "p": 119.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 119.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -23189,9 +23179,9 @@
     "JP": {
      "p": 17050.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 17050.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -23201,7 +23191,7 @@
       ]
      ],
      "sp": 12999.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -23404,9 +23394,9 @@
     "GB": {
      "p": 109.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 109.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -23463,9 +23453,9 @@
     "US": {
      "p": 20.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 20.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -23532,9 +23522,9 @@
     "GB": {
      "p": 34.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 34.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -23544,7 +23534,7 @@
       ]
      ],
      "sp": 24.49,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 37.0,
@@ -23698,9 +23688,9 @@
     "DE": {
      "p": 32.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 32.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -24075,9 +24065,9 @@
     "GB": {
      "p": 129.95,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 129.95,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -24087,7 +24077,7 @@
       ]
      ],
      "sp": 84.47,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -24774,9 +24764,9 @@
     "US": {
      "p": 40.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 40.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -24786,7 +24776,7 @@
       ]
      ],
      "sp": 34.97,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -24826,9 +24816,9 @@
     "US": {
      "p": 35.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 35.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -24838,7 +24828,7 @@
       ]
      ],
      "sp": 26.97,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 32.99,
@@ -25940,9 +25930,9 @@
     "JP": {
      "p": 2970.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 2970.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -25952,7 +25942,7 @@
       ]
      ],
      "sp": 2499.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -26017,9 +26007,9 @@
     "GB": {
      "p": 42.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 42.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -26076,9 +26066,9 @@
     "JP": {
      "p": 9130.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 9130.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -26088,7 +26078,7 @@
       ]
      ],
      "sp": 7799.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -26170,9 +26160,9 @@
     "DE": {
      "p": 42.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 42.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -26412,9 +26402,9 @@
     "GB": {
      "p": 72.95,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 72.95,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -26424,7 +26414,7 @@
       ]
      ],
      "sp": 58.49,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    },
    "kr_status": "none"
@@ -26534,17 +26524,17 @@
     "GB": {
      "p": 174.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 174.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "DE": {
      "p": 189.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 189.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -26671,9 +26661,9 @@
     "GB": {
      "p": 24.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 24.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -26747,9 +26737,9 @@
     "JP": {
      "p": 14300.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 14300.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -26759,7 +26749,7 @@
       ]
      ],
      "sp": 12199.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -26817,9 +26807,9 @@
     "JP": {
      "p": 28600.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 28600.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -26829,7 +26819,7 @@
       ]
      ],
      "sp": 24399.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 190.0,
@@ -26930,9 +26920,9 @@
     "GB": {
      "p": 239.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 239.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -26942,14 +26932,14 @@
       ]
      ],
      "sp": 191.99,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "DE": {
      "p": 259.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 259.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -26959,7 +26949,7 @@
       ]
      ],
      "sp": 207.99,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "US": {
      "p": 260.0,
@@ -27416,9 +27406,9 @@
     "JP": {
      "p": 4180.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 4180.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -27428,7 +27418,7 @@
       ]
      ],
      "sp": 3599.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -28209,9 +28199,9 @@
     "GB": {
      "p": 29.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 29.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -28639,9 +28629,9 @@
     "DE": {
      "p": 69.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 69.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -28694,9 +28684,9 @@
     "DE": {
      "p": 64.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 64.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    },
@@ -29094,9 +29084,9 @@
     "US": {
      "p": 295.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 295.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -29106,7 +29096,7 @@
       ]
      ],
      "sp": 221.97,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 284.99,
@@ -29485,9 +29475,9 @@
     "US": {
      "p": 47.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 47.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -29501,7 +29491,7 @@
       ]
      ],
      "sp": 39.97,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -29749,9 +29739,9 @@
     "DE": {
      "p": 159.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 159.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -29761,7 +29751,7 @@
       ]
      ],
      "sp": 79.99,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -29835,9 +29825,9 @@
     "GB": {
      "p": 119.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 119.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -29847,7 +29837,7 @@
       ]
      ],
      "sp": 71.99,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -29895,9 +29885,9 @@
     "DE": {
      "p": 119.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 119.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -29929,17 +29919,17 @@
     "US": {
      "p": 275.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 275.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
      "p": 38280.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 38280.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -29949,7 +29939,7 @@
       ]
      ],
      "sp": 32599.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 249.99,
@@ -30022,9 +30012,9 @@
     "US": {
      "p": 80.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 80.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -30176,9 +30166,9 @@
     "JP": {
      "p": 20130.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 20130.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -30337,9 +30327,9 @@
     "JP": {
      "p": 16500.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 16500.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -30485,9 +30475,9 @@
     "GB": {
      "p": 32.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 32.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -30742,9 +30732,9 @@
     "JP": {
      "p": 29700.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 29700.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -30754,7 +30744,7 @@
       ]
      ],
      "sp": 25199.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -30810,9 +30800,9 @@
     "JP": {
      "p": 29700.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 29700.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -30822,7 +30812,7 @@
       ]
      ],
      "sp": 25199.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -31207,9 +31197,9 @@
     "JP": {
      "p": 19800.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 19800.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -31219,7 +31209,7 @@
       ]
      ],
      "sp": 16799.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -31276,9 +31266,9 @@
     "GB": {
      "p": 89.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 89.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -31366,9 +31356,9 @@
     "DE": {
      "p": 109.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 109.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -31378,7 +31368,7 @@
       ]
      ],
      "sp": 54.99,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "JP": {
      "p": 16060.0,
@@ -31452,9 +31442,9 @@
     "DE": {
      "p": 109.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 109.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -31857,9 +31847,9 @@
     "DE": {
      "p": 89.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 89.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -31960,9 +31950,9 @@
     "JP": {
      "p": 9460.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 9460.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
@@ -32069,9 +32059,9 @@
     "JP": {
      "p": 9460.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 9460.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -32081,7 +32071,7 @@
       ]
      ],
      "sp": 7999.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -32400,9 +32390,9 @@
     "JP": {
      "p": 5390.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 5390.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "US": {
@@ -32475,9 +32465,9 @@
     "DE": {
      "p": 109.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 109.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -32534,9 +32524,9 @@
     "US": {
      "p": 110.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 110.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -32546,7 +32536,7 @@
       ]
      ],
      "sp": 72.97,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -32709,9 +32699,9 @@
     "US": {
      "p": 305.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 305.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -32721,14 +32711,14 @@
       ]
      ],
      "sp": 184.97,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 289.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 289.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -32738,14 +32728,14 @@
       ]
      ],
      "sp": 173.99,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "DE": {
      "p": 319.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 319.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -32755,14 +32745,14 @@
       ]
      ],
      "sp": 191.99,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     },
     "JP": {
      "p": 40480.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 40480.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -32906,33 +32896,33 @@
     "US": {
      "p": 20.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 20.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
-     "sp": 17.97,
-     "sp_date": "2026-12-12",
      "sh": [
       [
        "2026-12-12",
        17.97
       ]
-     ]
+     ],
+     "sp": 17.97,
+     "sp_date": "2026-12-19"
     },
     "GB": {
      "p": 14.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 14.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "DE": {
      "p": 15.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 15.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -32981,9 +32971,9 @@
     "GB": {
      "p": 14.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 14.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -33048,9 +33038,9 @@
     "US": {
      "p": 20.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "obs": 20.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -38606,10 +38596,10 @@
     "US": {
      "p": 45.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.underarmour.com/en-us/p/ua_undeniable_5.0_small_duffle_bag/1369222.html",
      "obs": 45.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -38620,10 +38610,14 @@
       [
        "2026-12-12",
        33.75
+      ],
+      [
+       "2026-12-19",
+       17.98
       ]
      ],
-     "sp": 33.75,
-     "sp_date": "2026-12-12",
+     "sp": 17.98,
+     "sp_date": "2026-12-19",
      "lvl": "model"
     },
     "KR": {
@@ -40455,19 +40449,19 @@
     "US": {
      "p": 49.99,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.com/p/x/10001.html",
      "obs": 49.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "DE": {
      "p": 54.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.de/p/x/10001.html",
      "obs": 54.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -40554,19 +40548,19 @@
     "US": {
      "p": 49.99,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.com/p/x/10001.html",
      "obs": 49.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "DE": {
      "p": 54.99,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.de/p/x/10001.html",
      "obs": 54.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -40692,6 +40686,33 @@
      "url": "https://www.crocs.co.kr/p/x/10008179.html",
      "obs": 5000.0,
      "obs_date": "2026-12-17",
+     "sale": false
+    },
+    "US": {
+     "p": 4.99,
+     "cur": "USD",
+     "seen": "2026-12-19",
+     "url": "https://www.crocs.com/p/x/10008179.html",
+     "obs": 4.99,
+     "obs_date": "2026-12-19",
+     "sale": true,
+     "sp": 1.97,
+     "sp_date": "2026-12-19",
+     "sh": [
+      [
+       "2026-12-19",
+       1.97,
+       "base"
+      ]
+     ]
+    },
+    "DE": {
+     "p": 4.99,
+     "cur": "EUR",
+     "seen": "2026-12-19",
+     "url": "https://www.crocs.de/p/x/10008179.html",
+     "obs": 4.99,
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -42244,10 +42265,10 @@
     "US": {
      "p": 59.99,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.com/p/x/205089.html",
      "obs": 59.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -42770,10 +42791,10 @@
     "JP": {
      "p": 11000.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.jp/p/x/206302.html",
      "obs": 11000.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -43819,10 +43840,10 @@
     "US": {
      "p": 34.99,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.com/p/x/206990.html",
      "obs": 34.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "JP": {
@@ -44285,10 +44306,10 @@
     "GB": {
      "p": 69.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.uk/p/x/207521.html",
      "obs": 69.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -44298,7 +44319,7 @@
       ]
      ],
      "sp": 35.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -44487,10 +44508,10 @@
     "GB": {
      "p": 69.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.uk/p/x/207521.html",
      "obs": 69.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": true,
      "sh": [
       [
@@ -44500,7 +44521,7 @@
       ]
      ],
      "sp": 35.0,
-     "sp_date": "2026-12-12"
+     "sp_date": "2026-12-19"
     }
    }
   },
@@ -45069,10 +45090,10 @@
     "GB": {
      "p": 64.99,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.uk/p/x/208590.html",
      "obs": 64.99,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -45306,10 +45327,10 @@
     "JP": {
      "p": 14300.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.crocs.co.jp/p/x/209350.html",
      "obs": 14300.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -45472,19 +45493,19 @@
     "US": {
      "p": 140.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.com/products/womens-jasper-suede-sneakers-cathay-spice-orion-blue",
      "obs": 140.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     },
     "GB": {
      "p": 130.0,
      "cur": "GBP",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.co.uk/products/womens-jasper-cathay-spice-orion-blue",
      "obs": 130.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -45575,10 +45596,10 @@
     "DE": {
      "p": 140.0,
      "cur": "EUR",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.de/en/products/womens-jasper-suede-sneakers-silver-mink",
      "obs": 140.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -46174,10 +46195,10 @@
     "US": {
      "p": 120.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.com/products/mens-hyperport-h2-black-steel-grey",
      "obs": 120.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -46591,10 +46612,10 @@
     "US": {
      "p": 120.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.com/products/mens-hyperport-h2-birch-plaza-taupe",
      "obs": 120.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false,
      "sh": [
       [
@@ -46650,10 +46671,10 @@
     "JP": {
      "p": 15950.0,
      "cur": "JPY",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.jp/products/womens-hyperport-h2-chipmunk-birch",
      "obs": 15950.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false,
      "ph": [
       [
@@ -46742,10 +46763,10 @@
     "US": {
      "p": 140.0,
      "cur": "USD",
-     "seen": "2026-12-12",
+     "seen": "2026-12-19",
      "url": "https://www.keenfootwear.com/products/womens-jasper-cameo-rose",
      "obs": 140.0,
-     "obs_date": "2026-12-12",
+     "obs_date": "2026-12-19",
      "sale": false
     }
    }
@@ -46906,428 +46927,428 @@
   "salomon-xt6base DE": "2026-12-18",
   "salomon-xt4og US": "2026-12-18",
   "salomon-xt4og GB": "2026-12-18",
-  "salomon-xt4og DE": "2026-12-17",
-  "salomon-xt6expanse US": "2026-12-17",
-  "salomon-xt6expanse GB": "2026-12-17",
-  "salomon-xt6expanse DE": "2026-12-17",
-  "salomon-xt4oggtx US": "2026-12-17",
-  "salomon-xt4oggtx GB": "2026-12-17",
-  "salomon-xt4oggtx DE": "2026-12-17"
+  "salomon-xt4og DE": "2026-12-19",
+  "salomon-xt6expanse US": "2026-12-19",
+  "salomon-xt6expanse GB": "2026-12-19",
+  "salomon-xt6expanse DE": "2026-12-19",
+  "salomon-xt4oggtx US": "2026-12-19",
+  "salomon-xt4oggtx GB": "2026-12-19",
+  "salomon-xt4oggtx DE": "2026-12-19"
  },
  "note": "브랜드 공식몰 정가(할인 전) · 나이키는 상품 정보 fullPrice(두바이는 공식몰 페이지) · 미국은 판매세 별도, 그 밖은 부가세 포함(두바이 5%)",
  "kr_told": {},
  "kr_none": {
   "v": 1,
-  "d": "2026-12-18.f1c27325",
-  "kc": "5719be098da8e917",
+  "d": "2026-12-19.3748d91b",
+  "kc": "2508b79460eaebab",
   "tags": [
-   "00679c5766990dd5",
-   "0100bcefbcaab9c9",
-   "010ddd11ef3d9c9f",
-   "0160ee981e45aabe",
-   "019d33a82c3f1df7",
-   "022d617ef702c52b",
-   "045ed81ec63a857f",
-   "055f00f5a0159636",
-   "05aee7460ba27f0e",
-   "07943b5880c7cf3d",
-   "0827b793b29e86bd",
-   "08317a5350a55700",
-   "0884f4128421761f",
-   "088c1040224d979e",
-   "08eb37594139944f",
-   "09147bcb71233a99",
-   "096f47b64c6a1789",
-   "0ac5fb1b54a425ff",
-   "0c44f22e781b8eca",
-   "0d1e9b703ace1f11",
-   "0d5214f24cb0c057",
-   "0dcf447a5176a9b8",
-   "0e856f415c4a493d",
-   "12998f5413a0f8ff",
-   "137eea91227f9e64",
-   "13c4b68c8657c3d9",
-   "1580a1a96afa050e",
-   "1610aae60eec51f8",
-   "1670f7c11fb9ecaa",
-   "179377a94a489352",
-   "17c17377b1eeda67",
-   "1800e8c2646c49fd",
-   "1892bc45a674f098",
-   "189f5ede13209f35",
-   "191a5bc67ceb96c9",
-   "197424031a165bd0",
-   "19f1daf7c950da80",
-   "1a2f738c98c31edf",
-   "1a3b5472be2fcd6b",
-   "1a4d2d272c111a48",
-   "1afc7fa7fa35ff4e",
-   "1ba85764650f49bf",
-   "1ba8e7783ae9f504",
-   "1d184c5526aad285",
-   "1d959d48176390b6",
-   "1e0ac24eaf331e57",
-   "1e9e122e9bf3a433",
-   "1ea2a1c25d12b460",
-   "1ea2e010ce5df2d8",
-   "1fd35485142ba3a0",
-   "20242e44c7acec83",
-   "215899928633fc35",
-   "21a692d1f5896002",
-   "21b3c0ffc1023780",
-   "2355a83d1e5c19c2",
-   "23db6439d5ff03d5",
-   "248527898e975281",
-   "24b5c1e8b86ad94d",
-   "24bd75d1241ab343",
-   "24ee802426eafa4d",
-   "25ce292cef57bcb5",
-   "26f5a763f0654cd3",
-   "28b19b11e21c37f8",
-   "29ec1440ae6fd320",
-   "2ab6ba23b7e2fd02",
-   "2b83ef3b70b734ee",
-   "2b861515be6798d5",
-   "2c3854c858f9dd39",
-   "2c5179d74413f0be",
-   "2ca589afeda3c76b",
-   "2cc9f354dba81e28",
-   "2d9a245f6afc2755",
-   "2ed71870c5db112f",
-   "2ff81e684ed5f127",
-   "31040b126e84d38b",
-   "3135529d5dc77aa2",
-   "3227bdc13cf2c708",
-   "329c5557c7f36601",
-   "33c8fc74027358bc",
-   "33dee611c586235f",
-   "34393a1b5669d49b",
-   "34bc28de664e00b0",
-   "35a01ca2af2da744",
-   "35f181eaed5f319d",
-   "363c6368407cda72",
-   "3663043ae5d0f8bc",
-   "3670e985745f5877",
-   "37a23a0c4bc45e85",
-   "37cb4be35a4b0fce",
-   "3850458a62579fbf",
-   "391acc98fbad721c",
-   "394a5f653057445a",
-   "39c5225efedd76cb",
-   "3a0af4512b969708",
-   "3a3eebf9f89c67bd",
-   "3a9e7beb667b35c0",
-   "3aa25a1862b5335d",
-   "3b5c7f2ee51a6ab3",
-   "3b85d6e5988faa93",
-   "3baaea10821466c3",
-   "3c1073074cf21bc6",
-   "3c3eae48ab2fcd16",
-   "3c584ea34ff0f3c2",
-   "3d8268b92347a47d",
-   "3e00e745426525d1",
-   "3f3c418ee73d2cd4",
-   "407ab9370b6c162f",
-   "409638387a1dcfe3",
-   "41047a971d009460",
-   "41bbb310b2aba9c4",
-   "41c221a9d53c4ec4",
-   "42675563287ad37c",
-   "44855354bb7d83e3",
-   "44aa0cc6e0203ab9",
-   "451155c381cec693",
-   "45321f419acd0128",
-   "4660a86d18d83779",
-   "467a814ad86e830a",
-   "46a6e87a5e808a56",
-   "4756c10e403aaf6c",
-   "4990e1c0fb86f60e",
-   "49e0cb2e7172682f",
-   "4a01df0e5c2f12c2",
-   "4a37cdd574723b3b",
-   "4c3b5739754f51a5",
-   "4d4d93c637d1e55e",
-   "4deecf920463e73a",
-   "4f33aa6eecf1e3de",
-   "4fb1ec13d33c562d",
-   "5043cd94554ed50b",
-   "505f5e44a582b428",
-   "50afffafefc4acb0",
-   "50cf16b9ff56a27f",
-   "51a31d156e767ce2",
-   "51a517fe7670ba1b",
-   "51abd470ccd5a94b",
-   "51d02b086bab71a6",
-   "51e293e88df00ac0",
-   "523be5da6a1fa7e8",
-   "52794ee93d91314a",
-   "529700975224ca37",
-   "53b98a2960ebf938",
-   "55171dd1f598f88c",
-   "555f15a82303656e",
-   "55f3d930ad086434",
-   "56c9eb16fa250da6",
-   "5812562f97feec2a",
-   "58b2ff8c6331cf79",
-   "58c9622f50427562",
-   "58f35efacc5f92d9",
-   "5992261afdc54db7",
-   "59eb4a21c49c0d02",
-   "5ace9b1defeae67c",
-   "5d62c95aa82a44c0",
-   "5e058e6268ec9742",
-   "5e67d234ecf6feca",
-   "5ee12db245a22c9e",
-   "5ee70be6d748bd17",
-   "5f293157e40a9ca2",
-   "61ed7da537456284",
-   "627c6d37cc266068",
-   "63a8fed76ca3cd52",
-   "63f47e969c5e1226",
-   "649e477c8c642bd8",
-   "64bbce8aecfe6aff",
-   "64ca30f1149557a7",
-   "64dc69db6093b6f6",
-   "654a127201701c72",
-   "6558c5608d4b120d",
-   "65b4095191c1d23d",
-   "65c1a83db10352cd",
-   "66b01a527d5e83fe",
-   "66bb01eb7ddca27a",
-   "66cdaea921b0f452",
-   "6722f7c774228a4d",
-   "67b9b8f2719ba2c8",
-   "68c7d3749cb0b0ef",
-   "68e580b5210b3139",
-   "6985fb9f183276c8",
-   "69fa0519460050b8",
-   "69fb8d03fdce38a0",
-   "6a25fdcea7b2ddad",
-   "6a3e347f13666578",
-   "6af8f893cf57cf33",
-   "6b40ecedfd73e27f",
-   "6b80f2b0b861714a",
-   "6c5de18f6493a1f6",
-   "6c76d3399ad7a90c",
-   "6e010d76103e255e",
-   "6e06207c659058f7",
-   "6e0f728e6b974d00",
-   "6e3756ada1084985",
-   "6e90b390449b16df",
-   "6f2dffced0584e70",
-   "6f5c46d24da5f05b",
-   "6f76279e4770cca5",
-   "7013ea96e75aa137",
-   "7092d2da4c064779",
-   "70c3b5d4fcb96a56",
-   "711091d1aaabba52",
-   "716c88f58e1c5ae1",
-   "716e8ecf59cdca5c",
-   "7260a4f5870a1326",
-   "72cb820ae7bce6e9",
-   "72d9ba7719ea4e93",
-   "738dbc4b6963f48c",
-   "73e049c416b32d3f",
-   "7461cf6ebc5ee06a",
-   "7510450700537039",
-   "7662a1e81b9e72db",
-   "770370bbe04de3d3",
-   "7821e21162d68ec4",
-   "78e24366abe8b9ca",
-   "796213442edcf2e3",
-   "79cfa3de5b306392",
-   "79de1d8765900ecd",
-   "7be6da1393f61da8",
-   "7d56e9b3d940093d",
-   "7f26718bb9c0405b",
-   "7fae6ad2b6cba80f",
-   "7fdbdc10b0595239",
-   "801e53acfc3343c6",
-   "805ee09006578556",
-   "813ee67f082dddff",
-   "81e9245f21e2067d",
-   "823f0b08e0ea7ced",
-   "83012318ade6bc46",
-   "8438969dc824a583",
-   "8439a854c23350cb",
-   "8500e29c7957ba4d",
-   "851a0756d060c2ff",
-   "8547d6bc4957a375",
-   "85b7e7c407c177a1",
-   "85e010b5a6b37570",
-   "864ddb97325d237d",
-   "876b361c515fe8c1",
-   "87988da3e67e8ef0",
-   "87dbdc701dc1d88b",
-   "8889bfd91c574f47",
-   "8942eb3e3498d7b7",
-   "8a1bdef2f576c662",
-   "8a30736b9d5145db",
-   "8b60538130ad336d",
-   "8c2a0f0d6100a140",
-   "8d08bd7e790b5e60",
-   "8e254778a6314879",
-   "8fa8679cb46aa9ab",
-   "90315c3719131c94",
-   "907b2465d0316867",
-   "9092b2a726a0b2aa",
-   "91e854977e461940",
-   "922a1a6ccd70f78d",
-   "92a93eed86279ab5",
-   "92eebdf2dce1d473",
-   "95fb5c95cb48b7f3",
-   "96fc8fe1365e7625",
-   "9880c77a5458acb6",
-   "98abe05ed50abc31",
-   "9908cb595299a929",
-   "991da86c46bf21e2",
-   "9a1a7c024c6fedb6",
-   "9a9b3ece43e5b485",
-   "9db803f734a648e0",
-   "9ea021c87f7edfa2",
-   "a0f3288b4dd18cf7",
-   "a16ff5787eb5f939",
-   "a22a732a87369240",
-   "a354a51020fa5d7c",
-   "a3888b14313d08c2",
-   "a3b255efe0f573d0",
-   "a47f9395d6f35a3f",
-   "a4b471df95173c2c",
-   "a50393a68643436e",
-   "a535ded776f18f7c",
-   "a705a4aefa91b03c",
-   "a743dce25763a0f9",
-   "a7ccb170621264bd",
-   "a80e9b8c0cd3b0f5",
-   "a86f3cccc9ba7a73",
-   "a873fd0f69bfa53c",
-   "a9e402124a30e17f",
-   "aa05ec86987e4b52",
-   "aa0faa445d0bd3b9",
-   "ace3b9764feb2cbd",
-   "ad10778cbe59e753",
-   "adb82dad12fbccc0",
-   "adf0f5ad34cea34a",
-   "ae5d1b577d4c2080",
-   "b09ca939e9646f45",
-   "b0ba3c57cb5f7a22",
-   "b108d1986f4927a2",
-   "b17fa6075b732dfa",
-   "b180fa31235408a7",
-   "b1f6d580210fec5d",
-   "b22fa4176f0b47fd",
-   "b23f9ed5f388f7a1",
-   "b4363cd6f9a99f22",
-   "b4df9cd085bdf046",
-   "b5277580445bb732",
-   "b635e1eae594b291",
-   "b7d13591d397ea23",
-   "b80265c199056ac7",
-   "b909c380a5cbcbf2",
-   "b90cb92a7e5fa52d",
-   "bb949d9b7d4890fe",
-   "bbe280ebb82d5d0e",
-   "bc839441402e8f1e",
-   "bc9240a1bbe1dc73",
-   "bcd4d7d71e6f7430",
-   "bebca5a26713cb5f",
-   "bf44e6466470ac53",
-   "bfb249a07d35a6be",
-   "c006eb36231154ae",
-   "c1d523d906aeb4ba",
-   "c266a616bef734aa",
-   "c302b1b2bbb24c55",
-   "c3706e8ccd04f5e5",
-   "c4f605b63fc37193",
-   "c51b6a871cf16404",
-   "c53c5f03fa0d09d2",
-   "c545be6d45c97396",
-   "c7c705e5fc24a1c8",
-   "c7ef59612b8fb8aa",
-   "c84fec42d250fe13",
-   "c85b55c7d80027de",
-   "c98131c55427acc0",
-   "cb7e0348c7d91e97",
-   "cc69383b0843df07",
-   "cd6e03123d4fd272",
-   "cdf309f37194ea71",
-   "ce77d105dfe232ba",
-   "ce80027ea9f1462f",
-   "d00bbbe4ec6a8b82",
-   "d067ee0961281f6c",
-   "d0b73d09f9069089",
-   "d121057ec2d25706",
-   "d1d28d5c4b5e9067",
-   "d23533b8c68dcfc3",
-   "d2ea159f88c81c45",
-   "d300d328c1bd5d94",
-   "d306f78d06a54425",
-   "d45cb4b0d58c9d07",
-   "d46872c75c367cb2",
-   "d54d21862ace253e",
-   "d67c911bc81a40fd",
-   "d949f16eda8fecdc",
-   "d9a3cc10f63f0b26",
-   "d9f4aa6526a67693",
-   "daa9c088ec695151",
-   "dbae5cfaa85ffe3e",
-   "dcbe0e90d8d173bb",
-   "dd06dbebcbd413a0",
-   "dd231a569b6014d6",
-   "de5a3831547ea968",
-   "df3b6e380f59cc19",
-   "df73e5af82baaa30",
-   "e09d0b5fa21392d5",
-   "e0e2053d384f3249",
-   "e1030debcc47a805",
-   "e2b3e100d1bb55cc",
-   "e37fcfcc5a9f9c56",
-   "e3baaa713c7822f1",
-   "e4c040d6634e8395",
-   "e6916c06dc8f39c9",
-   "e7fbb4692a778630",
-   "e854deaba7b5e97a",
-   "e8575186343d2d4c",
-   "e864b47b212ced9f",
-   "e8c0b0bedd1c14de",
-   "e98c71a5adc72547",
-   "e9c4d891b4157e35",
-   "ea2802f252e3eb65",
-   "eabcbd3644b306b5",
-   "eadeb29e6ff4be4e",
-   "eb164aa8b2f6c84e",
-   "ecac4078b0d51297",
-   "ed6cc726d5a810ff",
-   "eda64bdcd0b70357",
-   "edcd003c18bb3308",
-   "eef027e6eacbc69b",
-   "ef30822ce50cd4fd",
-   "ef90285ecfa8f589",
-   "f14c60b601d0b20d",
-   "f1c08cefe8790828",
-   "f56ef5293569b276",
-   "f5a0cb78a907009a",
-   "f5bbf6bee08cd267",
-   "f6825690639230c5",
-   "f7d8461b8650ae07",
-   "f83fa55c7c2a1ae9",
-   "f90ae202c1dbc0a6",
-   "fa230d1c6ae25559",
-   "fa41d219f53b8b29",
-   "faacfc951111f0a3",
-   "fb0ea830876fff29",
-   "fb6c43c001734a31",
-   "fbdf581bc2a88df1",
-   "fcb20b2fd8c240a7",
-   "fdd59e101421c13c",
-   "ff6d74fe8e635eee"
+   "028ba0f697f43ac4",
+   "029b58bd78742d58",
+   "044a65dd9008aa31",
+   "05458f0f8bfa1ce9",
+   "05b3e0a9f20e097c",
+   "05f429cbf6aa5cc6",
+   "0623c7ce9cecde6f",
+   "064fc59e5617d8f5",
+   "0685466e18473c2b",
+   "06d6b37db4654e6d",
+   "071e2224571bad58",
+   "076092374f907a6e",
+   "08368baf510117c5",
+   "09049eac65784715",
+   "0b3e814b2facc5d6",
+   "0c4109d705fa4e00",
+   "0c52f31575d462fc",
+   "0ca91cd354e5f1b5",
+   "0cefb3b53a60ece4",
+   "0d68033f18030fc9",
+   "0d72198b2df97cc4",
+   "0dabc0a55ff83db4",
+   "0e89ea58b8582b66",
+   "1144d987df7f7c98",
+   "118fdfa80015e90c",
+   "11e59128903737da",
+   "12f76e08dbb18aa9",
+   "130295f03b298b8f",
+   "13e4e638936eafd7",
+   "15705afc7f308a6a",
+   "1579e99125cabc1b",
+   "15e22c7d8ea097a2",
+   "15f43733bad549c8",
+   "17c042a234f334a4",
+   "17d7052eb0cbc82a",
+   "17e5bc244e22ac97",
+   "1919fd965b053e87",
+   "197724e90a072f2d",
+   "19edb1d828db1aae",
+   "1a81bc9e583491ad",
+   "1a8d5b2d59494047",
+   "1f95a0433c968b10",
+   "202e7aed836c6ef8",
+   "2061737d3a12c011",
+   "2137865442d24f2a",
+   "218454271412d510",
+   "221af0894f603f68",
+   "224a798301d0ccd1",
+   "22b935bb780659e7",
+   "23a47c8d6894cc25",
+   "25a3e2a36014f86d",
+   "2682ec8cce8a73c4",
+   "26f8580b4de30e5d",
+   "28c798b62e786568",
+   "28dfd2198b48b2b7",
+   "290fd575877801a3",
+   "2a0e86e5e42667b7",
+   "2a70fdcd1e13086d",
+   "2b6824e292be16c9",
+   "2c8ed693381497c3",
+   "2d6b557917b43e27",
+   "2dc5ced7f17ce610",
+   "2e5c2949186b6b4a",
+   "2ed068de6ce326b9",
+   "2fed3287ee412a02",
+   "30133dca96852d27",
+   "3039f4b4efbc3d67",
+   "30d149ab7e2c57b5",
+   "31224d9ec04d6a16",
+   "31b2edb4318b1349",
+   "33001e01a65490ae",
+   "33036a8014a80e38",
+   "335c5e8601a4009c",
+   "3446f499488c430f",
+   "346e8c850d49cdbb",
+   "3535fff8df1829fb",
+   "36a96ae39f6d96c8",
+   "36fd8002c0a03813",
+   "380f08c2c3841b7f",
+   "385a09d0ec6f00c3",
+   "39dfb696e62689e1",
+   "3a61ae83e792c9c4",
+   "3a7d624b1b3f8e85",
+   "3b48c1bfca1597e0",
+   "3b654dec6697fbb6",
+   "3c17b7a03008ca18",
+   "3c76c9c7110e432f",
+   "3cb6bf0be7cb7c17",
+   "3da351411f0f5020",
+   "3dae841b286e32c2",
+   "3defd68375ae76d4",
+   "3e49212e0cc9b616",
+   "3f5f72b05c6776f6",
+   "3f8a010695d31cea",
+   "4013abc9a46d8610",
+   "40fa59f2938724ce",
+   "419d0f1a13e00f98",
+   "41d827d01925e69c",
+   "41eaea8a6da3cac8",
+   "4270a3645519ba72",
+   "441d921c10bee8e1",
+   "4475ada64a7716cb",
+   "451bf64c5011c6c8",
+   "463c64b492fdaa75",
+   "46497a86cfad9c55",
+   "46703b1ecb73b9e2",
+   "4788769d7778ddee",
+   "4852b6c38ca935ab",
+   "489a564d15796d7b",
+   "48a27af7084b2155",
+   "48ccc0f63c6d2c90",
+   "49616f0516db5cb2",
+   "49afdaaec50c5a1e",
+   "49f52d1c3b38cf82",
+   "4aae06852ad29cde",
+   "4af340e95fab6f29",
+   "4b1576bc5ddae37c",
+   "4b17b0e13f5f4ae3",
+   "4bad9e7b8b879003",
+   "4bd37a1ad1c46baa",
+   "4c1da201de6e1086",
+   "4d5637efa7efbd0d",
+   "4d702f53adb71b5b",
+   "4db3e22e9316b871",
+   "4dc13d74770b6993",
+   "4eec57c3959c2364",
+   "4f5cb1d175e2646f",
+   "50122e67d37c8aa3",
+   "5064e6fe4ec2b671",
+   "512e9eede52eba1e",
+   "5156268964d4617b",
+   "51927073dd96343a",
+   "51b1386cbfd910ee",
+   "51faf858f659279d",
+   "52de611fab84745e",
+   "531f6260e2001d14",
+   "5443fb36310ec0be",
+   "551048f014350fdb",
+   "56b405a5cedcd8ed",
+   "589ed3d5f20adb3d",
+   "58b59a86db2f3015",
+   "593b520db0be3bfc",
+   "5a01e88b5779bd96",
+   "5a6615ee7316644b",
+   "5a71d63f5e983988",
+   "5aa358374a0654c8",
+   "5b4d635ef6ce3122",
+   "5b6340b916860946",
+   "5b693d7ee8c219c7",
+   "5bb4664306f585c8",
+   "5d6f26de900ccf91",
+   "5db8bfc1a2c3357b",
+   "5e8f567ff7f411c2",
+   "5f562e3f0e5a53ec",
+   "6036fc6191bc68d8",
+   "61edb57cf4a0374e",
+   "62a9e5fd61cc8310",
+   "62cfe2fec7d518b9",
+   "64d79d65d3d78865",
+   "6595efde159a6ee5",
+   "681e6973e7b9b0a8",
+   "68a9d2694bc83e0f",
+   "68ee4b4b3e75ff36",
+   "692696b7e62a5b23",
+   "6aac5e801a5d11c9",
+   "6ab2e70577b7c717",
+   "6ba8cd4a7a727533",
+   "6cdec0372f0ab2bf",
+   "6d58caec1c4edba5",
+   "6e4472f0dc211d3c",
+   "6e4a4af5703d6a97",
+   "6ecb0581964bfd16",
+   "6eeea6f7d67ad61c",
+   "6f68409236c2bc02",
+   "6fc822aff60b06d8",
+   "70357f02baf4b117",
+   "70440032ddae9a80",
+   "7146acbe7413b691",
+   "716b577e9e8b4da2",
+   "71b7ea500b7d713a",
+   "7241eed8e2e70b8e",
+   "726b47528d307495",
+   "73122bf6be333611",
+   "738570972004dc10",
+   "7390c01dca51d6b4",
+   "73c780660cad3992",
+   "755028d55c5000cb",
+   "76c70190a0984fdc",
+   "77366068dc8a6348",
+   "789206f7afaad120",
+   "78bc723a1edf0a04",
+   "79ea210033675b0d",
+   "7ac96532479edacc",
+   "7c706f24c0286df6",
+   "7c7b15bc95325a1c",
+   "7d027168bc5d7cdf",
+   "7d19b835bc89fb8f",
+   "7da23637d61185a6",
+   "7e97a5b312542492",
+   "7eb6551773f9de1f",
+   "7ec10dd1de960d2e",
+   "7f48ded006124340",
+   "7f638a919dd5f3a9",
+   "7f82f261426c75bc",
+   "7ff4c83b89d393e1",
+   "800bdd7f2a6f349f",
+   "802ca3a5da7905d5",
+   "809b642d077fd56d",
+   "80ae86ef859bf244",
+   "8113808e5e6529b7",
+   "811d71fca77bd6c7",
+   "820fc46af4bbdb62",
+   "8267c9beeb341987",
+   "845eb2d540e1cb2b",
+   "848be164d8695f76",
+   "849a20e12b5a0b87",
+   "84e3044139f40dd0",
+   "8633599e8554caa8",
+   "868883955a6d0d9d",
+   "876a3a43ee8ed74f",
+   "887459fe0ae7ba44",
+   "88cac22881da6e07",
+   "88d97ad1c9cec8ce",
+   "89f29e6bba5d8862",
+   "8a7011f7bc3bd7a1",
+   "8ab821f05e4f2769",
+   "8b32656e9c9f9f27",
+   "8bd2f000362bc3aa",
+   "8cc41dbfbe110d1f",
+   "8cec470a444f61b2",
+   "8d3b09269b145ef7",
+   "8e93dc9eea501731",
+   "8f29043f098ea309",
+   "9022982ca98ec786",
+   "9060894107998ee2",
+   "91f7f303b8e0f32c",
+   "9242a37f87d98f21",
+   "92a30e67d86b8ca1",
+   "94a25560c5d5b363",
+   "956d74e0ed9f70d5",
+   "9938afb8fe26a456",
+   "9a9c86b858f26cf1",
+   "9aaa403d59b16112",
+   "9b1d844ed115c244",
+   "9cef6a5e725636f9",
+   "9d6aabc7e32fe9e3",
+   "9dc241a4fef67b4c",
+   "9eedac20d654a9ca",
+   "9f5266fa4e0d4b69",
+   "9f88efbcee6158b6",
+   "a067df2e3ccf0bfd",
+   "a08d479f6c8d3b8d",
+   "a145559714bb8c4c",
+   "a16c099c3ef7c34a",
+   "a23180c8bf7a0377",
+   "a2677b1c2e9a43fa",
+   "a3fd8603fdc1fc0d",
+   "a441886205693a4b",
+   "a4488720b038e1ce",
+   "a4c5a88cc0f63f9e",
+   "a591b087afdedc3c",
+   "a5cf391cc6f3c564",
+   "a660537391f61b86",
+   "a7b5b3026f825dae",
+   "a88ec813d2fb34e1",
+   "a9757b9b236ee48c",
+   "aacf0bdc5a0bb996",
+   "abe17316e7fb6a2b",
+   "ace6b957a167011d",
+   "ae2267b9ee0028b4",
+   "af6a0fa7ca1d4ba8",
+   "afd76622b3fa605f",
+   "aff032c1ea057365",
+   "b065d41b56db4f4c",
+   "b1e428941e380e28",
+   "b373f40c9232646b",
+   "b3d4c6a485b3d418",
+   "b4b8d34031b46843",
+   "b4d53a868ee80769",
+   "b5fb879b93a70d1b",
+   "b711e22624a33773",
+   "b924b77da784b5cc",
+   "b9cb15d7d551bbb7",
+   "baf07018d5e78716",
+   "bb0a1759d434059b",
+   "bb23fb5c852f6bf7",
+   "bb65dfd9e6da623e",
+   "bb6de616cb260202",
+   "be33ba977c3c01e0",
+   "be90dddd4acdd99a",
+   "bed064c935d07e60",
+   "bed1a2a7e17c7615",
+   "bf0fbe9cfca03016",
+   "bf318977be09920f",
+   "c00a2c2f6a41930c",
+   "c05a0c8ccbb1144f",
+   "c0eaf7840cf0ed73",
+   "c1233beb2b26d5df",
+   "c1e3dd67033edb0d",
+   "c22b9a20535c4b0d",
+   "c25488e1bb6fe033",
+   "c4e96975ff87937a",
+   "c512cc22a76c8e07",
+   "c51f0db0d59883af",
+   "c5a5f1fcd68dce73",
+   "c6cc9a0508e3af5b",
+   "c7db93ed073a0a5e",
+   "c812ef3e71468999",
+   "cb162e1b31da687f",
+   "cb6414f90848fd84",
+   "cb828f4acbb7b3b7",
+   "cbeb3a8d19d2b420",
+   "cd791ed3bfd56f5e",
+   "cd923ef1364cfdca",
+   "ce4757d39da9cc92",
+   "ceb75ec4c4790ae5",
+   "ceecc428d953eb32",
+   "cf39be792c53eba9",
+   "cfeeb4f9558941cb",
+   "d00adcaf1db8d995",
+   "d038739a6e6b0170",
+   "d0a37cca0084f203",
+   "d17954e5b886a499",
+   "d2b140d2b4f95b4b",
+   "d34049b37fa688f7",
+   "d36eea445b140948",
+   "d52d483b4a5764ca",
+   "d61ad66cc103006f",
+   "d65e74d0a7f2437f",
+   "d7100926625f6d66",
+   "d7dfd84aa4adee6b",
+   "d851eb560f3f862f",
+   "d9695492b91ad77c",
+   "db3cecb9dc1c4093",
+   "db749a67d336a5df",
+   "dbbcac1a6aedf37e",
+   "dd405af691d3d60f",
+   "ddbcc28f82b9f37c",
+   "ddd74e4f9f1f66ba",
+   "dec200c1ea70b502",
+   "df1ba50114ead6de",
+   "df86949336d80b45",
+   "dfd8d425c6a9dabc",
+   "dfed3c6387eb28cd",
+   "e0179ea93f91db66",
+   "e04a0586c5e3c6b2",
+   "e0c6acee0602f856",
+   "e1fc687564c389c4",
+   "e2856ddee28dd714",
+   "e2abc281f817748e",
+   "e3394d93e45097e2",
+   "e38c6a2aa380308e",
+   "e3e13cf693eefcad",
+   "e3ede51c050cf7cd",
+   "e45e30062c99e7ec",
+   "e50c6749f197260e",
+   "e523728908f59443",
+   "e569ac8c0482c095",
+   "e71125979dd23dbf",
+   "e75f6beb723284f6",
+   "e7604d9a071c0b27",
+   "e7717906415e2043",
+   "e79868b48376dbc2",
+   "e82b93c05caf9da7",
+   "e924b033a491a252",
+   "e9e7938562f11ffd",
+   "ea9037faff13d7a8",
+   "eae0a953afcac5c2",
+   "ec4a7eec52d61218",
+   "ec590f59f42444ff",
+   "ee2dce78f715a0a3",
+   "eee7b27fa8c5d3cc",
+   "ef2f3f3a0d295765",
+   "ef7df29ffc147552",
+   "f0338ee934e31a2a",
+   "f0bc1fff26c38253",
+   "f198aaee3ccc01ea",
+   "f32571a44f0183bb",
+   "f36fb4ed6dcff1df",
+   "f517c1a7d15f9267",
+   "f5492e9b80c3889e",
+   "f57c5be83d9a7c7e",
+   "f720aceb10c65dc0",
+   "f7435f513e005bf4",
+   "f796e793acb8cf2b",
+   "f7cd6e101c13d2e6",
+   "f829e745edec649e",
+   "f82cd09d2421e031",
+   "f88dc34879b05acf",
+   "f8a50123e18c98a7",
+   "fa3157203dadaf67",
+   "faefd847986a5ac2",
+   "fb0167efec65ff65",
+   "fd7b77b07d5c5a2c",
+   "fda5363de96f7795",
+   "fdb406b88b280385",
+   "ff2e569b01b06f22",
+   "ff40e89822026ce1",
+   "ff5acfdc641f2ef1",
+   "ffbfdc9c4410b75a"
   ]
  },
  "kr_wait": {
   "v": 1,
-  "n": "839154186b55866f68e0a62cb098c0f0",
-  "c": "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",
-  "t": "434a1c5c13a43b6bc6dfe1679280bae20eef9021ed632ac536dba1172c52d3d7"
+  "n": "f015719d2afe6bf3a553f4894ac5c509",
+  "c": "1ms8XCGZtfo6YoqIL8jWEcL6flir0XObgHdLUB7LmfUKTcF5Ctu/8ATFRmCgkhpPyK+trzrJ0+WG86JWgdcOCM2ZZc6GwOiJLLF15Jb+jEqrLXqAok7cWOZupxgQvP1YlguFx5bYjq5mM9Z7OY30HEVUwq3no1KpZtubeQmnQuhje5e1WdVPdz1eueedBYFmZWp0LgW8KPuRxzABhBOM5KN4C3TCluZsceXvorV7e1jJ1czhKIXLtFnT8Do9XVNmr6ojj8u0H25I9Ruzor70i890U3eawomd0olEYfNywH2wJ8aq/Kr64KDIGKFSCk+wuIXu/p+SCrmtDBDVe9x98QyjPXocUxzthdCTvYCJzRKaPuWNMA2WUY/6BnkxaHoDenvGUNSPu6T+oN/KDbFODQ95zdh0fMnfBmFl/U8Uf3moLsGZgPi+QkCv5hA09OyjG1lvPI4kHhhdgsnXdB8WGtosTWRf1gI7gfu4zGQQUvFg+tjtE8wz/jeG9bseU3KPTmWkxL1t89G60tHZZ1ACvtFkQIaI1m8K1TccbJGGRR16U3QGxgcIB6yoa/BBZKCO3YnOSHllZv8SfcG8+C7lHMnVMh27D3mXfr+VmoqBJEQPfz2W1jMRphpuyR5DUe1n2MYQoUZ41yvofvTE5AepM3ZKngui9zRFVKq4rMJxqoedJ3cCPCdY5E7GxptWjXDWppzB+kh5CyZoy8COnlbLKOf0Bf+SvI0XfyyEVJIKrDQK0y8hoD+jowPumf2BUkvPF40IoqP79e90YF627O7693dr8VTrONyXDNEE5qRrkPp34BOZDntPd5arJeeZSi+Im/7Ko/rl7oErkEVmLuTNxy8EzYhE7gq3FJ6jHEcfNE8OnwfcEj0vt3YKlZSFoLRw1aXzwQ1XNnF5RhiglTcTTitpaMPotkyY2ZdnzPtIERiN3x1AEgmkuwrmFMjPK0jGx1H+gF+9WgLDsqDseVwauaE5pBJ01yVJml9k04o06rofDqEOaJYzbpbslD//8hQNbF9SNF77qiU8hsfB4A1PwgtpzwFIQIue/FMop9vBKeiSfj/50dpnO4rTkOs27IYHjtVHOXnam163667t/4kXH44JCqAnrZUI+p9iTlQLYQkbMJZY2UvGzFOcYD2nMLIpcLJnH3Dh4zrW0RXEqryijDR+UQH2tit1CCMYmMlb98W9kasJ3SgwcBs4tT2VqxaHgwTVbFlHvit5A/lHFCy+Q/tbOGTCl/7rz2ikiCG6KjiScv5GezaY4kiobT9H9I5aIbK6xrXY/PCiLJDidD1A2a5FdAuXpmDNiN3syAQLCtAmgQVrV2ZvIdVBJ2BCMr5zPF4C4I9iV6sfBgOVUA0srssA7l/eS3GFIIyl1nJ1V3WlaLhZAkUqA3V6ghrA2YgHyOCjUFwvR3QPObwC+ftE1CUNjsHpdTefOjBY3MGPSm8P+dzhfsUIdDYbz/iiB2EJbGEVUPWddoNKR8E1188enLU4NyN4a3/LFduk3nWsV5HpCZhf5vP+zbKKP/0GpndDadoE1mtOSI6pDrQoLAg6MJfvmOcOxh4/DLOMqbAUmc9RlIJYXQS/Q87HtKdsS1/INpYA+iDAgZWykFBE3IqdXVybLEgtTOYEr1Clqnna7znezqV/tAAAmyqQXFafzxC/G538Fb/ZYQvVY/D9dDsTStOaWqRJkjUAve4Nts2cDBc/KlaHSbK14ysEc5S2qrLym+fajDJrN6UMNjdM7JlcNpiFSQi6UZbJ5xI2QLDymdfgLVGoSYeVuo/P46SGTynOn+zXRn/3+U8V6kyKqZODONyfpfXDcMrt7Zn9FQBFvubd6RtmaWZWJf9xjE55P6vRSYJp0OsDHzNwkgHrRZ86dMsQZejknNyo2zePCerbAtMqnASQw+lx/o3zjiJVmoQ0RL/JJvACaNLtkbXQvyTTIm3flZjLBhGxjJvUwwH0JU5tcZIAMXFDgifH8vtIEP9npIcdb5e4NGIyCDC9opoqhbt+6/FpmwSD/FCQaepXeArwupecmJNdGe2hcQo7zt6EdWWKU5QUfVEsyiWdpHMr9mnkUg8FFViLaxDmrbXyvhoWhrfty0JNn/D9B4AB8dPXw3Oct8S9aMw6hnUvGx8FBAHzfk6oryvACnjX6wKnu9G1nu0+QH7+zr7NfUejsO1k92O7uHiIzQF1J459bzkU/2rc3PLVI1LSQ5T1GoLXAi1NoYh+iBEJNoO+adCplLx9dPKjo4dbAmwfyoPCd+kGWViXbZudt236WJuSo9weli1HcjeFH9P1pG5QUDZrxBgEhBxDsRg9XLGNATOYO7pCXarMDtvv14ObncWTn+c2XOfTnxQs2wOyAVwpUMCKy8jb4xumbQEjMpB2kHtbCF0FAJa2NIohLO4y/AACxDs5SFTcbY0p0KPwMc71JHbmRJ/yyG2aPJO7KvIi7AyzcJjzH9VNrdnGT5dUHzm/GzuwRyONGuPm68O2Eo9Tz716ImaXy+k97IddTispxw7un+meHnNpczqA0zrlmaOM2WcDmPCqJpgpo/G6IHKwiJA5vOZVqs7r1dAuKuEu+OYhaNUloFwHPhMhtAPvo2pEdGEuhq0pb5A3GgQwzpweqUQ5diq8m4JC59PtDZy4qMmekeVw63qS3G1d3sh2HG0NxWWT/VP5E8SVLiR1mSu32yWaCazZ84p6l7MiGsaBNLSdWr7x4WveilWf/rcMTAUspK5izpUekoWV7peyETnkzeCyQCr7BA66g96Wh53FPZDl63z4G/hm/u4f9uRxS3AYsLO7ZP5EBwxRZaQ11a1deHGpFkpc2TeItrcdUhefy4L7LYEFVDU8ap3zjufqA0Zmxfq1EMbSNJ36GwJM1o57umBPwi5myyOGdNKcwSD65APw5jX1/NqcWUNbNOig3qaw/nwrk/49cdbyuSIDK/0/0Cvm7cq0M88z8p/AVOAojc+P9P6w3y9ulwLkYGpwCTpH1jhdpzo9YCssbikniuGv7woAsrom0OyNFAHzbfP1WlGpYl6FnnuvqG8UtQPgK3yRWri6It9RfcJ55wMbSKzmFkvfR8IDyDe6qOwi2/LtQfctTTNNNe087PYz/WYMRp8dXMSOoCoPZdL/daV2XScp0kv+G3SWtLcxS75sygZk8CK1flxpibQRQr3oPyduDp9OLEMfo6jJalqzju0rrwG1bAhvAheF4xPg8w2Ocl1AJ/JFqtpbbHkrTK0SSJj+fPQxTH0ArUzl9v1vHj4vIEPDPvsr0jFhvZSLjwJzJDeScDSKzh5P+8lhGNRWjn2a8vTO3QNpd9AuqRhbryDI3MkocxmOQvuSCiz65ZM9DvbYbbfHAwHnTfgXbsCdDXnhW5cokfb7fTAVQHowJc7wGUAQacob0ZzcRrj/M7M5hsRDVjPuQCIJFOAQmHNTKVHdJ1eIKsVoDhn6TInzUP/Uma1wWxcl3sUOOFp81kE+gpfruogWpunIGBmZyq9lfwmq76NpBUrJLrQD0rHalBniyofbC4rdHcWIqjaI/dCbsO792rATLmAGXRwtLxQBkIhhBhawUqgp/lak1v1AbxtpJ8cGaZNjPYEm9z8vD06tiua0mR0MN1rw0UFssibYYkYJugi6ZvG6FHyXGHIfuaihpJL0E9Kjtuv9tt5wJZYFJqhCaQKSeyBg9J8k2Q/iDs0ne4o/P7Zh8Lgy0WH1XVGAvjN7k8xLFx3yLvk9iHZxDHT3ebs7Q2iJ/lFgyGKEq8V+pAf/3ZLj3QzprCgq/EtlROvoA5RKMSC63zyov3RMGRPk0QO/nKzyZvaOT1FLNHiYUFUoOizVrSUaZq7H+ZoY/P7ckf9dBKs4GTStW7h37LzzaTfbHaTy/j1KLMl4jtMBUm2PKNHjGyVhXZhKZJ4htvcBuoR9hR80vKUfawkaUseR/a+3KQBpipKoBXASbVJLB6h9yz7IsQUVBDbMLsK3IcLS+L7BPQCsFmj2I1qSiqxm04e+8WIch2LH8DBCtRDtUwKERSpbqILGjR3bJyA+A/KIJQfHqNVTvH3epYFNQCeupo8oJLESm3rxBh2zOc3hAXPQcyLkCqLryf9btIfU7UDYpQ8XO3d3gUWn6+pd+TEKjo7FoI+TGVLKHs6blyQf8nE2d7Nn7VIpbUgA7ad1YXpj8OC/BP54t83kVrwusWnPlQ4RxOjSwrQ5VM5pBhHdh8hb8tTdrPuU8KXv/YGobrWX3tK6pT1k5Gqwxa8ZWy3N6L6ab4tt769p+oPioueya87Vze64jy7yhqKWXe9IJip1veNe8XHskL+P80fd6AEnnERVIfzC9Of6XeeobpS67LVwa+0QXtOuxA9g4/sONW8yPk/Q32+02M9QI1IAC1mIOn7boG2q7qPb5j7phU9LD0XhyRdMGP0n1jhPjNfS+vrw0sXfKpgv8uScIAsSiw/b1guPRt+0QMgv4IMxsrOVnAnhtq49msDzI76VwtlEBf0TfpIK4iChjBQYf+Vwxo6XLyvcJrc1xstKocaZGJDPZvUVlkvw1scFjBrB0zoesBSkGWGWMimefuj6TTv6vIy28LAjO5/OcOSPIbwSRomvnBzBGdXqefsHabRUnjUvhUFvElEzMysZN6vrGP2mTthYch1Z/WD9RgydgBqcCD9HXmNMKB7AF0wqJqCg7Do2sHKTzj3Pyc6xic8cks1qSuOtfWjDXHLzeNfN9Q9rUzSH0cPEa3rV2E+fPFh0bGQdjTKNgA14FFPpKdcoJUtORyhNQQjhiGulPpl3HccQhGW9iovowK5OMKAhXSxQADSzyRddEqBGRo/TmB/6y0IodMkltq9aHORA5mIuRGGBBCYXJtW3UKmM4voNRumQUTmqM5A/7Sl9v7vAqiGRHfyrGjMgC8X4ItuZrUz1M4akmpwBWVTKw2csnYF2Z1KkbyXmvEvkXTUu/s5YNEzPKU05jy2IrY5kMUH0DWXNZNH8F6er/NgogP2Jb2Z1IT1MbSsvHFdK26EPoFYoYvEhrqMtN0+k6anJWC3bmPkPJW1NKF50bwKF5WNpFh/gWRiKN3YPlu2KhmpGbCjZLAbabEsgfbNVfWHlJwFJXGKeGLJBlXTXfBe+V1CL5NxXXHHooF7Otp2UBno2YlmR91usBdu45NP4gj5JThVLG3a0uomf/Tp7OnMFlo87ycce07ODQp9yXgWuZ5I8WiJsSW4a60fFtjyMn4WnCZW0LsOpoODF5Wg+EmiuyvP42ly1umHqljbO27/KErD4GVAUN++HGQ+FULvwdd6jpCc2viszyRXAD0REkNorthH/94yxggNvftbwzVAMZ7Z9KKNPAb6zjzw3bfYxwycSrp0YxtJd1twaX36kg0Cp9MgT4qlaaPofW7eLXtnyG37YmA6qc3HuOq079GMYw79dYNfvZZD1UwNpCAkU676ZqwdEXiP2Tt7HDBlvF41I819JuLFK0TlPtt1urXcdgVNRLRfDyI4il8oM5uaBswItRlFEXo/u57G7iZcpAS3E4exf9A+hbw7Ef9RUTlNyBzsr/hzQOe1xXyz+ZkeqtsOj0d2JN30vCkYeWvlt2Ijzw6nIT50jAfFzPcJBfHrFGsDneutnVG6ONMu/TN0tWTnKdH0MQ7T9hv0Qn2ISPph47B01aq3CQKcFHByI29eqGQXzLkl/dG2kDFIDOApwSh2kchMwjpPTy2rGxZn+ESAw98X7OCoMOmTxJhKs0ViuS/I+5OWGcGSU8h6pQ6n9K2nIIr2168m+VwE+0JKhzhcpeaMBPhZVxu+WlwMOvH2ENDDRySYPUOhn4zx4KaIGH8mEkY7bmZd+RplryPzH6o43UIzlV57oenOrxpG0js7796XE6gRTGJEZ6KLJ2pnPrIby5o10ldMwWH7gr8pL5ycN0TwfYQuGtRXg0BP/m9eFjEj5he9e9g4p1bSCF89O04Hib8mwcp5aPUzv342FWX4UszlNcQQVDibQ3jfvSQPRMK92GNYuejRYfIvVC5EOTHGyj78DuKivBXARwz6XqBpQ6woW+vcDV0znnOlDr/tXozXMMHGNeiVvJ5LgGT9HiHrKyou83wNyGTUVvla7xRercx9DZlGV2rXJO4UGSt9BGftADpS+lPqkhme7zP3ct0g5Sku7wSsnefZVFg36cclJ+ogD2LoOeC/aD/OHm0U88hDxSFhr26GFRXCsOV5iePty0pac1P7sYSGwh9BfuOQyjiCJrMr0HTM/KLBDLSFAS1OdZ5D9UPPfqdnXLj6qINa5s6S9q9/9x1LmDeddEAjOeWPyyDz9Z2cdChGIgJau7/va/iqyrwuf6SXcTzyF9V8vzq0HGkpRcwaxQSM6vdqeqjj4z4y4lwTnRjv135BdvZx6CWso7jwkygiNfzzY4y4gh2E+WJX9PujaTkq9i1BVW3RrWwc/XoFQTJwdvUQLPXdTtw1NnrOFoJOLEcWPpLPe6uDr3UOmnsec25bQfGWM/KY51TtHQH7S6CIG5QjVvzdOsP0pAI67txLgDm0SCQlOnjCqbUn14IJEKY6EuMZv9eBuU/afy9RiPn1cr3Wia+hJVjgWGq4CNxTli9QOp0hxi7EWAgZjDgiR3WRABwVa+cZe4Veu3bcwxYBZIbauuhkQkXQkYB4F+vJeWEViTBR1mza5udGCqO5w7BUHpF06MnkfSfmn+cGFu2F5qMMkHb9MnWQHnqmxOM82RGmAbDt7vbc1WzJTd5e26VmmYHBm4fZoKSjuyass0sBvU6Z5nXv+Bn1nHBzWmUI95/PLK8flrAPowBkIxlp4I7Dm5Ji6IcZJSFNMkskqGcMkjteaunEbwtWcMw4cCxx6ezQSTDCjvWk864Z2HZ9ZoAa3eU0YGFnRfikDde+PVpCuwbqGnGUUI7dZByBWSOEesCSlwpokfd5sO1m4ROmJ5zcyvLpLHXR38uYTJrNr+AhxbVZFOvxGmp35RL6/C5pI6UXwAg9YCaAC2TiWpCK2GY55R2p0w9a74hvTJr59njq+kgCaF5GRhGq0szlzNZ4nzN89PQ5u2qc/P7j2HdHGu8rNM9r/FHbuZ277VWgava11RVt2df9DdouJD1mHfnonAD27jaf4v7ceS94o8GkfXVIZR1Ep4YtrLewUuvppDwvcXclqt9emc3GIGLkVvRyCzQIvx+TLREeb85LAynUbwy11FpvxfULmo8bQiZGu6keypOA8ThgeCnlakEIHicGeMcgK29lyLX6hYTMexNbrTfzQz2OLJ5ccBCbbTuMZB1KujnF1z85kfsWWXr4034sD4YA8K1RfKplI3R4FPGFxELYQoHBTbEcaPJGIfRuwTQToN6Co2xc+rtq2Aslp+rLkqSqWT2JYr2rusXF1sp0235vS3L57RuBAvogCeAvz+rzpkKft/hlaKHDbRCcIDvJjiys9FYcsq7GTSmWCiuQpQG6IM2Bg7zwTQsZ7aVomZzeN1cd5RrJ8n7Etz94wLDJkG329/eSGENysQB+fYvPY4A4FIkxroL0CnaxAVT9oSfOlUO8RdMbT8OfcycaAJmZ71Nh/paisndN3N29sRQgXciAyDIwlsAt3zQ7WxRwDwu49MSURbX3i0RrYIjgctUNXTwdqtBK2qGC3yT99HGFxKRoFRfkklG4LzDiwWNX3wG5T8gI66eBqtQhZI3vWBbpJ/vfXIwa0a75lOy92R/6vfrNujmJefuKBE3CVCT1IkcPTj/zasxpBqqSpJpOLimI7FlKsWdGYlqz9IhBO2wUZhOtTA1LDM7ATL26Fg3JRIpwCyhbnEk/H3aSHLMSpkZ7EeAIrCHoarsu16v12E4enX43VWjNuc7cbIYF0sNw5nDL+BsvJEjcf0nFN2tMglODhoawelGQTvjGzJvSW88Eo8Y6dKgJm5DeczBbQVrpFUgx4Um1FUC8jFSPsMwcmbveifGWg2QzjBBm7CjO/eqy+28jvFjpDpUyuvW1F6gbU1T6cZjUPHeiPJOV04orK6IbkWI8maankwQv7Y91n30Qzio6MgCOZ8P5up3bERvjsNKX2/JqAdq6iJRab4wbtpE/jfCa1miF6edzzVxg5RQ5Z0LTBZFWCegE5loZlLdsfIpJciTsgNr85Jw+9v5LdqHQHKSyFQjeqBZWo4GC3rf5shk40zA2f8ATkp48YYSXkHHfR+WUhKIgFfuPiqpdq76ONBSyTvm4XfF74bVCJ89aYvFj1fCPFnVKrlTLCROUxb5hW464ZT8cm8qTmQP4N9fsyOA2x0CAWRAeFRN+4IzGSELqjzI9Ez9fSZDHtNWRVoRKnnRmt+9kwGrtbOf3LNyn9fVJiyUEbgrIgzWMmtLTIzZ5UPMZs3lJxNnjo0TMPphtgRsxpVuOZMsKfN1hASt5Fj4G8QhTpVwEkIdm9BTQhpM0d1nXug0dj8NAtCkTRB+xYm7yH351lc/JdmJuvFfC+UFyn0zwoPMv51oaP454oyXBvs+uqyxe27m6naG+hhN2YhDeQhSuw0YA9jl/M64z+U/2bwsv2cY/FUNzeOCXpsfsWMr/iWY96ad0DWkq8plAuhtWGnX6Hpc0rrV7/ozZMvr52yNKknw0g8Ul8t+2gHL7E3L/HeDpRFzYZhNnTXSEstuwLElT/xCnP6rcOMYpeOzvKccFZQp/XFO0aglmc4MbZ7X2wBUW7Vlacfg7GvOPcUQiSiiT3Ra0q05oTqri/Otq1e67nK+c60u0ZQ32v2joKWmmXV4M8H2aEKcHdXy+2fj/xc4eeT61I3SP38O4q43GN5kZVjmzBVHTsYMptlZ149l8Bnr1j44FkhplOAPOe9Zx5Ex209oAtDpW9BYjq2vumTvt9s7TcFYXQ407QjcHSw+uI+d0hSwwHj6zKsH+QPuAE7rsGuU5jUI4/9h36EqTkfisaUjNl8Y+2Vs/Bw+nBMiQjy7t02yow/pDS0p3jCwjDWnCQjNX24BqKLkgMtVIwWtf0udB9ItnM7OCfCZIYmcdj/t0m8RlHvv+dcrGeSU70sOvJ1Crsws2LVJkM27LX3thYWgvwHikNSFRo/f9jQdoCPe1fH5h//ETxmdMdK2ZRYcdLKQNz8Hjv/TFwtfDowgl5tq1rTJehYgHewjfmJpPpLl3bo9ivyymzCDGT2rfTwCjVsTIHrk46XDdVZ6vqJQSE0pxi/xJ56rbLIhk3Pk9Z0Zc76GWmN+ZybTOTc+1dk0xfFYPlBBe6s87VD5xjFeJbQvk58SpFUnnNuzy2SSGtNQjQdYINIwkl4SG0uwBNchS6SYIlb/cRp2xI92q0kiIF4LOKTZGoLaHv2ifOZ1FztZUgot/wLWlxDmouKY8a2kLjhUX+CvZPFzte1TsarBiAvv4Z/Vt3XtpBv3NVwSBfPvFHRoppWROkzEm+o+xx7gFk1jbjb+//ckvWuvfYRpHATyP1LjzI3HYKUJQX5ELDTH7hJUFRI+jYluQMI4Ng7tdy1+PX85vo2H79wwpJ8ihLhWUahzO+rSUvLow0x0a/fP3j2X8tMTFE4skctsxtIt6e9+k/2ZsDL2dkhtOBO6djDdkvLb+c64Am89F/BVLpK2MFBzxZGAN7C2AtEb+teQhimMDVva6j/UcJBjsZ24spK25LMFvLtkzWvnGHSnXuxBINTZK7dxneP5f9d/IPSanrPcsEgi36qemfBjyAJu4br3mbGed00WgP9YgZIve2nvBy5tWQNNQzHTrdDJG7B0lX/VIEKCOzRE9i1BOGeo0UONvnePP2khtLcz53cWJo8LKv+aOjj4C/Z9BFGL0/PRcWEGvxpZEIfSK0He6pJZxT7Zzn/FXtaTn42sG44a3P1WAbza2PTv0MKf6ue+QFDwNjCkvlzgHd9Ge+pRvmN9ssK+ePdrMOo1eLYKddGlYPBLMFvoABVQyvthgpR7wpSZAu8hYAXgr9bC/NRSa8lgb+mD5tCZ79slGm9kigr8D6xzNYxtoBtCTZ6vKm+jSZw/4o0e2gKeQh9AxebBX5/ssE8qQEca6RMZLEUCvd8KSy/4anOzU+ikbPX4TCEhf2K22s3mAPxOA1gcbGjWd3av2pkYqjoxhqvl6DW9liGm7BIJC3jN8XPgifZ2Zup52+zi2elQmfl11I9KHtUkTl2hppIPTxuRggXvCFDuqOVlzeT6ETJ0jJcxwYZDy7xtKyAO26sZI+kXr1nsbxQ1RxGONHxXAIvDhunwoOj1nkAEWM3tbOdf2wt8kPCqxVbbBsAmZ7ILuyu55wCT27mZlgWhfscboZmdegfj8srZg1WK2/1zyKop6TktL1N+lWWdiNZUHoR0UOZxv4n8KSvDZoJrQKH39uiDG64gqODuMAe7rfk17UIDBXjso1ahPSHci/nmMXsFe/GxgnqPjFE3h21TyhiNAm5/WZTsYI0NJcetCuL8dOFPQnNQdIU0qTgUgqeWl6E+99JjRZdawP4CE2C/uEjfs/ukiVZgtiBerR07a6haPK0s74fVQKByXMZUxa4j2d2o0w5OpfMa4MWeHRIl7OWY9poTMc09QSvIP/ezmoZJdKzRsNr0xhgqnK54xjkNZWXDy6uCaV23ofLvrgA39QmiiMK6tuzHlg8J2F5A9/8TH+3L1uYbELd95qblxKXgAUHtvqR4gavopa/oLQWOGBTzFnDBXbKYmCnfgsEQ/PCG2nMM9ERJwckUTwKD5BuDOwRToaEYF8+/TewWRZOZJcrxWvGTS7gtuZUh+XyWAzgqe2bL0LakY8KaiBhlMM82PL8gV61hvWNyr0w+I3BzClG8gGGVNK2pE8rl522RG1DYJzW2owhRDT6TepTN/juaRypunLtITevjCWInvEHc5x/0IN9FEtIbRcaMGxwYyyTqHtUTt+g3ILhC141QqRE70UT0OfOittcIpag6wmVWTLH+aNmySja16WPD6JY5rD1A0PMABjFe6pd/8GJMWKzCr1SQ5R5oz/TiavQ8cghUnYAt6d/o8=",
+  "t": "f3995863916cc47b610c14c511b5ee8c3da61d261f9ea67430f20473e8753034"
  },
  "mk_pages": {
   "v": 1,
@@ -47531,7 +47552,107 @@
    "6855fab7cb416": "PM00108KJ7025-H131|2026-12-18",
    "6855fab7ccea8": "PM00108KJ7025-P100|2026-12-18",
    "6855fab7cefac": "PM00108KJ7025-P199|2026-12-18",
-   "6855fab7d1cd5": "PM00109KJ0119-0413|2026-12-18"
+   "6855fab7d1cd5": "PM00109KJ0119-0413|2026-12-18",
+   "6855fab7d56bc": "PM00109KJ0119-H170|2026-12-19",
+   "6855fab7d6b6d": "PM00109KJ0119-P100|2026-12-19",
+   "6855fab7d9e97": "PM00109KJ0119-P199|2026-12-19",
+   "6855fab807e0a": "PM00209KP0002-0413|2026-12-19",
+   "6855fab808dea": "PM00209KP0002-P100|2026-12-19",
+   "6855fab80c39f": "PM00209KP0002-P199|2026-12-19",
+   "6855fab80fb30": "PM00210KP0001-0413|2026-12-19",
+   "6855fab813023": "PM00210KP0001-H131|2026-12-19",
+   "6855fab8140c9": "PM00210KP0001-P100|2026-12-19",
+   "6855fab816196": "PM00210KP0001-P199|2026-12-19",
+   "6855fab818222": "PM00211KP0001-0413|2026-12-19",
+   "6855fab81bae1": "PM00211KP0001-H170|2026-12-19",
+   "6855fab81e105": "PM00211KP0001-P199|2026-12-19",
+   "6855fab8202cd": "PM00213KT1149-P199|2026-12-19",
+   "6855fab8228de": "PM00303KM0340-0413|2026-12-19",
+   "6855fab823b90": "PM00303KM0340-H120|2026-12-19",
+   "6855fab826154": "PM00303KM0340-P199|2026-12-19",
+   "6855fab829683": "PM00304KM0341-0413|2026-12-19",
+   "6855fab82b270": "PM00304KM0341-H131|2026-12-19",
+   "6855fab82c2be": "PM00304KM0341-P199|2026-12-19",
+   "6855fab82fa46": "PM00305KM0341-0413|2026-12-19",
+   "6855fab83269f": "PM00305KM0341-H131|2026-12-19",
+   "6855fab83607e": "PM00305KM0341-P199|2026-12-19",
+   "6855fab847c98": "PM00410WC0026-P100|2026-12-19",
+   "6855fab851831": "PM00501KT1181-0413|2026-12-19",
+   "6855fab85389b": "PM00501KT1181-H120|2026-12-19",
+   "6855fab855a5a": "PM00501KT1181-P199|2026-12-19",
+   "6855fab858ced": "PM00502KT1006-0331|2026-12-19",
+   "6855fab859e5e": "PM00502KT1006-0413|2026-12-19",
+   "6855fab85ae27": "PM00502KT1006-H120|2026-12-19",
+   "6855fab85be91": "PM00502KT1006-P199|2026-12-19",
+   "6855fab85ecb7": "PM00508KT1149-P199|2026-12-19",
+   "6855fab86450f": "PM00510KT1180-0335|2026-12-19",
+   "6855fab8656d7": "PM00510KT1180-0413|2026-12-19",
+   "6855fab866648": "PM00510KT1180-P131|2026-12-19",
+   "6855fab86fabf": "PM00703KM0341-0413|2026-12-19",
+   "6855fab871f38": "PM00703KM0341-H131|2026-12-19",
+   "6855fab873301": "PM00703KM0341-P199|2026-12-19",
+   "6855fab87d8d8": "PM00801KT1181-0413|2026-12-19",
+   "6855fab87fa92": "PM00801KT1181-H120|2026-12-19",
+   "6855fab8819fa": "PM00801KT1181-P199|2026-12-19",
+   "6855fab885ae9": "PM00803KT1006-0413|2026-12-19",
+   "6855fab886b39": "PM00803KT1006-H120|2026-12-19",
+   "6855fab887b00": "PM00803KT1006-P199|2026-12-19",
+   "6855fab88fbaf": "PM00811KT1149-P199|2026-12-19",
+   "6855fab894985": "PM00816KM0329-0395|2026-12-19",
+   "6855fab8ba583": "PM02103LR0053-P199|2026-12-19",
+   "6855fab8bc383": "PM02104WW9067-P199|2026-12-19",
+   "6855fab8bf845": "PM02120WM2028-0335|2026-12-19",
+   "6855fab8c597d": "PM02136WM2031-P199|2026-12-19",
+   "6855fab8c66a3": "PM02136WM2031-P700|2026-12-19",
+   "6855fab8c7749": "PM02137WM2031-P131|2026-12-19",
+   "6855fab8c86ce": "PM02137WM2031-P480|2026-12-19",
+   "6855fab8cb931": "PM02138KM0340-0413|2026-12-19",
+   "6855fab8cdf5b": "PM02138KM0340-H170|2026-12-19",
+   "6855fab8d0496": "PM02138KM0340-P199|2026-12-19",
+   "6855fab8d6d73": "PM02230WQ4070-P131|2026-12-19",
+   "6855fab8d7bc5": "PM02230WQ4070-P199|2026-12-19",
+   "6855fab8d8ab2": "PM02231WQ4070-0301|2026-12-19",
+   "6855fab8d9931": "PM02231WQ4070-P480|2026-12-19",
+   "6855fab8db7d9": "PM02232WQ4071-P199|2026-12-19",
+   "6855fab8dc9b1": "PM04101LG0002-P199|2026-12-19",
+   "6855fab8e2ea6": "PM06111KT1140-0413|2026-12-19",
+   "6855fab8e34cc": "PM06111KT1140-P199|2026-12-19",
+   "6855fab8e3b06": "PM06111KT1140-P205|2026-12-19",
+   "6855fab8e493b": "PM06112KT1022-0413|2026-12-19",
+   "6855fab8e5db3": "PM06201WB0044-0413|2026-12-19",
+   "6855fab8e63cd": "PM06201WB0044-P199|2026-12-19",
+   "6855fab8e6a2f": "PM06201WB0044-P205|2026-12-19",
+   "6855fab8e902c": "PM06203WA0022-0470|2026-12-19",
+   "6855fab8eb29e": "PM06400KT0010-P100|2026-12-19",
+   "6855fab900648": "PU00105KJ7014-P199|2026-12-19",
+   "6855fab90180d": "PU00105KJ7014-P709|2026-12-19",
+   "6855fab904183": "PU00301KM0330-0472|2026-12-19",
+   "6855fab905532": "PU00301KM0330-P199|2026-12-19",
+   "6855fab90b92a": "PU08001-0299|2026-12-19",
+   "6855fab90ccb8": "PU08001-0380|2026-12-19",
+   "6855fab90dec5": "PU08001-0382|2026-12-19",
+   "6855fab9100fa": "PU08001-P199|2026-12-19",
+   "6855fab914963": "PU08004-0299|2026-12-19",
+   "6855fab91533c": "PU08004-0380|2026-12-19",
+   "6855fab915bea": "PU08004-0382|2026-12-19",
+   "6855fab9173b8": "PU08005-0299|2026-12-19",
+   "6855fab917b3a": "PU08005-0380|2026-12-19",
+   "6855fab91833e": "PU08005-0382|2026-12-19",
+   "6855fab9191e7": "PU08005-P199|2026-12-19",
+   "6855fab91a5c9": "PU08007-M000|2026-12-19",
+   "6855fab91dafe": "PU08010-M000|2026-12-19",
+   "6855fab91eeba": "PU08201O0005-P199|2026-12-19",
+   "6855fab921fea": "PU08601O0016-P199|2026-12-19",
+   "6855fab927871": "PW00111KJ7026-P100|2026-12-19",
+   "6855fab928946": "PW00111KJ7026-P199|2026-12-19",
+   "6855fab92a67f": "PW00113KJ7026-0413|2026-12-19",
+   "6855fab92c2f8": "PW00113KJ7026-P100|2026-12-19",
+   "6855fab92d167": "PW00113KJ7026-P199|2026-12-19",
+   "6855fab93136c": "PW00114KJ0119-0414|2026-12-19",
+   "6855fab938d12": "PW00115KJ7026-P100|2026-12-19",
+   "6855fab939d7b": "PW00115KJ7026-P199|2026-12-19",
+   "6855fab9574da": "PW00307KM0341-H131|2026-12-19",
+   "6855fab9582f4": "PW00307KM0341-P199|2026-12-19"
   }
  },
  "audit": {
@@ -47638,6 +47759,5 @@
    "diff": []
   },
   "old": 7
- },
- "tried": "2026-12-18"
+ }
 }

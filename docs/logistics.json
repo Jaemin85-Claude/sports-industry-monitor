@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18 16:23 KST",
+ "generated_at": "2026-12-19 07:46 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -6023,7 +6023,7 @@
    ]
   ],
   "latest": "2026-12-14",
-  "fetched": "2026-12-18",
+  "fetched": "2026-12-19",
   "label": "KCCI 부산발 운임"
  },
  "choke": {
@@ -8525,7 +8525,7 @@
     "last_date": "2026-12-13"
    }
   ],
-  "fetched": "2026-12-18",
+  "fetched": "2026-12-19",
   "label": "해협 통과"
  },
  "ports": {
@@ -11027,7 +11027,7 @@
     "last_date": "2026-12-11"
    }
   ],
-  "fetched": "2026-12-18",
+  "fetched": "2026-12-19",
   "label": "항만 입항"
  },
  "hubs": {
@@ -18513,7 +18513,7 @@
     "last_date": "2026-12-11"
    }
   ],
-  "fetched": "2026-12-18",
+  "fetched": "2026-12-19",
   "label": "적출 거점 입항"
  },
  "glp": {
@@ -18673,7 +18673,7 @@
   "fmt_skip": {
    "https://www.sea-intelligence.com/press-room/268-global-schedule-reliability-dropped-back-to-january-2024-levels": 2
   },
-  "fetched": "2026-12-18",
+  "fetched": "2026-12-19",
   "label": "전 세계 정시율"
  },
  "vol_in": {
@@ -24081,7 +24081,7 @@
    },
    "odd_seen": []
   },
-  "fetched": "2026-12-18",
+  "fetched": "2026-12-19",
   "label": "관세청 국가별 수입 물동량"
  },
  "vol_out": {
@@ -29489,7 +29489,7 @@
    },
    "odd_seen": []
   },
-  "fetched": "2026-12-18",
+  "fetched": "2026-12-19",
   "label": "관세청 국가별 수출 물동량"
  },
  "busan_calls": {
@@ -35615,7 +35615,8 @@
   "missing": 0,
   "stay_cap": 96,
   "fetched": "2026-12-18",
-  "label": "부산 입항 선박"
+  "label": "부산 입항 선박",
+  "stale_since": "2026-12-18"
  },
  "status": {
   "ok": [
@@ -35625,27 +35626,30 @@
    "적출 거점 입항",
    "전 세계 정시율",
    "관세청 국가별 수입 물동량",
-   "관세청 국가별 수출 물동량",
-   "부산 입항 선박"
+   "관세청 국가별 수출 물동량"
   ],
   "kept": [
    "관세청 해상 수입",
    "관세청 해상 수출",
-   "관세청 항공 수입"
+   "관세청 항공 수입",
+   "부산 입항 선박"
   ],
   "failed": []
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "50247342542",
+  "run": "50404183355",
   "tries": [
    {
     "n": 1,
-    "where": "3.41.x.x · Virginia · AS14618 Amazon.com, Inc.",
-    "ok": true,
+    "where": "132.196.x.x · Iowa · AS8075 Microsoft Corporation",
+    "ok": false,
     "blocked": false,
-    "at": "12-18 16:24"
+    "at": "12-19 07:48"
    }
+  ],
+  "keys": [
+   "busan_calls"
   ]
  },
  "gap_told": {
