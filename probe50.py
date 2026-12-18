@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 49차 — 메종키츠네 사진 이름과 상품 품번이 다른 상품 표본 · 리바이스 영문 PC9 고친 색인(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 50차 — 리바이스 국내 몰 품번 없는 상품 자세히(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -217,99 +217,36 @@ def r29(codes):
 
 
 
-def kit_sample(n=230):
-    o = {}
-    idx = pf._mk_index()
-    gap(pf.MK_HOST)
-    coded = [(u, nm) for u, nm, bl in idx.ents if not bl]
-    o["n_coded"] = len(coded)
-    step = max(1, len(coded) // n)
-    smp = coded[::step][:n]
-    mism, read, errs = [], 0, 0
-    for u, nm in smp:
-        if time.time() > T_END - 240:
-            o["cut"] = True; break
-        t, fu, st = T(u)
-        if not t:
-            errs += 1; continue
-        m = re.search(r'"parent_sku":"([^"]+)"', t)
-        ps = (m.group(1) if m else "").upper()
-        read += 1
-        imst = {x.upper() for x in re.findall(r"([a-z0-9]{6,20})-[a-z0-9]{2,5}(?=[_.-])", nm)}
-        if ps and pf._seg1(ps) not in imst:
-            mism.append({"u": u[-70:], "ps": ps, "img": sorted(imst)[:4], "slug_has": pf._seg1(ps).lower() in nm})
-    o.update({"read": read, "errs": errs, "n_mism": len(mism), "mism": mism[:40]})
-    return o, idx
 
-
-def kit_debug(unc, idx):
-    out = []
-    styles = sorted({pf._seg1(c) for c in unc})
-    for s in styles:
-        if s not in idx:
-            continue
-        cs = [c for c in unc if pf._seg1(c) == s]
-        ents = list(idx.get(s) or [])
-        ents += [(u, None) for u, nm, _ in idx.ents if s.lower() in nm]
-        pages = []
-        for u, col in ents[:8]:
-            t, fu, st = T(u)
-            r_ = {"u": u[-60:], "col": col, "st": st, "final_ok": bool(fu) and fu.endswith(".html")}
-            if t:
-                try:
-                    ps, Tp, cur, nm_ = pf.mk_page(t)
-                    r_.update({"ps": ps, "T": Tp, "cur": cur, "nm": nm_, "slug": pf._mk_slug(nm_), "base": pf._mk_base(u)})
-                except Exception as e:
-                    m = re.search(r'"parent_sku":"([^"]+)"', t)
-                    r_.update({"err": str(e)[:80], "ps": m.group(1) if m else None})
-            pages.append(r_)
-        out.append({"s": s, "codes": cs, "n_ents": len(ents), "pages": pages})
+def levis_nosku():
+    gap("levi.co.kr")
+    ps = pf._shop_all("https://levi.co.kr", pages=12, lim=250)
+    tr = pf.SHOP_KR_SKU["리바이스"]
+    out = {"n": len(ps), "items": []}
+    for p in ps:
+        h = str(p.get("handle") or "")
+        vs = [v for v in p.get("variants") or [] if isinstance(v, dict)]
+        raw = [pf._sku_norm(v.get("sku")) for v in vs]
+        conv = [tr(x) for x in raw]
+        hz = re.sub(r"[^0-9]", "", f"{h} {p.get('title') or ''}")
+        hk = re.sub(r"[^0-9A-Z]", "", h.upper())
+        ok = [x for x in conv if x and (pf._seg1(x) in hz or x.replace("-", "") in hk or pf._seg1(x) in hk)]
+        if vs and not ok:
+            out["items"].append({"h": h[:70], "t": str(p.get("title") or "")[:60], "pt": str(p.get("product_type") or "")[:30], "nv": len(vs),
+                                 "raw": raw[:4], "conv": conv[:4], "p": [v.get("price") for v in vs[:2]], "ca": [v.get("compare_at_price") for v in vs[:2]],
+                                 "avail": [v.get("available") for v in vs[:3]], "tags": (p.get("tags") or [])[:6] if isinstance(p.get("tags"), list) else str(p.get("tags"))[:80]})
+    out["n_nosku"] = len(out["items"])
+    out["scl"] = sum(1 for x in out["items"] if re.fullmatch(r"scl-[0-9a-z]{5}-color", x["h"]))
+    out["items"] = [x for x in out["items"] if not re.fullmatch(r"scl-[0-9a-z]{5}-color", x["h"])][:60] + [x for x in out["items"] if re.fullmatch(r"scl-[0-9a-z]{5}-color", x["h"])][:5]
     return out
 
 
-def levis(unc):
-    o = {"n_unc": len(unc), "unc": unc}
-    gap("levi.co.kr")
-    idx = pf._shop_kr_index("리바이스")
-    o["idx"] = {"partial": bool(idx.partial), "cut": bool(getattr(idx, "cut", False)), "n_nosku": len(idx.nosku), "nosku_ex": idx.nosku[:15], "keys": len(idx)}
-    ps = pf._shop_all("https://levi.co.kr", pages=12, lim=250)
-    nos = set(idx.nosku)
-    o["nosku_skus"] = [[str(p.get("handle"))[-50:], [str(v.get("sku")) for v in (p.get("variants") or [])[:3] if isinstance(v, dict)]] for p in ps if str(p.get("handle") or "").lower() in nos][:25]
-    o["nosku_shape"] = collections.Counter(re.sub(r"[A-Z]", "A", re.sub(r"\d", "9", pf._sku_norm(v.get("sku")))) for p in ps if str(p.get("handle") or "").lower() in nos for v in (p.get("variants") or []) if isinstance(v, dict)).most_common(8)
-    o["res"] = {}
-    for s in sorted({pf._seg1(c) for c in unc}):
-        cs = [c for c in unc if pf._seg1(c) == s]
-        try:
-            got, nn = pf._sku_fetch("리바이스", "KR", s, cs, idx)
-            o["res"][s] = {"codes": cs, "got": {k: (sorted(v) if isinstance(v, set) else [v[0], str(v[2])[:40], str(v[4])[-50:], v[5]]) for k, v in got.items()}, "none": nn,
-                           "in_idx": s in idx, "colors": sorted({x[0] for e in (idx.get(s) or []) for x in e["vs"]})[:30]}
-        except Exception as e:
-            o["res"][s] = {"codes": cs, "err": f"{type(e).__name__}: {str(e)[:150]}"}
-    return o
-
-
 def main():
-    U = erp_unc()
-    if U is None:
-        enc_out({"err": "목록 못 받음"}); return
-    out = {"ts": time.strftime("%H:%M:%S")}
-    if TASK in ("p49a", "all"):
-        try:
-            smp, idx = kit_sample()
-            out["kit_sample"] = smp
-            out["kit_debug"] = kit_debug(U.get(H("메종키츠네"), []), idx)
-        except Exception:
-            out["kit"] = {"err": traceback.format_exc()[-800:]}
-    if TASK in ("p49b", "all"):
-        try:
-            out["levis"] = levis(U.get(H("리바이스"), []))
-        except Exception:
-            out["levis"] = {"err": traceback.format_exc()[-800:]}
-    enc_out(out)
+    try:
+        enc_out({"levis": levis_nosku()})
+    except Exception:
+        enc_out({"err": traceback.format_exc()[-1500:]})
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception:
-        enc_out({"err": traceback.format_exc()[-1500:]})
+    main()
