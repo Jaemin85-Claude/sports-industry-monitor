@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 48차 — 메종키츠네 품번 없는 사진 상품 · 리바이스 국내 목록 · 국내 공식몰 몇 곳(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 49차 — 메종키츠네 사진 이름과 상품 품번이 다른 상품 표본 · 리바이스 영문 PC9 고친 색인(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -29,7 +29,7 @@ import hashlib, hmac, urllib.request
 H = lambda b: hashlib.sha256(b.encode()).hexdigest()[:16]
 KEY = lambda s: re.sub(r"[^0-9A-Z]", "", str(s or "").upper())
 D = lambda s: base64.b64decode(s).decode()
-T_END = time.time() + 15 * 60
+T_END = time.time() + 22 * 60
 
 
 def T(u):
@@ -216,83 +216,76 @@ def r29(codes):
     return out
 
 
-def kitsune(unc):
-    o = {"n_unc": len(unc)}
+
+def kit_sample(n=230):
+    o = {}
     idx = pf._mk_index()
-    o["n_ents"], o["partial"], o["n_keys"] = len(idx.ents), bool(getattr(idx, "partial", False)), len(idx)
-    blanks = [u for u, nm, bl in idx.ents if bl]
-    o["n_blank"] = len(blanks)
-    styles = sorted({pf._seg1(c) for c in unc})
-    o["n_styles"] = len(styles)
-    cat = {}
-    for s in styles:
-        if s in idx:
-            cat[s] = "img"
-        elif any(s.lower() in nm for _, nm, _ in idx.ents):
-            cat[s] = "name"
-        else:
-            cat[s] = "none"
-    o["cat0"] = dict(collections.Counter(cat.values()))
     gap(pf.MK_HOST)
-    bp, errs = {}, []
-    for u in blanks:
+    coded = [(u, nm) for u, nm, bl in idx.ents if not bl]
+    o["n_coded"] = len(coded)
+    step = max(1, len(coded) // n)
+    smp = coded[::step][:n]
+    mism, read, errs = [], 0, 0
+    for u, nm in smp:
         if time.time() > T_END - 240:
-            o["blank_cut"] = True; break
+            o["cut"] = True; break
         t, fu, st = T(u)
         if not t:
-            errs.append(fu[:80]); continue
+            errs += 1; continue
         m = re.search(r'"parent_sku":"([^"]+)"', t)
         ps = (m.group(1) if m else "").upper()
-        bp[u] = ps
-    o["blank_read"], o["blank_err"] = len(bp), errs[:5]
-    bst = collections.Counter(pf._seg1(p) for p in bp.values() if p)
-    o["blank_styles"] = len(bst)
-    o["blank_in_unc"] = sorted(s for s in styles if s in bst)
-    o["blank_ex"] = [[u[-60:], p] for u, p in list(bp.items())[:8]]
-    o["blank_shape"] = collections.Counter(re.sub(r"[A-Z]", "A", re.sub(r"\d", "9", p)) for p in bp.values()).most_common(6)
-    # 사진 이름으로 찾은 스타일인데 빈칸 — 지금 읽는 법의 답
-    o["tries"] = []
-    for s in [s for s in styles if cat[s] != "none"][:15]:
-        if time.time() > T_END - 60:
-            break
+        read += 1
+        imst = {x.upper() for x in re.findall(r"([a-z0-9]{6,20})-[a-z0-9]{2,5}(?=[_.-])", nm)}
+        if ps and pf._seg1(ps) not in imst:
+            mism.append({"u": u[-70:], "ps": ps, "img": sorted(imst)[:4], "slug_has": pf._seg1(ps).lower() in nm})
+    o.update({"read": read, "errs": errs, "n_mism": len(mism), "mism": mism[:40]})
+    return o, idx
+
+
+def kit_debug(unc, idx):
+    out = []
+    styles = sorted({pf._seg1(c) for c in unc})
+    for s in styles:
+        if s not in idx:
+            continue
         cs = [c for c in unc if pf._seg1(c) == s]
-        try:
-            got, nn = pf._sku_fetch("메종키츠네", "KR", s, cs, idx)
-            o["tries"].append({"s": s, "cat": cat[s], "codes": cs[:4], "got": {k: (sorted(v)[:4] if isinstance(v, set) else str(v)[:80]) for k, v in got.items()}, "none": nn})
-        except Exception as e:
-            o["tries"].append({"s": s, "cat": cat[s], "err": f"{type(e).__name__}: {str(e)[:150]}"})
-    o["none_styles"] = [s for s in styles if cat[s] == "none" and s not in bst][:40]
-    return o
+        ents = list(idx.get(s) or [])
+        ents += [(u, None) for u, nm, _ in idx.ents if s.lower() in nm]
+        pages = []
+        for u, col in ents[:8]:
+            t, fu, st = T(u)
+            r_ = {"u": u[-60:], "col": col, "st": st, "final_ok": bool(fu) and fu.endswith(".html")}
+            if t:
+                try:
+                    ps, Tp, cur, nm_ = pf.mk_page(t)
+                    r_.update({"ps": ps, "T": Tp, "cur": cur, "nm": nm_, "slug": pf._mk_slug(nm_), "base": pf._mk_base(u)})
+                except Exception as e:
+                    m = re.search(r'"parent_sku":"([^"]+)"', t)
+                    r_.update({"err": str(e)[:80], "ps": m.group(1) if m else None})
+            pages.append(r_)
+        out.append({"s": s, "codes": cs, "n_ents": len(ents), "pages": pages})
+    return out
 
 
 def levis(unc):
     o = {"n_unc": len(unc), "unc": unc}
     gap("levi.co.kr")
+    idx = pf._shop_kr_index("리바이스")
+    o["idx"] = {"partial": bool(idx.partial), "cut": bool(getattr(idx, "cut", False)), "n_nosku": len(idx.nosku), "nosku_ex": idx.nosku[:15], "keys": len(idx)}
     ps = pf._shop_all("https://levi.co.kr", pages=12, lim=250)
-    o["n_prod"], o["partial"] = len(ps), bool(getattr(ps, "partial", False))
-    for c in unc:
-        k = c.replace("-", "")
-        m = []
-        for p in ps:
-            h, ti = str(p.get("handle") or ""), str(p.get("title") or "")
-            skus = [str(v.get("sku") or "") for v in p.get("variants") or [] if isinstance(v, dict)]
-            if k in re.sub(r"[^0-9A-Z]", "", (h + " " + ti).upper()) or any(k in KEY(s) for s in skus) or c[:5] in re.sub(r"[^0-9]", "", h + ti):
-                m.append({"h": h[-60:], "t": ti[:60], "sku_ex": skus[:3], "p": [v.get("price") for v in (p.get("variants") or [])[:2] if isinstance(v, dict)],
-                          "ca": [v.get("compare_at_price") for v in (p.get("variants") or [])[:2] if isinstance(v, dict)]})
-        o.setdefault("m", {})[c] = m[:4]
-    try:
-        idx = pf._shop_kr_index("리바이스")
-        o["idx"] = {"partial": bool(idx.partial), "cut": bool(getattr(idx, "cut", False)), "n_nosku": len(idx.nosku), "nosku_ex": idx.nosku[:10], "keys": len(idx)}
-    except Exception as e:
-        o["idx"] = f"{type(e).__name__}: {str(e)[:150]}"
+    nos = set(idx.nosku)
+    o["nosku_skus"] = [[str(p.get("handle"))[-50:], [str(v.get("sku")) for v in (p.get("variants") or [])[:3] if isinstance(v, dict)]] for p in ps if str(p.get("handle") or "").lower() in nos][:25]
+    o["nosku_shape"] = collections.Counter(re.sub(r"[A-Z]", "A", re.sub(r"\d", "9", pf._sku_norm(v.get("sku")))) for p in ps if str(p.get("handle") or "").lower() in nos for v in (p.get("variants") or []) if isinstance(v, dict)).most_common(8)
+    o["res"] = {}
+    for s in sorted({pf._seg1(c) for c in unc}):
+        cs = [c for c in unc if pf._seg1(c) == s]
+        try:
+            got, nn = pf._sku_fetch("리바이스", "KR", s, cs, idx)
+            o["res"][s] = {"codes": cs, "got": {k: (sorted(v) if isinstance(v, set) else [v[0], str(v[2])[:40], str(v[4])[-50:], v[5]]) for k, v in got.items()}, "none": nn,
+                           "in_idx": s in idx, "colors": sorted({x[0] for e in (idx.get(s) or []) for x in e["vs"]})[:30]}
+        except Exception as e:
+            o["res"][s] = {"codes": cs, "err": f"{type(e).__name__}: {str(e)[:150]}"}
     return o
-
-
-MALLS = {"6950b31f20100d92": "aHR0cHM6Ly93d3cuYWx0cmEuY28ua3I=", "bda55e14f93d1a29": "aHR0cHM6Ly93d3cuZ2ZvcmUua3I=",
-         "9f36f7aa22b8ac09": "aHR0cHM6Ly93d3cuYmVhcnBhdy5jby5rcg==", "382249df0558fe44": "aHR0cHM6Ly93d3cucHhnLmNvLmty",
-         "13f3ea2022dd0540": "aHR0cHM6Ly93d3cubG93YWtvcmVhLmNvbQ==", "cca6d95125744d10": "aHR0cHM6Ly93d3cuZGV1dGVya29yZWEuY28ua3I=",
-         "43c8283eeb216aa3": "aHR0cHM6Ly93d3cuc3VwZXJnYS5jby5rcg==", "de24d81b3522361c": "aHR0cHM6Ly9tdWxhd2Vhci5jb20="}
-R29B = ("9f36f7aa22b8ac09", "43c8283eeb216aa3", "fb5ef5058ea488c1", "b5087df512dc656b", "6950b31f20100d92", "bda55e14f93d1a29", "382249df0558fe44", "13f3ea2022dd0540", "cca6d95125744d10")
 
 
 def main():
@@ -300,30 +293,18 @@ def main():
     if U is None:
         enc_out({"err": "목록 못 받음"}); return
     out = {"ts": time.strftime("%H:%M:%S")}
-    task = TASK
-    if task in ("p48a", "all"):
+    if TASK in ("p49a", "all"):
         try:
-            out["kitsune"] = kitsune(U.get(H("메종키츠네"), []))
+            smp, idx = kit_sample()
+            out["kit_sample"] = smp
+            out["kit_debug"] = kit_debug(U.get(H("메종키츠네"), []), idx)
         except Exception:
-            out["kitsune"] = {"err": traceback.format_exc()[-800:]}
+            out["kit"] = {"err": traceback.format_exc()[-800:]}
+    if TASK in ("p49b", "all"):
         try:
             out["levis"] = levis(U.get(H("리바이스"), []))
         except Exception:
             out["levis"] = {"err": traceback.format_exc()[-800:]}
-    if task in ("p48b", "all"):
-        out["malls"] = {}
-        for hb, b64 in MALLS.items():
-            if time.time() > T_END:
-                break
-            try:
-                out["malls"][hb] = mall(D(b64), U.get(hb, []))
-            except Exception:
-                out["malls"][hb] = {"err": traceback.format_exc()[-500:]}
-        out["r29"] = {}
-        for hb in R29B:
-            if time.time() > T_END:
-                break
-            out["r29"][hb] = r29(U.get(hb, []))
     enc_out(out)
 
 
