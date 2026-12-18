@@ -4,15 +4,17 @@ sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 
 v1.62: (대표 지시 12/18 '네 진행해주세요' — 메종키츠네 상품 페이지 품번 모으기) 메종키츠네 한국(maisonkitsune.com/kr)은 사이트맵 사진 이름이 다른 스타일인 상품이 표본 229쪽 중 약 10쪽(4% · 임시 시험 49차)이라
     사진 이름으로 '없음'을 정할 수 없어 늘 미확인이었음 → 상품 페이지 품번 지도(_MK_PAGES · prices.json 최상위 mk_pages {"v": 1, "p": {페이지 열쇠(주소 끝 13자리 번호): "상품 품번|읽은 날"}} —
     메종키츠네 공개 상품 목록이라 공개 · ERP 품번과 상관없음 · 화면 자료에서는 뺌 — build_dashboard v33.46): SKU 단계 동안 따로 도는 일꾼 하나(_mk_crawl)가 오늘 사이트맵의 상품 페이지를 한 실행 MK_CRAWL_MAX(100)쪽·
-    MK_CRAWL_SEC(300초)까지 읽어 dataLayer parent_sku(없으면 sku)를 적음 · 차례는 ERP 목록과 상관없이 지도에 없는 페이지 → 품번을 못 읽은 페이지 → MK_RECHECK(45)일 넘은 페이지(날마다 같은 규칙 —
-    어느 품번을 묻는지 드러나지 않게 · 묻는 길은 지도를 고치지 않음) · 없어진 페이지(404·410 · 한국 상품 주소가 아닌 곳으로 넘어감 · 상품 페이지 아님)는 '' · 상품 자료는 있는데 품번이 없으면 '?' ·
-    5xx·시간 초과 등은 '!n'(못 읽은 날 수 — 전에 읽은 칸은 하루 오류로 지우지 않음 · MK_ERR_DAYS(7)일 이어지면 손님도 못 보는 페이지로 봄) · 끝까지 받은 사이트맵이면 사이트맵에 없는 칸을 지움 ·
+    MK_CRAWL_SEC(420초)까지 읽어 dataLayer parent_sku(없으면 sku)를 적음 · 차례는 ERP 목록과 상관없이 지도에 없는 페이지 → 품번을 못 읽은 페이지 → MK_RECHECK(45)일 넘은 페이지(날마다 같은 규칙 —
+    어느 품번을 묻는지 드러나지 않게 · 묻는 길은 지도를 고치지 않음) · 넘김 없이 404·410인 페이지는 ''(사이트맵에 남은 동안 실행마다 다시 봄) · 상품 자료는 있는데 품번이 없거나 robots.txt가 막은 페이지는 '?' ·
+    5xx·시간 초과·한국 상품 주소가 아닌 곳으로 넘어감·상품 자료 없는 화면(점검 화면 등)은 '!n'(못 읽은 날 수 — 전에 읽은 칸은 하루 오류로 지우지 않음 · MK_ERR_DAYS(7)일이면 손님도 못 보는 페이지로 봄 ·
+    요청을 보내지 않은 오류(막힘·연달아 응답 없음)는 세지 않고 멈춤 · 일꾼 오류는 종류만 요약 줄에 — 독립 검토 12/18) · 품번은 묻는 길과 같은 칸(_mk_ps — productPage 상품의 parent_sku · 없으면 sku) · 끝까지 받은 사이트맵이면 사이트맵에 없는 칸을 지움 ·
     지도가 다 모임(_mk_view — 덜 끝난 사이트맵이 아니고 모든 상품 페이지가 지도에 있음 · '?'·'!n'(7일 밑)·MK_STALE(90)일 넘은 칸이 없음)인 날만 묻는 길이 지도로(_mk_fetch_map):
     지도에 그 스타일 페이지가 없으면 사진·주소 이름에 그 스타일이 있으면 미확인, 아무 데도 없으면 사이트맵 7일 확인(__smiss__ — SKU_BRANDS smwait "kr"에 메종키츠네 넣음) ·
     있으면 색상마다 페이지 하나를 받아(찾는 색상 먼저 · MK_MAX쪽까지) 페이지 품번이 지도와 같을 때만 정가(다른 스타일 사진을 빌려 쓴 페이지도 찾음) · 지도에 없는 색상은 국내 공식몰에 없음 ·
     지도에 있는데 정가를 못 읽으면 미확인 · 페이지가 지도와 다르면(지도가 낡음) 답 없음 · 국내 색상을 모두 읽으면 모델 단위(mfill) · 7일 확인의 '있음'(_sm_find → _mk_has)은 사진 이름 품번·이름 글자·지도 중
     하나라도 · 7일 확인 색인 점검(_sm_alive)은 지도가 다 모인 날만 · 국내 사이트맵에 다시 나온 none 강등은 메종키츠네만 품번(스타일-색상) 단위(스타일이 있어도 그 색상이 없으면 없음) ·
-    지도가 다 모이기 전·덜 모인 날 예전 길에서 못 찾은 품번은 답 없음(__noans__ — 앞 상태 유지 · 처음이면 미확인 · 전에는 미확인이라 지도로 정한 '없음'이 지도가 잠깐 덜 모인 날 되돌아감) ·
+    지도가 다 모이기 전·덜 모인 날 예전 길에서 사이트맵 어디에도 없는 스타일은 답 없음(__noans__ — 앞 상태 유지 · 처음이면 미확인 · 전에는 미확인이라 지도로 정한 '없음'이 지도가 잠깐 덜 모인 날 되돌아감) ·
+    후보 페이지가 있는데 색상을 다 못 본 경우는 예전처럼 미확인(다시 팔기 시작한 색상이 '없음'에 남지 않게 · 독립 검토 12/18) ·
     요약 줄 '메종키츠네 상품 페이지 품번 지도 n/m쪽(이번 실행 k쪽 읽음 · 다 모음)' · 약 11일에 지도가 다 모이고 그 뒤 7일 확인(빈칸 약 70개).
 v1.61: (대표 지시 12/18 '국내 SKU 계속 늘려주세요') 리바이스 국내 공식몰(levi.co.kr 쇼피파이) 목록이 늘 '덜 끝남'으로 잡혀 목록에 없는 품번도 미확인이었음 — 임시 시험 48·50차(GitHub 서버):
     상품 968개 중 500개가 품번을 못 읽는 상품이었는데 ① 영문 섞인 PC9 + 사이즈 4자리(A588100017676 = A5881-0001) ② 소품 사이즈 OS·한 자리(007ZH0000OS- = 007ZH-0000 · 007YM00011-) 꼴을 못 바꿨고
@@ -3544,7 +3546,7 @@ MK_MAX = 6    # v1.46 한 스타일에서 받는 한국 상품 페이지 최대(
 MK_MIN = 300  # v1.46 한국 상품 사이트맵 주소가 이보다 적으면 덜 끝난 색인(사이트맵 고장일 수 있어 '없음'으로 보지 않음)
 MK_FRESH = 1  # v1.46 한국 상품 사이트맵을 다시 만든 지(색인 lastmod) 이 일수가 넘으면 덜 끝난 색인(11/24 색인 lastmod는 그날 — 날마다 만듦 · 검토 11/24: 3일이면 새 색상이 빠진 채 '없음'이 될 수 있어 1일)
 MK_CRAWL_MAX = 100   # v1.62 한 실행에 읽는 메종키츠네 한국 상품 페이지 수(상품 페이지 품번 지도 — 사이트맵 약 1,075쪽 · 약 11일에 한 바퀴)
-MK_CRAWL_SEC = 300   # v1.62 지도 읽기 한 실행 최대 초(SKU 단계 마감 30초 전까지 · 대표 상품·SKU 묶음과 따로 도는 일꾼 하나)
+MK_CRAWL_SEC = 420   # v1.62 지도 읽기 한 실행 최대 초(SKU 단계 마감 30초 전까지 · 대표 상품·SKU 묶음과 따로 도는 일꾼 하나 · 넉넉히 — 보통 MK_CRAWL_MAX쪽에서 멈춰 읽은 쪽 수가 묻는 길 요청 수와 상관없게(검토 12/18))
 MK_RECHECK = 45      # v1.62 지도 칸을 다시 읽는 날 수(새 페이지·못 읽은 페이지 다음 차례 — 같은 주소의 품번은 거의 안 바뀜)
 MK_ERR_DAYS = 7      # v1.62 이 날 수만큼 이어 못 읽은 페이지(5xx·시간 초과 등)는 손님도 못 보는 페이지로 봄(지도가 영영 다 모이지 않는 일이 없게)
 MK_STALE = 90        # v1.62 이보다 오래 다시 못 읽은 칸은 지도에 없는 것으로(지도가 다 모였다고 보지 않음)
@@ -3608,6 +3610,19 @@ def _mk_crawl(stop, td):
     st.update(n=0, ok=0, err=0, why="")
     c = _TL.c = _Ctx()
     try:
+        _mk_crawl_body(stop, td, st)
+    except Exception as e:   # 일꾼 오류는 종류만 요약 줄에(Traceback이 로그에 안 남게 · 검토 12/18)
+        st["why"] = f"지도 읽기 멈춤({type(e).__name__})"
+    finally:
+        try:
+            c.sess.close()
+        except Exception:
+            pass
+        _TL.c = None
+
+
+def _mk_crawl_body(stop, td, st):
+    if True:
         try:
             ix = _mk_index(stop)
         except Exception as e:
@@ -3624,8 +3639,8 @@ def _mk_crawl(stop, td):
             if e is None:
                 return (0, k)
             ps, _, d = e.partition("|")
-            if ps == "?" or ps.startswith("!"):
-                return (1, k)
+            if ps == "?" or ps.startswith("!") or ps == "":
+                return (1, k)   # 품번 못 읽음·못 읽은 날·사이트맵에 남은 없어진 페이지 — 실행마다 다시
             try:
                 a = (today - datetime.date.fromisoformat(d)).days
             except ValueError:
@@ -3636,48 +3651,55 @@ def _mk_crawl(stop, td):
         for (_, *_rest), u in todo:
             if st["n"] >= MK_CRAWL_MAX or time.time() > stop or _STOP.is_set():
                 break
+            if MK_HOST in _BLOCKED or _DOWN.get(MK_HOST, 0) >= 2:
+                st["why"] = "사이트가 막음" if MK_HOST in _BLOCKED else "사이트가 연달아 응답 없음"; break   # 요청을 보내지 않는 오류 — 못 읽은 날로 세지 않음(검토 12/18)
             k = _mk_id(u)
+            rok, rwhy = robots_ok(u)
+            if not rok:
+                if "robots.txt가 막음" in rwhy:
+                    with _MK_LOCK:
+                        _MK_PAGES[k] = f"?|{td}"   # robots.txt가 이 페이지를 막음 — 읽을 수 없음(지도가 다 모였다고 보지 않음)
+                    continue
+                st["why"] = "robots.txt 못 받음"; break
             st["n"] += 1
+            val = None   # None = 못 읽음(아래 '!n')
             try:
                 r = get(u)
             except RuntimeError as e:
-                if _STOP.is_set() or MK_HOST in _BLOCKED:
+                if _STOP.is_set() or MK_HOST in _BLOCKED or _DOWN.get(MK_HOST, 0) >= 2:
                     st["why"] = "사이트가 막음" if MK_HOST in _BLOCKED else ""; break
-                if re.search(r"HTTP 4(?:04|10)$", str(e)):
-                    val = ""   # 없어진 페이지(넘겨진 곳의 404·410도)
-                else:   # 5xx·시간 초과·넘김 반복 등 — 못 읽은 날 수를 셈(하루 한 번 · MK_ERR_DAYS일 이어지면 손님도 못 보는 페이지로 보고 지도가 다 모였는지 셀 때 뺌)
-                    st["err"] += 1
-                    with _MK_LOCK:
-                        pv = _MK_PAGES.get(k)
-                    pe, _, pd = (pv or "").partition("|")
-                    if pv is not None and pe != "?" and not pe.startswith("!"):
-                        continue   # 전에 읽은 칸은 그대로(하루 오류로 지우지 않음 — 다음 실행에 다시)
-                    n_ = int(pe[1:]) if re.fullmatch(r"!\d+", pe) else 0
-                    val = f"!{n_ + (pd != td)}" if n_ else "!1"
+                if re.fullmatch(r"HTTP 4(?:04|10)", str(e)):
+                    val = ""   # 넘김 없이 바로 없어진 페이지(사이트맵에 남아 있는 동안 실행마다 다시 봄)
+            except Exception as e:   # 시간 초과·연결 오류 등(get이 그대로 올림) — 못 읽음(일꾼이 멈추지 않게 · 검토 12/18)
+                if _DOWN.get(MK_HOST, 0) >= 2:
+                    st["why"] = "사이트가 연달아 응답 없음"; st["err"] += 1; break
             else:
                 fu = urllib.parse.urlsplit(str(r.url))
-                if fu.netloc != MK_HOST or not re.fullmatch(r"/kr/[^/?#]+\.html", fu.path):
-                    val = ""   # 한국 상품 주소가 아닌 곳으로 넘어감(한국 몰에서 빠짐)
-                elif '"event":"productPage"' not in r.text:
-                    val = ""   # 상품 페이지가 아님
-                else:
-                    m = re.search(r'"parent_sku":"([^"]*)"', r.text) or re.search(r'"event":"productPage","product":\{[^{}]*?"sku":"([^"]*)"', r.text)
-                    val = (m.group(1).strip().upper() if m else "") or "?"   # mk_page와 같은 칸(parent_sku · 없으면 sku)
+                has, ps = _mk_ps(r.text) if fu.netloc == MK_HOST and re.fullmatch(r"/kr/[^/?#]+\.html", fu.path) else (False, "")
+                if has:
+                    val = ps or "?"   # 상품 페이지 — 품번(없으면 '?')
+                # 한국 상품 주소가 아닌 곳으로 넘어감·상품 자료 없는 화면(점검 화면 등) — 한 번 본 것으로 없어졌다고 하지 않음(못 읽음 · 검토 12/18)
+            if val is None:   # 못 읽음 — 전에 읽은 칸·'?' 칸은 그대로, 처음이거나 못 읽던 칸은 못 읽은 날 수(하루 한 번)
+                st["err"] += 1
+                with _MK_LOCK:
+                    pv = _MK_PAGES.get(k)
+                pe, _, pd = (pv or "").partition("|")
+                if pv is not None and not pe.startswith("!"):
+                    continue
+                n_ = int(pe[1:]) if re.fullmatch(r"!\d+", pe) else 0
+                val = f"!{n_ + (pd != td)}" if n_ else "!1"
+            else:
+                st["ok"] += 1
             with _MK_LOCK:
                 _MK_PAGES[k] = f"{val}|{td}"
-            st["ok"] += 1
         if not getattr(ix, "partial", False) and len(seen) >= MK_MIN:
             with _MK_LOCK:
                 for k in [k for k in _MK_PAGES if k not in seen]:
                     _MK_PAGES.pop(k)   # 끝까지 받은 오늘 사이트맵에 없는 페이지
         st["all"] = len(seen)
+        with _MK_LOCK:
+            st["have"] = sum(1 for k in seen if (lambda v: v is not None and v.split("|")[0] != "?" and not v.startswith("!"))(_MK_PAGES.get(k)))   # 오늘 사이트맵 페이지 중 읽은 칸
         st["ix"] = ix
-    finally:
-        try:
-            c.sess.close()
-        except Exception:
-            pass
-        _TL.c = None
 
 
 def _mk_base(u):
@@ -4361,6 +4383,20 @@ def _mk_fetch_map(q, codes, idx, mine):
     if set(pages) == set(byc):   # 이 스타일 국내 색상을 모두 읽음 — 정가가 모두 같으면 모델 단위
         _sku_mput(got, {k: (v[0], v[2], "wear") for k, v in pages.items()}, pages[sorted(pages)[0]][3])
     return got, False
+
+
+def _mk_ps(html):
+    """v1.62 메종키츠네 한국 상품 페이지 → (상품 자료가 있음, 상품 품번(dataLayer productPage 상품의 parent_sku · 없거나 비면 sku) 또는 "") — mk_page와 지도 읽기가 같은 칸을 씀(검토 12/18)"""
+    m = re.search(r'"event":"productPage","product":(\{.*?\})\}\);', html)
+    if not m:
+        return '"event":"productPage"' in html, ""
+    try:
+        dl = json.loads(m.group(1))
+    except ValueError:
+        return True, ""
+    if not isinstance(dl, dict):
+        return True, ""
+    return True, str(dl.get("parent_sku") or dl.get("sku") or "").strip().upper()
 
 
 def mk_page(html):
@@ -5502,7 +5538,7 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
         miss = set(codes) - set(got)
         if not pages or not complete:   # 후보가 이 스타일이 아니었거나·못 받은 페이지·색상이 많아 다 못 봄·덜 끝난 사이트맵 — 없는 색상은 답이 아님 · 모델 값도 안 정함
             if miss:
-                got["__noans__"] = miss   # v1.62 답 없음(앞 상태 유지 — 처음이면 미확인 · 지도로 정한 국내 공식 판매 없음을 지도가 덜 모인 날 되돌리지 않게)
+                got["__noans__" if (errs or part) else "__unread__"] = miss   # 이 스타일 후보 페이지는 있음 — 국내 몰에 있을 수 있어 미확인(v1.62 검토 12/18: 지도로 정한 '없음'이 다시 팔기 시작한 색상에 남지 않게)
         else:   # 이 스타일 한국 색상을 모두 봄 — 없는 색상은 '국내 공식몰에 없음' · 국내 색상 정가가 모두 같으면 모델 단위
             _sku_mput(got, {k: (v[0], v[2], "wear") for k, v in pages.items()}, pages[sorted(pages)[0]][3])
         return got, False
@@ -6673,7 +6709,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
         + (f" · 원단이 국내 몰에 없어 모델 값 안 씀 {band(n_fab)}" if n_fab else "")
         + f" · 이번 실행 요청 {band(cnt['req'] + cnt['fail'])}번" + (f"(+ 색인 목록 화면 {band(_IDX_PAGES[0])}쪽)" if _IDX_PAGES[0] else "") + (f" · Firecrawl 검색 {band(_FC['n'])}번" + (f"({_FC['stop']})" if _FC["stop"] else "") if _FC["n"] or _FC["stop"] else "") + _retail_net() + f" · 받음 {n_ok}(새 값 {n_new} · 한국 {n_kr}) · 못 받음 {band(cnt['fail'])} · 공식몰에 없음 {band(cnt['none'])}묶음"
         + (f" · 사이트맵 7일 확인 {band(n_wait + n_wnone)}(7일 넘어 국내 공식 판매 없음 {band(n_wnone)})" if n_wait + n_wnone else "")
-        + (f" · 메종키츠네 상품 페이지 품번 지도 {sum(1 for v in meta['mk_pages']['p'].values() if v.split('|')[0] not in ('?',) and not v.startswith('!'))}/{_MK_STAT.get('all', '?')}쪽"
+        + (f" · 메종키츠네 상품 페이지 품번 지도 {_MK_STAT.get('have', '?')}/{_MK_STAT.get('all', '?')}쪽"
            + f"(이번 실행 {_MK_STAT.get('ok', 0)}쪽 읽음" + (f" · 못 읽음 {_MK_STAT['err']}" if _MK_STAT.get("err") else "") + (" · 다 모음" if mk_full else "") + (f" · {_MK_STAT['why']}" if _MK_STAT.get("why") else "") + ")"
            if _MK_STAT else "")
         + (f" · 정가 확인 보류 {band(n_hold)}" if n_hold else "") + (f" · 두 번째 차례 {band(cnt['late'])}" if cnt["late"] else "") + (f" · 남은 차례 {band(cnt['left'])}(다음 실행)" if cnt["left"] else "")
