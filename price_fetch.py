@@ -5,10 +5,10 @@ v1.62: (대표 지시 12/18 '네 진행해주세요' — 메종키츠네 상품 
     사진 이름으로 '없음'을 정할 수 없어 늘 미확인이었음 → 상품 페이지 품번 지도(_MK_PAGES · prices.json 최상위 mk_pages {"v": 1, "p": {페이지 열쇠(주소 끝 13자리 번호): "상품 품번|읽은 날"}} —
     메종키츠네 공개 상품 목록이라 공개 · ERP 품번과 상관없음 · 화면 자료에서는 뺌 — build_dashboard v33.46): SKU 단계 동안 따로 도는 일꾼 하나(_mk_crawl)가 오늘 사이트맵의 상품 페이지를 한 실행 MK_CRAWL_MAX(100)쪽·
     MK_CRAWL_SEC(420초)까지 읽어 dataLayer parent_sku(없으면 sku)를 적음 · 차례는 ERP 목록과 상관없이 지도에 없는 페이지 → 품번을 못 읽은 페이지 → MK_RECHECK(45)일 넘은 페이지(날마다 같은 규칙 —
-    어느 품번을 묻는지 드러나지 않게 · 묻는 길은 지도를 고치지 않음) · 넘김 없이 404·410인 페이지는 ''(사이트맵에 남은 동안 실행마다 다시 봄) · 상품 자료는 있는데 품번이 없거나 robots.txt가 막은 페이지는 '?' ·
+    어느 품번을 묻는지 드러나지 않게 · 묻는 길은 지도를 고치지 않음) · 넘김 없이 404·410인 페이지는 처음엔 '~'(한 번 없음 — 지도가 다 모였다고 보지 않음) · 다른 날 또 404·410이면 ''(사이트맵에 남은 동안 실행마다 다시 봄 · 하루 오류로 '없음'이 되지 않게 · 독립 검토 12/18) · 상품 자료는 있는데 품번이 없거나 robots.txt가 막은 페이지는 '?' ·
     5xx·시간 초과·한국 상품 주소가 아닌 곳으로 넘어감·상품 자료 없는 화면(점검 화면 등)은 '!n'(못 읽은 날 수 — 전에 읽은 칸은 하루 오류로 지우지 않음 · MK_ERR_DAYS(7)일이면 손님도 못 보는 페이지로 봄 ·
     요청을 보내지 않은 오류(막힘·연달아 응답 없음)는 세지 않고 멈춤 · 일꾼 오류는 종류만 요약 줄에 — 독립 검토 12/18) · 품번은 묻는 길과 같은 칸(_mk_ps — productPage 상품의 parent_sku · 없으면 sku) · 끝까지 받은 사이트맵이면 사이트맵에 없는 칸을 지움 ·
-    지도가 다 모임(_mk_view — 덜 끝난 사이트맵이 아니고 모든 상품 페이지가 지도에 있음 · '?'·'!n'(7일 밑)·MK_STALE(90)일 넘은 칸이 없음)인 날만 묻는 길이 지도로(_mk_fetch_map):
+    지도가 다 모임(_mk_view — 덜 끝난 사이트맵이 아니고 모든 상품 페이지가 지도에 있음 · '?'·'~'·'!n'(7일 밑)·MK_STALE(90)일 넘은 칸이 없음)인 날만 묻는 길이 지도로(_mk_fetch_map):
     지도에 그 스타일 페이지가 없으면 사진·주소 이름에 그 스타일이 있으면 미확인, 아무 데도 없으면 사이트맵 7일 확인(__smiss__ — SKU_BRANDS smwait "kr"에 메종키츠네 넣음) ·
     있으면 색상마다 페이지 하나를 받아(찾는 색상 먼저 · MK_MAX쪽까지) 페이지 품번이 지도와 같을 때만 정가(다른 스타일 사진을 빌려 쓴 페이지도 찾음) · 지도에 없는 색상은 국내 공식몰에 없음 ·
     지도에 있는데 정가를 못 읽으면 미확인 · 페이지가 지도와 다르면(지도가 낡음) 답 없음 · 국내 색상을 모두 읽으면 모델 단위(mfill) · 7일 확인의 '있음'(_sm_find → _mk_has)은 사진 이름 품번·이름 글자·지도 중
@@ -3550,7 +3550,7 @@ MK_CRAWL_SEC = 420   # v1.62 지도 읽기 한 실행 최대 초(SKU 단계 마�
 MK_RECHECK = 45      # v1.62 지도 칸을 다시 읽는 날 수(새 페이지·못 읽은 페이지 다음 차례 — 같은 주소의 품번은 거의 안 바뀜)
 MK_ERR_DAYS = 7      # v1.62 이 날 수만큼 이어 못 읽은 페이지(5xx·시간 초과 등)는 손님도 못 보는 페이지로 봄(지도가 영영 다 모이지 않는 일이 없게)
 MK_STALE = 90        # v1.62 이보다 오래 다시 못 읽은 칸은 지도에 없는 것으로(지도가 다 모였다고 보지 않음)
-_MK_PAGES = {}       # v1.62 {페이지 열쇠: "상품 품번|읽은 날"} — 상품 품번 "" = 상품 페이지가 아님(없어진 페이지·다른 곳으로 넘어감) · "?" = 상품 페이지인데 품번을 못 읽음
+_MK_PAGES = {}       # v1.62 {페이지 열쇠: "상품 품번|읽은 날"} — 상품 품번 "" = 없어진 페이지(다른 날 두 번 바로 404·410) · "~" = 한 번 없음 · "?" = 상품 페이지인데 품번을 못 읽음·robots.txt가 막음 · "!n" = n일 못 읽음
 _MK_LOCK = threading.Lock()
 _MK_STAT = {}        # v1.62 이번 실행 지도 읽기 결과(요약 줄)
 
@@ -3580,7 +3580,7 @@ def _mk_view(ix, today=None):
                 old_ = True
             if ps.startswith("!") and re.fullmatch(r"!\d+", ps) and int(ps[1:]) >= MK_ERR_DAYS:
                 continue   # MK_ERR_DAYS일 이어 못 읽은 페이지 — 손님도 못 보는 페이지로 봄(지도가 다 모였는지 셀 때 뺌 · 상품 페이지로 쓰지 않음)
-            if e is None or ps == "?" or ps.startswith("!") or old_:
+            if e is None or ps in ("?", "~") or ps.startswith("!") or old_:
                 full = False
                 continue
             if ps:
@@ -3639,8 +3639,8 @@ def _mk_crawl_body(stop, td, st):
             if e is None:
                 return (0, k)
             ps, _, d = e.partition("|")
-            if ps == "?" or ps.startswith("!") or ps == "":
-                return (1, k)   # 품번 못 읽음·못 읽은 날·사이트맵에 남은 없어진 페이지 — 실행마다 다시
+            if ps in ("?", "~", "") or ps.startswith("!"):
+                return (1, k)   # 품번 못 읽음·못 읽은 날·한 번 없음·사이트맵에 남은 없어진 페이지 — 실행마다 다시
             try:
                 a = (today - datetime.date.fromisoformat(d)).days
             except ValueError:
@@ -3668,8 +3668,11 @@ def _mk_crawl_body(stop, td, st):
             except RuntimeError as e:
                 if _STOP.is_set() or MK_HOST in _BLOCKED or _DOWN.get(MK_HOST, 0) >= 2:
                     st["why"] = "사이트가 막음" if MK_HOST in _BLOCKED else ""; break
-                if re.fullmatch(r"HTTP 4(?:04|10)", str(e)):
-                    val = ""   # 넘김 없이 바로 없어진 페이지(사이트맵에 남아 있는 동안 실행마다 다시 봄)
+                if re.fullmatch(r"HTTP 4(?:04|10)", str(e)):   # 넘김 없이 바로 없어진 페이지 — 처음은 '~'(한 번 없음), 다른 날 또 없으면 ''(사이트맵에 남아 있는 동안 실행마다 다시 봄)
+                    with _MK_LOCK:
+                        pv = _MK_PAGES.get(k)
+                    pe, _, pd = (pv or "").partition("|")
+                    val = "" if (pe == "" and pv is not None) or (pe == "~" and pd != td) else "~"
             except Exception as e:   # 시간 초과·연결 오류 등(get이 그대로 올림) — 못 읽음(일꾼이 멈추지 않게 · 검토 12/18)
                 if _DOWN.get(MK_HOST, 0) >= 2:
                     st["why"] = "사이트가 연달아 응답 없음"; st["err"] += 1; break
@@ -3698,7 +3701,7 @@ def _mk_crawl_body(stop, td, st):
                     _MK_PAGES.pop(k)   # 끝까지 받은 오늘 사이트맵에 없는 페이지
         st["all"] = len(seen)
         with _MK_LOCK:
-            st["have"] = sum(1 for k in seen if (lambda v: v is not None and v.split("|")[0] != "?" and not v.startswith("!"))(_MK_PAGES.get(k)))   # 오늘 사이트맵 페이지 중 읽은 칸
+            st["have"] = sum(1 for k in seen if (lambda v: v is not None and v.split("|")[0] not in ("?", "~") and not v.startswith("!"))(_MK_PAGES.get(k)))   # 오늘 사이트맵 페이지 중 읽은 칸
         st["ix"] = ix
 
 
