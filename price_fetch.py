@@ -1,6 +1,12 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.61: (대표 지시 12/18 '국내 SKU 계속 늘려주세요') 리바이스 국내 공식몰(levi.co.kr 쇼피파이) 목록이 늘 '덜 끝남'으로 잡혀 목록에 없는 품번도 미확인이었음 — 임시 시험 48·50차(GitHub 서버):
+    상품 968개 중 500개가 품번을 못 읽는 상품이었는데 ① 영문 섞인 PC9 + 사이즈 4자리(A588100017676 = A5881-0001) ② 소품 사이즈 OS·한 자리(007ZH0000OS- = 007ZH-0000 · 007YM00011-) 꼴을 못 바꿨고
+    ③ 색상 견본 상품(scl-00501-color 'SCL 00501 Color' — 변형 품번 칸이 비고 모두 품절) 83개 · ④ 모두 품절인 시험용 복사 상품 1개가 남음 → SHOP_KR_SKU 꼴 넓힘(①②) · 주소 이름 확인에 영문 섞인 스타일(주소 글자) ·
+    ③④는 그 스타일만 미확인(nosku_st — 견본 상품은 주소의 스타일 · 모두 품절인 상품은 바꾼 품번의 스타일)이고 목록 전체는 끝까지 본 목록 — 그 밖의 품번 없는 상품(팔고 있는데 스타일을 모름)은 예전처럼 목록 전체를 덜 끝남으로 ·
+    nosku_st 스타일은 목록에 없는 색상·스타일을 답 없음(__noans__ — 앞 상태 유지) · 스투시·아미는 그대로 · 시험해 보고 안 넣은 곳: 메종키츠네 '사진 이름이 다른 스타일인 상품' 표본 229쪽 중 약 10쪽(4%) — 사이트맵 사진
+    이름으로 '없음'을 정할 수 없음(상품 페이지 품번을 모두 모아야 함 — 대표 결정 뒤) · 알트라·지포어·베어파우·PXG·로바·도이터·수페르가·뮬라웨어 국내 공식몰과 29CM(에뮤·트렌토프 포함)에서 목록 품번 검색 결과 없음(자체 코드·지난 시즌).
 v1.60: (대표 결정 12/17 '7일 연속이면 빼기') 지난 시즌 품번 — 끝까지 받은 국내 공식 사이트맵(가니 세계 사이트맵 · 캠퍼·젠틀몬스터·온러닝 한국 — SKU_BRANDS smwait "world"·"kr")에 없는 품번은
     전에는 사이트맵이 늦게 바뀔 수 있어 늘 미확인이었음 → 없음을 확인한 날이 7일(KR_WAIT_DAYS — 날마다 한 번 · 끝까지 받은 정상 색인으로 확인한 날만 · 그 품번을 묻지 않은 날도 색인으로 셈) 쌓이면
     국내 공식 판매 없음(kr_status none · 파일 밖 품번은 kr_none 꼬리표 — ERP는 그대로 분모에서 뺌) · 그 전에는 예전처럼 미확인(지난번 이미 none이면 그대로 — none·미확인이 오가지 않게) ·
@@ -3493,7 +3499,7 @@ CONVERSE_DUP = 3   # 같은 품번 상품 페이지가 여럿이면 이만큼까
 # v1.45 감시 브랜드 밖 국내 공식 온라인몰 — (몰, 나라 경로, 쪽 크기): 스투시 한국 robots.txt가 '.*?limit=' 꼴로 쪽 크기 지정을 막으려 함(형식은 틀렸지만 뜻을 지킴 —
 #   몰 기본 쪽 크기 30개 · 11/24 1,211개 = 41쪽) · 아미는 한국 경로(/ko-kr)의 목록이 원화(11/24 GitHub 서버 시험)
 SHOP_KR = {"스투시": ("https://kr.stussy.com", "", None), "아미": ("https://www.amiparis.com", "/ko-kr", 250), "리바이스": ("https://levi.co.kr", "", 250)}   # v1.50 리바이스 국내 공식몰
-SHOP_KR_SKU = {"리바이스": lambda s: f"{s[:5]}-{s[5:9]}" if re.fullmatch(r"[0-9A-Z]{9}\d{4}|[0-9A-Z]{9}\d{2}-?", s) else ""}   # v1.61 영문이 섞인 PC9 + 사이즈 4자리 꼴도(A588100017676 = A5881-0001 · 00BB9… — 12/18 임시 시험 48차: 국내 몰 상품 968개 중 500개가 이 꼴이라 목록이 늘 덜 끝남으로 잡힘)   # v1.59 PC9 + 사이즈 2자리(+'-') 꼴도(29945003680- = 29945-0036 · 008C5000585- = 008C5-0005 — 12/17 임시 시험 45차: 목록 968개 중 13자리 꼴은 92개뿐)   # v1.50 변형 품번 → 목록 품번 꼴(리바이스 0050101347276 = PC9 00501-0134 + 사이즈 7276 · 12/13 시험) — 없으면 그대로
+SHOP_KR_SKU = {"리바이스": lambda s: f"{s[:5]}-{s[5:9]}" if re.fullmatch(r"[0-9A-Z]{9}(?:\d{4}|\d{1,2}-?|[A-Z]{2}-?)", s) else ""}   # v1.61 영문이 섞인 PC9 + 사이즈 4자리(A588100017676 = A5881-0001) · 소품 사이즈 OS(007ZH0000OS- = 007ZH-0000)·한 자리(007YM00011-) 꼴도 — 12/18 임시 시험 48·50차: 국내 몰 상품 968개 중 500개가 이 꼴이라 목록이 늘 덜 끝남으로 잡힘   # v1.59 PC9 + 사이즈 2자리(+'-') 꼴도(29945003680- = 29945-0036 · 008C5000585- = 008C5-0005 — 12/17 임시 시험 45차: 목록 968개 중 13자리 꼴은 92개뿐)   # v1.50 변형 품번 → 목록 품번 꼴(리바이스 0050101347276 = PC9 00501-0134 + 사이즈 7276 · 12/13 시험) — 없으면 그대로
 ROCKPORT_KR = "https://rockportkorea.com"   # v1.50 락포트 국내 공식 수입사몰(카페24 · 브랜드웍스코리아) — 품번 검색 → 상품 페이지(컨버스와 같은 길)
 CAFE24_DEAL = re.compile(r"웰컴딜|신규\s*회원|회원\s*전용|첫\s*구매")   # v1.50 회원 전용 혜택 상품 페이지(이름) — 판매가가 누구나 사는 값이 아니고 소비자가 칸이 없을 수 있어 정가·지금 값에 모두 쓰지 않음(건너뜀 · 검토 12/13)
 GM_KR = "https://www.gentlemonster.com"   # v1.50 젠틀몬스터 국내 공식몰(/kr/ko) — 한국 상품 사이트맵(robots.txt에 적힌 색인)의 상품 주소 이름으로 색인
@@ -3930,20 +3936,31 @@ def _shop_kr_index(brand, stop=None):
                and num(v1[str(v.get("id"))].get("price")) == num(v.get("price")) for v in p0["variants"] if isinstance(v, dict)):
         raise RuntimeError("목록 값이 원화인지 확인 못 함(첫 상품 .json 통화·값이 다름)")
     out = _Idx(); out.partial = out.cut = ps.partial   # cut = 시간·쪽 한도로 덜 끝남(모델 값도 안 정함)
-    out.nosku = []
+    out.nosku, out.nosku_st = [], set()
     for p in ps:
         h = p.get("handle")
         if not h:
             continue
         tr = SHOP_KR_SKU.get(brand) or (lambda s_: s_)   # v1.50 리바이스 — 변형 품번(PC9 + 사이즈)을 목록 품번 꼴로
         vs = [(tr(_sku_norm(v.get("sku"))), num(v.get("price")), num(v.get("compare_at_price"))) for v in p.get("variants") or [] if isinstance(v, dict)]
+        vs0 = list(vs)   # v1.61 주소 이름 확인 전 품번(품번 없는 상품의 스타일 — nosku_st)
         if brand in SHOP_KR_SKU:   # v1.50 바꾼 품번의 스타일(첫 '-' 앞)이 상품 주소·이름 숫자에 있을 때만(13자리 바코드를 품번으로 잘못 읽지 않게 — 못 맞으면 품번 없는 상품으로 · 검토 12/13)
             hz = re.sub(r"[^0-9]", "", f"{h} {p.get('title') or ''}")
             hk = re.sub(r"[^0-9A-Z]", "", str(h).upper())   # v1.59 상품 주소 이름(…-299450036 · …-008c50005 = PC9)
             vs = [(x[0] if x[0] and (_seg1(x[0]) in hz or x[0].replace("-", "") in hk or _seg1(x[0]) in hk) else "", x[1], x[2]) for x in vs]   # v1.61 영문 섞인 스타일(scl-00bb9-color = 00BB9)은 주소 이름 글자로
         ks = {_seg1(x[0]) for x in vs if x[0]}
         if vs and not ks:
-            out.partial = True   # 품번을 못 읽은 상품이 있음 — 색인에 없는 품번을 '국내 공식몰에 없음'으로 보지 않음
+            st_ = set()
+            if brand in SHOP_KR_SKU:   # v1.61 리바이스 — 이 상품이 어느 스타일인지 알면 그 스타일만 미확인(nosku_st · 목록 전체를 덜 끝남으로 보지 않음 · 12/18 임시 시험 50차)
+                m_ = re.fullmatch(r"scl-([0-9a-z]{5})-color", str(h).lower())   # 색상 견본 상품(SCL 00501 Color — 품번 칸이 빈 변형 · 모두 품절)
+                if m_:
+                    st_.add(m_.group(1).upper())
+                elif all(isinstance(v, dict) and v.get("available") is False for v in p.get("variants") or []):   # 모두 품절인데 주소 이름에 품번이 없는 상품(시험용 복사 상품 등) — 바꾼 품번의 스타일
+                    st_ = {_seg1(x[0]) for x in vs0 if x[0]}
+            if st_:
+                out.nosku_st |= st_
+            else:
+                out.partial = True   # 품번을 못 읽은 상품이 있음 — 색인에 없는 품번을 '국내 공식몰에 없음'으로 보지 않음
             out.nosku.append(str(h).lower())   # 그 상품 주소 이름(스투시는 스타일 번호로 시작 · 아미는 품번으로 끝남) — 이 스타일 상품일 수 있으면 모델 값을 정하지 않음(검토 11/24)
         for k in ks:
             out.setdefault(k, []).append({"url": f"{base}{pre}/products/{h}", "title": _clean_name(p.get("title")), "vs": [x for x in vs if x[0] and _seg1(x[0]) == k]})
@@ -3987,6 +4004,10 @@ def _shop_kr_pick(brand, q, codes, ents, idx=None):
             got[c] = (v[0], v[1], m[0][1]["title"], "wear", m[0][1]["url"], None)
         else:
             got.setdefault("__unread__", set()).add(c)   # 국내 몰에 있는데 정가가 갈림(미확인)
+    if q in (getattr(idx, "nosku_st", None) or ()):   # v1.61 품번 칸이 빈 이 스타일 상품이 있음 — 목록에 없는 색상은 그 상품 색상일 수 있어 '없음'이 아님
+        miss_ = set(codes) - set(got) - set(got.get("__unread__") or ())
+        if miss_:
+            got.setdefault("__noans__", set()).update(miss_)
     if SKU_BRANDS[brand].get("mfill") and partial:
         got["__why__"] = "국내 몰 목록이 덜 끝나 이번 실행은 모델 값을 정하지 않음"   # 받아 둔 모델 상품의 이전 값 까닭(검토 11/24)
     if SKU_BRANDS[brand].get("mfill") and not partial:   # 같은 스타일 국내 색상 정가(모델 단위 채우기 — _sku_mput · 정가를 확실히 못 읽은 색상이 있으면 모델 값을 정하지 않음 · 덜 끝난 목록이면 안 정함)
@@ -5208,6 +5229,8 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
     if brand in SHOP_KR:   # v1.45 스투시·아미 — 한국 쇼피파이 목록 값(색인에 든 상품 목록 · 요청 없음)
         ents = (idx or {}).get(q) or []
         if not ents:
+            if q in (getattr(idx, "nosku_st", None) or ()):
+                return {"__noans__": set(codes)}, False   # v1.61 품번 칸이 빈 이 스타일 상품(색상 견본 등)이 있음 — 색상을 몰라 '없음'이 아님
             return {}, True   # 국내 몰 목록 전체에 이 스타일 없음(덜 끝난 목록이면 sku_stage가 '없음'으로 보지 않음)
         return _shop_kr_pick(brand, q, codes, ents, idx)
     if brand == "가니":   # v1.45 가니 한국 상품 페이지(세계 사이트맵의 주소 이름 → /en-kr/)
