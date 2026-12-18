@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18 14:06 KST",
+ "generated_at": "2026-12-18 14:18 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -24082,8 +24082,7 @@
    "odd_seen": []
   },
   "fetched": "2026-12-18",
-  "label": "관세청 국가별 수입 물동량",
-  "stale_since": "2026-12-18"
+  "label": "관세청 국가별 수입 물동량"
  },
  "vol_out": {
   "dataset": "15151809",
@@ -29491,8 +29490,7 @@
    "odd_seen": []
   },
   "fetched": "2026-12-18",
-  "label": "관세청 국가별 수출 물동량",
-  "stale_since": "2026-12-18"
+  "label": "관세청 국가별 수출 물동량"
  },
  "busan_calls": {
   "days": [
@@ -35626,14 +35624,14 @@
    "해협 통과",
    "항만 입항",
    "적출 거점 입항",
-   "전 세계 정시율"
+   "전 세계 정시율",
+   "관세청 국가별 수입 물동량",
+   "관세청 국가별 수출 물동량"
   ],
   "kept": [
    "관세청 해상 수입",
    "관세청 해상 수출",
    "관세청 항공 수입",
-   "관세청 국가별 수입 물동량",
-   "관세청 국가별 수출 물동량",
    "부산 입항 선박"
   ],
   "failed": []
@@ -35648,28 +35646,31 @@
     "ok": false,
     "blocked": true,
     "at": "12-18 14:07"
+   },
+   {
+    "n": 2,
+    "where": "20.84.x.x · Iowa · AS8075 Microsoft Corporation",
+    "ok": false,
+    "blocked": false,
+    "at": "12-18 14:20"
    }
   ],
   "since": "2026-12-17",
   "keys": [
-   "kcs_sea_import",
-   "kcs_sea_export",
    "kcs_air_import",
-   "vol_in",
-   "vol_out",
    "busan_calls"
   ]
  },
  "gap_told": {
+  "kcs_air_import:": {
+   "since": "2026-10-29",
+   "at": "2026-11-09"
+  },
   "kcs_sea_import:": {
    "since": "2026-10-29",
    "at": "2026-11-09"
   },
   "kcs_sea_export:": {
-   "since": "2026-10-29",
-   "at": "2026-11-09"
-  },
-  "kcs_air_import:": {
    "since": "2026-10-29",
    "at": "2026-11-09"
   }
