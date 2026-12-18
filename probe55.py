@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 54차 — 드래곤디퓨전 글로벌 품번·톰브라운 스타일 정가·컬리 사이트맵(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 55차 — 드래곤디퓨전 품번 확인·컬리 브랜드 길(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -219,82 +219,70 @@ def r29(codes):
 
 
 
-def dd_glob(unc):
-    o = {"unc": unc}
-    gap("www.dragondiffusion.com")
-    ps = pf._shop_all("https://www.dragondiffusion.com", pages=6, lim=250)
-    o["n"] = len(ps); o["partial"] = bool(getattr(ps, "partial", False))
-    rows = []
-    for p in ps:
-        skus = [str(v.get("sku") or "") for v in (p.get("variants") or []) if isinstance(v, dict)]
-        rows.append([str(p.get("title"))[:70], str(p.get("handle"))[-60:], sorted(set(skus))[:6], [v.get("price") for v in (p.get("variants") or [])[:1] if isinstance(v, dict)]])
-    o["juv"] = [r for r in rows if "juvent" in (r[0] + r[1]).lower()][:5]
-    o["hits"] = {c: [r for r in rows if any(KEY(c) and KEY(s).startswith(KEY(c).split("-")[0][:4]) for s in r[2])][:4] for c in unc}
-    o["models"] = sorted({KEY(s)[:4] for r in rows for s in r[2] if re.match(r"\d{4}", KEY(s))})[:200]
-    o["rep_models"] = {m: [r[0] for r in rows if any(KEY(s).startswith(m) for s in r[2])][:2] for m in ("8892", "8700", "8811", "8943", "8848", "8822", "8036")}
-    o["sku_shape"] = collections.Counter(re.sub(r"[A-Z]", "A", re.sub(r"\d", "9", KEY(s))) for r in rows for s in r[2]).most_common(8)
+
+def erp_brand(hb):
+    url, tok = os.environ.get(pf.SKU_ENV_URL, "").strip(), pf._sku_token()
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {tok}", "Accept": "application/json", "User-Agent": pf.UA})
+    opener = urllib.request.build_opener(pf._NoRedirect)
+    for w in (0, 15, 30, 60):
+        time.sleep(w)
+        try:
+            with opener.open(req, timeout=40) as r:
+                raw = json.loads(r.read()).get("items"); break
+        except Exception:
+            raw = None
+    out = []
+    for it in raw or []:
+        if not isinstance(it, dict):
+            continue
+        rb = str(it.get("brand") or "?").strip()
+        b = pf._SKU_AL.get(pf._SKU_KEY(rb)) or rb.upper()
+        if H(b) == hb:
+            out.append([pf._sku_norm(it.get("code")), str(it.get("status")), str(it.get("name") or "")[:60]])
+    return out
+
+
+def dd2():
+    o = {"erp": erp_brand(H("드래곤디퓨전"))}
+    gap("dragondiffusion.com"); gap("www.dragondiffusion.com")
+    for h in ("chunky-fellini-pochette-dark-brown-woven-leather-pochette-handmade", "santa-maria-black-woven-leather-bag", "mini-flat-gora-dark-brown-woven-leather-bag-handmade"):
+        t, fu, st = T(f"https://dragondiffusion.com/products/{h}")
+        ld = [n for n in pf._ld_nodes(t or "") if pf._types(n) & {"product", "productgroup"}]
+        r_ = {"st": st, "final": str(fu)[-70:], "ld": [{k: str(n.get(k))[:80] for k in ("name", "sku", "mpn", "productID", "gtin13") if n.get(k)} for n in ld[:2]],
+              "codes": sorted(set(re.findall(r"\b(8\d{3})\b", re.sub(r"<[^>]+>", " ", t or ""))))[:12]}
+        t2, fu2, st2 = T(f"https://dragondiffusion.com/products/{h}.json")
+        try:
+            pj = json.loads(t2 or "").get("product") or {}
+            r_["json"] = [[v.get("sku"), v.get("price"), v.get("title")] for v in (pj.get("variants") or [])[:4]]
+        except Exception as e:
+            r_["json"] = f"{type(e).__name__} {st2}"
+        o[h[:40]] = r_
+    gap("www.kolonmall.com")
+    t, fu, st = T(pf.KOLON + "/Brands/DRAGON_DIFFUSION/Product/W2BAS26028DBR")
+    txt = re.sub(r"<[^>]+>", " ", t or "")
+    o["kolon_cf"] = {"st": st, "codes": sorted(set(re.findall(r"\b(8\d{3})\b", txt)))[:20], "ctx": sn(txt, r"품번|모델|MODEL|Style|스타일", 4, 80, 20)}
+    t, fu, st = T(pf.KOLON + "/Brands/DRAGON_DIFFUSION/Product/W2BAS26023DBR")
+    txt = re.sub(r"<[^>]+>", " ", t or "")
+    o["kolon_juv"] = {"st": st, "codes": sorted(set(re.findall(r"\b(8\d{3})\b", txt)))[:20], "ctx": sn(txt, r"품번|모델|MODEL|Style|스타일|원산지|제조", 6, 80, 20)}
     return o
 
 
-def tb_style(unc):
-    o = {}
-    gap("www.thombrowne.com")
-    ps = pf._shop_all("https://www.thombrowne.com/ko-kr", pages=22, lim=250)
-    o["n"] = len(ps); o["partial"] = bool(getattr(ps, "partial", False))
-    for c in unc:
-        st = c.split("-")[0]
-        rs = []
-        for p in ps:
-            vs = [v for v in (p.get("variants") or []) if isinstance(v, dict) and str(v.get("sku") or "").upper().startswith(st)]
-            if vs:
-                rs.append([str(p.get("handle"))[-45:], sorted({str(v.get("sku"))[:17] for v in vs}), sorted({(v.get("price"), v.get("compare_at_price")) for v in vs}, key=str)[:4]])
-        o[c] = rs[:12]
-    o["nosku"] = sum(1 for p in ps if not any(isinstance(v, dict) and v.get("sku") for v in p.get("variants") or []))
-    o["sku_shape"] = collections.Counter(re.sub(r"[A-Z]", "A", re.sub(r"\d", "9", str(v.get("sku") or ""))) for p in ps[:800] for v in (p.get("variants") or [])[:2] if isinstance(v, dict)).most_common(8)
-    o["multi_price_styles"] = 0
-    by = collections.defaultdict(set)
-    for p in ps:
-        for v in p.get("variants") or []:
-            if isinstance(v, dict) and v.get("sku"):
-                by[str(v["sku"]).split("-")[0]].add(max(float(v.get("price") or 0), float(v.get("compare_at_price") or 0)))
-    o["styles"] = len(by); o["multi_price_styles"] = sum(1 for s in by.values() if len(s) > 1)
-    return o
-
-
-def kurly2(unc):
+def kurly3():
     o = {}
     gap("www.kurly.com")
-    t, fu, st = T("https://www.kurly.com/robots.txt")
-    ls = (t or "").splitlines()
-    o["robots_star"] = []
-    on = False
-    for l in ls:
-        if re.match(r"(?i)\s*user-agent:", l):
-            on = "*" in l or "market-monitor" in l.lower()
-        if on or re.match(r"(?i)\s*sitemap:", l):
-            o["robots_star"].append(l.strip()[:100])
-    o["robots_star"] = o["robots_star"][:40]
-    maps = [l.split(":", 1)[1].strip() for l in ls if l.lower().startswith("sitemap:")]
-    o["maps"] = maps[:10]
-    sm = []
-    for u in (maps or ["https://www.kurly.com/sitemap.xml"])[:3]:
+    t, fu, st = T("https://www.kurly.com/sitemap/index-sitemap.xml")
+    locs = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", t or "")
+    o["kinds"] = collections.Counter(re.sub(r"-\d+\.xml$", "-N.xml", u.rsplit("/", 1)[-1]) for u in locs).most_common(20)
+    for u in [x for x in locs if "goods" not in x][:4]:
         t, fu, st = T(u)
-        locs = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", t or "")
-        sm.append([u[-70:], st, len(locs), locs[:3]])
-    o["sm"] = sm
+        ls = re.findall(r"<loc>\s*([^<]+?)\s*</loc>", t or "")
+        o[u[-50:]] = [st, len(ls), ls[:4]]
     return o
 
 
 def main():
-    U = erp_unc()
-    if U is None:
-        enc_out({"err": "목록 못 받음"}); return
     res = {}
-    for k, f in (("dd", lambda: dd_glob(U.get(H("드래곤디퓨전"), []))),
-                 ("tb", lambda: tb_style(U.get(H("톰브라운"), []))),
-                 ("kurly", lambda: kurly2(U.get(H(D("U1BPUlRZIEFORCBSSUNI")), [])))):
-        if time.time() > T_END:
-            res[k] = "cut"; continue
+    for k, f in (("dd", dd2), ("kurly", kurly3)):
         try:
             res[k] = f()
         except Exception:
