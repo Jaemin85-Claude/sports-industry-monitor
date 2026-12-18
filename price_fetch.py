@@ -1,6 +1,13 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.63: (대표 지시 12/18 '국내 SKU 계속 늘려주세요') 드래곤디퓨전 국내 — 임시 시험 53~55차(GitHub 서버 · ERP 품번·결과는 암호화): ERP 드래곤디퓨전 빈칸 대부분이 국내 공식 수입사 코오롱몰
+    (코오롱인더스트리 FnC — 브랜드 목록 8개 모델 23개 상품을 끝까지 받음)에 없는 모델(미니 플랫 고라·폼폼 더블 점프·산타크로체 스몰 등 — 글로벌 몰에는 있음) → SKU_BRANDS에 드래곤디퓨전(묻는 열쇠 = 4자리 모델 번호 ·
+    _dd_index): 코오롱몰 목록의 모델(코오롱 품번 앞 10자리)을 DD_KOLON 표(대표 상품 7개의 같은 상품 페이지 코오롱 품번 ↔ 글로벌 JSON-LD sku · W2BAS26023 유벤투스백은 글로벌 몰에 없는 모델)로
+    글로벌 모델 번호로 · 글로벌 몰(쇼피파이 상품 목록)의 변형 품번 4자리 = 글로벌 모델 · 글로벌 몰에 있는 모델인데 코오롱몰 목록에 없으면 국내 공식 판매 없음(파일 밖 품번은 kr_none 꼬리표 —
+    대표 결정 11/23 '1가' '코오롱몰에 없는 드래곤디퓨전 모델') · 코오롱몰이 파는 모델은 대표 상품 국내 정가(ERP 규칙 ③ — 답 없음) · 글로벌 몰에 없는 모델(어느 상품인지 모름 — 코오롱몰 모델일 수 있음)·
+    코오롱몰 목록을 다 못 봄·판매처 브랜드가 다른 상품·표에 없는 코오롱몰 모델(새 모델)·글로벌 몰에 유벤투스(글로벌 번호를 모르는 코오롱몰 모델 — DD_NOGLOB)가 보이면 답 없음(앞 상태 유지) ·
+    대표 상품 '청키 펠리니 포셰트' 품번 8036 → 8011(글로벌 몰 JSON-LD sku·상품 .json 변형 품번 — 전에는 이름으로 찾았음 · 품번이 바뀌어 이 상품 이전 값은 새로 받음 — 한국 매일 · 해외 다음 주 1회).
 v1.62: (대표 지시 12/18 '네 진행해주세요' — 메종키츠네 상품 페이지 품번 모으기) 메종키츠네 한국(maisonkitsune.com/kr)은 사이트맵 사진 이름이 다른 스타일인 상품이 표본 229쪽 중 약 10쪽(4% · 임시 시험 49차)이라
     사진 이름으로 '없음'을 정할 수 없어 늘 미확인이었음 → 상품 페이지 품번 지도(_MK_PAGES · prices.json 최상위 mk_pages {"v": 1, "p": {페이지 열쇠(주소 끝 13자리 번호): "상품 품번|읽은 날"}} —
     메종키츠네 공개 상품 목록이라 공개 · ERP 품번과 상관없음 · 화면 자료에서는 뺌 — build_dashboard v33.46): SKU 단계 동안 따로 도는 일꾼 하나(_mk_crawl)가 오늘 사이트맵의 상품 페이지를 한 실행 MK_CRAWL_MAX(100)쪽·
@@ -961,9 +968,9 @@ PRODUCTS = [
     {"id": "dd-nantucket", "cat": "bag", "brand": "드래곤디퓨전", "name": "난터켓 빅 백", "code": "8822", "alt": ["W2BAS26030DBR"], "src": "page", "hint": "nantucket", "urls": {
         "KR": "https://www.kolonmall.com/Brands/DRAGON_DIFFUSION/Product/W2BAS26030DBR",
         "US": "https://dragondiffusion.com/products/nantucket-big-dark-brown-woven-leather-bag-handmade"}},
-    {"id": "dd-chunkyfellini", "cat": "bag", "brand": "드래곤디퓨전", "name": "청키 펠리니 포셰트", "code": "8036", "alt": ["W2BAS26028DBR"], "src": "page", "hint": "chunky fellini", "urls": {
+    {"id": "dd-chunkyfellini", "cat": "bag", "brand": "드래곤디퓨전", "name": "청키 펠리니 포셰트", "code": "8011", "alt": ["W2BAS26028DBR"], "src": "page", "hint": "chunky fellini", "urls": {
         "KR": "https://www.kolonmall.com/Brands/DRAGON_DIFFUSION/Product/W2BAS26028DBR",
-        "US": "https://dragondiffusion.com/products/chunky-fellini-pochette-dark-brown-woven-leather-pochette-handmade"}},
+        "US": "https://dragondiffusion.com/products/chunky-fellini-pochette-dark-brown-woven-leather-pochette-handmade"}},   # v1.63 품번 8011(글로벌 몰 JSON-LD sku·상품 .json 변형 품번 — 12/18 임시 시험 55차 · 전에는 8036으로 적어 이름으로 찾았음)
     {"id": "hunter-origtall", "cat": "boot", "brand": "헌터", "name": "오리지널 톨(여성·무광)", "code": "WFT1000RMA", "src": "page", "hint": "wft1000rmablk", "urls": {
         "KR": "https://www.kolonmall.com/Brands/HUNTER/Product/K1760508652696038BK01",   # 코오롱몰 — 품번은 상품 이름 끝(WFT1000RMABLK)에만
         "US": "https://hunterboots.com/products/womens-original-tall-rain-boots-in-black-wft1000rma-hbl01.json",
@@ -3303,6 +3310,7 @@ SKU_BRANDS = {
     # v1.46 2차 — 메종키츠네 한국(maisonkitsune.com/kr · 한국 상품 사이트맵의 그림 파일 이름 = 상품 품번 '스타일-색상' → 상품 페이지 상품 품번·가격 칸 · 색상마다 상품 페이지 하나) ·
     #   팔로마울(코오롱몰 — 국내 수입사몰 · 목록 화면 상품 이름 안 품번 'TJ9005135' = 목록 TJ9005-135 · 정가 = 코오롱몰 정상가 wishPrice) · 둘 다 스타일 단위로 묻고 국내 색상 정가가 모두 같으면 모델 단위(mfill)
     "메종키츠네": {"slug": "kitsune", "cc": ("KR",), "q": _seg1, "rx": r"^[A-Z]{2,6}\d{2,5}[A-Z]{2}\d{4}-[A-Z]?\d{3,4}$", "idx": True, "mfill": True, "smwait": "kr"},   # v1.62 상품 페이지 품번 지도가 다 모인 날만 사이트맵 7일 확인
+    "드래곤디퓨전": {"slug": "dd", "cc": ("KR",), "q": lambda c: c[:4], "rx": r"^\d{4}(?:-[A-Z]{3,6})?$", "idx": True},   # v1.63 국내 공식 수입사 코오롱몰 목록에 없는 모델 = 국내 공식 판매 없음(코오롱몰 모델 → 글로벌 모델 번호 DD_KOLON · 글로벌 몰에 있는 모델만 · 코오롱몰 모델은 대표 상품 — ERP 규칙 ③)
     "팔로마울": {"slug": "palomawool", "cc": ("KR",), "q": _seg1, "rx": r"^(?=[A-Z0-9]{6}(?:-|$))[A-Z]{2,4}\d{2,4}(?:-(?:\d{3}|[A-Z]{2,12}))?$", "idx": True, "mfill": True},   # v1.59 스타일 꼴 넓힘(영문 2~4 + 숫자 = 6자 · 색상 이름 2자도 — 12/17 임시 시험 44차: 코오롱몰 목록에 없는 스타일은 목록이 다 끝났으면 국내 공식몰에 없음 · 이름 안 품번 꼴이 다른 상품이 목록에 생기면 덜 끝난 색인이라 '없음'이 아님)
     # v1.50 국내 SKU 정가 5곳(대표 지시 12/13) — 어그·수부 = 국내 판매처(29CM 직접 판매 브랜드관 · 어그는 a-rt·슈마커 플러스도 · 대표 결정 11/23 3다) ·
     #   리바이스 = 국내 공식몰 쇼피파이 목록(SHOP_KR · 변형 품번 → PC9 SHOP_KR_SKU) · 락포트 = 국내 공식 수입사몰 카페24 품번 검색(CAFE24_SKU — 컨버스와 같은 길) ·
@@ -3771,6 +3779,9 @@ def _mk_slug(name):
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 KOLON = "https://www.kolonmall.com"   # v1.46 코오롱몰(국내 수입사몰) 목록 화면 — 상품 자료(productSearchCodes results: 코오롱 상품 번호·색상·이름·판매처 브랜드 이름·판매가 price·정상가 wishPrice)
 KOLON_BRAND = {"팔로마울": ("/Brands/PALOMAWOOL/List/133020162660", "팔로마 울", re.compile(r"(?<![A-Z0-9])([A-Z]{2}\d{4}|[A-Z]{3}\d{3}|[A-Z]{4}\d{2})(\d{3})(?![0-9])"))}   # v1.59 스타일 꼴 넓힘(목록 품번 꼴과 같게 — 영문 2~4 + 숫자 = 6자 · 검토 12/17)   # (목록 주소, 판매처 브랜드 이름, 이름 안 품번)
+DD_KOLON = {"W2BAS26023": None, "W2BAS26024": "8943", "W2BAS26025": "8892", "W2BAS26026": "8700", "W2BAS26027": "8848", "W2BAS26028": "8011", "W2BAS26029": "8811", "W2BAS26030": "8822"}   # v1.63 코오롱몰 드래곤디퓨전 모델(코오롱 품번 앞 10자리) → 글로벌 모델 번호 — 대표 상품 7개(같은 상품 페이지의 코오롱 품번·글로벌 JSON-LD sku) · W2BAS26023 유벤투스백은 글로벌 몰에 없는 모델(None · 12/18 임시 시험 54·55차) — 코오롱몰에 이 표에 없는 모델이 생기면 그날은 '없음'을 정하지 않음(표를 고칠 때까지)
+DD_NOGLOB = ("juventus",)   # v1.63 표에서 글로벌 번호가 없는(None) 코오롱몰 모델의 영문 이름 — 글로벌 몰 상품 이름에 나타나면 그 모델 번호를 몰라 '없음'을 정하지 않음
+DD_GLOBAL = "https://dragondiffusion.com"
 KOLON_PAGES = 10   # v1.46 목록 쪽 한도(쪽마다 60개 — 넘으면 덜 끝난 색인)
 SKU_KR_HOSTS = ("www.camper.com", "www.timberland.co.kr", "www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com")   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
 R29_SEARCH = "https://search-api.29cm.co.kr/api/v4/products?keyword={}"   # v1.40 29CM 화면이 부르는 검색 주소 — 품번으로 상품을 찾는 데만(대표 결정 11/23 '네' · robots.txt 없음(404) = 허용)
@@ -4561,6 +4572,65 @@ def _kolon_index(brand, stop=None):
     return out
 
 
+def _dd_index(stop=None):
+    """v1.63 드래곤디퓨전 국내 — 코오롱몰(국내 공식 수입사) 브랜드 목록의 모델(코오롱 품번 앞 10자리)을 DD_KOLON으로 글로벌 모델 번호로(kolon) ·
+    글로벌 몰(쇼피파이) 상품 목록의 변형 품번(4자리 모델 번호 — glob) · 목록을 다 못 봤거나·판매처 브랜드가 다른 상품·표에 없는 코오롱몰 모델·
+    글로벌 몰에 글로벌 번호를 모르는 코오롱몰 모델 이름(DD_NOGLOB)이 보이면 덜 끝난 색인('없음'을 정하지 않음)"""
+    out, seen, total, dec = _Idx(), set(), None, json.JSONDecoder()
+    out.kolon, out.glob = set(), set()
+    for page in range(1, KOLON_PAGES + 1):
+        if stop and time.time() > stop:
+            out.partial = True
+            break
+        t = get(KOLON + "/Brands/DRAGON_DIFFUSION" + (f"?page={page}" if page > 1 else "")).text.replace('\\"', '"')
+        res = None
+        for mm in re.finditer(r'"productSearchCodes":\s*', t):
+            try:
+                d, _ = dec.raw_decode(t, mm.end())
+            except ValueError:
+                continue
+            if isinstance(d, dict) and isinstance(d.get("results"), list):
+                res = d; break
+        if res is None:
+            raise RuntimeError("코오롱몰 목록 화면에 상품 자료 없음")
+        tc = num(((res.get("page") or {}).get("totalCount")))
+        if page == 1:
+            total = int(tc) if tc else None
+        elif not tc or int(tc) != total:
+            out.partial = True
+        new = 0
+        for r_ in res["results"]:
+            k = str((r_ or {}).get("code") or "")
+            if not k or k in seen:
+                continue
+            seen.add(k); new += 1
+            if str(r_.get("supplierBrandName") or "").replace(" ", "") != "드래곤디퓨전" or not re.fullmatch(r"W2BAS\d{5}[A-Z]{3}", k):
+                out.partial = True; continue   # 다른 브랜드 상품·코오롱 품번 꼴이 다름 — '없음'을 정하지 않음
+            if k[:10] not in DD_KOLON:
+                out.partial = True; continue   # 표에 없는 코오롱몰 모델(새 모델) — 어느 글로벌 모델인지 몰라 '없음'을 정하지 않음
+            if DD_KOLON[k[:10]]:
+                out.kolon.add(DD_KOLON[k[:10]])
+        if not new or (total is not None and len(seen) >= total):
+            break
+    else:
+        out.partial = True
+    if total is None or len(seen) < total or not seen:
+        out.partial = True
+    ps = _shop_all(DD_GLOBAL, pages=6, lim=250, stop=stop)
+    if ps.partial or not ps:
+        out.partial = True
+    for p in ps:
+        if any(n in str(p.get("title") or "").lower() or n in str(p.get("handle") or "").lower() for n in DD_NOGLOB):
+            out.partial = True   # 글로벌 번호를 모르는 코오롱몰 모델이 글로벌 몰에 생김 — 표를 고칠 때까지 '없음'을 정하지 않음
+        for v in p.get("variants") or []:
+            m_ = re.fullmatch(r"(\d{4})(?:-[0-9A-Z]+)?", _sku_norm((v or {}).get("sku")) if isinstance(v, dict) else "")
+            if m_:
+                out.glob.add(m_.group(1))
+    for m_ in out.glob | out.kolon:
+        out[m_] = ["kolon" if m_ in out.kolon else "global"]   # 색인 열쇠 = 모델 번호(빈 색인은 덜 끝난 색인으로 봄)
+    return out
+
+
 def kolon_page(html, kcode):
     """v1.46 코오롱몰 상품 페이지 → (판매가 P, 정상가 W, 이름) — JSON-LD 상품(sku = 코오롱 상품 번호)의 원화 판매가 P와, 페이지 상품 자료 중 이 상품 번호의
     가격 칸(price = P인 것 — 정상가 wishPrice가 하나일 때만) · 목록 화면의 판매가는 다른 혜택이 붙어 페이지와 다를 수 있음(11/24 시험 — 목록 141,300 · 페이지 157,000 · 정상가 314,000 같음)"""
@@ -4638,6 +4708,8 @@ def _sku_index(brand, cc, want=None, stop=None):
         return _mk_index(stop)
     if brand in KOLON_BRAND and cc == "KR":   # v1.46 코오롱몰 목록 화면
         return _kolon_index(brand, stop)
+    if brand == "드래곤디퓨전" and cc == "KR":   # v1.63 코오롱몰 모델 + 글로벌 몰 모델 번호
+        return _dd_index(stop)
     if brand == "젠틀몬스터" and cc == "KR":   # v1.50 한국 상품 사이트맵 주소 이름
         return _gm_index(stop)
     if brand == "캠퍼" and cc == "KR":   # v1.51 한국 상품 사이트맵 주소 끝 품번
@@ -5602,6 +5674,12 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
         if pages and complete:   # 이 스타일 한국 색상을 모두 봄 — 국내 색상 정가가 모두 같으면 모델 단위
             _sku_mput(got, {k: (v[0], v[2], "wear") for k, v in pages.items()}, pages[sorted(pages)[0]][3])
         return got, False
+    if brand == "드래곤디퓨전":   # v1.63 국내 공식 수입사(코오롱몰) 목록에 없는 모델 = 국내 공식 판매 없음
+        if not isinstance(idx, _Idx) or q in getattr(idx, "kolon", ()):
+            return {"__noans__": set(codes)}, False   # 코오롱몰이 파는 모델 — 대표 상품 국내 정가(ERP 규칙 ③ — 품번 앞자리)
+        if getattr(idx, "partial", True) or q not in getattr(idx, "glob", ()):
+            return {"__noans__": set(codes)}, False   # 목록을 다 못 봄·표에 없는 코오롱몰 모델 · 글로벌 몰에 없는 모델(어느 상품인지 모름 — 코오롱몰 모델일 수 있음)
+        return {}, True   # 글로벌 몰 모델인데 국내 공식 수입사 목록 전체에 없음
     if brand in KOLON_BRAND:   # v1.46 코오롱몰 목록(이름 안 품번)으로 상품을 고르고 상품 페이지의 판매가·정상가(wishPrice — 목록 정상가와 같을 때만)
         ents = (idx or {}).get(q) or []
         part = bool(getattr(idx, "partial", False))
