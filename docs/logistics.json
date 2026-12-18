@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18 11:23 KST",
+ "generated_at": "2026-12-18 14:21 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35638,32 +35638,33 @@
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "50206594414",
+  "run": "50229344490",
   "tries": [
    {
     "n": 1,
-    "where": "172.212.x.x · Iowa · AS8075 Microsoft Corporation",
+    "where": "3.42.x.x · Oregon · AS16509 Amazon.com, Inc.",
     "ok": false,
-    "blocked": false,
-    "at": "12-18 11:10"
+    "blocked": true,
+    "at": "12-18 14:07"
    },
    {
     "n": 2,
-    "where": "20.246.x.x · Virginia · AS8075 Microsoft Corporation",
+    "where": "20.84.x.x · Iowa · AS8075 Microsoft Corporation",
     "ok": false,
     "blocked": false,
-    "at": "12-18 11:23"
+    "at": "12-18 14:20"
    },
    {
     "n": 3,
-    "where": "20.49.x.x · Virginia · AS8075 Microsoft Corporation",
+    "where": "3.42.x.x · Oregon · AS16509 Amazon.com, Inc.",
     "ok": false,
-    "blocked": false,
-    "at": "12-18 11:25"
+    "blocked": true,
+    "at": "12-18 14:21"
    }
   ],
   "since": "2026-12-17",
   "keys": [
+   "kcs_air_import",
    "busan_calls"
   ]
  },
