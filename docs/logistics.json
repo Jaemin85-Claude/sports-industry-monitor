@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20 07:21 KST",
+ "generated_at": "2026-12-20 08:43 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35638,28 +35638,14 @@
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "50545475642",
+  "run": "50555018465",
   "tries": [
    {
     "n": 1,
-    "where": "20.189.x.x · California · AS8075 Microsoft Corporation",
+    "where": "68.220.x.x · Virginia · AS8075 Microsoft Corporation",
     "ok": false,
     "blocked": false,
-    "at": "12-20 07:08"
-   },
-   {
-    "n": 2,
-    "where": "52.156.x.x · Washington · AS8075 Microsoft Corporation",
-    "ok": false,
-    "blocked": false,
-    "at": "12-20 07:20"
-   },
-   {
-    "n": 3,
-    "where": "20.80.x.x · Iowa · AS8075 Microsoft Corporation",
-    "ok": false,
-    "blocked": false,
-    "at": "12-20 07:21"
+    "at": "12-20 08:45"
    }
   ],
   "since": "2026-12-19",
