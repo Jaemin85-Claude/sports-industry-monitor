@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 62차 — 아직 못 읽는 ERP 판매 중 브랜드의 국내 공식 판매처 정가 읽기 시험(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 63차 — 멜리사 국내 공식몰 상품 페이지 전체 품번(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -90,7 +90,7 @@ def erp_unc():
 
 import requests
 TASK = os.environ.get("PROBE_TASK", "t1")
-T_END = time.time() + (34 if TASK == "t4" else 20) * 60
+T_END = time.time() + 33 * 60
 
 
 def C(U, b):
@@ -204,8 +204,8 @@ def melissa(U):
     m["n_prod"], m["pno_range"] = len(pu), [pno(pu[0]), pno(pu[-1])] if pu else None
     m["lists"] = [pinfo(u, cs, r"\bM[A-Z0-9]{12,16}\b") for u in (base + "/product/list.html?cate_no=24",)]
     pages = []
-    for u in spread(pu, 60):
-        if time.time() > T_END - 420:
+    for u in pu:
+        if time.time() > T_END - 90:
             m["cut"] = True; break
         pages.append(pinfo(u, cs, r"\bM[A-Z0-9]{12,16}\b"))
     m["pages"] = pages
@@ -553,7 +553,15 @@ def t4(U, o):
 def main():
     U = erp_unc() or {}
     o = {"task": TASK, "n_brands": len(U)}
-    if TASK == "t1":
+    if TASK == "m":
+        safe(o, "melissa", lambda: melissa(U))
+        mm = o.get("melissa") or {}
+        allc = C(U, "8d49db906206db23")
+        o["by_shape"] = {s: [sum(1 for c in allc if shape(c) == s), sum(1 for c in mm.get("hit_full", []) if shape(c) == s), sum(1 for c in mm.get("hit_seg", []) if shape(c) == s)] for s in {shape(c) for c in allc}}
+        o["mall_shapes"] = collections.Counter(shape(x) for p in mm.get("pages", []) for x in p.get("rx", [])).most_common(6)
+        for p in mm.get("pages", []):
+            p.pop("lbl", None); p.pop("title", None)
+    elif TASK == "t1":
         for k, f in (("melissa", melissa), ("courreges", courreges), ("lowa", lowa), ("deuter", deuter), ("superga", superga)):
             safe(o, k, lambda f=f: f(U))
     elif TASK == "t2":

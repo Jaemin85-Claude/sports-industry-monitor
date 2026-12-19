@@ -1,13 +1,13 @@
-name: probe-kr62
+name: probe-kr63
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 62차 남은 ERP 브랜드 국내 공식 판매처(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 63차 멜리사 국내 공식몰 전체 품번(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe62.py
+      - probe63.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr62.yml
+      - .github/workflows/probe-kr63.yml
 
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [t1, t2, t3, t4]
+        task: [m]
     steps:
       - name: Wait for update-dashboard
         env:
@@ -44,4 +44,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe62.py
+          python probe63.py
