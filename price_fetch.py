@@ -1,6 +1,17 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.65: (대표 지시 12/19 'Test remaining brands' — 남은 ERP 판매 중 브랜드 시험) 아직 못 읽는 ERP 브랜드의 지난 시험 기록을 브랜드별로 정리하고 아직 안 해 본 곳을
+    임시 시험 62~65차(GitHub 서버 · ERP 품번·결과는 암호화)로 시험한 결과 국내 SKU 2곳 추가 — ① MLB(F&F 국내 공식몰 www.mlb-korea.com · robots.txt 허용) = 한국 상품 사이트맵
+    (/sitemap/index.xml → product-detail.xml · 12/19 상품 2,209개 · 끝까지 받음 · _mlb_index)의 /product-detail/{품번} 주소로 색인 → 상품 페이지(넘김 없이 그 주소):
+    canonical 주소 끝 = 이 품번 · JSON-LD 상품 하나(상품 안 isVariantOf 묶음은 세지 않음 · sku가 있으면 이 품번) · 화면 데이터 가격 칸("price":{"original":정가,"discounted":지금 값} —
+    서버 HTML에 한 개)이 한 가지이고 JSON-LD 가격이 그 정가 또는 지금 값일 때만 정가 = original(쿠폰가는 안 씀 · mlb_page) · 사이트맵에 있는데 상품 페이지 대신 첫 화면 꼴이거나 다른 곳으로
+    넘어가면 못 받음(앞 상태 유지) · 사이트맵에 없는 품번은 사이트맵 7일 확인(v1.60 대표 결정 12/17 '7일 연속이면 빼기' — smwait "kr" · 첫 화면 꼴만으로는 '없음'으로 보지 않음 — 검토 12/19) ·
+    색상이 붙은 품번 꼴만 물음(색상 없는 스타일 꼴은 안 물음) · ② 클락스 = 국내 판매처 그랜드스테이지·ABC마트(a-rt — 대표 확인 12/15 공식 총판) 검색 주소로 품번(8자리 상품 번호) —
+    할인 중이면 v1.42 중간안(via "search") · 29CM 클락스 오리지널스 브랜드관(29CM 직접 판매)은 정가가 a-rt와 달라 쓰지 않음 · 시험해 보고 안 넣은 곳(이유):
+    국내 공식몰 상품코드가 수입사 자체 코드(비비안웨스트우드) · 공식몰 robots.txt가 막음(A.P.C.) · 코오롱몰 상품에 브랜드 품번 없음(흐꺙·베어본즈) · 한국 사이트맵 SEA 코드에 ERP 품번 꼴 없음(캘빈클라인) ·
+    GitHub 서버에서 연결 시간 초과(뉴에라) · 사이트맵 빈 파일(꾸레쥬) · 공식몰 목록에 없음(피엘라벤·로바) · 사이트맵 없음·검색은 robots.txt가 막음(파타고니아) · 공식몰 전체 상품에 ERP 품번 없음(멜리사 —
+    상품 페이지 전부 · 이자벨마랑 한국 몰 원화 전체 — 지난 시즌 품번으로 보임 · '없음'으로 셀지는 대표 결정) · 국내 판매처(그랜드스테이지·ABC마트·슈마커 플러스·29CM) 품번 검색 0건(스케쳐스·잔스포츠·이스트팩·캉골·에코·핏플랍·휠라 등)
 v1.64: (대표 지시 12/19 '계속 진행 sku') 아크테릭스 한국 — GitHub Secrets Firecrawl 키가 12/08부터 매일 HTTP 402(크레딧 부족)라 공식몰 주소를 못 찾은 모델이 남음 · 임시 시험 60차(GitHub 서버):
     공식몰 첫 화면·분류 화면은 화면 스크립트로 그려 HTML에 상품 번호·모델 번호가 없음(사이트맵도 분류 주소뿐) → 작업 세션 검색(Firecrawl 검색 — 주소만)으로 찾은 공식몰 상품 페이지를
     임시 시험 61차에서 우리 봇으로 읽어 JSON-LD 한국 품번(영문 + 모델 번호)·화면 데이터 정가가 맞은 4개를 ARC_KR_SEED(모델 번호 → 공식몰 상품 번호)로 넣음 — 받아 둔 주소(keep)가 없으면 그 주소부터,
@@ -3239,7 +3250,7 @@ SKU_ALIAS = {   # 목록의 브랜드 표기(띄어쓰기·기호·대소문자 
     "스투시": "stussy|stüssy|스투시", "아미": "ami|amiparis|ami paris|아미|아미파리스", "가니": "ganni|가니",
     "메종키츠네": "maisonkitsune|maison kitsune|maisonkitsuné|maison kitsuné|kitsune|메종키츠네|메종 키츠네", "팔로마울": "palomawool|paloma wool|팔로마울|팔로마 울",
     "어그": "ugg|어그", "수부": "subu|수부", "리바이스": "levi's|levis|levi strauss|리바이스", "락포트": "rockport|락포트", "젠틀몬스터": "gentlemonster|gentle monster|젠틀몬스터",
-    "캠퍼": "camper|캠퍼", "팀버랜드": "timberland|팀버랜드", "알레시": "alessi|알레시"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
+    "캠퍼": "camper|캠퍼", "팀버랜드": "timberland|팀버랜드", "MLB": "mlb|엠엘비", "클락스": "clarks|클락스|clarksoriginals|clarks originals", "알레시": "alessi|알레시"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
 _SKU_KEY = lambda s: re.sub(r"[\s\-_.'’()]+", "", str(s or "")).lower()
 _SKU_AL = {_SKU_KEY(a): k for k, v in SKU_ALIAS.items() for a in [k] + v.split("|")}
 CROCS_HOST = {"KR": "www.crocs.co.kr", "US": "www.crocs.com", "GB": "www.crocs.co.uk", "DE": "www.crocs.de", "JP": "www.crocs.co.jp"}
@@ -3332,6 +3343,9 @@ SKU_BRANDS = {
     # v1.51 캠퍼 = 국내 공식몰 한국 상품 사이트맵(_camper_index · camper_price) · 팀버랜드 = 국내 공식몰 /product/{품번}(timberland_price)
     "캠퍼": {"slug": "camper", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]\d{6}|\d{5})-\d{3}$", "idx": True, "smwait": "kr"},
     "팀버랜드": {"slug": "timberland", "cc": ("KR",), "q": lambda c: c, "rx": r"^TB[0-9A-Z]{10}$"},
+    # v1.65 MLB = 국내 공식몰 한국 상품 사이트맵 색인(_mlb_index) → /product-detail/{품번}(mlb_page — 색상이 붙은 품번만 · 사이트맵에 없으면 7일 확인) · 클락스 = 그랜드스테이지·ABC마트(a-rt 품번 검색 · 공식 총판)
+    "MLB": {"slug": "mlb", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{1,2}[A-Z]{2,4}[0-9A-Z]{4,6}-\d{2}[A-Z]{1,3}$", "idx": True, "smwait": "kr"},   # 사이트맵 품번 꼴 6가지(9AA9A9999-99AAA 등)·옛 2자리 연도 꼴 모두 — 검토 12/19
+    "클락스": {"slug": "clarks", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{8}$", "art": "CLARKS"},
     # v1.54 29CM 브랜드관(대표 지시 12/15) — 알레시 = 판매자 공식 수입사 (주)세보코리아(이름 끝 'AAM01 R' 꼴 · 색상 단위) · 브룩스(국내 공식몰 리뉴얼 중·연결 안 됨)·미즈노(국내 공식몰 검색이 품번을 못 찾음) = 29CM 직접 판매
     "알레시": {"slug": "alessi", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]{1,4}\d{1,4}|\d{3,5})[A-Z]{0,3}$", "r29": ("ALESSI", "11538", ("세보코리아",)), "r29_tok": _alessi_tok, "r29_color": True, "mdl": lambda c: (re.fullmatch(r"((?:[A-Z]{1,4}\d{1,4}|\d{3,5}))([A-Z]{0,3})", c) or [None, None])[1]},
     "브룩스": {"slug": "brooks", "cc": ("KR",), "q": lambda c: c, "rx": r"^1[12]\d{5}[A-Z]\d{3}$", "r29": ("BROOKS RUNNING", "59229", ("29CM",)), "mdl": lambda c: c[:6]},   # v1.55 mdl = 모델 번호(110454 · 1D 폭 · 020 색상) — 같은 모델 다른 색상·폭은 '없음'으로 확정 안 함
@@ -3790,7 +3804,7 @@ DD_KOLON = {"W2BAS26023": None, "W2BAS26024": "8943", "W2BAS26025": "8892", "W2B
 DD_NOGLOB = ("juventus",)   # v1.63 표에서 글로벌 번호가 없는(None) 코오롱몰 모델의 영문 이름 — 글로벌 몰 상품 이름에 나타나면 그 모델 번호를 몰라 '없음'을 정하지 않음
 DD_GLOBAL = "https://dragondiffusion.com"
 KOLON_PAGES = 10   # v1.46 목록 쪽 한도(쪽마다 60개 — 넘으면 덜 끝난 색인)
-SKU_KR_HOSTS = ("www.camper.com", "www.timberland.co.kr", "www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com")   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
+SKU_KR_HOSTS = ("www.mlb-korea.com", "www.camper.com", "www.timberland.co.kr", "www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com")   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
 R29_SEARCH = "https://search-api.29cm.co.kr/api/v4/products?keyword={}"   # v1.40 29CM 화면이 부르는 검색 주소 — 품번으로 상품을 찾는 데만(대표 결정 11/23 '네' · robots.txt 없음(404) = 허용)
 R29_WWW = "https://www.29cm.co.kr"
 R29_HOSTS = ("search-api.29cm.co.kr", "www.29cm.co.kr")
@@ -3819,6 +3833,7 @@ SHOP_FAM = {"grandstage": "a-rt", "abcmart": "a-rt"}   # v1.42 같은 판매처(
 KR_PIN_DAYS = 7   # v1.42 받아 둔 판매처가 일시 오류로 이만큼 넘게 이전 값이면 다른 판매처도 물음
 KR_RETAIL = ("r29", "art", "smk")   # v1.42 국내 판매처 차례 — 29CM → 그랜드스테이지·ABC마트(브랜드에 있는 것만) · v1.44 → 슈마커 플러스 · v1.51 브랜드마다 바꾸려면 SKU_BRANDS kr_order(언더아머 = a-rt → 29CM)
 R29_PAGE = 48   # v1.51 29CM 검색 한 쪽 상품 수(12/13 시험 — 꽉 찬 쪽이면 뒤 상품이 더 있을 수 있음)
+MLB_KR = "https://www.mlb-korea.com"   # v1.65 MLB 국내 공식몰(F&F) — /product-detail/{품번} 상품 페이지
 ARC_KR_VIEW = "https://arcteryx.co.kr/products/view/{}"   # v1.41 아크테릭스 한국 공식몰 상품 페이지(대표 상품과 같은 읽는 법)
 ARC_DUP = 3          # 같은 모델 시즌 페이지를 이만큼까지 받아 정가가 모두 같을 때만(0.5% 안)
 # v1.64 공식몰 상품 번호(모델 번호 → arcteryx.co.kr/products/view/번호) — Firecrawl 키 크레딧이 없어 작업 세션 검색으로 찾은 주소(12/19 GitHub 서버에서 JSON-LD 한국 품번·정가 확인) ·
@@ -3876,6 +3891,37 @@ def _arc_season(html):
     return (int(m.group(1)), m.group(2) == "FW") if m else (0, False)
 
 
+
+
+def mlb_page(html, code):
+    """v1.65 MLB 국내 공식몰 상품 페이지 → (정가, extra, 이름) · 없는 품번(첫 화면 꼴)이면 None.
+    canonical 주소 끝이 이 품번 · JSON-LD 상품 하나 · 화면 데이터 가격 칸("price":{"original":…,"discounted":…})이 한 가지이고 JSON-LD 가격이 그 정가 또는 지금 값일 때만(12/19 임시 시험 64차:
+    상품 페이지 약 110KB · 가격 칸 한 개 · 없는 품번은 같은 주소에서 16KB 첫 화면 꼴 — 제목 '…공식 온라인몰…' · og:url 첫 화면 · JSON-LD 없음)"""
+    can = re.search(r'<link[^>]*rel="canonical"[^>]*href="([^"]+)"', html) or re.search(r'<link[^>]*href="([^"]+)"[^>]*rel="canonical"', html)
+    prods = [n for n in _ld_nodes(html, {"isVariantOf", "hasVariant"}) if _types(n) & {"product", "productgroup"}]   # 상품 안 isVariantOf(같은 스타일 묶음 ProductGroup)는 세지 않음(검토 12/19 — 실제 페이지 JSON-LD)
+    if not can and not prods:
+        og = re.search(r'property="og:url"[^>]*content="([^"]*)"', html)
+        if og and og.group(1).rstrip("/") == MLB_KR and len(html) < 60000 and not re.search(r'"price":\{"original"', html):
+            return None   # 이 품번 상품 페이지가 없어 첫 화면 꼴을 줌 — 국내 공식몰에 없음
+        raise RuntimeError("상품 페이지도 첫 화면 꼴도 아님 — 화면 꼴이 바뀌었을 수 있음")
+    if not can or unescape(can.group(1)).rstrip("/").rsplit("/", 1)[-1].upper() != code.upper():
+        raise RuntimeError("상품 페이지 주소(canonical)가 이 품번이 아님")
+    if len(prods) != 1:
+        raise RuntimeError(f"JSON-LD 상품이 {len(prods)}개")
+    if prods[0].get("sku") and str(prods[0].get("sku")).strip().upper() != code.upper():
+        raise RuntimeError("JSON-LD 상품 품번(sku)이 이 품번이 아님")
+    offs = prods[0].get("offers")
+    offs = offs if isinstance(offs, list) else [offs]
+    lp = [num(o.get("price")) for o in offs if isinstance(o, dict) and str(o.get("priceCurrency") or "KRW").upper() == "KRW" and num(o.get("price"))]
+    blocks = set(re.findall(r'"price":\{"original":(\d+(?:\.\d+)?),"discounted":(\d+(?:\.\d+)?)', html))
+    if len(blocks) != 1:
+        raise RuntimeError(f"화면 데이터 가격 칸이 {len(blocks)}가지 — 이 상품 정가를 확실히 못 가림")
+    orig, disc = (float(x) for x in blocks.pop())
+    if not (0 < disc <= orig <= disc * 5):
+        raise RuntimeError("화면 데이터 정가·지금 값이 맞지 않음")
+    if not lp or not any(abs(p - orig) < 0.5 or abs(p - disc) < 0.5 for p in lp):
+        raise RuntimeError("JSON-LD 가격이 화면 데이터 가격 칸과 다름")
+    return orig, {"cur_price": disc, "by": "품번", "lst": True}, _clean_name(prods[0].get("name")) or ""
 
 
 def r29_single(name, code, rx, own=None):
@@ -4060,6 +4106,27 @@ def _camper_index(stop=None):
             out.setdefault(m.group(1), []).append(u)
     if not out:
         raise RuntimeError("한국 상품 사이트맵에 상품 주소 없음")
+    return out
+
+
+def _mlb_index(stop=None):
+    """v1.65 MLB 국내 공식몰 한국 상품 사이트맵(robots.txt에 적힌 /sitemap/index.xml) → {품번: [주소]} — 상품 주소 /product-detail/{품번} · 끝까지 못 받으면 partial"""
+    host = urllib.parse.urlsplit(MLB_KR).netloc
+    t = get(MLB_KR + "/sitemap/index.xml").text
+    kids = [unescape(x) for x in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", t)]
+    kids = [k for k in kids if urllib.parse.urlsplit(k).netloc == host and "product-detail" in urllib.parse.urlsplit(k).path]   # 상품 사이트맵만(그림·행사·기본 사이트맵은 안 받음 — 검토 12/19)
+    if "<sitemapindex" not in t[:3000] or not kids:
+        raise RuntimeError("MLB 사이트맵 색인에 상품 사이트맵이 없음")
+    us = _sm_walk(kids, host, "/product-detail/", max_maps=4, budget=max(5, min(60, stop - time.time())) if stop else 60)
+    out = _Idx(); out.partial = bool(getattr(us, "partial", False))
+    for u in us:
+        m = re.match(r"/product-detail/([^/?#]+)/?$", urllib.parse.urlsplit(u).path)
+        if m:
+            k = urllib.parse.unquote(m.group(1)).strip().upper()
+            if u not in out.get(k, []):
+                out.setdefault(k, []).append(u)
+    if not out:
+        raise RuntimeError("MLB 상품 사이트맵에 상품 주소 없음")
     return out
 
 
@@ -4724,6 +4791,8 @@ def _sku_index(brand, cc, want=None, stop=None):
         return _gm_index(stop)
     if brand == "캠퍼" and cc == "KR":   # v1.51 한국 상품 사이트맵 주소 끝 품번
         return _camper_index(stop)
+    if brand == "MLB" and cc == "KR":   # v1.65 한국 상품 사이트맵 /product-detail/{품번}
+        return _mlb_index(stop)
     if brand == "온러닝":
         loc = ON_LOC[cc]
         us = _sm_walk([f"https://www.on.com/{loc}/products.xml"], "www.on.com", f"/{loc}/products/", max_maps=3)
@@ -5585,6 +5654,18 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
             raise RuntimeError(f"같은 품번 상품 페이지 {len(vals)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
         full, ex, nm, u = vals[0]
         _OFF_SEEN[brand] = True   # v1.56 이번 실행에 공식몰 검색·상품 페이지로 값을 읽음 — 공식몰 검색이 살아 있음
+        return {c: (full, ex, nm, None, u, None) for c in codes}, False
+    if brand == "MLB":   # v1.65 국내 공식몰 — 한국 상품 사이트맵 색인에 있는 품번만 상품 페이지(품번 주소)를 받음
+        if not (idx or {}).get(q):   # 사이트맵에 없음 — 사이트맵 7일 확인(__smiss__ · 덜 끝난 사이트맵이면 답 없음)
+            return {("__noans__" if getattr(idx, "partial", False) else "__smiss__"): set(codes)}, False
+        u = f"{MLB_KR}/product-detail/{urllib.parse.quote(q)}"
+        r = get(u)
+        if urllib.parse.urlsplit(r.url).path.rstrip("/").upper() != urllib.parse.urlsplit(u).path.rstrip("/").upper():
+            raise RuntimeError("상품 주소가 다른 곳으로 넘어감 — 이 상품 페이지가 아님")
+        res_ = mlb_page(r.text, q)
+        if res_ is None:
+            raise RuntimeError("사이트맵에는 있는데 상품 페이지가 첫 화면 꼴 — 정가를 못 읽음")   # 첫 화면 꼴만으로는 '없음'으로 보지 않음(검토 12/19)
+        full, ex, nm = res_
         return {c: (full, ex, nm, None, u, None) for c in codes}, False
     if brand == "캠퍼":   # v1.51 국내 공식몰 — 한국 상품 사이트맵(색인)으로 고른 상품 페이지(JSON-LD sku = 품번)의 값
         us = (idx or {}).get(q) or []
