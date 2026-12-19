@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — 단일 HTML 대시보드 빌드
+v33.47: (price_fetch v1.66 · 대표 결정 12/19 '권장대로') prices.json 최상위 ml_pages(멜리사 국내 공식몰 상품 페이지 품번 지도 — 약 340쪽 · 화면에 안 씀)를 화면 자료에서 뺌(메종키츠네 mk_pages와 같게).
 v33.46: (price_fetch v1.62 · 대표 지시 12/18 '네 진행해주세요') prices.json 최상위 mk_pages(메종키츠네 한국 상품 페이지 품번 지도 — 약 1,075쪽 · 화면에 안 씀)를 화면 자료에서 뺌(화면 파일 크기 그대로).
 v33.45: (price_fetch v1.60 · 대표 결정 12/17 '7일 연속이면 빼기') prices.json 최상위 kr_wait(사이트맵 7일 확인 기록 — 암호화라 압축이 안 돼 4~20KB)는 화면 자료에 넣지 않음(독립 검토 12/17 — 화면 파일 크기).
 v33.44: (price_fetch v1.47 · 대표 결정 2026-11-25 '가' — 대표 상품 한국 값은 매일 · 해외 값은 주 1회) 해외 정가 받은 날을 '한국 m/d · 해외 m/d 받음'(prices.json kr_fetched — 없는 옛 파일은 fetched · 같은 날이면 한 번)으로 — 브랜드 상세 출처 줄·해외 정가 화면 아래·수집 상태 '해외 정가' 줄 · 주기 표기 '한국 매일 · 해외 주 1회'(출처 줄·수집 상태 표) · 읽는 법(PR_WHY·PM_WHY) '한국은 매일, 해외는 주 1회 수집 — 해외 할인은 다음 수집 때' · 최상위 kr_told(한국 값 못 받음 알림 기록 — price_fetch 상태)는 화면 자료에 넣지 않음.
@@ -6596,7 +6597,7 @@ def main():
                     miss.setdefault(x["id"], []).append(x["cc"])
             prices["missing"] = miss
             prices["items"] = [it for it in prices.get("items") or [] if isinstance(it, dict) and it.get("kind") != "sku"]   # 모양이 이상한 항목 하나 때문에 칸 전체가 빠지지 않게 · v33.40 SKU 단계 상품은 뺌
-            for k in ("sku_q", "sku_list_fail", "sku_list_told", "kr_none", "audit_retail", "kr_told", "kr_wait", "mk_pages"):   # v33.40 화면에 안 쓰는 SKU 단계 상태 · v33.42 국내 공식몰에 없음 꼬리표(ERP용) · v33.43 판매처 정가 재확인(수집 상태 줄은 빌드 때 만듦) · v33.44 한국 값 못 받음 알림 기록(price_fetch v1.47 — kr_fetched는 화면이 씀) · v33.45 사이트맵 7일 확인 기록(price_fetch v1.60 — 암호화 · 압축 안 됨) · v33.46 메종키츠네 상품 페이지 품번 지도(price_fetch v1.62)
+            for k in ("sku_q", "sku_list_fail", "sku_list_told", "kr_none", "audit_retail", "kr_told", "kr_wait", "mk_pages", "ml_pages"):   # v33.40 화면에 안 쓰는 SKU 단계 상태 · v33.42 국내 공식몰에 없음 꼬리표(ERP용) · v33.43 판매처 정가 재확인(수집 상태 줄은 빌드 때 만듦) · v33.44 한국 값 못 받음 알림 기록(price_fetch v1.47 — kr_fetched는 화면이 씀) · v33.45 사이트맵 7일 확인 기록(price_fetch v1.60 — 암호화 · 압축 안 됨) · v33.46 메종키츠네 상품 페이지 품번 지도(price_fetch v1.62) · v33.47 멜리사 상품 페이지 품번 지도(price_fetch v1.66)
                 prices.pop(k, None)
             for it in prices["items"]:
                 it["m"] = {cc: o for cc, o in (it.get("m") or {}).items() if isinstance(o, dict)} if isinstance(it.get("m"), dict) else {}
