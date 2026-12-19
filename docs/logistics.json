@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20 08:56 KST",
+ "generated_at": "2026-12-20 08:58 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35653,6 +35653,13 @@
     "ok": false,
     "blocked": false,
     "at": "12-20 08:57"
+   },
+   {
+    "n": 3,
+    "where": "3.42.x.x · Oregon · AS16509 Amazon.com, Inc.",
+    "ok": false,
+    "blocked": true,
+    "at": "12-20 08:58"
    }
   ],
   "since": "2026-12-19",
