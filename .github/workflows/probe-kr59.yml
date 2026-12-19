@@ -1,13 +1,13 @@
-name: probe-kr58
+name: probe-kr59
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 58차 다시 열린 국내 공식몰(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 59차 파타고니아 코리아(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe58.py
+      - probe59.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr58.yml
+      - .github/workflows/probe-kr59.yml
 
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [p58]
+        task: [p59]
     steps:
       - name: Wait for update-dashboard
         env:
@@ -44,4 +44,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe58.py
+          python probe59.py

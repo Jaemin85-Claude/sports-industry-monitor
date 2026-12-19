@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 58차 — 다시 열린 국내 공식몰(언더아머 한국·더한섬닷컴·파타고니아 코리아) 상품 페이지 확인(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 59차 — 파타고니아 코리아 상품 페이지·품번 확인(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -218,86 +218,23 @@ def r29(codes):
 
 
 
-import requests
-
-
-def robots_raw(base):
-    t, fu, st = T(base + "/robots.txt")
-    out, on = [], False
-    for l in (t or "").splitlines():
-        if re.match(r"(?i)\s*user-agent:", l):
-            on = "*" in l or "market-monitor" in l.lower() or "sports-industry-monitor" in l.lower()
-            if on:
-                out.append(l.strip()[:80])
-            continue
-        if on and re.match(r"(?i)\s*(dis)?allow:", l):
-            out.append(l.strip()[:100])
-        if re.match(r"(?i)\s*sitemap:", l):
-            out.append(l.strip()[:100])
-    return [st, out[:60]]
-
-
-def old_ua(u):
-    try:
-        r = requests.get(u, headers={"User-Agent": pf.OLD_UA, "Accept": "text/html"}, timeout=25)
-        return {"st": r.status_code, "len": len(r.content or b""), "chal": pf._challenge(r), "final": str(r.url)[-60:]}
-    except Exception as e:
-        return {"err": f"{type(e).__name__}: {str(e)[:80]}"}
-
-
-def ua_kr():
-    o = {"robots": robots_raw("https://www.underarmour.co.kr"), "items": []}
-    pf.PAUSED.pop("www.underarmour.co.kr", None)
-    gap("www.underarmour.co.kr")
-    for p in [p for p in pf.PRODUCTS if p["brand"] == "언더아머" and "KR" in (p.get("urls") or {})]:
-        r_ = {"id": p["id"], "code": p["code"]}
-        try:
-            v, u = pf.fetch_one(p, "KR")
-            r_["v"] = [v[0], {k: v[1].get(k) for k in ("cur_price", "lst") if isinstance(v[1], dict)} if len(v) > 1 else None]
-        except Exception as e:
-            r_["err"] = f"{type(e).__name__}: {str(e)[:120]}"
-        r_["old"] = old_ua(p["urls"]["KR"])
-        o["items"].append(r_)
-        time.sleep(2)
-    return o
-
-
-def mall2(base, unc, extra_paths):
-    o = {"robots": robots_raw(base), "n_unc": len(unc), "unc_ex": unc[:6]}
-    host = urllib.parse.urlsplit(base).netloc
-    gap(host)
-    t, fu, st = T(base + "/")
-    links = list(dict.fromkeys(re.findall(r'href="([^"]+)"', t or "")))
-    o["home"] = {"st": st, "final": str(fu)[-60:], "len": len(t or "")}
-    o["link_pat"] = collections.Counter(re.sub(r"\d+", "9", re.sub(r"^https?://[^/]+", "", l))[:45] for l in links if not l.startswith("#")).most_common(25)
-    o["paths"] = {}
-    for pth in extra_paths:
-        u = base + pth
-        try:
-            ok, why = pf.robots_ok(u)
-        except Exception as e:
-            ok, why = None, type(e).__name__
-        o["paths"][pth] = [ok, str(why)[:60]]
-    prod = [l for l in links if re.search(r"(?i)/product|/p/|goods|/item", l)][:3]
-    o["pages"] = [page_info(l if l.startswith("http") else base + l, unc) for l in prod]
-    return o
-
-
 def main():
-    U = erp_unc()
-    res = {}
-    try:
-        res["ua"] = ua_kr()
-    except Exception:
-        res["ua"] = {"err": traceback.format_exc()[-800:]}
-    for k, base, bh, paths in (("handsome", "https://www.thehandsome.com", ["OUR LEGACY", "TOMMY HILFIGER"], ["/ko/search?searchWord=test", "/ko/HANDSOME/product/x", "/ko/p/x", "/ko/brand/ourlegacy", "/ko/c/br01"]),
-                               ("patagonia", "https://www.patagonia.co.kr", ["PATAGONIA"], ["/search?q=test", "/product/x", "/shop/goods/goods_view.php?goodsno=1", "/goods/goods_view.php?goodsNo=1", "/product/detail.html?product_no=1"])):
-        try:
-            unc = [c for b in bh for c in (U or {}).get(H(b), [])]
-            res[k] = mall2(base, unc, paths)
-        except Exception:
-            res[k] = {"err": traceback.format_exc()[-800:]}
-    enc_out(res)
+    U = erp_unc() or {}
+    unc = U.get(H("PATAGONIA"), [])
+    base = "https://www.patagonia.co.kr"
+    gap("www.patagonia.co.kr")
+    o = {"unc": unc}
+    o["sm"] = sitemap(base, 4)
+    t, fu, st = T(base + "/shop/goodsList/001001000000000")
+    o["view_pat"] = collections.Counter(re.sub(r"\d+", "9", m)[:60] for m in re.findall(r"""['"](/shop/goods[A-Za-z]*/?[^'"\s]{0,40})['"]""", t or "")).most_common(15)
+    o["ajax"] = sn(t or "", r"ajax|\.json|controller/", 8, 120, 40)
+    ids = list(dict.fromkeys(re.findall(r"goodsView/(\d+)", t or "")))[:5]
+    o["ids"] = ids
+    pu = [u for u in o["sm"]["urls"] if "goods" in u.lower()][:3] or [f"{base}/shop/goodsView/{i}" for i in ids[:3]]
+    o["pages"] = [page_info(u, unc) for u in pu]
+    for c in unc[:6]:
+        o.setdefault("sm_hits", {})[c] = [u[-60:] for u in o["sm"]["urls"] if KEY(c.split("-")[0]) in KEY(u)][:3]
+    enc_out(o)
 
 
 if __name__ == "__main__":
