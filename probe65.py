@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 64차 — MLB 국내 공식몰 상품 페이지 구조(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 65차 — MLB 국내 공식몰 사이트맵(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -89,22 +89,44 @@ def erp_unc():
 
 
 def main():
-    base = D("aHR0cHM6Ly93d3cubWxiLWtvcmVhLmNvbQ=="); gap(urllib.parse.urlsplit(base).netloc)
-    o = {}
-    t, fu, st = T(base + "/robots.txt"); o["rob"] = [st, (t or "")[:3000]]
-    for key, code in (("pub", "3ACP1201N-50NYS"), ("pub2", "3ACP7701N-50WHS"), ("fake", "3ACP0000X-00XXX"), ("old", "32CP01111-50L")):
-        t, fu, st = T(base + "/product-detail/" + code)
-        if not t:
-            o[key] = {"err": fu}; continue
-        ld = [n for n in pf._ld_nodes(t) if pf._types(n) & {"product", "productgroup"}]
-        blocks = []
-        for m in re.finditer(r'"price":\{[^{}]{0,200}\}', t):
-            blocks.append([t[max(0, m.start() - 350):m.start()][-350:], m.group(0)])
-        o[key] = {"st": st, "fin": str(fu)[-80:], "len": len(t), "title": re.findall(r"<title[^>]*>([^<]*)</title>", t)[:1],
-                  "canon": re.findall(r'rel="canonical"[^>]*href="([^"]+)"|href="([^"]+)"[^>]*rel="canonical"', t)[:2],
-                  "ld": ld[:2], "n_blocks": len(blocks), "blocks": blocks[:6],
-                  "code_pos": [m.start() for m in re.finditer(re.escape(code), t)][:20],
-                  "og": re.findall(r'property="og:(?:title|url|type)"[^>]*content="([^"]*)"', t)[:4]}
+    U = erp_unc() or {}
+    cs = sorted(set(U.get("46a4c6b519324e36", [])))
+    base = D("aHR0cHM6Ly93d3cubWxiLWtvcmVhLmNvbQ=="); host = urllib.parse.urlsplit(base).netloc; gap(host)
+    o = {"n": len(cs)}
+    maps, urls, q, seen, t0 = [], [], [base + "/sitemap/index.xml"], set(), time.time()
+    while q and len(maps) < 40 and time.time() - t0 < 600:
+        u = q.pop(0)
+        if u in seen:
+            continue
+        seen.add(u)
+        try:
+            r = pf.get(u)
+        except Exception as e:
+            maps.append([u[-60:], f"ERR {type(e).__name__}: {str(e)[:80]}"]); continue
+        c = r.content
+        import gzip as _gz
+        txt = (_gz.decompress(c) if c[:2] == b"\x1f\x8b" else c).decode("utf-8", "replace")
+        locs = [unescape(x) for x in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", txt)]
+        idx = "<sitemapindex" in txt[:3000]
+        maps.append([u[-60:], r.status_code, len(c), len(locs), idx, "</urlset>" in txt[-2000:] or "</sitemapindex>" in txt[-2000:],
+                     re.findall(r"<lastmod>\s*([^<]+)</lastmod>", txt)[:1]])
+        if idx:
+            q += locs
+        else:
+            urls += locs
+    o["maps"], o["n_urls"] = maps, len(urls)
+    o["pat"] = collections.Counter(re.sub(r"[0-9A-Z]{5,}", "X", re.sub(r"^https?://[^/]+", "", u))[:40] for u in urls).most_common(8)
+    pd = {}
+    for u in urls:
+        m = re.search(r"/product-detail/([^/?#]+)", u)
+        if m:
+            pd[urllib.parse.unquote(m.group(1)).upper()] = 1
+    o["n_pd"] = len(pd)
+    o["pd_shapes"] = collections.Counter(re.sub(r"[A-Z]", "A", re.sub(r"\d", "9", k)) for k in pd).most_common(6)
+    o["erp_in_sm"] = {c: (c.upper() in pd) for c in cs}
+    o["styles_in_sm"] = {c: any(k.startswith(c.upper().split("-")[0]) for k in pd) for c in cs}
+    o["pub_in_sm"] = {k: (k in pd) for k in ("3ACP1201N-50NYS", "3ACP7701N-50WHS")}
+    o["secs"] = round(time.time() - t0)
     enc_out(o)
 
 

@@ -1,13 +1,13 @@
-name: probe-kr64
+name: probe-kr65
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 64차 MLB 상품 페이지 구조(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 65차 MLB 사이트맵(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe64.py
+      - probe65.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr64.yml
+      - .github/workflows/probe-kr65.yml
 
 permissions:
   contents: read
@@ -45,4 +45,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe64.py
+          python probe65.py
