@@ -1,6 +1,12 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.64: (대표 지시 12/19 '계속 진행 sku') 아크테릭스 한국 — GitHub Secrets Firecrawl 키가 12/08부터 매일 HTTP 402(크레딧 부족)라 공식몰 주소를 못 찾은 모델이 남음 · 임시 시험 60차(GitHub 서버):
+    공식몰 첫 화면·분류 화면은 화면 스크립트로 그려 HTML에 상품 번호·모델 번호가 없음(사이트맵도 분류 주소뿐) → 작업 세션 검색(Firecrawl 검색 — 주소만)으로 찾은 공식몰 상품 페이지를
+    임시 시험 61차에서 우리 봇으로 읽어 JSON-LD 한국 품번(영문 + 모델 번호)·화면 데이터 정가가 맞은 4개를 ARC_KR_SEED(모델 번호 → 공식몰 상품 번호)로 넣음 — 받아 둔 주소(keep)가 없으면 그 주소부터,
+    있고 다르면 둘 다 받아 가장 최근 시즌 정가(같은 읽는 법 · 받아 둔 주소가 페이지 내용 오류이고 표 주소가 이번 시즌이면 표 주소 값) · 표 주소는 값을 줄 때만 '아는 주소'(없어진·빈·다른 모델 페이지·오류면 예전 길 — Firecrawl·29CM 대신 길) ·
+    다시 찾기 검색(402 크레딧 등)이 실패해도 이미 읽은 공식몰 값은 그대로 씀 · 주 1회 SKU 차례에서 새 주소를 찾으면 이 표만 고침 · 독립 검토 12/19 반영 ·
+    공식몰 검색에 없는 모델(옛 모델 품번으로 보임)은 그대로 미확인
 v1.63: (대표 지시 12/18 '국내 SKU 계속 늘려주세요') 드래곤디퓨전 국내 — 임시 시험 53~55차(GitHub 서버 · ERP 품번·결과는 암호화): ERP 드래곤디퓨전 빈칸 대부분이 국내 공식 수입사 코오롱몰
     (코오롱인더스트리 FnC — 브랜드 목록 8개 모델 23개 상품을 끝까지 받음)에 없는 모델(미니 플랫 고라·폼폼 더블 점프·산타크로체 스몰 등 — 글로벌 몰에는 있음) → SKU_BRANDS에 드래곤디퓨전(묻는 열쇠 = 4자리 모델 번호 ·
     _dd_index): 코오롱몰 목록의 모델(코오롱 품번 앞 10자리)을 DD_KOLON 표(대표 상품 7개의 같은 상품 페이지 코오롱 품번 ↔ 글로벌 JSON-LD sku · W2BAS26023 유벤투스백은 글로벌 몰에 없는 모델)로
@@ -3815,6 +3821,9 @@ KR_RETAIL = ("r29", "art", "smk")   # v1.42 국내 판매처 차례 — 29CM →
 R29_PAGE = 48   # v1.51 29CM 검색 한 쪽 상품 수(12/13 시험 — 꽉 찬 쪽이면 뒤 상품이 더 있을 수 있음)
 ARC_KR_VIEW = "https://arcteryx.co.kr/products/view/{}"   # v1.41 아크테릭스 한국 공식몰 상품 페이지(대표 상품과 같은 읽는 법)
 ARC_DUP = 3          # 같은 모델 시즌 페이지를 이만큼까지 받아 정가가 모두 같을 때만(0.5% 안)
+# v1.64 공식몰 상품 번호(모델 번호 → arcteryx.co.kr/products/view/번호) — Firecrawl 키 크레딧이 없어 작업 세션 검색으로 찾은 주소(12/19 GitHub 서버에서 JSON-LD 한국 품번·정가 확인) ·
+#   받아 둔 주소가 없으면 이 주소부터, 있고 다르면 둘 다 받아 가장 최근 시즌 정가 · 시즌이 바뀌어 페이지가 바뀌면 주 1회 SKU 차례에서 이 표를 고침
+ARC_KR_SEED = {"8464": 685300, "10359": 686932, "10552": 685957, "10979": 686721}
 FC_URL = "https://api.firecrawl.dev/v2/search"   # v1.41 Firecrawl 검색 — 국내 공식몰 상품 페이지 주소를 찾는 데만(대표 결정 11/23 '2가' · 페이지는 우리 봇)
 FC_ENV = "FIRECRAWL_API_KEY"
 FC_MAX = 8           # 한 실행 Firecrawl 검색 최대(1번 2크레딧 — 찾은 주소는 저장해 다시 검색하지 않음)
@@ -5453,6 +5462,7 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
         mno = int(q); gx = f"X{mno:09d}"; day = _SKU_DAY[0] or datetime.date.today(); key = f"{brand}|{q}|KR"
         krx = re.compile(rf"^[A-Z]{{4,6}}0*{mno}$")
         host = urllib.parse.urlsplit(ARC_KR_VIEW).netloc
+        opened = set()   # v1.64 이번에 페이지를 받은(응답 본문을 읽은) 상품 번호 — 받아 둔 주소 오류가 페이지 내용 오류인지(품절 페이지의 정가 없음 등) 연결·서버 오류인지 가름
         def read(vids):
             pages = []
             for vid in vids[:ARC_DUP]:
@@ -5463,6 +5473,7 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
                     if re.match(r"(?:넘겨진 주소: )?HTTP 40[4]|(?:넘겨진 주소: )?HTTP 410", str(e)):
                         continue   # 없는 페이지(시즌이 지나 빠짐) — 다른 후보로
                     raise
+                opened.add(vid)
                 ks = sorted({str(n.get("sku") or "").upper() for n in _ld_nodes(r.text)
                              if _types(n) & {"product", "productgroup"} and krx.match(str(n.get("sku") or "").upper())})
                 if len(ks) != 1:
@@ -5473,8 +5484,27 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
                 pages.append((_arc_season(r.text), full, ex, _ld_name(r.text), r.url if f"/products/view/{vid}" in r.url else u))
             return pages
         pre = (idx or {}).get(q) if isinstance(idx, dict) else None
-        pv = re.findall(r"/products/view/(\d+)", pre or "")
-        pages = read(pv[:1]) if pv else []
+        pv = re.findall(r"/products/view/(\d+)", pre or "")[:1]
+        sv = str(ARC_KR_SEED.get(q) or "")
+        sv = sv if sv not in pv else ""   # v1.64 찾아 둔 공식몰 주소(받아 둔 주소와 다를 때만 따로 받음)
+        tried, kerr = pv + [sv] * bool(sv), None
+        try:
+            pages = read(pv) if pv else []
+        except Exception as e:
+            if _STOP.is_set() or not sv:
+                raise
+            pages, kerr = [], e   # v1.64 받아 둔 주소 오류(품절 페이지의 정가 없음·5xx 등) — 표 주소를 받아 본 뒤에도 값이 없을 때만 이 오류(검토 12/19 — 표를 고치면 따라가게)
+        if sv and not (pages and _STOP.is_set()):   # v1.64 받아 둔 주소가 없으면 이것, 있고 다르면 둘 다 받아 가장 최근 시즌 · 표 주소가 값을 줄 때만 '아는 주소'로 셈(없어진·빈·다른 모델 페이지면 예전 길 — Firecrawl·29CM 대신 길 · 검토 12/19)
+            try:
+                sp = read([sv])
+            except Exception:
+                if _STOP.is_set():
+                    raise
+                sp = []   # 표 주소 오류(5xx·연결·막힘) — 예전 길로(받아 둔 주소 값이 있으면 그것)
+            if sp:
+                pages += sp; pv.append(sv)
+        if kerr and (not pages or pv[0] not in opened or max(x[0] for x in pages) < _arc_cur_season(day)):
+            raise kerr   # v1.64 받아 둔 주소의 연결·서버 오류(하루 오류)이거나 표 주소가 지난 시즌이면 표 주소로 바꾸지 않음 — 받아 둔 주소가 더 새 시즌일 수 있어(검토 12/19 2차 — 옛 시즌 정가로 바뀌어 가짜 정가 변동이 되지 않게)
         if not pv:   # 아직 주소를 모름 — 새로 찾기 · v1.52 29CM 대신 길이 있으면 매일 묻되 Firecrawl 검색은 모델마다 14일에 한 번(크레딧)
             need = not SKU_BRANDS[brand].get("r29_fb") or _sku_slot(key + "|new", FC_ASK_DAYS, day)
         elif not pages:
@@ -5498,12 +5528,14 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
         if need and _fc_left() and site_ok:   # 공식몰이 이번 실행에서 막았거나 응답이 없으면 검색(크레딧)을 쓰지 않음(검토 11/24)
             try:
                 urls = _fc_search(f"site:arcteryx.co.kr {gx}")
-                vids = [v for v in dict.fromkeys(re.findall(r"^https://(?:www\.)?arcteryx\.co\.kr/products/view/(\d+)", "\n".join(urls), re.M)) if v not in pv]
+                vids = [v for v in dict.fromkeys(re.findall(r"^https://(?:www\.)?arcteryx\.co\.kr/products/view/(\d+)", "\n".join(urls), re.M)) if v not in tried]
                 pages += read(vids)
             except Exception:
-                if pv or _STOP.is_set() or not SKU_BRANDS[brand].get("r29_fb"):
+                if _STOP.is_set() or (not pages and (pv or not SKU_BRANDS[brand].get("r29_fb"))):
                     raise
-                return fb(({"__noans__": set(codes)}, False))   # v1.52 검색 실패(402 크레딧·5xx·연결)·후보 페이지 오류 — 공식몰 주소를 모르는 모델은 29CM 대신 길(검토 12/13)
+                if not pages:
+                    return fb(({"__noans__": set(codes)}, False))   # v1.52 검색 실패(402 크레딧·5xx·연결)·후보 페이지 오류 — 공식몰 주소를 모르는 모델은 29CM 대신 길(검토 12/13)
+                # v1.64 다시 찾기 검색(402 크레딧 등)·후보 페이지가 실패해도 받아 둔·표 주소로 이미 읽은 공식몰 값은 그대로 씀(검토 12/19)
         elif not pages:
             if pv:
                 raise RuntimeError("받아 둔 주소에 이 모델 정가 없음 — " + ("다시 찾기는 14일마다" if not need else "이번 실행은 검색 안 함"))
@@ -6390,7 +6422,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                         with rlock:
                             cnt["noidx"] += 1; noidx_k.add(k)
                         continue
-                if SKU_BRANDS[b].get("fc") and pre is None and (not _fc_left() or urllib.parse.urlsplit(ARC_KR_VIEW).netloc in _BLOCKED) and not (SKU_BRANDS[b].get("r29_fb") and not set(R29_HOSTS) & _BLOCKED):   # v1.52 29CM 대신 길이 있으면 일감을 돌림
+                if SKU_BRANDS[b].get("fc") and pre is None and ((not _fc_left() and q not in ARC_KR_SEED) or urllib.parse.urlsplit(ARC_KR_VIEW).netloc in _BLOCKED) and not (SKU_BRANDS[b].get("r29_fb") and not set(R29_HOSTS) & _BLOCKED):   # v1.52 29CM 대신 길이 있으면 일감을 돌림
                     with rlock: cnt["left"] += 1   # v1.41 받아 둔 주소가 없고 이번 실행 검색을 더 못 함(한도·크레딧·키) 또는 공식몰이 이번 실행에서 막음 — 다음 실행에
                     continue
                 used = pre or ix   # v1.37 이번에 쓴 색인(덜 끝난 색인이면 partial)
