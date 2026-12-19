@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19 10:41 KST",
+ "generated_at": "2026-12-19 10:55 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35646,6 +35646,13 @@
     "ok": false,
     "blocked": false,
     "at": "12-19 10:43"
+   },
+   {
+    "n": 2,
+    "where": "100.62.x.x · Virginia · AS14618 Amazon.com, Inc.",
+    "ok": false,
+    "blocked": true,
+    "at": "12-19 10:55"
    }
   ],
   "since": "2026-12-19",
