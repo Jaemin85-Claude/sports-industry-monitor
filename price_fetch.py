@@ -1,6 +1,11 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.64: (대표 지시 12/19 '계속 진행 sku') 아크테릭스 한국 — GitHub Secrets Firecrawl 키가 12/08부터 매일 HTTP 402(크레딧 부족)라 공식몰 주소를 못 찾은 모델이 남음 · 임시 시험 60차(GitHub 서버):
+    공식몰 첫 화면·분류 화면은 화면 스크립트로 그려 HTML에 상품 번호·모델 번호가 없음(사이트맵도 분류 주소뿐) → 작업 세션 검색(Firecrawl 검색 — 주소만)으로 찾은 공식몰 상품 페이지를
+    임시 시험 61차에서 우리 봇으로 읽어 JSON-LD 한국 품번(영문 + 모델 번호)·화면 데이터 정가가 맞은 4개를 ARC_KR_SEED(모델 번호 → 공식몰 상품 번호)로 넣음 — 받아 둔 주소(keep)가 없으면 그 주소부터,
+    있고 다르면 둘 다 받아 가장 최근 시즌 정가(같은 읽는 법 · 다른 모델 페이지면 안 씀) · 29CM 대신 길·Firecrawl 검색은 그대로 · 주 1회 SKU 차례에서 새 주소를 찾으면 이 표만 고침 ·
+    공식몰 검색에 없는 모델(옛 모델 품번으로 보임)은 그대로 미확인
 v1.63: (대표 지시 12/18 '국내 SKU 계속 늘려주세요') 드래곤디퓨전 국내 — 임시 시험 53~55차(GitHub 서버 · ERP 품번·결과는 암호화): ERP 드래곤디퓨전 빈칸 대부분이 국내 공식 수입사 코오롱몰
     (코오롱인더스트리 FnC — 브랜드 목록 8개 모델 23개 상품을 끝까지 받음)에 없는 모델(미니 플랫 고라·폼폼 더블 점프·산타크로체 스몰 등 — 글로벌 몰에는 있음) → SKU_BRANDS에 드래곤디퓨전(묻는 열쇠 = 4자리 모델 번호 ·
     _dd_index): 코오롱몰 목록의 모델(코오롱 품번 앞 10자리)을 DD_KOLON 표(대표 상품 7개의 같은 상품 페이지 코오롱 품번 ↔ 글로벌 JSON-LD sku · W2BAS26023 유벤투스백은 글로벌 몰에 없는 모델)로
@@ -3815,6 +3820,9 @@ KR_RETAIL = ("r29", "art", "smk")   # v1.42 국내 판매처 차례 — 29CM →
 R29_PAGE = 48   # v1.51 29CM 검색 한 쪽 상품 수(12/13 시험 — 꽉 찬 쪽이면 뒤 상품이 더 있을 수 있음)
 ARC_KR_VIEW = "https://arcteryx.co.kr/products/view/{}"   # v1.41 아크테릭스 한국 공식몰 상품 페이지(대표 상품과 같은 읽는 법)
 ARC_DUP = 3          # 같은 모델 시즌 페이지를 이만큼까지 받아 정가가 모두 같을 때만(0.5% 안)
+# v1.64 공식몰 상품 번호(모델 번호 → arcteryx.co.kr/products/view/번호) — Firecrawl 키 크레딧이 없어 작업 세션 검색으로 찾은 주소(12/19 GitHub 서버에서 JSON-LD 한국 품번·정가 확인) ·
+#   받아 둔 주소가 없으면 이 주소부터, 있고 다르면 둘 다 받아 가장 최근 시즌 정가 · 시즌이 바뀌어 페이지가 바뀌면 주 1회 SKU 차례에서 이 표를 고침
+ARC_KR_SEED = {"8464": 685300, "10359": 686932, "10552": 685957, "10979": 686721}
 FC_URL = "https://api.firecrawl.dev/v2/search"   # v1.41 Firecrawl 검색 — 국내 공식몰 상품 페이지 주소를 찾는 데만(대표 결정 11/23 '2가' · 페이지는 우리 봇)
 FC_ENV = "FIRECRAWL_API_KEY"
 FC_MAX = 8           # 한 실행 Firecrawl 검색 최대(1번 2크레딧 — 찾은 주소는 저장해 다시 검색하지 않음)
@@ -5473,8 +5481,16 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
                 pages.append((_arc_season(r.text), full, ex, _ld_name(r.text), r.url if f"/products/view/{vid}" in r.url else u))
             return pages
         pre = (idx or {}).get(q) if isinstance(idx, dict) else None
-        pv = re.findall(r"/products/view/(\d+)", pre or "")
-        pages = read(pv[:1]) if pv else []
+        pv = re.findall(r"/products/view/(\d+)", pre or "")[:1]
+        pages = read(pv) if pv else []
+        sv = str(ARC_KR_SEED.get(q) or "")
+        if sv and sv not in pv:   # v1.64 찾아 둔 공식몰 주소 — 받아 둔 주소가 없으면 이것, 있고 다르면 둘 다 받아 가장 최근 시즌(받아 둔 주소가 지난 시즌·없어진 페이지여도 표를 고치면 따라감)
+            try:
+                pages += read([sv])
+            except Exception:
+                if _STOP.is_set() or not pages:
+                    raise   # 받아 둔 주소로 읽은 값이 없으면 오류 그대로(못 받음)
+            pv.append(sv)   # 받아 둔 주소로 값을 읽었으면 표 주소 오류는 넘어감
         if not pv:   # 아직 주소를 모름 — 새로 찾기 · v1.52 29CM 대신 길이 있으면 매일 묻되 Firecrawl 검색은 모델마다 14일에 한 번(크레딧)
             need = not SKU_BRANDS[brand].get("r29_fb") or _sku_slot(key + "|new", FC_ASK_DAYS, day)
         elif not pages:
@@ -6390,7 +6406,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                         with rlock:
                             cnt["noidx"] += 1; noidx_k.add(k)
                         continue
-                if SKU_BRANDS[b].get("fc") and pre is None and (not _fc_left() or urllib.parse.urlsplit(ARC_KR_VIEW).netloc in _BLOCKED) and not (SKU_BRANDS[b].get("r29_fb") and not set(R29_HOSTS) & _BLOCKED):   # v1.52 29CM 대신 길이 있으면 일감을 돌림
+                if SKU_BRANDS[b].get("fc") and pre is None and q not in ARC_KR_SEED and (not _fc_left() or urllib.parse.urlsplit(ARC_KR_VIEW).netloc in _BLOCKED) and not (SKU_BRANDS[b].get("r29_fb") and not set(R29_HOSTS) & _BLOCKED):   # v1.52 29CM 대신 길이 있으면 일감을 돌림
                     with rlock: cnt["left"] += 1   # v1.41 받아 둔 주소가 없고 이번 실행 검색을 더 못 함(한도·크레딧·키) 또는 공식몰이 이번 실행에서 막음 — 다음 실행에
                     continue
                 used = pre or ix   # v1.37 이번에 쓴 색인(덜 끝난 색인이면 partial)
