@@ -4587,6 +4587,8 @@ def _im_index(stop=None):
             # 그림 이름 스타일이 있으면 그 스타일 품번은 '없음'으로 세지 않음(loose) · 아무 품번 꼴도 없으면 덜 끝난 색인
             if not any(x[0] for x in vs0) or "gift" in str(h).lower() or "gift" in str(p.get("product_type") or "").lower():
                 continue   # 값 없는 상품·기프트 카드 — 품번 상품이 아님
+            if str(p.get("product_type") or "").strip().lower() == "look" and str(h).lower().startswith("look-"):
+                continue   # 룩북 착장(look-29-ss26 — 상품 종류 Look · 품번 없음 · 착장 속 상품은 따로 올라옴 — 12/20 임시 시험 66차 9개)
             h0 = str(h).split("-", 1)[0].upper()
             if re.fullmatch(r"[A-Z]{2}\d{3,4}[0-9A-Z]*", h0):   # 주소 이름 첫 칸이 품번 앞부분 꼴(색상까지 없는 짧은 꼴·그림 이름과 다른 품번) — 이 상품 스타일은 앞 6자로 앎
                 out.loose |= sty | {h0[:6]}

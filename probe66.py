@@ -126,6 +126,10 @@ def main():
         o["im"] = {"err": f"{type(e).__name__}: {str(e)[:200]}", "tb": traceback.format_exc()[-1500:]}
     o["t_im"] = round(time.time() - t0)
     # ---- 멜리사
+    if TASK == "im":
+        o["secs"] = round(time.time() - t0)
+        print("공개 요약:", json.dumps({"im": {k: o.get("im", {}).get(k) for k in ("n_prod", "partial", "n_keys", "nocode", "hk", "ik", "alive_none", "n_loose")}, "secs": o["secs"]}, ensure_ascii=False))
+        enc_out(o); return
     ml = sorted(set(U.get(H("멜리사"), [])))
     mrx = pf.SKU_BRANDS["멜리사"]["rx"]
     gap("shopmelissa.kr")
