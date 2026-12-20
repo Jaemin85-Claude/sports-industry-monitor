@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14 15:45 KST",
+ "generated_at": "2026-12-21 05:17 KST",
  "items": {
   "ADS.DE": {
    "error": "EDGAR 미대상(독일 상장)",
@@ -46,78 +46,110 @@
    "extract": null
   },
   "NKE": {
-   "accession": "0000320187-26-000184",
-   "source": "8-K 2026-10-01 q1fy27exhibit991er.htm",
-   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000184/q1fy27exhibit991er.htm",
+   "accession": "0000320187-26-000222",
+   "source": "8-K 2026-12-17 q2fy27exhibit991er.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000222/q2fy27exhibit991er.htm",
    "extract": {
-    "period": "Q1 FY27 ended 2026-08-31",
-    "prev_period": "Q1 FY26 ended 2025-08-31",
+    "period": "Q2 FY27 ended 2026-11-30",
+    "prev_period": "Q2 FY26 ended 2025-11-30",
     "currency": "USD",
     "regions": [
      {
       "name": "North America",
-      "revenue": 5127,
-      "prev_revenue": 5020,
-      "yoy_pct": 2
+      "revenue": 5210,
+      "prev_revenue": 5633,
+      "yoy_pct": -8
      },
      {
-      "name": "EMEA",
-      "revenue": 3176,
-      "prev_revenue": 3331,
-      "yoy_pct": -5
+      "name": "Europe, Middle East & Africa",
+      "revenue": 2975,
+      "prev_revenue": 3392,
+      "yoy_pct": -12
      },
      {
       "name": "Greater China",
-      "revenue": 1180,
-      "prev_revenue": 1512,
-      "yoy_pct": -22
+      "revenue": 1014,
+      "prev_revenue": 1423,
+      "yoy_pct": -29
      },
      {
       "name": "Asia Pacific & Latin America",
-      "revenue": 1463,
-      "prev_revenue": 1490,
-      "yoy_pct": -2
+      "revenue": 1614,
+      "prev_revenue": 1667,
+      "yoy_pct": -3
+     },
+     {
+      "name": "Global Brand Divisions",
+      "revenue": 1,
+      "prev_revenue": 6,
+      "yoy_pct": null
      },
      {
       "name": "Converse",
-      "revenue": 263,
-      "prev_revenue": 366,
-      "yoy_pct": -28
+      "revenue": 218,
+      "prev_revenue": 300,
+      "yoy_pct": -27
+     },
+     {
+      "name": "Corporate",
+      "revenue": -14,
+      "prev_revenue": 3,
+      "yoy_pct": null
      }
     ],
     "channels": [
      {
       "name": "Wholesale",
-      "revenue": 6804,
-      "prev_revenue": 6839,
-      "yoy_pct": -1
+      "revenue": 6592,
+      "prev_revenue": 7499,
+      "yoy_pct": -12
      },
      {
       "name": "NIKE Direct",
-      "revenue": 4142,
-      "prev_revenue": 4514,
-      "yoy_pct": -8
+      "revenue": 4221,
+      "prev_revenue": 4616,
+      "yoy_pct": -9
+     },
+     {
+      "name": "NIKE Brand Digital",
+      "revenue": null,
+      "prev_revenue": null,
+      "yoy_pct": -13
+     },
+     {
+      "name": "NIKE-owned stores",
+      "revenue": null,
+      "prev_revenue": null,
+      "yoy_pct": -4
      }
     ],
     "mgmt_notes": [
      {
-      "topic": "inventory",
-      "quote": "Inventories for NIKE, Inc. were $7.8 billion, down 3 percent, primarily reflecting shifts in product mix.",
-      "ko": "재고 78억 달러로 3% 감소, 주요 원인은 제품 믹스 변화",
+      "topic": "discount",
+      "quote": "Gross margin expanded 20 basis points to 40.8 percent, primarily due to lower product costs, reflecting lower tariffs in North America and supply chain initiatives, as well as favorable changes in net foreign currency exchange rates, partially offset by higher discounts.",
+      "ko": "총이익률은 북미 관세 인하·공급망 효율화 등으로 개선됐으나 할인 확대가 일부 상쇄함",
+      "sig": "less",
+      "scope": "region",
+      "region": "북미"
+     },
+     {
+      "topic": "channel",
+      "quote": "Taking deliberate actions to strengthen marketplace health and reposition NIKE Sportswear, Jordan Brand and Greater China",
+      "ko": "마켓플레이스 건전성 강화 및 나이키 스포츠웨어·조던·중국 사업 재포지셔닝을 위한 조치 시행 중",
       "sig": "less",
       "scope": "global"
      },
      {
-      "topic": "channel",
-      "quote": "Taking actions to reposition NIKE Sportswear, Jordan Brand, and Greater China",
-      "ko": "나이키 스포츠웨어·조던 브랜드·중국 사업 재포지셔닝 조치 시행 중",
-      "sig": "neutral",
-      "scope": "region",
-      "region": "중화권"
+      "topic": "inventory",
+      "quote": "Inventories for NIKE, Inc. were $7.5 billion, down 3 percent, primarily reflecting shifts in product mix, partially offset by unit growth.",
+      "ko": "재고는 제품 믹스 변화로 전년 대비 3% 감소했으나 판매 단위 증가로 일부 상쇄됨",
+      "sig": "less",
+      "scope": "global"
      }
     ],
-    "notes": "mgmt_notes 적격 문장이 문서에 매우 제한적으로 존재하며, 할인/프로모션 관련 명시적 언급은 없음.",
-    "schema_v": 3
+    "notes": "채널별 도매·NIKE Direct 수치는 NIKE 브랜드 기준이며, Converse 및 Corporate 항목은 별도 집계됨",
+    "schema_v": 3,
+    "extracted_at": "2026-12-21 05:17"
    },
    "error": null
   },
@@ -1039,10 +1071,10 @@
    "since": "2026-11-02"
   },
   "2026-12": {
-   "calls": 8,
-   "in": 49143,
-   "out": 2722,
-   "usd": 0.1883,
+   "calls": 10,
+   "in": 57321,
+   "out": 3638,
+   "usd": 0.2266,
    "since": "2026-12-11"
   }
  }
