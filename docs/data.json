@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20 08:41 KST",
+ "generated_at": "2026-12-20 09:06 KST",
  "items": [
   {
    "ticker": "NKE",
@@ -51,7 +51,7 @@
    "q_inv_yoy": -3.3029332018733037,
    "q_inv_rev_yoy": -4.3259385665529,
    "price": 31.75,
-   "off_high_pct": -50.284465609817005,
+   "off_high_pct": -50.28446264019893,
    "earn_date": "2027-03-30",
    "error": null
   },
@@ -863,7 +863,7 @@
    "q_inv_yoy": 11.25508073582644,
    "q_inv_rev_yoy": null,
    "price": 13.15999984741211,
-   "off_high_pct": -27.31785008155059,
+   "off_high_pct": -27.317842425059624,
    "earn_date": "2027-03-18",
    "error": null
   },
@@ -1295,7 +1295,7 @@
    "q_inv_yoy": 2.01737640020081,
    "q_inv_rev_yoy": null,
    "price": 0.3700000047683716,
-   "off_high_pct": -27.713347732664328,
+   "off_high_pct": -27.713339314940953,
    "earn_date": null,
    "error": null
   },
@@ -2109,7 +2109,7 @@
    "q_inv_yoy": null,
    "q_inv_rev_yoy": null,
    "price": 0.8399999737739563,
-   "off_high_pct": -65.60610580742959,
+   "off_high_pct": -65.60610244987124,
    "earn_date": "2027-05-19",
    "error": null
   },
@@ -2329,7 +2329,7 @@
    "q_inv_yoy": 4.9036431423299165,
    "q_inv_rev_yoy": 3.419724142891223,
    "price": 29350.0,
-   "off_high_pct": -43.02975462441576,
+   "off_high_pct": -43.02975030476991,
    "earn_date": "2027-03-17",
    "error": null
   },
