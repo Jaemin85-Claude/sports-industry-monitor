@@ -1,6 +1,24 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.66: (대표 결정 12/19 '권장대로' — 공식몰 전체 목록에 없는 지난 시즌 품번) 국내 SKU 2곳을 사이트맵 7일 확인(v1.60 '7일 연속이면 빼기')에 넣음 — ① 이자벨마랑(ERP 브랜드 표기 ISABEL MARANT·ISABEL MARANT ETOILE) = 브랜드 한국 몰(intl.isabelmarant.com/ko-kr 쇼피파이 · 원화 — 국내 공식 수입사 LF몰은 우리 봇을 막음)
+    상품 목록 전체(_im_index · 12/19 임시 시험 62차 2,202개 · 끝까지 받음)의 상품 품번 = 상품 주소 이름 첫 칸(bf0140fab2c03m01bk-…) · 그림 파일 이름(24EBF0140FA-B2C03M-01BK-F.jpg)에서
+    시즌 머리(연도 2 + 글자 1)를 뗀 글자 — ERP 품번도 시즌 머리를 떼고 기호를 뺀 열쇠로 물음(_im_key · 같은 상품이 다른 시즌에 다시 나와도 있음으로) · 목록에 없으면 7일 확인 ·
+    주소 이름 품번이 같은 상품의 목록 값(사이즈 정가가 모두 같을 때 · 첫 상품 .json 통화 KRW 확인 — 스투시·아미와 같게)이 정가 · 그림 이름에만 있으면 미확인 · 품번을 못 읽은 상품(0원·기프트 카드 빼고)이
+    있으면 덜 끝난 색인(답 없음) · ② 멜리사(MELISSA) = 국내 공식몰(shopmelissa.kr 카페24 · 공식 수입사 토박스코리아) 상품 페이지 품번 지도(prices.json 최상위 ml_pages — 메종키츠네
+    v1.62 지도와 같은 일꾼·같은 칸 규칙을 _PMap·_pm_crawl로 나눠 씀 · 상품 페이지 상품 정보 칸 '상품코드' 하나 · 한 실행 100쪽 — 342쪽이라 약 4일에 다 모임) · 지도가 다 모인 날 지도에 없는
+    품번만 7일 확인 · 지도에 있으면 그 페이지 정가(카페24 칸 cafe24_full — 컨버스·락포트와 같게 · 같은 상품코드 페이지 3개까지 정가가 같을 때만) · 국내 공식몰 상품코드 꼴
+    (MS + 글자 3 + 숫자 + 글자 4 + 숫자 2 + 색상 글자 3 — 12/19 임시 시험 63차 상품 342쪽 모두 이 꼴)의 품번만 물음(꼴이 다른 품번은 몰이 그 번호를 쓰지 않아 '없음'을 알 수 없음 — 미확인 그대로) ·
+    ③ 받아 둔 국내 값이 한 번도 없었던 브랜드(이전 값·대표 상품 포함 — 있었으면 kr_wait 'hv:' 표시를 남겨 예전 규칙 그대로: 모두 이전 값이면 답 없음)의 7일 확인 색인 확인:
+    받아 둔 국내 값 품번 대신 바로 앞날(KR_SAMP_GAP 2일 안) 끝까지 받은 정상 색인의 표본(해시 순서 앞 10개 공개 상품 품번 — 암호화 기록 kr_wait 'cn:' 안에만)의 절반 넘게 오늘 색인에 있어야
+    '없음'을 셈(처음·며칠 비었으면 표본만 적고 그날은 답 없음 · 같은 날 다시 돌면 앞 실행 판단 그대로 · 바로 앞 표본이 안 맞으면 멈춤 'x' — 그 표본이 다시 맞을 때까지 답 없음, 날이 지나도
+    새 표본을 받아들이지 않음 · 목록이 갑자기 줄어 크기 확인에 걸린 날은 멈춤 'b' — 멈출 때 정상 크기의 80% 넘게 돌아오고 그 표본이 맞을 때까지 · 요약 줄 '사이트맵 7일 확인 멈춤') ·
+    크기 기록(sz:)은 표본만 적는 날에도 · 멜리사 색인 크기는 지도 품번 수(smmin 150) ·
+    독립 검토 2번(12/19) 반영: 이자벨마랑 상품 주소 이름에 제 품번(색상까지 16자 이상)이 없거나 그림 이름 품번과 안 맞는 상품은 값을 안 쓰고 — 주소 이름 첫 칸이 품번 앞부분 꼴이면
+    그 스타일(앞 6자·그림 이름 스타일) 품번을 '없음'으로 세지 않음(loose — 답 없음) · 주소 이름에 품번 꼴이 없으면 덜 끝난 색인(그림 이름은 다른 스타일 사진일 수 있음) ·
+    멜리사 지도는 6일(ML_RECHECK)마다 다시 읽고 7일(ML_STALE) 넘은 칸·못 읽은 날('!n') 칸이 있으면 다 모이지 않음 · 지도에 없는 품번은 같은 모델(앞 12자) 다른 색상 페이지 중 오늘 안 읽은 것을
+    다시 읽어(ML_SIB 6쪽까지) 그사이 상품코드를 이 품번으로 바꾸지 않았을 때만 7일 확인(바꿨으면 그 페이지 정가 · 못 읽으면 답 없음) · 멜리사는 묻지 않은 날 7일을 세지 않음 · 카페24 상품 주소 꼴 3가지(…/{번호}/ · …/{번호}/category/{n}/display/{n}/ · detail.html?product_no=)를 같은 상품 번호로 · 꼴을 모르는 /product/ 주소가 있으면
+    덜 끝난 색인 · 상품코드 칸이 국내 공식몰 꼴(ML_RX)이 아니면 '?'(지도가 다 모이지 않음) · 같은 상품코드 회원 전용 혜택 페이지(웰컴딜 등)는 건너뜀(그것뿐이면 미확인)
 v1.65: (대표 지시 12/19 'Test remaining brands' — 남은 ERP 판매 중 브랜드 시험) 아직 못 읽는 ERP 브랜드의 지난 시험 기록을 브랜드별로 정리하고 아직 안 해 본 곳을
     임시 시험 62~65차(GitHub 서버 · ERP 품번·결과는 암호화)로 시험한 결과 국내 SKU 2곳 추가 — ① MLB(F&F 국내 공식몰 www.mlb-korea.com · robots.txt 허용) = 한국 상품 사이트맵
     (/sitemap/index.xml → product-detail.xml · 12/19 상품 2,209개 · 끝까지 받음 · _mlb_index)의 /product-detail/{품번} 주소로 색인 → 상품 페이지(넘김 없이 그 주소):
@@ -559,7 +577,8 @@ PACE_EXTRA = {"arcteryx.jp": "shopify", "dragondiffusion.com": "shopify",   # v1
               "www.keenfootwear.kr": "godo", "www.oofos.co.kr": "godo",
               "search-api.29cm.co.kr": "29cm", "www.29cm.co.kr": "29cm",
               "grandstage.a-rt.com": "a-rt", "abcmart.a-rt.com": "a-rt", "plus.shoemarker.co.kr": "smk",
-              "kr.stussy.com": "shopify", "www.amiparis.com": "shopify", "levi.co.kr": "shopify", "rockportkorea.com": "cafe24"}   # v1.50 리바이스(쇼피파이)·락포트(카페24) 국내 몰   # v1.42 국내 판매처 그랜드스테이지·ABC마트(같은 회사 a-rt.com — 한 줄) · v1.40 국내 판매처 29CM(검색 주소·상품 페이지) — 두 주소를 한 줄로     # SFCC형 몰(푸마·언더아머·써코니 해외)은 브랜드마다 따로 운영(자체 CDN)이라 넣지 않음 — 사이트별 간격만
+              "kr.stussy.com": "shopify", "www.amiparis.com": "shopify", "levi.co.kr": "shopify", "rockportkorea.com": "cafe24",
+              "intl.isabelmarant.com": "shopify", "shopmelissa.kr": "cafe24"}   # v1.66 이자벨마랑 한국 몰(쇼피파이)·멜리사 국내 공식몰(카페24)   # v1.50 리바이스(쇼피파이)·락포트(카페24) 국내 몰   # v1.42 국내 판매처 그랜드스테이지·ABC마트(같은 회사 a-rt.com — 한 줄) · v1.40 국내 판매처 29CM(검색 주소·상품 페이지) — 두 주소를 한 줄로     # SFCC형 몰(푸마·언더아머·써코니 해외)은 브랜드마다 따로 운영(자체 CDN)이라 넣지 않음 — 사이트별 간격만
 HOST_GAP = {"www.salomon.com": 8, "www.gentlemonster.com": 10, "www.camper.com": 5}   # v1.51 캠퍼 robots.txt Crawl-delay 5   # v1.50 젠틀몬스터 국내 몰 — 12/13 시험에서 3초 간격 요청 몇 번 뒤 HTTP 202 대기 화면(봇 확인으로 보고 멈춤) → 천천히   # 초 — 같은 사이트 요청 사이 최소 간격(v1.3 · 10/22 브랜치 시험에서 살로몬 해외가 9번째 요청 뒤 403 — 천천히 요청)
 HOST_CAP = {"www.salomon.com": 8}   # v1.8 한 실행에서 그 사이트에 보낼 상품 페이지 요청 수 — 살로몬 해외는 간격과 상관없이 10번째 요청에서 403(10/22·10/23·10/26 실행 4번 모두)
                                     # → 8건까지만 받고 나머지는 다음 실행(다음 날 다시 받기)으로 미룸 — 차단을 일으키지 않게(우회 아님 · 실패로 세지 않음)
@@ -3140,7 +3159,7 @@ SKU_SWEEP_SHARE = 0.35   # v1.47 1월 일괄 다시 받기는 SKU 단계 시간�
 SKU_NOLST_DAYS = 42    # v1.47 일 — 정가 표시 없이 처음 받은 한국 값(nolst)은 같은 정가가 이만큼 이어지거나 정가 표시를 볼 때까지 7일마다 다시 받음(1주 넘는 세일가가 1월까지 정가로 남지 않게)
 SKU_NEW_SHARE = 0.6  # 한국 '아직 못 찾은 값 묻기'는 SKU 단계 시간의 이만큼까지만 — 나머지는 해외·다시 받기 몫(목록에 공식몰에 없는 품번이 많아도)
 SKU_HOLD_DAYS = 21   # 일 — 정가 확인 보류 값이 같은 값(5% 안)으로 이만큼 넘게 이어지고 세일 기간(_sku_promo) 밖이면 정가로 받아들임
-SKU_META = ("sku_list_fail", "sku_list_told", "kr_none", "kr_wait", "mk_pages")   # v1.62 메종키츠네 한국 상품 페이지 품번 지도(공개 — 메종키츠네 공개 상품 목록 · ERP 품번과 상관없음)   # 파일 최상위에 두는 SKU 단계 상태(단계를 건너뛴 날은 그대로 이어 씀 · v1.60 kr_wait)
+SKU_META = ("sku_list_fail", "sku_list_told", "kr_none", "kr_wait", "mk_pages", "ml_pages")   # v1.66 멜리사 한국 상품 페이지 품번 지도(공개 — 멜리사 공개 상품 목록)   # v1.62 메종키츠네 한국 상품 페이지 품번 지도(공개 — 메종키츠네 공개 상품 목록 · ERP 품번과 상관없음)   # 파일 최상위에 두는 SKU 단계 상태(단계를 건너뛴 날은 그대로 이어 씀 · v1.60 kr_wait)
 KR_NONE_PAD = 50     # v1.39 '국내 공식몰에 없음' 목록 품번 꼬리표(kr_none) 개수를 이 단위로 채움 — 가짜 꼬리표를 섞어 실제 개수가 드러나지 않게
 KR_NONE_MIN_TOK = 20   # v1.39 목록 토큰이 이보다 짧으면 꼬리표를 쓰지 않음(공개 꼬리표로 짧은 토큰을 짐작해 볼 수 있어 — 검토 11/23)
 KR_WAIT_DAYS = 7     # v1.60 대표 결정 12/17 '7일 연속이면 빼기' — 끝까지 받은 국내 공식 사이트맵에 처음 없던 날부터 이만큼째 날(7일 연속)에 국내 공식 판매 없음
@@ -3149,6 +3168,7 @@ KR_WAIT_SZ = 0.8     # 오늘 색인 열쇠 수가 최근 정상 크기의 이 �
 KR_WAIT_SZ_DAYS = 30  # 일 — 정상 크기 기록이 이만큼 지나면 새 크기를 받아들임(사이트맵이 실제로 줄어든 경우)
 KR_WAIT_PAD = 4096   # 바이트 — 사이트맵 7일 확인 기록(kr_wait · 암호화)의 크기를 이 단위로 채움(실제 품번 수가 드러나지 않게)
 KR_WAIT_MIN = 200    # 색인 열쇠가 이보다 적으면 사이트맵이 정상이 아닐 수 있어 '없음'을 세지 않음(답 없음)
+KR_SAMP_GAP = 2      # v1.66 일 — 받아 둔 국내 값이 없는 브랜드의 색인 표본이 이보다 오래면(그사이 색인을 못 씀) 맞춰 보지 않고 새로 적음(그날은 답 없음 · 검토 12/19)
 KR_WAIT_CANARY = 10  # 받아 둔 국내 값 품번 중 최근 이만큼 — 하나도 오늘 사이트맵에 없으면 사이트맵이 정상이 아닐 수 있어 '없음'을 세지 않음(답 없음)
 KR_NONE_ITER = 200000   # v1.39 꼬리표 열쇠를 만드는 PBKDF2 반복 수(느리게 — 공개 꼬리표로 토큰을 짐작해 보기 어렵게 · 검토 11/23)
 
@@ -3214,18 +3234,41 @@ def _sm_find(brand, ix, q):
         return bool(ix.get(re.sub(r"[^0-9A-Z]", "", str(q).upper())))
     if brand == "메종키츠네":
         return _mk_has(ix, q)   # v1.62 사진 이름 품번·이름 글자·상품 페이지 품번 지도(어느 하나라도 있으면 있음)
+    if brand in PM_BY and PM_BY[brand].bycode:
+        return isinstance(ix, _Idx) and str(q).upper() in _pm_view(PM_BY[brand], ix)[2]   # v1.66 멜리사 — 상품 페이지 품번 지도(한 번 없음 '~' 칸의 품번도 있음으로)
+    if brand == "이자벨마랑":
+        return bool(ix.get(q)) or _im_loose(ix, q)   # v1.66 품번을 모르는 상품의 스타일이면 있을 수 있음(7일 기록을 지움)
     return bool(ix.get(q))
 
 
+def _sm_keys(brand, ix):
+    """v1.66 사이트맵 7일 확인 색인의 열쇠들 — 멜리사(bycode)는 지도 품번 · 그 밖은 색인 열쇠"""
+    if brand in PM_BY and PM_BY[brand].bycode:
+        return _pm_view(PM_BY[brand], ix)[2] if isinstance(ix, _Idx) else set()
+    return set(ix) if isinstance(ix, _Idx) else set()
+
+
 def _sm_alive(brand, ix, keys):
-    """v1.60 사이트맵 7일 확인에 쓸 만한 색인인지 — 끝까지 받았고(덜 끝남 아님) 열쇠가 KR_WAIT_MIN 넘게 있고, 받아 둔 국내 값 품번(최근 KR_WAIT_CANARY개 · 대표 상품 포함)의
-    절반 넘게 오늘 색인에 있음(사이트맵이 바뀌거나 비면 '없음'이 쌓이지 않게 — 받아 둔 국내 값이 없는 브랜드는 확인 못 해 쓰지 않음)"""
-    if not isinstance(ix, _Idx) or getattr(ix, "partial", False) or len(ix) <= KR_WAIT_MIN:
+    """v1.60 사이트맵 7일 확인에 쓸 만한 색인인지 — 끝까지 받았고(덜 끝남 아님) 열쇠가 KR_WAIT_MIN(브랜드 smmin) 넘게 있고, 받아 둔 국내 값 품번(최근 KR_WAIT_CANARY개 · 대표 상품 포함)의
+    절반 넘게 오늘 색인에 있음(사이트맵이 바뀌거나 비면 '없음'이 쌓이지 않게) · v1.66 keys가 None이면 받아 둔 국내 값 확인을 건너뜀(받아 둔 국내 값이 없는 브랜드 — sku_stage가
+    어제 색인 표본으로 따로 확인 · 그 밖에 빈 목록이면 예전처럼 쓰지 않음)"""
+    if not isinstance(ix, _Idx) or getattr(ix, "partial", False):
         return False
-    if brand == "메종키츠네" and not _mk_view(ix)[0]:
-        return False   # v1.62 상품 페이지 품번 지도가 오늘 사이트맵의 모든 상품 페이지를 덮지 않음(사진 이름만으로는 '없음'을 셀 수 없음)
+    P = PM_BY.get(brand)
+    if P is not None and not _pm_view(P, ix)[0]:
+        return False   # v1.62 상품 페이지 품번 지도가 오늘 사이트맵의 모든 상품 페이지를 덮지 않음(사진 이름만으로는 '없음'을 셀 수 없음) · v1.66 멜리사도
+    if (len(_sm_keys(brand, ix)) if P is not None and P.bycode else len(ix)) <= SKU_BRANDS.get(brand, {}).get("smmin", KR_WAIT_MIN):
+        return False
+    if keys is None:
+        return True
     keys = [k for k in keys if k]
     return bool(keys) and sum(1 for k in keys if _sm_find(brand, ix, k)) * 2 > len(keys)   # 받아 둔 국내 값 품번의 절반 넘게 오늘 색인에 있음(12/17 시험 9/10~10/10)
+
+
+def _sm_sample(brand, ix):
+    """v1.66 어제 색인 표본(받아 둔 국내 값이 없는 브랜드의 7일 확인 색인 확인) — 오늘 색인 열쇠 중 해시 순서 앞 KR_WAIT_CANARY개(날마다 거의 같은 열쇠 —
+    상품이 빠지는 만큼만 바뀜) · 공개 상품 목록의 품번이라 ERP 품번과 상관없음(암호화 기록 kr_wait 안에만)"""
+    return sorted(_sm_keys(brand, ix), key=lambda k: hashlib.sha256(f"sample|{brand}|{k}".encode("utf-8")).hexdigest())[:KR_WAIT_CANARY]
 
 
 def _sku_promo(d):
@@ -3250,7 +3293,9 @@ SKU_ALIAS = {   # 목록의 브랜드 표기(띄어쓰기·기호·대소문자 
     "스투시": "stussy|stüssy|스투시", "아미": "ami|amiparis|ami paris|아미|아미파리스", "가니": "ganni|가니",
     "메종키츠네": "maisonkitsune|maison kitsune|maisonkitsuné|maison kitsuné|kitsune|메종키츠네|메종 키츠네", "팔로마울": "palomawool|paloma wool|팔로마울|팔로마 울",
     "어그": "ugg|어그", "수부": "subu|수부", "리바이스": "levi's|levis|levi strauss|리바이스", "락포트": "rockport|락포트", "젠틀몬스터": "gentlemonster|gentle monster|젠틀몬스터",
-    "캠퍼": "camper|캠퍼", "팀버랜드": "timberland|팀버랜드", "MLB": "mlb|엠엘비", "클락스": "clarks|클락스|clarksoriginals|clarks originals", "알레시": "alessi|알레시"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
+    "캠퍼": "camper|캠퍼", "팀버랜드": "timberland|팀버랜드", "MLB": "mlb|엠엘비", "클락스": "clarks|클락스|clarksoriginals|clarks originals", "알레시": "alessi|알레시",
+    "이자벨마랑": "isabelmarant|isabel marant|isabelmarantetoile|isabel marant etoile|isabel marant étoile|이자벨마랑|이자벨 마랑|이자벨마랑에뚜왈|이자벨 마랑 에뚜왈",
+    "멜리사": "melissa|멜리사|minimelissa|mini melissa|미니멜리사"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
 _SKU_KEY = lambda s: re.sub(r"[\s\-_.'’()]+", "", str(s or "")).lower()
 _SKU_AL = {_SKU_KEY(a): k for k, v in SKU_ALIAS.items() for a in [k] + v.split("|")}
 CROCS_HOST = {"KR": "www.crocs.co.kr", "US": "www.crocs.com", "GB": "www.crocs.co.uk", "DE": "www.crocs.de", "JP": "www.crocs.co.jp"}
@@ -3291,6 +3336,13 @@ def _alessi_tok(q):
     if not m:
         return re.escape(str(q).upper())
     return re.escape(m.group(1)) + (r"\s?" + re.escape(m.group(2)) if m.group(2) else r"(?!\s?[-/(]?\s?[A-Z]{1,3}\)?(?![0-9A-Z]))")   # 'A09 W'·'A09-W'·'A09/W'·'A09 (W)' = 다른 색상(검토 12/15)
+
+
+def _im_key(c):
+    """v1.66 이자벨마랑 품번 → 묻는 열쇠 — 글자·숫자만(기호 뺌) · 맨 앞 시즌 머리(연도 2자리 + 시즌 글자 1 — 23P·22A)를 뗌(같은 스타일·원단·색상이 다른 시즌에 다시 나와도 같은 상품 ·
+    국내 몰 상품 주소 이름 첫 칸 bf0140fab2c03m01bk = 그림 파일 이름 24EBF0140FA-B2C03M-01BK에서 시즌 머리를 뗀 것)"""
+    k = re.sub(r"[^0-9A-Z]", "", str(c).upper())
+    return k[3:] if re.match(r"\d{2}[A-Z]", k) else k
 
 
 SKU_BRANDS = {
@@ -3346,6 +3398,10 @@ SKU_BRANDS = {
     # v1.65 MLB = 국내 공식몰 한국 상품 사이트맵 색인(_mlb_index) → /product-detail/{품번}(mlb_page — 색상이 붙은 품번만 · 사이트맵에 없으면 7일 확인) · 클락스 = 그랜드스테이지·ABC마트(a-rt 품번 검색 · 공식 총판)
     "MLB": {"slug": "mlb", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{1,2}[A-Z]{2,4}[0-9A-Z]{4,6}-\d{2}[A-Z]{1,3}$", "idx": True, "smwait": "kr"},   # 사이트맵 품번 꼴 6가지(9AA9A9999-99AAA 등)·옛 2자리 연도 꼴 모두 — 검토 12/19
     "클락스": {"slug": "clarks", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{8}$", "art": "CLARKS"},
+    # v1.66 (대표 결정 12/19 '권장대로') 이자벨마랑 = 브랜드 한국 몰(intl.isabelmarant.com/ko-kr 쇼피파이 · 원화) 상품 목록 전체(_im_index) · 목록에 없는 품번은 사이트맵 7일 확인 ·
+    #   멜리사 = 국내 공식몰(shopmelissa.kr 카페24) 상품 페이지 품번 지도(PM_ML)가 다 모인 날 · 지도에 없는 품번은 7일 확인 — 국내 공식몰 상품코드 꼴(ML_RX)의 품번만 물음(다른 꼴은 미확인 그대로)
+    "이자벨마랑": {"slug": "isabelmarant", "cc": ("KR",), "q": _im_key, "rx": r"^\d{2}[A-Z]{3}[0-9A-Z]{3,8}-?[0-9A-Z]{6,9}-?[0-9A-Z]{4}$", "idx": True, "smwait": "kr"},
+    "멜리사": {"slug": "melissa", "cc": ("KR",), "q": lambda c: c, "rx": r"^MS[A-Z]{3}\d[A-Z]{4}\d{2}[A-Z]{3}$", "idx": True, "smwait": "kr", "smmin": 150},   # smmin = ML_MIN(지도 품번 수 하한)
     # v1.54 29CM 브랜드관(대표 지시 12/15) — 알레시 = 판매자 공식 수입사 (주)세보코리아(이름 끝 'AAM01 R' 꼴 · 색상 단위) · 브룩스(국내 공식몰 리뉴얼 중·연결 안 됨)·미즈노(국내 공식몰 검색이 품번을 못 찾음) = 29CM 직접 판매
     "알레시": {"slug": "alessi", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]{1,4}\d{1,4}|\d{3,5})[A-Z]{0,3}$", "r29": ("ALESSI", "11538", ("세보코리아",)), "r29_tok": _alessi_tok, "r29_color": True, "mdl": lambda c: (re.fullmatch(r"((?:[A-Z]{1,4}\d{1,4}|\d{3,5}))([A-Z]{0,3})", c) or [None, None])[1]},
     "브룩스": {"slug": "brooks", "cc": ("KR",), "q": lambda c: c, "rx": r"^1[12]\d{5}[A-Z]\d{3}$", "r29": ("BROOKS RUNNING", "59229", ("29CM",)), "mdl": lambda c: c[:6]},   # v1.55 mdl = 모델 번호(110454 · 1D 폭 · 020 색상) — 같은 모델 다른 색상·폭은 '없음'으로 확정 안 함
@@ -3590,6 +3646,125 @@ _MK_DONE.set()
 MK_GONE_MIN = 5      # v1.62 한 실행에서 새로 '없어짐'으로 바꾸는 페이지는 max(MK_GONE_MIN, 그 실행에서 제대로 읽은 상품 페이지 수)까지 — 넘으면 몰 쪽 장애로 보고 바꾸지 않음
 
 
+class _PMap:
+    """v1.66 국내 공식몰 상품 페이지 품번 지도 하나(메종키츠네 v1.62 · 멜리사 v1.66 — 같은 일꾼 _pm_crawl·같은 칸 규칙(_MK_PAGES 설명)) — brand · meta(prices.json 최상위 열쇠) ·
+    host · index(멈출 시각) → 오늘 사이트맵 색인(ents) · pid(주소) → 지도 열쇠 · page_ok(받은 주소, 물은 주소) → 그 상품 페이지인지 · ps(HTML) → (상품 자료가 있음, 상품 품번) ·
+    cmax() → 한 실행 읽는 쪽 수 · group(품번) → 묶음 열쇠 · min = 끝까지 받은 사이트맵 주소가 이만큼은 돼야 지도에서 사이트맵에 없는 칸을 지움 · bycode = 사이트맵 7일 확인 색인 크기를
+    지도 품번 수로(멜리사 — 색인에 열쇠가 없음) · 지도만으로 품번이 있는지 아는 지도(bycode)는 '!n'(못 읽은 날) 칸도 지도가 다 모였다고 보지 않음 · recheck = 칸을 다시 읽는 날 수 ·
+    stale = 이보다 오래 다시 못 읽은 칸이 있으면 지도가 다 모였다고 보지 않음(멜리사는 짧게 — 같은 상품 번호의 상품코드가 바뀌어도 7일 확인이 낡은 지도로 세지 않게 · 검토 12/19)"""
+    def __init__(self, brand, meta, host, index, pid, page_ok, ps, cmax, group, mn, bycode=False, pages=None, lock=None, stat=None, done=None, recheck=None, stale=None):
+        self.brand, self.meta, self.host, self.index, self.pid, self.page_ok, self.ps, self.cmax, self.group, self.min, self.bycode = \
+            brand, meta, host, index, pid, page_ok, ps, cmax, group, mn, bycode
+        self.recheck, self.stale = recheck, stale   # None = 메종키츠네 값(MK_RECHECK·MK_STALE — 부를 때 읽음)
+        self.pages = {} if pages is None else pages
+        self.lock = lock or threading.Lock()
+        self.stat = {} if stat is None else stat
+        self.done = done or threading.Event()
+        self.done.set()
+
+
+PM_MK = _PMap("메종키츠네", "mk_pages", MK_HOST, lambda stop: _mk_index(stop), lambda u: _mk_id(u),
+              lambda fu, u: fu.netloc == MK_HOST and bool(re.fullmatch(r"/kr/[^/?#]+\.html", fu.path)), lambda h: _mk_ps(h), lambda: MK_CRAWL_MAX,
+              lambda c: _seg1(c), MK_MIN, pages=_MK_PAGES, lock=_MK_LOCK, stat=_MK_STAT, done=_MK_DONE)   # 테스트가 고치는 모듈 이름(_mk_index·_mk_id·MK_CRAWL_MAX)은 부를 때 읽음
+ML_HOST = "shopmelissa.kr"   # v1.66 멜리사 국내 공식몰(카페24 — 국내 공식 수입사 토박스코리아 · robots.txt * 허용)
+ML_SM = f"https://{ML_HOST}/sitemap.xml"
+ML_MIN = 150         # v1.66 멜리사 한국 사이트맵 상품 주소가 이보다 적으면 덜 끝난 색인(12/19 임시 시험 63차 상품 342쪽) · 사이트맵 7일 확인 색인 크기(지도 품번 수) 하한(smmin)도
+ML_CRAWL_MAX = 100   # v1.66 한 실행에 읽는 멜리사 상품 페이지 수(342쪽 — 약 4일에 지도가 다 모임)
+ML_DUP = 3           # v1.66 같은 상품코드 상품 페이지가 여럿이면 이만큼까지 받아 정가가 모두 같을 때만
+ML_RECHECK = 6       # v1.66 멜리사 지도 칸을 다시 읽는 날 수(342쪽 ÷ 6 ≈ 하루 57쪽 — ML_CRAWL_MAX 안 · 검토 12/19)
+ML_SIB = 6           # v1.66 지도에 없는 품번 — 같은 모델 다른 색상 페이지를 이만큼까지 그날 다시 읽어 확인(넘으면 답 없음)
+ML_STALE = 7         # v1.66 이보다 오래 다시 못 읽은 칸이 있으면 멜리사 지도가 다 모였다고 보지 않음(7일 확인이 낡은 지도로 세지 않게)
+ML_RX = r"^MS[A-Z]{3}\d[A-Z]{4}\d{2}[A-Z]{3}$"   # v1.66 멜리사 국내 공식몰 상품코드 꼴(12/19 임시 시험 63차 — 상품 342쪽 모두 이 꼴 하나 · MSKCD2TSPC11WHT) — 대표 결정 12/19 '권장대로': 이 꼴의 품번만 물음
+
+
+def _ml_no(u):
+    """v1.66 카페24 상품 주소 꼴 → 상품 번호(아니면 None) — /product/{이름}/{번호}/ · /product/{이름}/{번호}/category/{분류}/display/{n}/ · /product/detail.html?product_no={번호}(검토 12/19)"""
+    s = urllib.parse.urlsplit(str(u))
+    m = re.fullmatch(r"/product/[^/?#]+/(\d+)(?:/category/\d+/display/\d+)?/?", s.path)
+    if m and not s.path.startswith("/product/detail.html"):
+        return m.group(1)
+    if s.path == "/product/detail.html":
+        q = urllib.parse.parse_qs(s.query).get("product_no") or []
+        return q[0] if len(q) == 1 and q[0].isdigit() else None
+    return None
+
+
+ML_NOT_PROD = re.compile(r"/product/(?:list|search|project|recent_view_product|compare|wish_list|board)[\w]*\.html$")   # 상품 페이지가 아닌 /product/ 주소(목록·검색 등)
+
+
+def _ml_id(u):
+    """v1.66 멜리사 상품 주소 → 지도 열쇠(상품 번호 · 없으면 주소 경로)"""
+    n = _ml_no(u)
+    return n if n else urllib.parse.urlsplit(str(u)).path.lower()
+
+
+def _ml_ok(fu, u):
+    """v1.66 받은 주소가 물은 멜리사 상품 페이지인지 — 같은 사이트 · 카페24 상품 주소 꼴 · 같은 상품 번호(다른 상품·첫 화면·목록으로 넘어가면 아님)"""
+    n = _ml_no(fu.geturl())
+    return fu.netloc == ML_HOST and n is not None and n == _ml_no(u)
+
+
+def _ml_codes(html):
+    """v1.66 멜리사 상품 페이지 → 상품 정보 칸 '상품코드' 값들(스크립트·스타일 칸 빼고 글자만 — 12/19 임시 시험 63차: 342쪽 모두 하나)"""
+    t = re.sub(r"(?is)<(script|style)\b.*?</\1\s*>", " ", html or "")
+    t = unescape(re.sub(r"<[^>]+>", " ", t))
+    return {x.upper() for x in re.findall(r"상품코드\s*[:：]?\s*([0-9A-Za-z][0-9A-Za-z\-_./]{3,30})", t)}
+
+
+def _ml_ps(html):
+    """v1.66 지도 읽기 — (상품 자료가 있음, 상품코드) · 상품코드 칸이 하나이고 국내 공식몰 상품코드 꼴(ML_RX)일 때만 품번(없거나 여럿이거나 꼴이 다르면 '?' — 지도가 다 모였다고 보지 않음 ·
+    몰이 다른 꼴 번호(카페24 상품 번호·본사 번호 등)를 쓰기 시작하면 그 상품의 MS 품번을 '없음'으로 세지 않게 · 검토 12/19)"""
+    cs = _ml_codes(html)
+    has = bool(cs) or bool(re.search(r'<meta\s+property="product:price:amount"', html or ""))
+    c = next(iter(cs)) if len(cs) == 1 else ""
+    return has, (c if re.fullmatch(ML_RX, c) else "")
+
+
+def melissa_price(html, code):
+    """v1.66 멜리사 국내 공식몰(카페24) 상품 페이지 → (정가, extra, 이름) — 상품 정보 칸 '상품코드'가 이 품번 하나일 때만 · 회원 전용 혜택 상품(CAFE24_DEAL)은 안 씀 ·
+    정가는 컨버스·락포트와 같은 카페24 칸(cafe24_full — 판매가 칸·소비자가 칸·할인 표시)"""
+    cs = _ml_codes(html)
+    if cs != {code.upper()}:
+        raise RuntimeError("상품 정보 칸 상품코드가 다름 — 다른 상품" if cs else "상품 정보 칸 상품코드 없음")
+    nm = next((str(n.get("name") or "").strip() for n in _ld_nodes(html) if "product" in _types(n) and n.get("name")), "") or \
+        unescape((re.search(r'<meta\s+property="og:title"\s+content="([^"]*)"', html) or [None, ""])[1]).strip()
+    if CAFE24_DEAL.search(nm):
+        raise _MlDeal("회원 전용 혜택 상품 페이지 — 정가로 안 씀")
+    full, ex = cafe24_full(html)
+    return full, ex, _clean_name(nm) or None
+
+
+class _MlDeal(RuntimeError):
+    """v1.66 멜리사 회원 전용 혜택 상품 페이지(같은 상품코드의 웰컴딜 등) — 묻는 길은 건너뜀(컨버스·락포트와 같게 · 검토 12/19)"""
+
+
+def _ml_index(stop=None):
+    """v1.66 멜리사 한국 사이트맵 → 색인({상품 번호: 주소} · ents = [(상품 주소, 주소 경로, False)]) — 품번은 상품 페이지 품번 지도(PM_ML)로만 앎 ·
+    끝이 잘렸거나 다 못 받았거나 상품 주소가 ML_MIN보다 적으면 partial"""
+    us = _sm_walk([ML_SM], ML_HOST, "/product/", max_maps=3, budget=max(5, min(60, stop - time.time())) if stop else 60)
+    out = _Idx(); out.ents = []; out.odd = []
+    seen = set()
+    for u in us:
+        if _ml_no(u) is None:
+            if not ML_NOT_PROD.search(urllib.parse.urlsplit(u).path):
+                out.partial = True; out.odd.append(urllib.parse.urlsplit(u).path[:60])   # 꼴을 모르는 /product/ 주소 — 상품 페이지일 수 있어 지도가 다 모였다고 보지 않음(검토 12/19)
+            continue   # 상품 페이지가 아닌 주소(목록 화면 등)
+        k = _ml_id(u)
+        if k not in seen:
+            seen.add(k); out.ents.append((u, urllib.parse.unquote(urllib.parse.urlsplit(u).path).lower(), False))
+            out[k] = u   # 열쇠 = 상품 번호(빈 색인을 sku_stage가 '덜 끝난 색인'으로 보지 않게 — 품번 찾기는 지도로만 · _sm_find·_sm_keys)
+    out.partial = out.partial or bool(getattr(us, "partial", False)) or len(out.ents) < ML_MIN
+    if not out.ents:
+        raise RuntimeError("멜리사 한국 사이트맵에 상품 주소 없음")
+    return out
+
+
+PM_ML = _PMap("멜리사", "ml_pages", ML_HOST, lambda stop: _ml_index(stop), lambda u: _ml_id(u), lambda fu, u: _ml_ok(fu, u), lambda h: _ml_ps(h),
+              lambda: ML_CRAWL_MAX, lambda c: c, ML_MIN, bycode=True, recheck=ML_RECHECK, stale=ML_STALE)
+PMAPS = (PM_MK, PM_ML)
+PM_BY = {P.brand: P for P in PMAPS}
+
+
 def _mk_id(u):
     """v1.62 메종키츠네 한국 상품 주소 → 지도 열쇠(주소 끝 13자리 번호 · 없으면 주소 이름)"""
     t = str(u).rsplit("/", 1)[-1].lower()
@@ -3597,34 +3772,38 @@ def _mk_id(u):
     return m.group(1) if m else re.sub(r"\.html$", "", t)
 
 
-def _mk_view(ix, today=None):
-    """v1.62 오늘 사이트맵 색인 + 상품 페이지 품번 지도 → (다 모음, {스타일: [(주소, 상품 품번)]}, {상품 품번}) ·
-    다 모음 = 덜 끝난 색인이 아니고 사이트맵의 모든 상품 페이지가 지도에 있음(품번을 못 읽은 '?' 칸·MK_STALE일 넘게 다시 못 읽은 칸이 없음)"""
+def _pm_view(P, ix, today=None):
+    """v1.62 오늘 사이트맵 색인 + 상품 페이지 품번 지도 → (다 모음, {묶음 열쇠: [(주소, 상품 품번)]}, {상품 품번}) — 묶음 열쇠 = P.group(품번)(메종키츠네 스타일 · 멜리사 품번 그대로) ·
+    다 모음 = 덜 끝난 색인이 아니고 사이트맵의 모든 상품 페이지가 지도에 있음(품번을 못 읽은 '?' 칸·MK_STALE일 넘게 다시 못 읽은 칸이 없음) · v1.66 메종키츠네·멜리사 같은 규칙"""
     by, codes = collections.defaultdict(list), set()
     if not isinstance(ix, _Idx) or not getattr(ix, "ents", None):
         return False, by, codes
     full = not getattr(ix, "partial", False)
     day = today or _SKU_DAY[0] or datetime.date.today()
-    with _MK_LOCK:
+    with P.lock:
         for u, _, _ in ix.ents:
-            e = _MK_PAGES.get(_mk_id(u))
+            e = P.pages.get(P.pid(u))
             ps, _, d = (e or "").partition("|") if isinstance(e, str) else ("", "", "")
             try:
-                old_ = (day - datetime.date.fromisoformat(d)).days > MK_STALE
+                old_ = (day - datetime.date.fromisoformat(d)).days > (MK_STALE if P.stale is None else P.stale)
             except ValueError:
                 old_ = True
-            if ps.startswith("!") and re.fullmatch(r"!\d+", ps) and int(ps[1:]) >= MK_ERR_DAYS:
-                continue   # MK_ERR_DAYS일 이어 못 읽은 페이지 — 손님도 못 보는 페이지로 봄(지도가 다 모였는지 셀 때 뺌 · 상품 페이지로 쓰지 않음)
+            if ps.startswith("!") and re.fullmatch(r"!\d+", ps) and int(ps[1:]) >= MK_ERR_DAYS and not P.bycode:
+                continue   # MK_ERR_DAYS일 이어 못 읽은 페이지 — 손님도 못 보는 페이지로 봄(지도가 다 모였는지 셀 때 뺌 · 상품 페이지로 쓰지 않음) · v1.66 멜리사(bycode)는 지도만이 근거라 빼지 않음(다 모이지 않음)
             if ps.startswith("~") and len(ps) > 1:   # 한 번 없음 — 품번은 '있을 수 있음'으로 셈(7일 확인 강등) · 지도는 다 모였다고 보지 않음
                 full = False
-                by[_seg1(ps[1:])].append((u, ps[1:])); codes.add(ps[1:])
+                by[P.group(ps[1:])].append((u, ps[1:])); codes.add(ps[1:])
                 continue
             if e is None or ps.startswith(("?", "~", "!")) or old_:
                 full = False
                 continue
             if ps:
-                by[_seg1(ps)].append((u, ps)); codes.add(ps)
+                by[P.group(ps)].append((u, ps)); codes.add(ps)
     return full, by, codes
+
+
+def _mk_view(ix, today=None):
+    return _pm_view(PM_MK, ix, today)
 
 
 def _mk_has(ix, key):
@@ -3641,17 +3820,26 @@ def _mk_has(ix, key):
 
 
 def _mk_crawl(stop, td):
+    """v1.62 메종키츠네 지도 읽기 일꾼(v1.66부터 _pm_crawl — 멜리사와 같은 규칙)"""
+    return _pm_crawl(PM_MK, stop, td)
+
+
+def _mk_crawl_body(stop, td, st):
+    return _pm_crawl_body(PM_MK, stop, td, st)
+
+
+def _pm_crawl(P, stop, td):
     """v1.62 메종키츠네 한국 상품 페이지 품번 지도(대표 결정 12/18 '네 진행해주세요' — 사이트맵 사진 이름이 다른 스타일인 상품이 표본 229쪽 중 약 10쪽이라 사진 이름으로는
     '없음'을 정할 수 없음) — 오늘 사이트맵의 상품 페이지를 한 실행 MK_CRAWL_MAX쪽까지 읽어 페이지마다 상품 품번(dataLayer parent_sku)을 적음 · 차례는 ERP 목록과 상관없이
     지도에 없는 페이지 → 품번을 못 읽은 페이지 → 오래 읽은 페이지(MK_RECHECK일 넘음) — 날마다 같은 규칙(어느 품번을 묻는지 드러나지 않게) · 묻는 길(_sku_fetch_main)은 지도를 고치지 않음 ·
     넘김 없이 404·410이면 처음 '~'(품번은 남김 — '~품번') · 다른 날 또 그러면 ''(한 실행에 그 실행에서 제대로 읽은 상품 페이지가 있고 바뀌는 수가 max(MK_GONE_MIN, 읽은 수) 안일 때만 —
     아니면 몰 쪽 장애로 보고 안 바꿈 · 읽은 페이지가 없으면 오래 읽은 지도 페이지 하나로 확인) · 상품 자료가 없거나 품번이 없는 페이지는 '?'(전에 읽은 칸은 그대로) ·
     5xx·시간 초과·다른 곳으로 넘어감은 '!n' · 끝까지 받은 사이트맵이면 사이트맵에 없는 칸을 지움"""
-    st = _MK_STAT
+    st = P.stat
     st.update(n=0, ok=0, err=0, why="")
     c = _TL.c = _Ctx()
     try:
-        _mk_crawl_body(stop, td, st)
+        _pm_crawl_body(P, stop, td, st)
     except Exception as e:   # 일꾼 오류는 종류만 요약 줄에(Traceback이 로그에 안 남게 · 검토 12/18)
         st["why"] = f"지도 읽기 멈춤({type(e).__name__})"
     finally:
@@ -3660,24 +3848,25 @@ def _mk_crawl(stop, td):
         except Exception:
             pass
         _TL.c = None
-        _MK_DONE.set()
+        P.done.set()
 
 
-def _mk_crawl_body(stop, td, st):
+def _pm_crawl_body(P, stop, td, st):
+    """v1.66 지도 읽기 본문 — 메종키츠네(v1.62)·멜리사가 같은 규칙(P = _PMap: 사이트·사이트맵·페이지 열쇠·상품 페이지 확인·품번 읽기)"""
     if True:
         try:
-            ix = _mk_index(stop)
+            ix = P.index(stop)
         except Exception as e:
             st["why"] = f"사이트맵 못 받음({type(e).__name__})"; return
         ids, seen = [], set()
         for u, _, _ in ix.ents:
-            k = _mk_id(u)
+            k = P.pid(u)
             if k not in seen:
                 seen.add(k); ids.append((k, u))
         today = datetime.date.fromisoformat(td)
         def due(k):
-            with _MK_LOCK:
-                e = _MK_PAGES.get(k)
+            with P.lock:
+                e = P.pages.get(k)
             if e is None:
                 return (0, k)
             ps, _, d = e.partition("|")
@@ -3687,22 +3876,22 @@ def _mk_crawl_body(stop, td, st):
                 a = (today - datetime.date.fromisoformat(d)).days
             except ValueError:
                 return (1, k)
-            return (2, -a, k) if a > MK_RECHECK else None
+            return (2, -a, k) if a > (MK_RECHECK if P.recheck is None else P.recheck) else None
         todo = sorted((x for x in ((due(k), u) for k, u in ids) if x[0] is not None), key=lambda x: x[0])
         st["todo"] = len(todo)
         nf, tried = [], set()   # 넘김 없이 404·410인 페이지(실행 끝에 판단) · 이번 실행에 받아 본 페이지
         for (_, *_rest), u in todo:
-            if st["n"] >= MK_CRAWL_MAX or time.time() > stop or _STOP.is_set():
+            if st["n"] >= P.cmax() or time.time() > stop or _STOP.is_set():
                 break
-            if MK_HOST in _BLOCKED or _DOWN.get(MK_HOST, 0) >= 2:
-                st["why"] = "사이트가 막음" if MK_HOST in _BLOCKED else "사이트가 연달아 응답 없음"; break   # 요청을 보내지 않는 오류 — 못 읽은 날로 세지 않음(검토 12/18)
-            k = _mk_id(u)
+            if P.host in _BLOCKED or _DOWN.get(P.host, 0) >= 2:
+                st["why"] = "사이트가 막음" if P.host in _BLOCKED else "사이트가 연달아 응답 없음"; break   # 요청을 보내지 않는 오류 — 못 읽은 날로 세지 않음(검토 12/18)
+            k = P.pid(u)
             tried.add(k)
             rok, rwhy = robots_ok(u)
             if not rok:
                 if "robots.txt가 막음" in rwhy:
-                    with _MK_LOCK:
-                        _MK_PAGES[k] = f"?|{td}"   # robots.txt가 이 페이지를 막음 — 읽을 수 없음(지도가 다 모였다고 보지 않음)
+                    with P.lock:
+                        P.pages[k] = f"?|{td}"   # robots.txt가 이 페이지를 막음 — 읽을 수 없음(지도가 다 모였다고 보지 않음)
                     continue
                 st["why"] = "robots.txt 못 받음"; break
             st["n"] += 1
@@ -3710,29 +3899,29 @@ def _mk_crawl_body(stop, td, st):
             try:
                 r = get(u)
             except RuntimeError as e:
-                if _STOP.is_set() or MK_HOST in _BLOCKED or _DOWN.get(MK_HOST, 0) >= 2:
-                    st["why"] = "사이트가 막음" if MK_HOST in _BLOCKED else ""; break
+                if _STOP.is_set() or P.host in _BLOCKED or _DOWN.get(P.host, 0) >= 2:
+                    st["why"] = "사이트가 막음" if P.host in _BLOCKED else ""; break
                 if re.fullmatch(r"HTTP 4(?:04|10)", str(e)):   # 넘김 없이 바로 없어진 페이지 — 실행 끝에 한꺼번에(몰 쪽 장애면 안 바꿈)
                     nf.append(k); continue
             except Exception as e:   # 시간 초과·연결 오류 등(get이 그대로 올림) — 못 읽음(일꾼이 멈추지 않게 · 검토 12/18)
-                if _DOWN.get(MK_HOST, 0) >= 2:
+                if _DOWN.get(P.host, 0) >= 2:
                     st["why"] = "사이트가 연달아 응답 없음"; st["err"] += 1; break
             else:
                 fu = urllib.parse.urlsplit(str(r.url))
-                has, ps = _mk_ps(r.text) if fu.netloc == MK_HOST and re.fullmatch(r"/kr/[^/?#]+\.html", fu.path) else (False, "")
+                has, ps = P.ps(r.text) if P.page_ok(fu, u) else (False, "")
                 if has and ps:
                     val = ps   # 상품 페이지 — 품번
-                elif fu.netloc == MK_HOST and re.fullmatch(r"/kr/[^/?#]+\.html", fu.path):   # 손님에게 보이는 그 주소인데 상품 자료·품번이 없음(점검 화면·화면 틀 바뀜 등)
-                    with _MK_LOCK:   # '?'(실행마다 다시 · 날 수가 쌓여도 빼지 않음 — 지도가 다 모였다고 보지 않음 · 재검토 12/18) · 전에 읽은 칸·'~'·''은 그대로
-                        pv = _MK_PAGES.get(k)
+                elif P.page_ok(fu, u):   # 손님에게 보이는 그 주소인데 상품 자료·품번이 없음(점검 화면·화면 틀 바뀜 등)
+                    with P.lock:   # '?'(실행마다 다시 · 날 수가 쌓여도 빼지 않음 — 지도가 다 모였다고 보지 않음 · 재검토 12/18) · 전에 읽은 칸·'~'·''은 그대로
+                        pv = P.pages.get(k)
                         if pv is None or pv.startswith(("!", "?")):
-                            _MK_PAGES[k] = f"?|{td}"
+                            P.pages[k] = f"?|{td}"
                     st["err"] += 1; continue
                 # 한국 상품 주소가 아닌 곳으로 넘어감 — 한 번 본 것으로 없어졌다고 하지 않음(못 읽음 '!n' · 검토 12/18)
             if val is None:   # 못 읽음 — 전에 읽은 칸·'?' 칸은 그대로, 처음이거나 못 읽던 칸은 못 읽은 날 수(하루 한 번)
                 st["err"] += 1
-                with _MK_LOCK:
-                    pv = _MK_PAGES.get(k)
+                with P.lock:
+                    pv = P.pages.get(k)
                 pe, _, pd = (pv or "").partition("|")
                 if pv is not None and not pe.startswith("!"):
                     continue
@@ -3740,16 +3929,16 @@ def _mk_crawl_body(stop, td, st):
                 val = f"!{n_ + (pd != td)}" if n_ else "!1"
             else:
                 st["ok"] += 1
-            with _MK_LOCK:
-                _MK_PAGES[k] = f"{val}|{td}"
+            with P.lock:
+                P.pages[k] = f"{val}|{td}"
         if nf:
-            with _MK_LOCK:
-                cur = {k: _MK_PAGES.get(k) for k in nf}
+            with P.lock:
+                cur = {k: P.pages.get(k) for k in nf}
             new_ = [k for k, v in cur.items() if not (v is not None and v.partition("|")[0] == "")]   # 이미 '' 아닌 페이지 — 새로 바뀜
-            if new_ and st["ok"] == 0 and not _STOP.is_set() and MK_HOST not in _BLOCKED and _DOWN.get(MK_HOST, 0) < 2 and time.time() < stop + 20:
+            if new_ and st["ok"] == 0 and not _STOP.is_set() and P.host not in _BLOCKED and _DOWN.get(P.host, 0) < 2 and time.time() < stop + 20:
                 # 이번 실행에 제대로 읽은 상품 페이지가 없음 — 지도에서 가장 오래 읽은 상품 페이지 하나로 몰이 상품 페이지를 내주는지 확인(ERP 목록과 상관없는 차례)
-                with _MK_LOCK:
-                    cand = sorted((v.partition("|")[2], k_, u_) for k_, u_ in ids if k_ not in tried and (v := _MK_PAGES.get(k_)) and not v.startswith(("|", "?", "!", "~")))
+                with P.lock:
+                    cand = sorted((v.partition("|")[2], k_, u_) for k_, u_ in ids if k_ not in tried and (v := P.pages.get(k_)) and not v.startswith(("|", "?", "!", "~")))
                 if cand:
                     _, k_, u_ = cand[0]
                     st["n"] += 1
@@ -3757,35 +3946,35 @@ def _mk_crawl_body(stop, td, st):
                         if robots_ok(u_)[0]:
                             r_ = get(u_)
                             fu_ = urllib.parse.urlsplit(str(r_.url))
-                            has_, ps_ = _mk_ps(r_.text) if fu_.netloc == MK_HOST and re.fullmatch(r"/kr/[^/?#]+\.html", fu_.path) else (False, "")
+                            has_, ps_ = P.ps(r_.text) if P.page_ok(fu_, u_) else (False, "")
                             if has_ and ps_:
                                 st["ok"] += 1
-                                with _MK_LOCK:
-                                    _MK_PAGES[k_] = f"{ps_}|{td}"
+                                with P.lock:
+                                    P.pages[k_] = f"{ps_}|{td}"
                     except Exception:
                         pass
             first_ = [k for k in new_ if not (cur[k] or "").startswith("~")]   # 처음 404 — 몰 쪽 장애 셈은 이것만('~' → ''는 다른 날 이미 본 것 · 그 실행에 상품 페이지를 제대로 읽었으면 바꿈 · 재검토 12/18)
             if new_ and (st["ok"] == 0 or len(first_) > max(MK_GONE_MIN, st["ok"])):
                 st["why"] = (st["why"] + " · " if st["why"] else "") + "없어진 페이지 판단 미룸(몰 쪽 장애일 수 있음)"   # 바로 404·410이 많거나 제대로 읽은 페이지가 없음 — 그대로 둠
             else:
-                with _MK_LOCK:
+                with P.lock:
                     for k, v in cur.items():
                         pe, _, pd = (v or "").partition("|")
                         if v is not None and pe == "":
-                            _MK_PAGES[k] = f"|{td}"   # 또 없음 — ''(날짜만)
+                            P.pages[k] = f"|{td}"   # 또 없음 — ''(날짜만)
                         elif pe.startswith("~") and pd != td:
-                            _MK_PAGES[k] = f"|{td}"   # 다른 날 두 번 없음 — 없어진 페이지
+                            P.pages[k] = f"|{td}"   # 다른 날 두 번 없음 — 없어진 페이지
                         elif pe.startswith("~"):
                             pass
                         else:
-                            _MK_PAGES[k] = f"~{pe if pe and not pe.startswith(('?', '!')) else ''}|{td}"   # 한 번 없음 — 전에 읽은 품번은 남김(7일 확인 강등이 그 색상을 볼 수 있게)
-        if not getattr(ix, "partial", False) and len(seen) >= MK_MIN:
-            with _MK_LOCK:
-                for k in [k for k in _MK_PAGES if k not in seen]:
-                    _MK_PAGES.pop(k)   # 끝까지 받은 오늘 사이트맵에 없는 페이지
+                            P.pages[k] = f"~{pe if pe and not pe.startswith(('?', '!')) else ''}|{td}"   # 한 번 없음 — 전에 읽은 품번은 남김(7일 확인 강등이 그 색상을 볼 수 있게)
+        if not getattr(ix, "partial", False) and len(seen) >= P.min:
+            with P.lock:
+                for k in [k for k in P.pages if k not in seen]:
+                    P.pages.pop(k)   # 끝까지 받은 오늘 사이트맵에 없는 페이지
         st["all"] = len(seen)
-        with _MK_LOCK:
-            st["have"] = sum(1 for k in seen if (lambda v: v is not None and not v.startswith(("?", "~", "!")))(_MK_PAGES.get(k)))   # 오늘 사이트맵 페이지 중 읽은 칸
+        with P.lock:
+            st["have"] = sum(1 for k in seen if (lambda v: v is not None and not v.startswith(("?", "~", "!")))(P.pages.get(k)))   # 오늘 사이트맵 페이지 중 읽은 칸
         st["ix"] = ix
 
 
@@ -3804,7 +3993,7 @@ DD_KOLON = {"W2BAS26023": None, "W2BAS26024": "8943", "W2BAS26025": "8892", "W2B
 DD_NOGLOB = ("juventus",)   # v1.63 표에서 글로벌 번호가 없는(None) 코오롱몰 모델의 영문 이름 — 글로벌 몰 상품 이름에 나타나면 그 모델 번호를 몰라 '없음'을 정하지 않음
 DD_GLOBAL = "https://dragondiffusion.com"
 KOLON_PAGES = 10   # v1.46 목록 쪽 한도(쪽마다 60개 — 넘으면 덜 끝난 색인)
-SKU_KR_HOSTS = ("www.mlb-korea.com", "www.camper.com", "www.timberland.co.kr", "www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com")   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
+SKU_KR_HOSTS = ("shopmelissa.kr", "intl.isabelmarant.com", "www.mlb-korea.com", "www.camper.com", "www.timberland.co.kr", "www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com")   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
 R29_SEARCH = "https://search-api.29cm.co.kr/api/v4/products?keyword={}"   # v1.40 29CM 화면이 부르는 검색 주소 — 품번으로 상품을 찾는 데만(대표 결정 11/23 '네' · robots.txt 없음(404) = 허용)
 R29_WWW = "https://www.29cm.co.kr"
 R29_HOSTS = ("search-api.29cm.co.kr", "www.29cm.co.kr")
@@ -4351,6 +4540,84 @@ def _shop_kr_pick(brand, q, codes, ents, idx=None):
     return got, False
 
 
+IM_KR = ("https://intl.isabelmarant.com", "/ko-kr")   # v1.66 이자벨마랑 브랜드 한국 몰(쇼피파이 · 원화 — 12/19 임시 시험 62차 상품 2,202개 · 국내 공식 수입사 LF몰은 우리 봇을 막음)
+IM_PAGES = 16        # v1.66 목록 쪽 한도(250개씩 — 4,000개)
+
+
+def _im_pkeys(p, styles=None):
+    """v1.66 이자벨마랑 쇼피파이 상품 하나 → (주소 이름 품번 열쇠, 그림 파일 이름 품번 열쇠들) — 주소 이름 첫 칸(bf0140fab2c03m01bk-oskan-… → BF0140FAB2C03M01BK ·
+    스타일·원단·색상이 다 든 16자 이상만) · 그림 파일 이름(24EBF0140FA-B2C03M-01BK-F.jpg — 시즌 머리 24E를 뗌) · 변형 품번은 바코드라 안 씀 · styles(집합)에 그림 이름 스타일(BF0140FA)을 담음"""
+    h0 = str(p.get("handle") or "").split("-", 1)[0].upper()
+    hk = h0 if re.fullmatch(r"[A-Z]{2}\d{3,4}[0-9A-Z]{10,18}", h0) and len(h0) >= 16 else ""
+    ik = set()
+    for im in p.get("images") or []:
+        nm = str((im or {}).get("src") or "").split("?", 1)[0].rsplit("/", 1)[-1].upper() if isinstance(im, dict) else ""
+        m = re.match(r"\d{2}[A-Z]([A-Z]{2}[0-9A-Z]{4,8})-([0-9A-Z]{6,9})-([0-9A-Z]{4})(?=[-_.])", nm)
+        if m:
+            ik.add("".join(m.groups()))
+            if styles is not None:
+                styles.add(m.group(1))
+    return hk, ik
+
+
+def _im_index(stop=None):
+    """v1.66 이자벨마랑 한국 몰 상품 목록 전체 → {열쇠: [{url, title, h(주소 이름 품번과 같음), vs: [(열쇠, 판매가, compare_at)]}]} — 요청은 목록 쪽만(정가는 목록 값) ·
+    첫 상품 .json의 통화(KRW)·값이 목록과 같아야 씀(쇼피파이 마켓이 서버 나라 통화로 보여 주지 않게 — 스투시·아미와 같게) · 품번을 못 읽은 상품(값 있는 상품 — 0원·기프트 카드 빼고)이
+    있으면 덜 끝난 색인(그 상품이 찾는 품번일 수 있어 '없음'으로 보지 않음 · out.nocode)"""
+    base, pre = IM_KR
+    ps = _shop_all(base + pre, pages=IM_PAGES, lim=250, stop=stop)
+    p0 = next((p for p in ps if p.get("handle") and any(isinstance(v, dict) and num(v.get("price")) for v in p.get("variants") or [])), None)
+    if p0 is None:
+        raise RuntimeError("상품 목록이 비어 있음")
+    d = _json(get(f"{base}{pre}/products/{p0['handle']}.json")).get("product") or {}
+    v1 = {str(v.get("id")): v for v in d.get("variants") or [] if isinstance(v, dict)}
+    if not any(str(v.get("id")) in v1 and v1[str(v.get("id"))].get("price_currency") == "KRW" and num(v.get("price"))
+               and num(v1[str(v.get("id"))].get("price")) == num(v.get("price")) for v in p0["variants"] if isinstance(v, dict)):
+        raise RuntimeError("목록 값이 원화인지 확인 못 함(첫 상품 .json 통화·값이 다름)")
+    out = _Idx(); out.partial = ps.partial; out.nocode = []; out.loose = set()
+    for p in ps:
+        h = p.get("handle")
+        if not h:
+            continue
+        vs0 = [(num(v.get("price")), num(v.get("compare_at_price"))) for v in p.get("variants") or [] if isinstance(v, dict)]
+        sty = set()
+        hk, ik = _im_pkeys(p, sty)
+        if not hk or (ik and hk not in ik):
+            # 주소 이름에 제 품번(색상까지)이 없거나 그림 이름 품번과 안 맞는 상품 — 그림 이름은 다른 색상 사진일 수 있어 이 상품의 품번을 모름(검토 12/19):
+            # 그림 이름 스타일이 있으면 그 스타일 품번은 '없음'으로 세지 않음(loose) · 아무 품번 꼴도 없으면 덜 끝난 색인
+            if not any(x[0] for x in vs0) or "gift" in str(h).lower() or "gift" in str(p.get("product_type") or "").lower():
+                continue   # 값 없는 상품·기프트 카드 — 품번 상품이 아님
+            if str(p.get("product_type") or "").strip().lower() == "look" and str(h).lower().startswith("look-"):
+                continue   # 룩북 착장(look-29-ss26 — 상품 종류 Look · 품번 없음 · 착장 속 상품은 따로 올라옴 — 12/20 임시 시험 66차 9개)
+            h0 = str(h).split("-", 1)[0].upper()
+            if re.fullmatch(r"[A-Z]{2}\d{3,4}[0-9A-Z]*", h0):   # 주소 이름 첫 칸이 품번 앞부분 꼴(색상까지 없는 짧은 꼴·그림 이름과 다른 품번) — 이 상품 스타일은 앞 6자로 앎
+                out.loose |= sty | {h0[:6]}
+            else:
+                out.nocode.append(str(h).lower()); out.partial = True   # 주소 이름에 품번 꼴이 없음 — 그림 이름은 다른 스타일 사진일 수 있어 이 상품 품번을 모름(덜 끝난 색인 · 검토 12/19 2차)
+            hk = ""   # 이 상품 값은 정가로 안 씀(어느 품번인지 모름)
+        for k in {hk} | ik if hk else ik:
+            out.setdefault(k, []).append({"url": f"{base}{pre}/products/{h}", "title": _clean_name(p.get("title")), "h": k == hk,
+                                          "vs": [(k, a, b) for a, b in vs0]})
+    return out
+
+
+def _im_loose(ix, q):
+    """v1.66 이 열쇠가 품번을 모르는 한국 몰 상품의 스타일(그림 이름 스타일·주소 이름 앞 6자)로 시작하는지 — 그렇면 '없음'으로 세지 않음"""
+    return any(str(q).startswith(s) for s in (getattr(ix, "loose", None) or ()))
+
+
+def _im_pick(q, codes, ents):
+    """v1.66 이자벨마랑 — 주소 이름 품번이 이 열쇠인 상품의 목록 값(사이즈 변형 정가가 모두 같을 때만 · 같은 열쇠 상품이 여럿이면 정가가 모두 같을 때만) ·
+    그림 파일 이름에만 이 열쇠가 있는 상품(다른 색상 상품 사진 등)은 국내 몰에 있는 것으로만(미확인 — 정가로 안 씀)"""
+    eh = [e for e in ents if e.get("h")]
+    if not eh:
+        return {"__unread__": set(codes)}, False
+    v = _shop_kr_val([x for e in eh for x in e["vs"]])
+    if not v:
+        return {"__unread__": set(codes)}, False   # 국내 몰에 있는데 사이즈·상품마다 정가가 갈림(미확인)
+    return {c: (v[0], v[1], eh[0]["title"], None, eh[0]["url"], None) for c in codes}, False
+
+
 def _seg2(c):
     """v1.45 품번 둘째 칸(아미 UKC408-KN0150-185 → KN0150 = 원단)"""
     return (re.split(r"[-.]", c) + [""])[1]
@@ -4793,6 +5060,10 @@ def _sku_index(brand, cc, want=None, stop=None):
         return _camper_index(stop)
     if brand == "MLB" and cc == "KR":   # v1.65 한국 상품 사이트맵 /product-detail/{품번}
         return _mlb_index(stop)
+    if brand == "이자벨마랑" and cc == "KR":   # v1.66 한국 몰 쇼피파이 목록 전체(주소 이름·그림 파일 이름 품번)
+        return _im_index(stop)
+    if brand == "멜리사" and cc == "KR":   # v1.66 한국 상품 사이트맵(품번은 상품 페이지 품번 지도 PM_ML)
+        return _ml_index(stop)
     if brand == "온러닝":
         loc = ON_LOC[cc]
         us = _sm_walk([f"https://www.on.com/{loc}/products.xml"], "www.on.com", f"/{loc}/products/", max_maps=3)
@@ -5654,6 +5925,60 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
             raise RuntimeError(f"같은 품번 상품 페이지 {len(vals)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
         full, ex, nm, u = vals[0]
         _OFF_SEEN[brand] = True   # v1.56 이번 실행에 공식몰 검색·상품 페이지로 값을 읽음 — 공식몰 검색이 살아 있음
+        return {c: (full, ex, nm, None, u, None) for c in codes}, False
+    if brand == "이자벨마랑":   # v1.66 한국 몰 목록 전체 — 없으면 사이트맵 7일 확인(대표 결정 12/19 '권장대로') · 덜 끝난 목록이면 답 없음
+        ents = (idx or {}).get(q) or []
+        if not ents:
+            if getattr(idx, "partial", False) or _im_loose(idx, q):
+                return {"__noans__": set(codes)}, False   # 품번을 모르는 상품 중 이 스타일이 있음 — 그 상품일 수 있어 답 없음(검토 12/19)
+            return {"__smiss__": set(codes)}, False
+        return _im_pick(q, codes, ents)
+    if brand == "멜리사":   # v1.66 상품 페이지 품번 지도(PM_ML) — 지도가 다 모인 날 지도에 없는 품번만 사이트맵 7일 확인 · 다 안 모였으면 답 없음
+        mfull, mby, _ = _pm_view(PM_ML, idx)
+        us = [u for u, _ in mby.get(q.upper()) or []]
+        if not us and mfull:
+            # 지도에 없음 — 같은 모델(색상 3자 뺀 앞 12자) 다른 색상 페이지 중 오늘 안 읽은 것을 다시 읽어 그사이 상품코드를 이 품번으로 바꿨는지 확인(검토 12/19 2차 — 지도는 6일마다 다시 읽음)
+            sib = [u for c_, lst in mby.items() if c_[:12] == q.upper()[:12] and c_ != q.upper() for u, _ in lst]
+            today_ = (_SKU_DAY[0] or datetime.date.today()).isoformat()
+            with PM_ML.lock:
+                sib = [u for u in sib if str(PM_ML.pages.get(_ml_id(u)) or "").partition("|")[2] != today_]
+            if len(sib) > ML_SIB:
+                return {"__noans__": set(codes)}, False   # 같은 모델 페이지가 너무 많음 — 다 확인 못 함
+            for u in sib:
+                try:
+                    r = get(u)
+                except RuntimeError:
+                    if _STOP.is_set() or ML_HOST in _BLOCKED:
+                        raise
+                    return {"__noans__": set(codes)}, False
+                if not _ml_ok(urllib.parse.urlsplit(str(r.url)), u):
+                    return {"__noans__": set(codes)}, False
+                _, c2 = _ml_ps(r.text)
+                if not c2:
+                    return {"__noans__": set(codes)}, False   # 상품코드를 못 읽음 — 이 페이지일 수 있음
+                if c2 == q.upper():
+                    us = [u]; break   # 그사이 이 품번으로 바뀐 페이지 — 그 페이지 정가
+            else:
+                return {"__smiss__": set(codes)}, False
+        if not us:
+            return {"__noans__": set(codes)}, False
+        vals, deal = [], 0
+        for u in us:
+            if len(vals) >= ML_DUP or deal >= ML_DUP:
+                break
+            r = get(u)
+            if not _ml_ok(urllib.parse.urlsplit(str(r.url)), u):
+                raise RuntimeError("상품 주소가 다른 곳으로 넘어감 — 지도가 낡았을 수 있음")
+            try:
+                full, ex, nm = melissa_price(r.text, q)
+            except _MlDeal:
+                deal += 1; continue   # 회원 전용 혜택 상품 페이지 — 같은 상품코드 보통 페이지로
+            vals.append((full, ex, nm, u))
+        if not vals:
+            return {"__unread__": set(codes)}, False   # 회원 전용 혜택 상품 페이지뿐 — 국내 공식몰에 있음(정가 미확인)
+        if max(v[0] for v in vals) > min(v[0] for v in vals) * 1.005:
+            raise RuntimeError(f"같은 상품코드 상품 페이지 {len(vals)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
+        full, ex, nm, u = vals[0]
         return {c: (full, ex, nm, None, u, None) for c in codes}, False
     if brand == "MLB":   # v1.65 국내 공식몰 — 한국 상품 사이트맵 색인에 있는 품번만 상품 페이지(품번 주소)를 받음
         if not (idx or {}).get(q):   # 사이트맵에 없음 — 사이트맵 7일 확인(__smiss__ · 덜 끝난 사이트맵이면 답 없음)
@@ -6560,17 +6885,20 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
         _PACE.update(pace_map(PRODUCTS))
     _STOP.clear()
     # v1.62 메종키츠네 한국 상품 페이지 품번 지도 — 받아 둔 지도를 불러오고, 대표 상품·SKU 묶음과 따로 도는 일꾼 하나가 한 실행 MK_CRAWL_MAX쪽까지 읽음(ERP 목록과 상관없는 차례)
-    mk0 = old.get("mk_pages") if isinstance(old.get("mk_pages"), dict) and old["mk_pages"].get("v") == 1 else {}
-    with _MK_LOCK:
-        _MK_PAGES.clear()
-        _MK_PAGES.update({str(k): v for k, v in (mk0.get("p") or {}).items() if isinstance(v, str) and "|" in v})
-    _MK_STAT.clear()
+    # v1.66 멜리사도 같은 일꾼(PMAPS — 브랜드마다 지도 하나·일꾼 하나 · 사이트가 달라 함께 돎)
     mk_stop = min(time.time() + MK_CRAWL_SEC, new_cut, deadline - 30)   # 한국 묻기 마감(new_cut)까지 — 메종키츠네 묻기가 기다리는 동안 다른 브랜드 두 번째 차례가 밀리지 않게(재검토 12/18)
-    mk_th = threading.Thread(target=lambda: _mk_crawl(mk_stop, td), daemon=True) if "메종키츠네" in SKU_BRANDS and mk_stop > time.time() + 20 else None
-    _MK_DONE.set()
-    if mk_th:
-        _MK_DONE.clear()   # 메종키츠네 한국 묻기는 지도 읽기가 끝난 뒤(아래 worker)
-        mk_th.start()
+    pm_th = []
+    for P_ in PMAPS:
+        mk0 = old.get(P_.meta) if isinstance(old.get(P_.meta), dict) and old[P_.meta].get("v") == 1 else {}
+        with P_.lock:
+            P_.pages.clear()
+            P_.pages.update({str(k): v for k, v in (mk0.get("p") or {}).items() if isinstance(v, str) and "|" in v})
+        P_.stat.clear()
+        P_.done.set()
+        if P_.brand in SKU_BRANDS and mk_stop > time.time() + 20:
+            P_.done.clear()   # 그 브랜드 한국 묻기는 지도 읽기가 끝난 뒤(아래 worker)
+            th_ = threading.Thread(target=lambda P_=P_: _pm_crawl(P_, mk_stop, td), daemon=True)
+            th_.start(); pm_th.append(th_)
     q_ = sorted(lanes.items(), key=lambda x: (x[0][0], -len(x[1])))   # v1.47 한국 다시 받기 → 한국 새로 묻기 → 해외(단계마다 긴 묶음부터)
     qlock = threading.Lock()
     def worker():   # 시작할 수 있는 묶음(한국 묶음 · 한국을 다 받은 브랜드의 해외 묶음)을 앞에서부터 — 없으면 잠깐 쉬고 다시(기다리며 일꾼을 붙잡지 않음)
@@ -6580,7 +6908,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                 if not q_:
                     return
                 for i_, ((ph, b), ks) in enumerate(q_):
-                    if b == "메종키츠네" and not _MK_DONE.is_set():
+                    if b in PM_BY and not PM_BY[b].done.is_set():
                         continue   # v1.62 지도 읽기 일꾼이 끝난 뒤 — 같은 사이트를 함께 쓰지 않게(지도 읽기 쪽수가 묻는 양에 따라 달라지지 않게 · 재검토 12/18)
                     if ph == 0 or (ph == 1 and (b not in ref_done or ref_done[b].is_set())) or (ph == 2 and kr_done[b].is_set()):
                         pick = q_.pop(i_); break
@@ -6610,14 +6938,14 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                     if not q2:
                         return
                     (ph2, b2), ks2 = q2.pop(0)
-                if b2 == "메종키츠네":
-                    _MK_DONE.wait(max(0.0, deadline - time.time()))   # v1.62 지도 읽기 일꾼이 끝난 뒤
+                if b2 in PM_BY:
+                    PM_BY[b2].done.wait(max(0.0, deadline - time.time()))   # v1.62 지도 읽기 일꾼이 끝난 뒤
                 lane(ph2, b2, ks2)
         ths2 = [threading.Thread(target=worker2, daemon=True) for _ in range(min(SKU_LANES, len(q2)))]
         for th in ths2: th.start()
         for th in ths2: th.join(max(0.0, deadline + 60 - time.time()))
-    if mk_th:
-        mk_th.join(max(0.0, mk_stop + 40 - time.time()))   # v1.62 지도 읽기 일꾼(멈출 시각 + 요청 하나)
+    for th_ in pm_th:
+        th_.join(max(0.0, mk_stop + 40 - time.time()))   # v1.62 지도 읽기 일꾼(멈출 시각 + 요청 하나)
     _STOP.set()
     with rlock:
         pass   # v1.55 여기서부터 끝나는 일감은 위에서 '없음'을 답 없음으로 바꿔 씀 — 아래 가드와 엇갈리지 않게(검토 12/15)
@@ -6654,18 +6982,84 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
         ix_ = idx.d.get(f"{b} KR")
         return ix_ if isinstance(ix_, _Idx) and not getattr(ix_, "partial", False) else None
     sm_ok = {}
-    def alive_b(b):   # 오늘 색인으로 '없음'을 셀 수 있는지(실행에 한 번) — _sm_alive + 크기가 최근 정상 크기(KR_WAIT_SZ_DAYS일 안)의 KR_WAIT_SZ 밑으로 줄지 않음
+    def had_kr(b):   # v1.66 이 브랜드에 받아 둔 국내 값이 있는지(이전 값 포함 · 대표 상품 포함) — 한 번이라도 있었으면 기록('hv:')에 남김
+        hk_ = f"hv:{SKU_BRANDS[b]['slug']}"
+        now_ = any(isinstance(it, dict) and it.get("brand") == b and ((it.get("m") or {}).get("KR") or {}).get("p") for it in list(old_items.values()) + list(rep_items))
+        if now_:
+            wst[hk_] = [td, "1"]
+        return now_ or hk_ in wst
+    def samp_ok(b, ix_, good, shrunk, n_, rn_):   # v1.66 받아 둔 국내 값이 한 번도 없었던 브랜드(이자벨마랑·멜리사 처음) — 앞날 끝까지 받은 정상 색인 표본(_sm_sample)의 절반 넘게 오늘 색인에 있어야
+        # (사이트가 다른 상품 목록을 내주거나 품번 꼴이 바뀌거나 목록이 잘리면 '없음'이 쌓이지 않게) · good = 오늘 크기가 최근 정상 크기에서 갑자기 줄지 않음 · shrunk = 기록된 정상 크기(날짜 상관없이)보다 줄었음 ·
+        # 기록 [표본, 날짜, 상태]: "0" 처음(또는 며칠 비어 새로) 적은 표본 — 그날은 답 없음 · "1" 앞날 표본과 맞은 날 표본 ·
+        # "x" 바로 앞(KR_SAMP_GAP일 안) 표본이 오늘 색인에 절반도 없음 · "b" 목록이 갑자기 줄었음(크기 확인에 걸린 날 — 검토 12/19 2차: 크기에 걸린 날이 이어져 표본을 새로 받아들이지 않게) —
+        # "x"·"b"는 표본·날짜 그대로 두고 크기가 정상이고 그 표본이 다시 맞을 때까지 답 없음("b"는 멈출 때 정상 크기([3])의 KR_WAIT_SZ 넘게 돌아와야 — 크기 기록이 30일 뒤 줄어든 크기를
+        # 받아들여도 다시 세지 않게 · 날이 지나도 새 표본을 받아들이지 않음 — 요약 줄 '사이트맵 7일 확인 멈춤'으로 사람이 봄) ·
+        # 앞 표본이 KR_SAMP_GAP일 넘게 묵었으면(그사이 색인을 못 씀) 새로 적음 — 다만 기록된 정상 크기보다 줄었으면 "b"(오래 비었다 잘린 목록으로 다시 시작하지 않게) ·
+        # 같은 날 다시 돌면 그날 앞 실행이 앞날 표본과 맞았을 때만(처음 적은 표본으로 같은 날 세지 않게)
+        sk = f"cn:{SKU_BRANDS[b]['slug']}"
+        ref = wst.get(sk)
+        ok_ref = isinstance(ref, list) and len(ref) in (3, 4) and isinstance(ref[0], str) and ref[2] in ("0", "1", "x", "b") and wday(ref[1]) is not None
+        old_ = [k for k in ref[0].split("|") if k] if ok_ref else []
+        rd = wday(ref[1]) if ok_ref else None
+        cur = _sm_sample(b, ix_)
+        hit = lambda: sum(1 for k in old_ if _sm_find(b, ix_, k)) * 2 > len(old_)
+        if not old_:
+            if good and not shrunk and cur:
+                wst[sk] = ["|".join(cur), td, "0"]   # 처음 — 표본만 적음(내일부터 셈)
+            return False
+        if ref[2] in ("x", "b"):
+            back = ref[2] == "x" or (len(ref) == 4 and isinstance(ref[3], int) and n_ >= ref[3] * KR_WAIT_SZ)
+            if good and back and hit() and cur:
+                wst[sk] = ["|".join(cur), td, "1"]   # 멈추기 전 표본이 다시 맞고 크기도 정상 — 다시 셈
+                return True
+            n_xs.add(b)
+            return False
+        if rd >= today:
+            return rd == today and ref[2] == "1" and good   # 같은 날 다시 — 앞 실행 판단 그대로(표본 그대로)
+        if not good:
+            wst[sk] = [ref[0], ref[1], "b", rn_]   # 목록이 갑자기 줄었음 — 멈춤(표본 그대로 · 멈출 때 정상 크기)
+            n_xs.add(b)
+            return False
+        if (today - rd).days > KR_SAMP_GAP:
+            if shrunk:
+                wst[sk] = [ref[0], ref[1], "b", rn_]   # 며칠 비었는데 기록된 정상 크기보다 줄었음 — 멈춤
+                n_xs.add(b)
+                return False
+            if cur:
+                wst[sk] = ["|".join(cur), td, "0"]   # 며칠 비었음(색인을 못 쓴 날) — 새로 적음(내일부터 셈)
+            return False
+        if not hit():
+            wst[sk] = [ref[0], ref[1], "x"]   # 바로 앞 표본이 오늘 색인에 절반도 없음 — 멈춤(표본 그대로)
+            n_xs.add(b)
+            return False
+        if cur:
+            wst[sk] = ["|".join(cur), td, "1"]
+        return True
+    n_xs = set()
+    def size_ok(b, ix_):   # 크기가 최근 정상 크기(KR_WAIT_SZ_DAYS일 안)의 KR_WAIT_SZ 밑으로 줄지 않음 — 줄었으면 정상 크기는 그대로(KR_WAIT_SZ_DAYS일 지나면 새 크기를 받아들임)
+        sk = f"sz:{SKU_BRANDS[b]['slug']}"
+        ref = wst.get(sk)
+        rn, rd = (ref[0], wday(ref[1])) if isinstance(ref, list) and len(ref) == 2 and isinstance(ref[0], int) else (0, None)
+        n_ = len(_sm_keys(b, ix_))   # v1.66 멜리사는 지도 품번 수
+        if rd and 0 <= (today - rd).days <= KR_WAIT_SZ_DAYS and n_ < rn * KR_WAIT_SZ:
+            return False   # 사이트맵이 갑자기 줄었음(나뉨·일부만 실림 등) — 답 없음
+        wst[sk] = [n_, td]
+        return True
+    def alive_b(b):   # 오늘 색인으로 '없음'을 셀 수 있는지(실행에 한 번) — _sm_alive + 크기 확인(size_ok)
         if b not in sm_ok:
             ix_ = wix(b)
-            ok_ = _sm_alive(b, ix_, canary(b))
-            if ok_:
-                sk = f"sz:{SKU_BRANDS[b]['slug']}"
-                ref = wst.get(sk)
-                rn, rd = (ref[0], wday(ref[1])) if isinstance(ref, list) and len(ref) == 2 and isinstance(ref[0], int) else (0, None)
-                if rd and 0 <= (today - rd).days <= KR_WAIT_SZ_DAYS and len(ix_) < rn * KR_WAIT_SZ:
-                    ok_ = False   # 사이트맵이 갑자기 줄었음(나뉨·일부만 실림 등) — 답 없음 · 정상 크기는 그대로(KR_WAIT_SZ_DAYS일 지나면 새 크기를 받아들임)
-                else:
-                    wst[sk] = [len(ix_), td]
+            cv = canary(b)
+            if cv or had_kr(b):
+                ok_ = _sm_alive(b, ix_, cv) and size_ok(b, ix_)   # 받아 둔 국내 값이 있(었)으면 예전 그대로 — 모두 이전 값이면 확인 못 해 답 없음(검토 12/19)
+            elif not _sm_alive(b, ix_, None):
+                ok_ = False
+            else:   # v1.66 받아 둔 국내 값이 한 번도 없음 — 크기에 걸린 날도 표본 확인을 거침(멈춤 "b" — 검토 12/19 2차) · 크기 기록은 표본만 적는 날에도
+                sk_ = f"sz:{SKU_BRANDS[b]['slug']}"
+                ref_ = wst.get(sk_)
+                rn_ = ref_[0] if isinstance(ref_, list) and len(ref_) == 2 and isinstance(ref_[0], int) else 0
+                n_ = len(_sm_keys(b, ix_))
+                good_ = size_ok(b, ix_)
+                ok_ = samp_ok(b, ix_, good_, bool(rn_) and n_ < rn_ * KR_WAIT_SZ, n_, rn_) and good_
             sm_ok[b] = ok_
         return sm_ok[b]
     n_wait = n_wnone = 0
@@ -6703,7 +7097,11 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
             if SKU_BRANDS[b].get("smwait") and "KR" in SKU_BRANDS[b]["cc"]:
                 live[wtag(b, c)] = (b, c)
         for t_ in list(wst):
-            if t_.startswith("sz:"):
+            if t_.startswith("hv:"):
+                continue   # v1.66 받아 둔 국내 값이 있었던 브랜드 표시 — 지우지 않음(표본 확인으로 돌아가지 않게)
+            if t_.startswith("cn:") and isinstance(wst[t_], list) and len(wst[t_]) >= 3 and wst[t_][2] in ("x", "b"):
+                continue   # v1.66 표본이 안 맞아 멈춘 기록 — 지우지 않음(지우면 새 표본을 받아들이게 됨)
+            if t_.startswith(("sz:", "cn:")):   # v1.66 색인 표본(cn:)도 크기 기록처럼
                 if wday((wst[t_] + [None, None])[1]) is None or (today - wday(wst[t_][1])).days > KR_WAIT_SZ_DAYS * 2:
                     wst.pop(t_)
                 continue
@@ -6716,12 +7114,14 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
             ix_ = idx.d.get(f"{b} KR")
             if isinstance(ix_, _Idx) and _sm_find(b, ix_, q):
                 wst.pop(t_)   # 사이트맵에 나옴(덜 끝난 색인이어도 · 오늘 목록에 없는 품번도 — 검토 12/17 3차) — 처음부터 다시
-            elif t_ in live and wix(b) is not None and e[1] != td and alive_b(b):
+            elif t_ in live and wix(b) is not None and e[1] != td and not (b in PM_BY and PM_BY[b].bycode) and alive_b(b):   # v1.66 멜리사는 묻는 날만(같은 모델 페이지를 그날 다시 읽어 확인 — 검토 12/19 2차)
                 wst[t_] = [e[0], td, e[2] + 1, e[3]]   # 묻지 않은 날도 오늘 없음을 셈(오늘 목록에 있는 품번만 · 국내 상태는 그 품번을 묻는 날에 바뀜)
         meta["kr_wait"] = _kr_wait_seal(wkey, wst)
-    with _MK_LOCK:
-        meta["mk_pages"] = {"v": 1, "p": dict(sorted(_MK_PAGES.items()))}   # v1.62 상품 페이지 품번 지도(지도 읽기를 못 한 날도 받아 둔 지도 그대로)
-    mk_full = _mk_view(_MK_STAT.get("ix"), today)[0] if _MK_STAT.get("ix") is not None else False
+    pm_full = {}
+    for P_ in PMAPS:
+        with P_.lock:
+            meta[P_.meta] = {"v": 1, "p": dict(sorted(P_.pages.items()))}   # v1.62 상품 페이지 품번 지도(지도 읽기를 못 한 날도 받아 둔 지도 그대로) · v1.66 멜리사 ml_pages
+        pm_full[P_.brand] = _pm_view(P_, P_.stat.get("ix"), today)[0] if P_.stat.get("ix") is not None else False
     # 새 값 정가 확인 — 정가 표시(정가 명세·취소선·compare_at·나이키 fullPrice·크록스 retailPrice — lst)가 없는 새 값은 같은 상품의 다른 나라 값(이미 받아 둔 값·이번 정가 표시 값)과
     # 대표 상품의 나라 쌍 정가 비율 가운데값(브랜드별 · 3개 이상)으로 견줘 1.25배(SKU_BF) 넘게 싸 보이면 보류(할인가를 정가로 저장하지 않게 — 한국·해외 모두)
     rat = collections.defaultdict(list)
@@ -6969,9 +7369,10 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
         + (f" · 원단이 국내 몰에 없어 모델 값 안 씀 {band(n_fab)}" if n_fab else "")
         + f" · 이번 실행 요청 {band(cnt['req'] + cnt['fail'])}번" + (f"(+ 색인 목록 화면 {band(_IDX_PAGES[0])}쪽)" if _IDX_PAGES[0] else "") + (f" · Firecrawl 검색 {band(_FC['n'])}번" + (f"({_FC['stop']})" if _FC["stop"] else "") if _FC["n"] or _FC["stop"] else "") + _retail_net() + f" · 받음 {n_ok}(새 값 {n_new} · 한국 {n_kr}) · 못 받음 {band(cnt['fail'])} · 공식몰에 없음 {band(cnt['none'])}묶음"
         + (f" · 사이트맵 7일 확인 {band(n_wait + n_wnone)}(7일 넘어 국내 공식 판매 없음 {band(n_wnone)})" if n_wait + n_wnone else "")
-        + (f" · 메종키츠네 상품 페이지 품번 지도 {_MK_STAT.get('have', '?')}/{_MK_STAT.get('all', '?')}쪽"
-           + f"(이번 실행 {_MK_STAT.get('ok', 0)}쪽 읽음" + (f" · 못 읽음 {_MK_STAT['err']}" if _MK_STAT.get("err") else "") + (" · 다 모음" if mk_full else "") + (f" · {_MK_STAT['why']}" if _MK_STAT.get("why") else "") + ")"
-           if _MK_STAT else "")
+        + (f" · 사이트맵 7일 확인 멈춤(앞날 색인 표본이 안 맞거나 목록이 갑자기 줄었음 — 확인 필요): {'·'.join(sorted(n_xs))}" if n_xs else "")
+        + "".join(f" · {P_.brand} 상품 페이지 품번 지도 {P_.stat.get('have', '?')}/{P_.stat.get('all', '?')}쪽"
+                  + f"(이번 실행 {P_.stat.get('ok', 0)}쪽 읽음" + (f" · 못 읽음 {P_.stat['err']}" if P_.stat.get("err") else "") + (" · 다 모음" if pm_full.get(P_.brand) else "") + (f" · {P_.stat['why']}" if P_.stat.get("why") else "") + ")"
+                  for P_ in PMAPS if P_.stat)
         + (f" · 정가 확인 보류 {band(n_hold)}" if n_hold else "") + (f" · 두 번째 차례 {band(cnt['late'])}" if cnt["late"] else "") + (f" · 남은 차례 {band(cnt['left'])}(다음 실행)" if cnt["left"] else "")
         + (lambda ks: f" · 한국 값 없는 상품 {len(ks)}(국내 공식몰에 없음 {ks.count('none')} · 미확인 {ks.count('unread')})" if ks else "")([it["kr_status"] for it in out if it.get("kr_status")])
         + (f" · 색인 못 만듦 {band(cnt['noidx'])}" if cnt["noidx"] else "") + f" · 약 {-(-int(time.time() - s0) // 60)}분" + (" · 시험 목록" if test else ""))
