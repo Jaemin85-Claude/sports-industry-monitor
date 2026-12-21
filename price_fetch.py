@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.68: (대표 지시 12/21 '국내 SKU 계속 늘려주세요' · 대표 결정 11/23 '2가' — 같은 모델 다른 색상의 국내 정가로 채움) 모델 단위 채우기를 국내 판매처 브랜드와 리바이스로 넓힘 — ① 어그·호카(mfill · mq = 색상 품번 → 모델 번호): 목록 색상이 판매처(29CM·그랜드스테이지·ABC마트·슈마커 플러스 — 그 브랜드 차례) 모두에 깨끗이 없을 때(__rnone__)만 같은 일감에서 모델 번호로 판매처 차례를 다시 물어(_kr_model — 언더아머·아식스 a-rt와 같은 모델 단위 읽기: 그 모델 국내 색상 정상가가 모두 같을 때만 · 검색 결과가 한 쪽보다 많으면 안 씀 · 판매처마다 갈리면 __mixed__) 값이면 모델 상품(id s-브랜드-model-모델 · code = 모델 번호 · m.KR.lvl "model" · 판매처 표시 src "retail"·shop·via 그대로 — ERP 규칙 ②)으로 · 이 스레드만 모델 단위로 읽음(_MFORCE — SKU_BRANDS를 바꾸지 않음) · 같은 모델은 한 실행에 한 번(_MF_SEEN)·모델 번호 해시로 7일에 하루(SKU_MFILL_DAYS — 요청을 늘리지 않게) · 모델로 묻다 못 받으면 색상 답(없음) 그대로 · 받아 둔 모델 상품은 그 상품 차례에 모델 번호 일감(색상 품번 없음)으로 다시 받고 받아 둔 판매처부터(_KR_PREF 고정) · 판매처가 바뀌면 새 값(앞 판매처 기록을 이어 쓰지 않음) · 목록 품번 자체가 모델 번호이고 값이 있으면(호카 색상 없는 품번) 모델 상품을 따로 만들지 않음 · 판매처 검색 가드(_retail_guard)가 '없음'을 답 없음으로 돌려도 찾은 모델 값은 남김 · ② 리바이스(mfill — 아미와 같은 길: 국내 공식몰 목록의 같은 스타일 PC9 색상 정가가 모두 같으면 · 품번 칸이 빈 색상 견본 상품(nosku_st)이 있는 스타일은 안 정함) · 임시 시험 75차(GitHub 서버 · ERP 품번·결과는 암호화): 지금 '국내 공식 판매 없음'인 목록 품번 중 어그 4 · 호카 3 · 리바이스 2개가 모델 단위로 채워짐(나머지는 국내 색상 정가가 갈리거나 모델 자체가 판매처에 없음).
 v1.67: (대표 지시 12/21 '국내 SKU 계속 늘려주세요') 도이터 국내 SKU — 국내 공식몰(www.deuterkorea.co.kr 카페24 · 디케이크리에이션 — deuter.com 나라별 공식 수입사 목록과 같음) 모델 번호 검색(CAFE24_SKU — 컨버스·락포트와 같은 길) → 상품 이름(<title>·og:title·JSON-LD)에 모델 번호(7자리)가 따로 떨어진 숫자로 있는 상품 페이지의 카페24 정가(deuter_price) · 한 페이지에 모든 색상·정가 하나라 모델 단위(model · 값 lvl "model" · code = 모델 번호 — ERP 규칙 ② · CAFE24_SKU 값도 브랜드가 model이면 lvl "model") · 색상 선택지에 따로 붙는 값(+n원)이 있으면 안 씀 · 임시 시험 70·73차(GitHub 서버): 공개 모델 3401321 365,000 · 3900223 40,000 · 목록 품번도 모델 값 받음 · 독립 검토(12/21) 반영: 이름에 다른 7자리 모델 번호·묶음 표시가 있으면 안 씀 · 이 상품 카페24 옵션 자료(option_stock_data 첫 덩어리 — 페이지의 추가 구성 상품 값은 빼고 · 임시 시험 72차)의 옵션별 추가 금액·옵션 값이 갈리면 안 씀 · 검색 결과 상품 페이지를 모두 봄(8개 넘으면 안 정함 · 하나라도 못 받으면 그날 안 정함) · 분류 기본값 배낭(cat bag) · 시험해 보고 안 넣은 곳(임시 시험 68~73차 · ERP 품번·결과는 암호화): 수페르가(국내 공식몰 사이트맵 주소 끝 품번으로 색인은 되나 '220사이즈 균일가' 묶음 상품 페이지가 있어 목록 품번이 없다고 정할 수 없음) · 큰 판매처 robots.txt 다시 확인(무신사·SSF샵·SSG·현대H몰·더현대·한섬·아이디룩·A.P.C. 코리아 = robots.txt가 막음 · LF몰·SI빌리지·11번가 = 연결 안 됨 · W컨셉·롯데ON = robots.txt부터 HTTP 403 · 컬리 상품 페이지는 허용이나 수입사 자체 품번) · AK몰(파산 안내 화면) · 칼하트 WIP 국내 공식몰(검색·목록이 화면 스크립트 — 목록 품번은 대부분 메인라인) · 데우스·노아 국내 몰(상품 페이지에 품번 없음) · 알트라(국내 공식몰 54쪽 모두 글로벌 품번 없음) · 로바(상품 페이지에 아티클 번호 없음) · PXG(라이선스사 자체 품번) · 페라가모 한국(HTTP 403) · 구찌 한국(robots.txt 시간 초과) · 디올(목록 품번 주소 404).
 v1.66: (대표 결정 12/19 '권장대로' — 공식몰 전체 목록에 없는 지난 시즌 품번) 국내 SKU 2곳을 사이트맵 7일 확인(v1.60 '7일 연속이면 빼기')에 넣음 — ① 이자벨마랑(ERP 브랜드 표기 ISABEL MARANT·ISABEL MARANT ETOILE) = 브랜드 한국 몰(intl.isabelmarant.com/ko-kr 쇼피파이 · 원화 — 국내 공식 수입사 LF몰은 우리 봇을 막음)
     상품 목록 전체(_im_index · 12/19 임시 시험 62차 2,202개 · 끝까지 받음)의 상품 품번 = 상품 주소 이름 첫 칸(bf0140fab2c03m01bk-…) · 그림 파일 이름(24EBF0140FA-B2C03M-01BK-F.jpg)에서
@@ -3367,7 +3368,7 @@ SKU_BRANDS = {
     "반스": {"slug": "vans", "cc": ("KR",), "q": lambda c: c, "rx": r"^VN[0-9A-Z]{8,12}$", "r29": ("VANS", "2313", ("29CM", "브이에프", "VF")), "art": "VANS", "smk": "VANS", "smk_cut": True},
     "노스페이스": {"slug": "tnf", "cc": ("KR",), "q": lambda c: c, "rx": r"^N[A-Z0-9]{6,9}$", "r29": ("THE NORTH FACE", "7789", ("영원",))},   # a-rt에 없음(11/24 시험)
     "아식스": {"slug": "asics", "cc": ("KR",), "q": _asics_model, "rx": r"^[1-3]\d{3}[A-Z]\d{3}([-.][0-9A-Z]{3})?$", "model": True, "art": "ASICS", "smk": "ASICS"},   # v1.42 감시 브랜드 · 한국 공식몰 접속 막음(10/21) — a-rt 모델 단위만 · v1.44 a-rt에 없으면 슈마커 플러스(모델 단위)
-    "호카": {"slug": "hoka", "cc": ("KR",), "q": _hoka_q, "rx": r"^1\d{6}(?:[-_]?[A-Z]{2,5})?$", "smk": "HOKA", "smk_cm": r"^1\d{6}-[A-Z]{2,5}$"},   # v1.44 한국 공식 온라인몰 없음 · 29CM·a-rt에 없음 — 슈마커 플러스만(품번 1147833-BWHT · 목록 품번에 색상이 없으면 모델 단위)
+    "호카": {"slug": "hoka", "cc": ("KR",), "q": _hoka_q, "rx": r"^1\d{6}(?:[-_]?[A-Z]{2,5})?$", "smk": "HOKA", "smk_cm": r"^1\d{6}-[A-Z]{2,5}$", "mfill": True, "mq": lambda c: c[:7]},   # v1.68 mfill·mq = 판매처 모델 단위 채우기(국내에 없는 색상 — 같은 모델 국내 색상 정상가가 모두 같으면)   # v1.44 한국 공식 온라인몰 없음 · 29CM·a-rt에 없음 — 슈마커 플러스만(품번 1147833-BWHT · 목록 품번에 색상이 없으면 모델 단위)
     # v1.41 아크테릭스 한국(대표 결정 11/23 '2가') — 목록 품번 = 모델 번호(norm) · Firecrawl 검색으로 공식몰 상품 페이지 주소 → 우리 봇이 정가 · 찾은 주소는 keep
     "아크테릭스": {"slug": "arc", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{3,6}$", "norm": _arc_norm, "keep": ("KR",), "fc": True,
               "r29_fb": ("ARCTERYX", "96786", ("29CM",)), "r29_tok": lambda q: r"[A-Z]{4,6}0*" + str(int(q)), "r29_rx": r"^[A-Z]{4,6}\d{3,6}$",
@@ -3387,11 +3388,11 @@ SKU_BRANDS = {
     # v1.50 국내 SKU 정가 5곳(대표 지시 12/13) — 어그·수부 = 국내 판매처(29CM 직접 판매 브랜드관 · 어그는 a-rt·슈마커 플러스도 · 대표 결정 11/23 3다) ·
     #   리바이스 = 국내 공식몰 쇼피파이 목록(SHOP_KR · 변형 품번 → PC9 SHOP_KR_SKU) · 락포트 = 국내 공식 수입사몰 카페24 품번 검색(CAFE24_SKU — 컨버스와 같은 길) ·
     #   젠틀몬스터 = 국내 공식몰 한국 상품 사이트맵 주소 이름 → 상품 페이지 JSON-LD(_gm_index · gm_price)
-    "어그": {"slug": "ugg", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$", "r29": ("UGG", "18684", ("29CM",)), "art": "UGG", "smk": "UGG",
+    "어그": {"slug": "ugg", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$", "r29": ("UGG", "18684", ("29CM",)), "art": "UGG", "smk": "UGG", "mfill": True, "mq": _sku_model,   # v1.68 판매처 모델 단위 채우기
              "smk_col": {"CHE": "CHESTNUT", "BLK": "BLACK", "SAN": "SAND", "ESP": "ESPRESSO", "NAT": "NATURAL"},   # v1.58 슈마커 플러스 품번 칸은 색상 이름(1122550-CHESTNUT = 목록 1122550-CHE)
              "smk_cm": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$"},
     "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{2}-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",))},
-    "리바이스": {"slug": "levis", "cc": ("KR",), "q": _seg1, "rx": r"^\d{5}-\d{4}$", "idx": True},
+    "리바이스": {"slug": "levis", "cc": ("KR",), "q": _seg1, "rx": r"^\d{5}-\d{4}$", "idx": True, "mfill": True},   # v1.68 국내 공식몰 같은 스타일 색상 정가가 모두 같으면 모델 단위(아미와 같은 길 · 원단 판단 없음)
     "락포트": {"slug": "rockport", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{4,5}(?:-[A-Z]{1,2})?$", "kr_official": True, "art": "ROCKPORT", "smk": "ROCKPORT", "smk_cut": True},   # v1.56 공식 수입사몰 → 그랜드스테이지·ABC마트 → 슈마커 플러스
     "젠틀몬스터": {"slug": "gm", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z][A-Z0-9.]{1,15}-[0-9A-Z]{1,4}$", "idx": True, "smwait": "kr"},
     # v1.51 캠퍼 = 국내 공식몰 한국 상품 사이트맵(_camper_index · camper_price) · 팀버랜드 = 국내 공식몰 /product/{품번}(timberland_price)
@@ -3494,6 +3495,22 @@ def sku_list(deadline=None):
 def _sku_slot(key, every, today):
     """상태 없이 다시 물을 날 — 품번 해시로 정한 요일(every일마다 하루 · 파일에 기록을 남기지 않음)"""
     return every <= 1 or int(hashlib.sha1(key.encode()).hexdigest()[:8], 16) % every == today.toordinal() % every
+
+
+_MFORCE = threading.local()   # v1.68 판매처 모델 단위 채우기 — 이 스레드의 판매처 읽기를 잠시 모델 단위로(SKU_BRANDS를 바꾸지 않고 · 다른 묶음 스레드에는 안 번짐)
+_MF_SEEN = set()   # v1.68 이번 실행에 판매처 모델 단위로 물은 (브랜드, 모델) — 한 실행에 한 번
+SKU_MFILL_DAYS = 7   # v1.68 국내에 없는 색상의 같은 모델을 판매처에 묻는 주기(모델 번호 해시로 정한 날 — 요청을 늘리지 않게 · 받아 둔 모델 상품은 그 상품 차례로 다시 받음)
+
+
+def _mdl(brand):
+    """판매처 읽기가 모델 단위인지 — 브랜드가 model이거나 이 스레드가 v1.68 모델 단위 채우기 중"""
+    return bool(SKU_BRANDS[brand].get("model") or getattr(_MFORCE, "on", False))
+
+
+def _mq(b, c):
+    """v1.68 모델 단위 채우기 열쇠 — mq(판매처 브랜드 어그·호카: 색상 품번 → 모델 번호)가 있으면 그것, 없으면 묻는 열쇠 q(나이키 스타일·크록스 모델 등)"""
+    h = SKU_BRANDS[b]
+    return (h.get("mq") or h["q"])(c)
 
 
 def _kr_due(d):
@@ -4563,6 +4580,7 @@ def _shop_kr_pick(brand, q, codes, ents, idx=None):
         miss_ = set(codes) - set(got) - set(got.get("__unread__") or ())
         if miss_:
             got.setdefault("__noans__", set()).update(miss_)
+    partial = partial or q in (getattr(idx, "nosku_st", None) or ())   # v1.68 리바이스 — 품번 칸이 빈 이 스타일 상품(색상 견본 등)이 있으면 이 스타일 색상을 다 봤는지 몰라 모델 값을 정하지 않음
     if SKU_BRANDS[brand].get("mfill") and partial:
         got["__why__"] = "국내 몰 목록이 덜 끝나 이번 실행은 모델 값을 정하지 않음"   # 받아 둔 모델 상품의 이전 값 까닭(검토 11/24)
     if SKU_BRANDS[brand].get("mfill") and not partial:   # 같은 스타일 국내 색상 정가(모델 단위 채우기 — _sku_mput · 정가를 확실히 못 읽은 색상이 있으면 모델 값을 정하지 않음 · 덜 끝난 목록이면 안 정함)
@@ -5257,7 +5275,7 @@ def _r29_fetch(brand, q, codes):
             raise _NoConfirm("묶음·세트 상품만 있음 — 한 상품 정가가 아니라 안 씀")
         return _rnot(codes, hit.full or hit.near), True   # 판매처에 없음 — v1.55 차례의 판매처 모두 깨끗이 없음이면 _kr_retail이 '국내 정가 없음'(none)으로
     cps = {num(it.get("consumerPrice")) for it in single} - {None, 0}
-    mdl = bool(SKU_BRANDS[brand].get("model") or (SKU_BRANDS[brand].get("r29_tok") and not SKU_BRANDS[brand].get("r29_color")))   # v1.54 r29_color — 이름 속 꼴만 다르고 색상 단위(알레시)   # v1.51 언더아머 · v1.52 아크테릭스 — 모델 번호로 물어 그 모델 색상 상품들(아래 정가가 모두 같음)을 모델 단위로
+    mdl = bool(_mdl(brand) or (SKU_BRANDS[brand].get("r29_tok") and not SKU_BRANDS[brand].get("r29_color")))   # v1.54 r29_color — 이름 속 꼴만 다르고 색상 단위(알레시)   # v1.51 언더아머 · v1.52 아크테릭스 — 모델 번호로 물어 그 모델 색상 상품들(아래 정가가 모두 같음)을 모델 단위로
     if not cps:
         raise _NoConfirm("검색 결과에 정가 칸이 없음")
     if max(cps) > min(cps) * 1.005:
@@ -5302,7 +5320,7 @@ def _art_search(brand, q, pref=None):
     """v1.43 a-rt 검색 주소로 품번 → (품번·브랜드가 같은 상품 [(행, 주소, shop)], 다른 채널 검색 오류 또는 None) — _art_fetch·판매처 정가 재확인이 함께 씀.
     그랜드스테이지는 늘 묻고 채널 셈이 ABC마트를 가리키면(또는 받아 둔 판매처가 ABC마트면) ABC마트도 · 모델 단위는 ABC마트 오류·한 쪽 넘는 결과면 오류"""
     eng = SKU_BRANDS[brand]["art"]
-    mdl = bool(SKU_BRANDS[brand].get("model"))
+    mdl = _mdl(brand)
     hit, grp, cerr = _HitL(), None, None
     for i, (ch, host, shop) in enumerate(ART_CH):
         if grp is not None and not num(grp.get(ch)) and shop != pref:
@@ -5346,7 +5364,7 @@ def _art_fetch(brand, q, codes, pref=None):
     색상 단위 브랜드는 ABC마트 검색이 오류여도 그랜드스테이지 상품으로 확인되면 씀(모델 단위는 두 채널 모두 봐야 함) · 모델 단위는 검색 결과가 한 쪽(30개)보다 많으면 안 씀(색상을 다 못 봄) ·
     페이지는 받아 둔 판매처(pref) 상품부터 · 확인 실패는 _NoConfirm(검토 11/24)"""
     eng = SKU_BRANDS[brand]["art"]
-    mdl = bool(SKU_BRANDS[brand].get("model"))
+    mdl = _mdl(brand)
     aget = _art_get
     hit, cerr = _art_search(brand, q, pref)
     def nc(msg):   # 확인 실패 — 다른 채널 검색이 오류였으면 그 오류(일시 오류 — 다른 채널에서 확인됐을 수 있음 · 검토 11/24)
@@ -5489,7 +5507,7 @@ def _smk_fetch(brand, q, codes, pref=None):
     판매처에 없음은 미확인(__unread__ — 국내 공식 판매 없음이 아님) · 다 못 본 채 못 찾으면 _NoConfirm"""
     h = SKU_BRANDS[brand]
     lab = h["smk"]
-    mdl = bool(h.get("model")) or bool(h.get("smk_cm") and not re.match(h["smk_cm"], q))
+    mdl = _mdl(brand) or bool(h.get("smk_cm") and not re.match(h["smk_cm"], q))
     if SMK_HOST in _BLOCKED:
         raise RuntimeError("이번 실행에서 슈마커 플러스가 막음 — 더 요청 안 함")
     cards, total, n_page = _smk_search(brand, q)
@@ -5653,8 +5671,8 @@ def _retail_guard(res, cnt):
         if g_ and g_.get("__rnone__"):
             h_ = SKU_BRANDS.get(k_[0]) or {}
             if not all(_RETAIL_SEEN.get(x) or _RETAIL_ALIVE.get(x) for x in _kr_srcs(h_)) or (h_.get("kr_official") and not (_OFF_SEEN.get(k_[0]) or _OFF_ALIVE.get(k_[0]))):
-                r_["got"] = {"__noans__": set(g_["__rnone__"])}
-                cnt["none"] -= int(not r_.get("partial"))
+                r_["got"] = dict({"__noans__": set(g_["__rnone__"])}, **{k: g_[k] for k in ("__model__", "__mixed__") if k in g_})   # v1.68 판매처 모델 단위 값(찾은 값)은 그대로
+                cnt["none"] -= int(not r_.get("partial") and "__model__" not in g_)
 
 
 def _kr_retail(brand, q, codes):
@@ -5669,7 +5687,7 @@ def _kr_retail(brand, q, codes):
     srcs = _kr_srcs(h)   # v1.51 브랜드 차례(kr_order) · v1.56 공식몰 다음 29CM(r29_after)도
     psrc = "r29" if pref == "29cm" else "art" if SHOP_FAM.get(pref) == "a-rt" else "smk" if pref == "shoemarker" else None
     pin = psrc in srcs and pin_age < KR_PIN_DAYS
-    mdl = bool(h.get("model")) or bool(h.get("smk_cm") and not re.match(h["smk_cm"], q))
+    mdl = _mdl(brand) or bool(h.get("smk_cm") and not re.match(h["smk_cm"], q))
     err, ans = None, None
     clean = bool(srcs)   # v1.55 차례의 판매처가 모두 깨끗이 '없음'이라고 답했는지
     for src in srcs:
@@ -5697,6 +5715,25 @@ def _kr_retail(brand, q, codes):
     return ans if ans is not None else ({"__noans__": set(codes)}, False)
 
 
+def _kr_model(brand, m):
+    """v1.68 판매처 모델 단위 채우기(대표 결정 11/23 '2가' — 같은 모델 다른 색상의 국내 정가) — 그 브랜드 판매처 차례를 모델 번호로(모델 단위 — 언더아머·아식스 a-rt와
+    같은 길: 그 모델 색상 정상가가 모두 같을 때만 · 검색 결과가 한 쪽보다 많으면 안 씀) 물어 값이면 {"__model__": (정가, extra, 이름, 분류, 주소, "model")}(extra에 판매처 표시
+    src·shop·via) · 판매처에서 모델 색상 정상가가 갈리면 {"__mixed__": -1} · 없거나 정가를 확인 못 하면 {} · 못 받음(연결·막힘 등)은 그대로 오류"""
+    _MFORCE.on = True
+    try:
+        g, _n = _kr_retail(brand, m, [m])
+    except _Mixed:
+        return {"__mixed__": -1}
+    except _NoConfirm:
+        return {}
+    finally:
+        _MFORCE.on = False
+    v = g.get(m)
+    if not v:
+        return {}
+    return {"__model__": (v[0], v[1], v[2], v[3], v[4], "model")}
+
+
 def _sku_fetch(brand, cc, q, codes, idx):
     """v1.54 묻는 열쇠 하나 → _sku_fetch_main 결과 · 한국 r29_after 브랜드(컨버스)는 공식몰이 값을 주지 않으면(검색에 없음·정가를 확실히 못 읽음) 29CM 브랜드관도 물음 —
     29CM이 값을 주면 그것(src retail · shop 29cm — 나중에 공식몰이 값을 주면 sku_stage가 판매처 바뀜으로 새 값) · 29CM에 있는데 정가를 확실히 못 읽으면 미확인 ·
@@ -5704,8 +5741,26 @@ def _sku_fetch(brand, cc, q, codes, idx):
     v1.56 공식몰 먼저 읽는 브랜드(kr_official — 컨버스·락포트)는 공식몰 다음 국내 판매처 차례(29CM → 그랜드스테이지·ABC마트 → 슈마커 플러스 · 대표 확인 12/15 공식 총판) — 값이면 그것 ·
     공식몰 검색에 안 나오고(깨끗한 검색 결과 없음) 판매처도 모두 깨끗이 없으면(판매처 검색이 살아 있을 때 — _kr_retail) 국내 정가 없음(대표 결정 12/15 '판매처에 없는 품번은 분모에서 빼기') ·
     판매처에 있는데 정가를 확실히 못 읽으면 미확인 · 그 밖(판매처 오류·비슷한 상품·검색이 다 안 보임)은 공식몰 답 그대로"""
-    res = _sku_fetch_main(brand, cc, q, codes, idx)
     h = SKU_BRANDS[brand]
+    if cc == "KR" and h.get("mq"):   # v1.68 판매처 모델 단위 채우기(어그·호카)
+        m = h["mq"](q)
+        if not codes:
+            return _kr_model(brand, m), False   # 받아 둔 모델 상품 다시 받기(그 상품 차례 — 색상 품번 없음)
+        res = _sku_fetch_main(brand, cc, q, codes, idx)
+        got, none_ = res
+        # 이 색상이 판매처 모두에 깨끗이 없을 때만(있는데 정가를 못 읽음·답 없음은 아님) · 같은 모델은 한 실행에 한 번 · 모델마다 SKU_MFILL_DAYS일에 하루(요청을 늘리지 않게)
+        if m != q and set(got) == {"__rnone__"} and (brand, m) not in _MF_SEEN and _sku_slot(f"{brand}|{m}|KR|mfill", SKU_MFILL_DAYS, datetime.date.today()):
+            _MF_SEEN.add((brand, m))
+            try:
+                mg = _kr_model(brand, m)
+            except Exception:
+                if _STOP.is_set():
+                    raise
+                mg = {}   # 모델로 묻다 못 받음 — 색상 답(없음)은 그대로
+            if mg:
+                return dict(got, **mg), none_
+        return res
+    res = _sku_fetch_main(brand, cc, q, codes, idx)
     if cc != "KR" or not (h.get("r29_after") or h.get("kr_official")):
         return res
     got, none_ = res
@@ -6810,6 +6865,13 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                 _KR_URL[(b_, q_)] = us_.pop()   # v1.44 슈마커 플러스 — 같은 품번 상품이 여럿이면 받아 둔 상품을 먼저
             if len(sh_) == 1:
                 _KR_PREF[(b_, q_)] = (sh_.pop(), max((pin_age(b_, c_, o_) for c_, o_ in cos_ if o_.get("stale_since")), default=0))
+    for it_ in mitems.values():   # v1.68 받아 둔 판매처 모델 상품(어그·호카) — 모델 번호로 물을 때 그 판매처부터(색상 값과 같은 고정 · 하루 실패로 판매처가 오가지 않게)
+        b_, o_ = it_.get("brand"), ((it_.get("m") or {}).get("KR")) or {}
+        if SKU_BRANDS.get(b_, {}).get("mq") and o_.get("shop") and o_.get("p"):
+            m_ = str(it_.get("code"))
+            _KR_PREF[(b_, m_)] = (o_["shop"], pin_age(b_, m_, o_) if o_.get("stale_since") else 0)
+            if o_["shop"] == "shoemarker" and o_.get("url"):
+                _KR_URL[(b_, m_)] = o_["url"]
     _IDX_PAGES[0] = 0
     shown = set()
     s0 = time.time()
@@ -7334,13 +7396,20 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
         x = items.get(i) or kept.get(i) or {}
         return bool(((x.get("m") or {}).get("KR") or {}).get("p"))
     # 새로 만드는 것은 목록 품번(판매 중·예정)의 그 색상 국내 값이 없을 때만 · 한 번 만든 모델 상품은 목록과 상관없이 유지(위에서 따로 다시 받음 — 색상 정가가 서로 달라지거나 SKU_DROP일 넘게 이전 값이면 뺌)
-    need = {(b, SKU_BRANDS[b]["q"](c)) for (b, c), st in tgt.items() if SKU_BRANDS[b].get("mfill") and st <= 1 and "KR" in SKU_BRANDS[b]["cc"] and not has_kr(iid(b, c))}
+    need = {(b, _mq(b, c)) for (b, c), st in tgt.items() if SKU_BRANDS[b].get("mfill") and st <= 1 and "KR" in SKU_BRANDS[b]["cc"] and not has_kr(iid(b, c))}
     need |= {(it_["brand"], str(it_.get("code"))) for it_ in mitems.values()}
+    # v1.68 판매처 모델 단위 채우기(어그·호카) — 모델 값은 색상 품번 일감 응답(그 색상이 판매처 모두에 없을 때 모델 번호로 물은 것)이나 받아 둔 모델 상품 일감(열쇠 = 모델)에서
+    mres = {}
+    for (b_, cc_, q_), r_ in res.items():
+        if cc_ == "KR" and SKU_BRANDS.get(b_, {}).get("mq") and isinstance(r_.get("got"), dict) and ("__model__" in r_["got"] or "__mixed__" in r_["got"]):
+            mres.setdefault((b_, _mq(b_, q_)), r_)
     for b, m_ in sorted(need):
+        if has_kr(iid(b, m_)):
+            continue   # v1.68 목록 품번 자체가 모델 번호이고 그 값이 있음(호카 색상 없는 품번 — 같은 품번 두 줄이 되지 않게)
         i = mid(b, m_)
         it = json.loads(json.dumps(mitems.get(i) or {"id": i, "brand": b, "name": None, "code": m_, "cat": None, "kind": "sku", "m": {}}, ensure_ascii=False))
         it["m"] = {cc: o for cc, o in (it.get("m") or {}).items() if cc == "KR" and isinstance(o, dict)}
-        r0 = r = res.get((b, "KR", m_))   # r0 = 그날 응답(받아 둔 모델 상품이 차례가 아니어도 — 원단·색상 정가 갈림 판단만)
+        r0 = r = res.get((b, "KR", m_)) or mres.get((b, m_))   # r0 = 그날 응답(받아 둔 모델 상품이 차례가 아니어도 — 원단·색상 정가 갈림 판단만) · v1.68 판매처 브랜드는 색상 일감 응답에서
         o = it["m"].get("KR")
         nd = bool(SKU_KR_YEARLY and o and o.get("seen") and i not in m_due)
         if nd:
@@ -7365,9 +7434,17 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                 it["fab"] = sorted(fab_)   # 국내 몰에 있는 원단(공개 상품 정보) — 묻지 않은 날 판단용
         if r and "got" in r and "__model__" in r["got"]:
             full, ex, name, hint, url, lvl = r["got"]["__model__"]
+            fam_ = lambda x: SHOP_FAM.get(x, x)
+            if o and (o.get("src"), fam_(o.get("shop"))) != (ex.get("src"), fam_(ex.get("shop"))):
+                o = None   # v1.68 판매처가 바뀜(29CM ↔ a-rt 등) — 새 값으로(앞 판매처 정가·기록을 이어 쓰지 않음 · 색상 값과 같게)
             o2, n, _ = apply_obs(dict(o or {}), full, ex, "KRW", td, b == "나이키", url, age, _sku_promo(today) if SKU_KR_YEARLY else None)   # 색상 값과 같은 가드(나이키 fullPrice는 가드 없음 · 크록스는 120일 할인 가드 — 검토 11/23)
             for k_ in ("sale", "sp", "sp_date", "sh", "off_seen"):
                 o2.pop(k_, None)   # 할인 표시는 안 붙임(색상마다 다를 수 있어)
+            for k_ in ("src", "shop", "via"):   # v1.68 판매처 모델 값 — 국내 판매처 정가 표시(m.KR.src "retail" · shop · via — ERP에 알림 · 색상 값과 같은 칸)
+                if ex.get(k_):
+                    o2[k_] = ex[k_]
+                else:
+                    o2.pop(k_, None)
             if o2.get("url") is None:
                 o2.pop("url", None)
             o2["lvl"] = "model"
@@ -7386,7 +7463,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                 it["cat"] = _sku_cat(it.get("name"), bcat.get(b, "shoe"))
             mout[i] = it
     for it in items.values():   # v1.37 같은 모델의 국내 모델 단위 값이 있는 색상은 kr_status를 달지 않음(ERP 규칙 ②로 확보 — 한 품번에 두 신호가 겹치지 않게)
-        if it.get("kr_status") and SKU_BRANDS.get(it["brand"], {}).get("mfill") and mid(it["brand"], SKU_BRANDS[it["brand"]]["q"](it["code"])) in mout:
+        if it.get("kr_status") and SKU_BRANDS.get(it["brand"], {}).get("mfill") and mid(it["brand"], _mq(it["brand"], it["code"])) in mout:
             it.pop("kr_status", None)
     out = [it for it in list(items.values()) + list(kept.values()) + list(mout.values())
            if alive(it) and (it["id"] in mout or it.get("code") not in rep_codes.get(it.get("brand"), set()))]   # 대표 상품이 된 품번은 뺌(같은 품번 두 줄이 되지 않게) · 모델 단위 상품은 남김(대표 상품 정가는 색상 중 가장 높은 값이라 색상 정가가 갈리는지 확인 안 함 — ERP는 lvl model을 먼저 씀 · 검토 11/23)
@@ -7397,7 +7474,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     # 개수는 실행 기록에도 안 찍음 · ERP는 파일의 d를 그대로 씀 · 검토 11/23)
     d_ = f"{td}.{os.urandom(4).hex()}"
     tags = {_kr_tag(kkey, f"{d_}|{r}") for (b, c), st_ in krs.items() if st_ == "none" and iid(b, c) not in oid
-            and not (SKU_BRANDS[b].get("mfill") and mid(b, SKU_BRANDS[b]["q"](c)) in mout) for r in raws.get((b, c), ())}
+            and not (SKU_BRANDS[b].get("mfill") and mid(b, _mq(b, c)) in mout) for r in raws.get((b, c), ())}
     npad = max(KR_NONE_PAD, -(-len(tags) // KR_NONE_PAD) * KR_NONE_PAD) - len(tags)
     if test or len(_sku_token()) >= KR_NONE_MIN_TOK:
         meta["kr_none"] = {"v": 1, "d": d_, "kc": _kr_tag(kkey, f"{d_}|check"),

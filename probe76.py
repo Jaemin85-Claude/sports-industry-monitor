@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 75차 — 어그·호카·리바이스 국내에 없는 색상의 같은 모델 국내 정가(모델 단위 채우기 가능 수 · 결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 76차 — price_fetch v1.68 판매처·리바이스 모델 단위 채우기 실제 코드(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -141,45 +141,35 @@ def none_codes():
 def main():
     t0 = time.time()
     pf._QUIET[0] = True
+    pf.SKU_MFILL_DAYS = 1
+    for s_ in ("r29", "art", "smk"):
+        pf._RETAIL_SEEN[s_] = True   # 실행 중 다른 일감이 판매처 검색 결과를 받은 상태와 같게
     N = none_codes()
     o = {"n_none": {b: len(v) for b, v in N.items()}}
     for b in ("어그", "호카"):
-        h0 = dict(pf.SKU_BRANDS[b])
         res = {}
-        for m_ in sorted({c.split("-")[0] for c in N.get(b, ())}):
+        for c in sorted(N.get(b, ())):
             if time.time() > T_END - 120:
-                res[m_] = "time"; continue
-            pf.SKU_BRANDS[b] = dict(h0, model=True)
+                res[c] = "time"; continue
+            q = pf.SKU_BRANDS[b]["q"](c)
             try:
-                g, n = pf._kr_retail(b, m_, [m_])
-                res[m_] = {k: (sorted(v) if isinstance(v, set) else [v[0], (v[1] or {}).get("cur_price"), (v[2] or "")[:40], v[5] if len(v) > 5 else None]) for k, v in g.items()}
+                g, n = pf._sku_fetch(b, "KR", q, [c], None)
+                res[c] = {k: (sorted(v) if isinstance(v, set) else ([v[0], {kk: v[1].get(kk) for kk in ("src", "shop", "via", "cur_price")}, (v[2] or "")[:30], v[5]] if isinstance(v, tuple) else v)) for k, v in g.items()}
             except Exception as e:
-                res[m_] = f"{type(e).__name__}: {str(e)[:120]}"
-            finally:
-                pf.SKU_BRANDS[b] = h0
-        o[b] = {"codes_per_model": collections.Counter(c.split("-")[0] for c in N.get(b, ())).most_common(), "res": res}
-    # 리바이스 — 국내 공식몰 목록(스타일 단위 값)
+                res[c] = f"{type(e).__name__}: {str(e)[:120]}"
+        o[b] = res
     try:
         b = "리바이스"
         ix = pf._sku_index(b, "KR", None, time.time() + 200)
-        h0 = dict(pf.SKU_BRANDS[b])
         res = {}
-        for c in sorted(N.get(b, ())):
-            q = pf._seg1(c)
-            ents = ix.get(q) or []
-            if not ents:
-                res[c] = "style absent"; continue
-            vs = [x for e in ents for x in e["vs"] if pf._seg1(x[0]) == q]
-            prices = sorted({round(max(x[1] or 0, x[2] or 0)) for x in vs})[:12]
-            pf.SKU_BRANDS[b] = dict(h0, model=True)
+        for st in sorted({pf._seg1(c) for c in N.get(b, ())}):
+            cs = sorted(c for c in N.get(b, ()) if pf._seg1(c) == st)
             try:
-                g, n = pf._shop_kr_pick(b, q, [c], ents, ix)
-                res[c] = {"n_vs": len(vs), "prices": prices, "got": {k: (sorted(v) if isinstance(v, set) else [v[0], v[5] if len(v) > 5 else None]) for k, v in g.items()}}
+                g, n = pf._sku_fetch(b, "KR", st, cs, ix)
+                res[st] = {k: (sorted(v) if isinstance(v, set) else ([v[0], (v[2] or "")[:30], v[5]] if isinstance(v, tuple) else v)) for k, v in g.items()}
             except Exception as e:
-                res[c] = {"n_vs": len(vs), "prices": prices, "err": f"{type(e).__name__}: {str(e)[:120]}"}
-            finally:
-                pf.SKU_BRANDS[b] = h0
-        o[b] = {"partial": ix.partial, "res": res}
+                res[st] = f"{type(e).__name__}: {str(e)[:120]}"
+        o[b] = res
     except Exception:
         o["levis_err"] = traceback.format_exc()[-800:]
     o["secs"] = int(time.time() - t0)
