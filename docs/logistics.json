@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21 11:07 KST",
+ "generated_at": "2026-12-21 12:24 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -24082,7 +24082,8 @@
    "odd_seen": []
   },
   "fetched": "2026-12-21",
-  "label": "관세청 국가별 수입 물동량"
+  "label": "관세청 국가별 수입 물동량",
+  "stale_since": "2026-12-21"
  },
  "vol_out": {
   "dataset": "15151809",
@@ -29490,7 +29491,8 @@
    "odd_seen": []
   },
   "fetched": "2026-12-21",
-  "label": "관세청 국가별 수출 물동량"
+  "label": "관세청 국가별 수출 물동량",
+  "stale_since": "2026-12-21"
  },
  "busan_calls": {
   "days": [
@@ -35617,46 +35619,37 @@
    "해협 통과",
    "항만 입항",
    "적출 거점 입항",
-   "전 세계 정시율",
-   "관세청 국가별 수입 물동량",
-   "관세청 국가별 수출 물동량"
+   "전 세계 정시율"
   ],
   "kept": [
    "관세청 해상 수입",
    "관세청 해상 수출",
    "관세청 항공 수입",
+   "관세청 국가별 수입 물동량",
+   "관세청 국가별 수출 물동량",
    "부산 입항 선박"
   ],
   "failed": []
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "50710089317",
+  "run": "50720653446",
   "tries": [
    {
     "n": 1,
-    "where": "172.171.x.x · Washington · AS8075 Microsoft Corporation",
-    "ok": false,
-    "blocked": false,
-    "at": "12-21 10:53"
-   },
-   {
-    "n": 2,
-    "where": "20.246.x.x · Virginia · AS8075 Microsoft Corporation",
-    "ok": false,
-    "blocked": false,
-    "at": "12-21 11:06"
-   },
-   {
-    "n": 3,
     "where": "3.42.x.x · Oregon · AS16509 Amazon.com, Inc.",
     "ok": false,
     "blocked": true,
-    "at": "12-21 11:07"
+    "at": "12-21 12:25"
    }
   ],
   "since": "2026-12-21",
   "keys": [
+   "kcs_sea_import",
+   "kcs_sea_export",
+   "kcs_air_import",
+   "vol_in",
+   "vol_out",
    "busan_calls"
   ]
  },
