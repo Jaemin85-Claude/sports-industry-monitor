@@ -1,13 +1,13 @@
-name: probe-kr98
+name: probe-kr99
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 98차 온더스팟 어그 검색 조각(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 99차 굿러너 공개 페이지 원문(평문 · 공개 상품만)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe98.py
+      - probe99.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr98.yml
+      - .github/workflows/probe-kr99.yml
 
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [struct, codes]
+        task: [raw]
     steps:
       - name: Wait for update-dashboard
         if: false
@@ -45,4 +45,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe98.py
+          python probe99.py
