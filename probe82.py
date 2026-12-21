@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 81차 — ① 언더아머·어그·반스 남은 빈칸을 판매처 검색 응답 그대로 ② 아직 안 본 국내 몰(사이트맵·쇼피파이 목록·상품 페이지)에 ERP 품번이 있는지(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 82차 — 81차에서 길이 보인 국내 몰·29CM 브랜드관 자세히 + 언더아머·어그·반스 빈칸을 실제 SKU 단계로(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -558,6 +558,150 @@ def r29_brand(keyword, codes, pages_n=3):
     return o
 
 
+# ---- 82차: 81차에서 길이 보인 곳 자세히 ----
+def hrefs(t, rx):
+    return list(dict.fromkeys(unescape(x) for x in re.findall(rx, t)))
+
+
+def deep_barbour(codes):
+    o = {"n_codes": len(codes)}
+    o["robots"] = kget("https://www.barbour.kr/robots.txt").text[:1500]
+    t = kget("https://www.barbour.kr/").text
+    links = hrefs(t, r'href="([^"]*goods_view\.php\?goodsNo=\d+)"')
+    cats = hrefs(t, r'href="([^"]*goods_list\.php\?cateCd=\d+)"')
+    o["n_links"], o["n_cats"] = len(links), len(cats)
+    ck = {NK(c): c for c in codes}
+    sty = {NK(c.split("-")[0]): c for c in codes}
+    pages = []
+    for u in links[:5]:
+        u = urllib.parse.urljoin("https://www.barbour.kr/", u)
+        try:
+            tt = kget(u).text
+            pi = page_info(tt)
+            pi["u"] = u
+            pi["codes_in_page"] = sorted(set(re.findall(r"\b([A-Z]{3}\d{4}[A-Z]{0,2}\d{0,2})\b", tt)))[:12]
+            pi["fixed"] = re.findall(r'set_goods_fixedPrice[^0-9]{0,20}([0-9.]+)', tt)[:2]
+            pi["hit_full"] = [c for k, c in ck.items() if k in NK(tt)]
+            pi["hit_sty"] = [s for s in sty if s in NK(tt)]
+            pages.append(pi)
+        except Exception as e:
+            pages.append({"u": u, "err": f"{type(e).__name__}: {str(e)[:150]}"})
+    o["pages"] = pages
+    # 목록 화면(분류) 3개 — 이름 안 품번
+    names = []
+    for cu in cats[:4]:
+        try:
+            tt = kget(urllib.parse.urljoin("https://www.barbour.kr/", cu)).text
+            names += re.findall(r"\b([A-Z]{3}\d{4}[A-Z]{0,2}\d{0,2})\b", tt)
+        except Exception as e:
+            o.setdefault("cat_err", []).append(f"{type(e).__name__}: {str(e)[:100]}")
+    o["list_codes"] = sorted(set(names))[:80]
+    o["hit_list_sty"] = sorted(s for s in sty if s in {NK(x)[:7] for x in names})
+    return o
+
+
+def deep_newera(codes):
+    o = {"n_codes": len(codes)}
+    o["robots"] = kget("https://www.neweracapkorea.com/robots.txt").text[:600]
+    t = kget("https://www.neweracapkorea.com/").text
+    links = hrefs(t, r'href="([^"]*shopdetail\.html\?branduid=\d+[^"]*)"')
+    o["n_links"] = len(links)
+    ck = {NK(c): c for c in codes}
+    o["home_hits"] = [c for k, c in ck.items() if k in NK(t)]
+    pages = []
+    for u in links[:6]:
+        u = urllib.parse.urljoin("https://www.neweracapkorea.com/", u)
+        try:
+            tt = kget(u).text
+            pi = page_info(tt)
+            pi["u"] = u
+            pi["num8"] = sorted(set(re.findall(r"(?<!\d)(\d{8})(?!\d)", tt)))[:12]
+            pi["hit_full"] = [c for k, c in ck.items() if k in NK(tt)]
+            pages.append(pi)
+        except Exception as e:
+            pages.append({"u": u, "err": f"{type(e).__name__}: {str(e)[:150]}"})
+    o["pages"] = pages
+    return o
+
+
+def deep_rab(codes):
+    o = {"n_codes": len(codes)}
+    t = kget("https://rab.equipment/kr/mens/all-jackets").text
+    hs = hrefs(t, r'href="(https://rab\.equipment/kr/[^"#?]+)"')
+    o["hrefs_sample"] = hs[:80]
+    o["n_hrefs"] = len(hs)
+    o["jsonld_types"] = re.findall(r'"@type"\s*:\s*"([A-Za-z]+)"', t)[:20]
+    prod = [h for h in hs if h.count("-") >= 2 and not any(x in h for x in ("/mens/", "/womens/", "/kids/", "/collections/", "/customer", "/checkout"))]
+    o["prod_guess"] = prod[:20]
+    ck = {NK(c): c for c in codes}
+    sty = {NK("-".join(c.split("-")[:2])): c for c in codes}
+    pages = []
+    for u in prod[:5]:
+        try:
+            tt = kget(u).text
+            pi = page_info(tt)
+            pi["u"] = u
+            pi["pg"] = re.findall(r'"productGroupID"\s*:\s*"([^"]+)"', tt)[:2]
+            pi["hit_full"] = [c for k, c in ck.items() if k in NK(tt)]
+            pi["hit_sty"] = [s for s in sty if s in NK(tt)]
+            pages.append(pi)
+        except Exception as e:
+            pages.append({"u": u, "err": f"{type(e).__name__}: {str(e)[:150]}"})
+    o["pages"] = pages
+    return o
+
+
+def deep_bearpaw(codes):
+    o = {"n_codes": len(codes)}
+    t = kget("https://bearpaw.co.kr/").text
+    cats = [u for u in hrefs(t, r'href="(/category/[^"]+?/\d+/)"')]
+    o["cats"] = cats[:30]
+    names = set(re.findall(r"\b(K\d{7}[A-Z]{2}-[A-Z])\b", t.upper()))
+    for cu in cats[:14]:
+        for pg in (1, 2):
+            try:
+                tt = kget(urllib.parse.urljoin("https://bearpaw.co.kr/", cu) + (f"?page={pg}" if pg > 1 else "")).text
+                names |= set(re.findall(r"\b(K\d{7}[A-Z]{2}-[A-Z])\b", tt.upper()))
+            except Exception as e:
+                o.setdefault("err", []).append(f"{type(e).__name__}: {str(e)[:80]}")
+    o["n_kr_codes"] = len(names)
+    o["kr_sample"] = sorted(names)[:40]
+    hit = {}
+    for c in codes:
+        m = re.match(r"(\d{4})([A-Z])-(\d{3})$", c.strip().upper())
+        if m:
+            k = [n for n in names if n.startswith("K" + m.group(1) + m.group(3)) and n.endswith("-" + m.group(2))]
+            hit[c] = k
+            if not k:
+                hit[c + "|style"] = sorted(n for n in names if n.startswith("K" + m.group(1)))[:6]
+    o["hit"] = hit
+    return o
+
+
+def r29_codes(brand_hint, codes, q_of=lambda c: c, pages_n=1):
+    out = {}
+    for c in codes[:12]:
+        q = q_of(c)
+        try:
+            d = json.loads(pf.get(pf.R29_SEARCH.format(urllib.parse.quote(q))).text)
+            its = [x for x in (d.get("data") or []) if isinstance(x, dict)]
+            rows = [{"nm": x.get("itemName"), "b": f"{x.get('frontBrandNameEng')}#{x.get('frontBrandNo')}", "cp": x.get("consumerPrice"), "no": x.get("itemNo")} for x in its[:10]]
+            sel = []
+            for x in its[:pages_n]:
+                try:
+                    tt = pf.get(f"{pf.R29_WWW}/products/{x['itemNo']}").text
+                    sm = re.search(r'<td[^>]*data-stn-id="[^"]*_상호명"[^>]*>\s*([^<]{1,60}?)\s*<', tt)
+                    sel.append({"no": x.get("itemNo"), "seller": sm.group(1) if sm else None,
+                                "strike": re.findall(r'"StrikethroughPrice"[^}]{0,80}"price"\s*:\s*"?([0-9.]+)', tt)[:2],
+                                "offer": re.findall(r'"offers"\s*:\s*\{[^}]{0,200}"price"\s*:\s*"?([0-9.]+)', tt)[:2]})
+                except Exception as e:
+                    sel.append({"err": f"{type(e).__name__}: {str(e)[:100]}"})
+            out[c] = {"q": q, "n": len(its), "rows": rows, "sel": sel}
+        except Exception as e:
+            out[c] = {"err": f"{type(e).__name__}: {str(e)[:150]}"}
+    return out
+
+
 SCAN = json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "probe81_cfg.json")).read())
 
 
@@ -610,6 +754,68 @@ def main():
         run("c24_9house", lambda: cafe24_search("https://9house.co.kr", cod("BAREBONES")))
         run("c24_dickies", lambda: cafe24_search("https://dickieskr.com", cod("DICKIES")))
         o["sD"] = d
+    elif TASK == "deep":
+        cod = lambda *ns: erp_codes_for(raw, ns)
+        d = {}
+        def run(k, f):
+            try:
+                d[k] = f()
+            except Exception:
+                d[k] = {"err": traceback.format_exc()[-800:]}
+        ugg = [str(it.get("code") or "").strip().upper() for it in raw if isinstance(it, dict) and pf._SKU_AL.get(pf._SKU_KEY(str(it.get("brand") or ""))) == "어그"
+               and str(it.get("status") or "").lower() != "planned"]
+        uggk = sorted({c for c in ugg if re.match(r"^\d{4,7}K-", c)})
+        d["ugg_k_count"] = {"all": len(set(ugg)), "k": len(uggk)}
+        run("r29_ugg_k", lambda: r29_codes("UGG", uggk, pages_n=1))
+        run("r29_patagonia", lambda: r29_codes("PATAGONIA", cod("PATAGONIA"), q_of=lambda c: c.split("-")[0], pages_n=1))
+        run("r29_lacoste", lambda: r29_codes("LACOSTE", cod("LACOSTE"), q_of=lambda c: c.split("-")[0], pages_n=1))
+        run("barbour", lambda: deep_barbour(cod("BARBOUR")))
+        run("newera", lambda: deep_newera(cod("NEW ERA", "NEWERA")))
+        run("rab", lambda: deep_rab(cod("RAB")))
+        run("bearpaw", lambda: deep_bearpaw(cod("BEARPAW")))
+        o["deep"] = d
+    elif TASK == "ua10":
+        P = json.load(open("docs/prices.json"))
+        key = hashlib.pbkdf2_hmac("sha256", tok.encode(), b"kr-none|v1", pf.KR_NONE_ITER, 32)
+        r = count(P, raw, key)
+        unc = {b: v for b, v in (r.get("unc") or {}).items() if b in ("언더아머", "어그", "반스")}
+        rawb = {}
+        for it in raw:
+            if isinstance(it, dict):
+                rb = str(it.get("brand") or "?")
+                b = pf._SKU_AL.get(pf._SKU_KEY(rb))
+                if b:
+                    rawb.setdefault(b, rb)
+        test = [{"brand": rawb.get(b, b), "code": c, "status": "selling"} for b, cs in unc.items() for c in cs]
+        o["unc"] = unc
+        os.environ[pf.SKU_ENV_TEST] = json.dumps(test, ensure_ascii=False)
+        rep_codes = collections.defaultdict(set)
+        for p in pf.PRODUCTS:
+            rep_codes[p["brand"]].add(pf._sku_norm(p["code"]))
+        rep_items = [it for it in P.get("items") or [] if it.get("kind") != "sku"]
+        import io, contextlib
+        now = datetime.datetime.now(pf.KST); today = now.date()
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                items, meta = pf.sku_stage(P, time.time(), today, today.isoformat(), rep_codes, rep_items)[:2]
+            want = {(b, pf._sku_norm(c)) for b, cs in unc.items() for c in cs}
+            res = {}
+            for it in items:
+                b = it.get("brand")
+                k = (b, pf._sku_norm(it.get("code")))
+                mk = "-model-" in str(it.get("id")) and any(b == b2 and str(c2).startswith(str(it.get("code"))) for (b2, c2) in want)
+                if k in want or mk:
+                    kr = (it.get("m") or {}).get("KR") or {}
+                    res[it["id"]] = {"code": it.get("code"), "p": kr.get("p"), "lvl": kr.get("lvl"), "shop": kr.get("shop"), "stale": kr.get("stale_since"),
+                                     "why": kr.get("why"), "kr_status": it.get("kr_status")}
+            o["res"] = res
+            kn = (meta or {}).get("kr_none") if isinstance(meta, dict) else None
+            o["kr_none_n"] = len((kn or {}).get("tags") or []) if isinstance(kn, dict) else None
+        except Exception:
+            o["err"] = traceback.format_exc()[-1500:]
+        lg = buf.getvalue().splitlines()
+        o["log"] = [l[:400] for l in lg if any(x in l for x in ("언더아머", "어그", "반스", "SKU 정가", "판매처", "a-rt", "29CM"))][-200:]
     elif TASK.startswith("art"):
         key = hashlib.pbkdf2_hmac("sha256", tok.encode(), b"kr-none|v1", pf.KR_NONE_ITER, 32)
         P = json.load(open("docs/prices.json"))
