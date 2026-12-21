@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.67: (대표 지시 12/21 '국내 SKU 계속 늘려주세요') 국내 SKU 2곳 — ① 도이터 = 국내 공식몰(www.deuterkorea.co.kr 카페24 · 디케이크리에이션 — deuter.com 나라별 공식 수입사 목록과 같음) 모델 번호 검색(CAFE24_SKU — 컨버스·락포트와 같은 길) → 상품 이름(<title>·og:title)에 모델 번호(7자리)가 따로 떨어진 숫자로 있는 상품 페이지의 카페24 정가(deuter_price) · 한 페이지에 모든 색상·정가 하나라 모델 단위(model · 값 lvl "model" · code = 모델 번호 — ERP 규칙 ②) · 색상 선택지에 따로 붙는 값(+n원)이 있으면 안 씀 · ② 수페르가 = 국내 공식몰(www.superga.co.kr 카페24 · 브랜드네트웍스) 사이트맵 상품 주소 이름 끝 품번(s000010f83 = S000010-F83 · 앞 낱말에 붙은 꼴도 — _superga_index) → 상품 이름에 이 품번이 있는 상품 페이지의 카페24 정가(superga_price · 회원 전용 혜택 페이지는 건너뜀) · 사이트맵에 없는 품번은 사이트맵 7일 확인(smwait "kr" — 대표 결정 12/17 · 품번 꼴이 아닌 상품 주소가 있으면 덜 끝난 색인) · 근거: 임시 시험 68~70차(GitHub 서버 · ERP 품번·결과는 암호화) · 시험해 보고 안 넣은 곳: 큰 판매처 robots.txt 다시 확인 (무신사·SSF샵·SSG·현대H몰·더현대·한섬·아이디룩·A.P.C. 코리아 = robots.txt가 막음 · LF몰·SI빌리지·11번가 = 연결 안 됨 · W컨셉·롯데ON = robots.txt부터 HTTP 403 · 컬리 상품 페이지는 허용이나 수입사 자체 품번) · AK몰(파산 안내 화면) · 칼하트 WIP 국내 공식몰(검색·목록이 화면 스크립트 — 목록 품번은 대부분 메인라인) · 데우스·노아 국내 몰(상품 페이지에 품번 없음) · 알트라(국내 공식몰 54쪽 모두 글로벌 품번 없음) · 로바(상품 페이지에 아티클 번호 없음) · PXG(라이선스사 자체 품번) · 페라가모 한국(HTTP 403) · 구찌 한국(robots.txt 시간 초과) · 디올(목록 품번 주소 404).
 v1.66: (대표 결정 12/19 '권장대로' — 공식몰 전체 목록에 없는 지난 시즌 품번) 국내 SKU 2곳을 사이트맵 7일 확인(v1.60 '7일 연속이면 빼기')에 넣음 — ① 이자벨마랑(ERP 브랜드 표기 ISABEL MARANT·ISABEL MARANT ETOILE) = 브랜드 한국 몰(intl.isabelmarant.com/ko-kr 쇼피파이 · 원화 — 국내 공식 수입사 LF몰은 우리 봇을 막음)
     상품 목록 전체(_im_index · 12/19 임시 시험 62차 2,202개 · 끝까지 받음)의 상품 품번 = 상품 주소 이름 첫 칸(bf0140fab2c03m01bk-…) · 그림 파일 이름(24EBF0140FA-B2C03M-01BK-F.jpg)에서
     시즌 머리(연도 2 + 글자 1)를 뗀 글자 — ERP 품번도 시즌 머리를 떼고 기호를 뺀 열쇠로 물음(_im_key · 같은 상품이 다른 시즌에 다시 나와도 있음으로) · 목록에 없으면 7일 확인 ·
@@ -577,7 +578,7 @@ PACE_EXTRA = {"arcteryx.jp": "shopify", "dragondiffusion.com": "shopify",   # v1
               "www.keenfootwear.kr": "godo", "www.oofos.co.kr": "godo",
               "search-api.29cm.co.kr": "29cm", "www.29cm.co.kr": "29cm",
               "grandstage.a-rt.com": "a-rt", "abcmart.a-rt.com": "a-rt", "plus.shoemarker.co.kr": "smk",
-              "kr.stussy.com": "shopify", "www.amiparis.com": "shopify", "levi.co.kr": "shopify", "rockportkorea.com": "cafe24", "www.deuterkorea.co.kr": "cafe24", "www.superga.co.kr": "cafe24",
+              "kr.stussy.com": "shopify", "www.amiparis.com": "shopify", "levi.co.kr": "shopify", "rockportkorea.com": "cafe24", "www.deuterkorea.co.kr": "cafe24", "www.superga.co.kr": "cafe24", "superga.co.kr": "cafe24",
               "intl.isabelmarant.com": "shopify", "shopmelissa.kr": "cafe24"}   # v1.66 이자벨마랑 한국 몰(쇼피파이)·멜리사 국내 공식몰(카페24)   # v1.50 리바이스(쇼피파이)·락포트(카페24) 국내 몰   # v1.42 국내 판매처 그랜드스테이지·ABC마트(같은 회사 a-rt.com — 한 줄) · v1.40 국내 판매처 29CM(검색 주소·상품 페이지) — 두 주소를 한 줄로     # SFCC형 몰(푸마·언더아머·써코니 해외)은 브랜드마다 따로 운영(자체 CDN)이라 넣지 않음 — 사이트별 간격만
 HOST_GAP = {"www.salomon.com": 8, "www.gentlemonster.com": 10, "www.camper.com": 5}   # v1.51 캠퍼 robots.txt Crawl-delay 5   # v1.50 젠틀몬스터 국내 몰 — 12/13 시험에서 3초 간격 요청 몇 번 뒤 HTTP 202 대기 화면(봇 확인으로 보고 멈춤) → 천천히   # 초 — 같은 사이트 요청 사이 최소 간격(v1.3 · 10/22 브랜치 시험에서 살로몬 해외가 9번째 요청 뒤 403 — 천천히 요청)
 HOST_CAP = {"www.salomon.com": 8}   # v1.8 한 실행에서 그 사이트에 보낼 상품 페이지 요청 수 — 살로몬 해외는 간격과 상관없이 10번째 요청에서 403(10/22·10/23·10/26 실행 4번 모두)
@@ -4000,7 +4001,7 @@ DD_KOLON = {"W2BAS26023": None, "W2BAS26024": "8943", "W2BAS26025": "8892", "W2B
 DD_NOGLOB = ("juventus",)   # v1.63 표에서 글로벌 번호가 없는(None) 코오롱몰 모델의 영문 이름 — 글로벌 몰 상품 이름에 나타나면 그 모델 번호를 몰라 '없음'을 정하지 않음
 DD_GLOBAL = "https://dragondiffusion.com"
 KOLON_PAGES = 10   # v1.46 목록 쪽 한도(쪽마다 60개 — 넘으면 덜 끝난 색인)
-SKU_KR_HOSTS = ("shopmelissa.kr", "intl.isabelmarant.com", "www.mlb-korea.com", "www.camper.com", "www.timberland.co.kr", "www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com", "www.deuterkorea.co.kr", "www.superga.co.kr")   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
+SKU_KR_HOSTS = ("shopmelissa.kr", "intl.isabelmarant.com", "www.mlb-korea.com", "www.camper.com", "www.timberland.co.kr", "www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com", "www.deuterkorea.co.kr", "www.superga.co.kr", "superga.co.kr")   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
 R29_SEARCH = "https://search-api.29cm.co.kr/api/v4/products?keyword={}"   # v1.40 29CM 화면이 부르는 검색 주소 — 품번으로 상품을 찾는 데만(대표 결정 11/23 '네' · robots.txt 없음(404) = 허용)
 R29_WWW = "https://www.29cm.co.kr"
 R29_HOSTS = ("search-api.29cm.co.kr", "www.29cm.co.kr")
@@ -4238,8 +4239,10 @@ def superga_price(html, code):
 def _superga_index(stop=None):
     """v1.67 수페르가 국내 공식몰 사이트맵 → {품번 'S000010-F83': [주소]} — 상품 주소 /product/{이름}/{번호}/ 의 이름 끝(s000010f83 = 스타일 7자 S+숫자+5자 + 색상 2~6자)
     (12/21 임시 시험 68차: 상품 264개 · 끝까지 받음) · 이름 끝 칸이 품번 꼴이 아닌 상품이 있으면 덜 끝난 색인(어느 품번인지 몰라 사이트맵에 없는 품번을 '없음'으로 세지 않음)"""
-    us = _sm_walk([SUPERGA_KR + "/sitemap.xml"], urllib.parse.urlsplit(SUPERGA_KR).netloc, "/product/", max_maps=6,
-                  budget=max(5, min(90, stop - time.time())) if stop else 90)
+    bud = lambda: max(5, min(90, stop - time.time())) if stop else 90
+    us = _sm_walk([SUPERGA_KR + "/sitemap.xml"], "superga.co.kr", "/product/", max_maps=6, budget=bud())   # 사이트맵 상품 주소는 www 없는 주소(12/21 임시 시험 70차)
+    if not us and not us.partial:
+        us = _sm_walk([SUPERGA_KR + "/sitemap.xml"], "www.superga.co.kr", "/product/", max_maps=6, budget=bud())
     out = _Idx(); out.partial = us.partial; out.nocode = []
     for u in us:
         seg = [x for x in urllib.parse.urlsplit(u).path.split("/") if x]

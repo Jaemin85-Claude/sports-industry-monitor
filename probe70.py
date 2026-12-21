@@ -117,7 +117,7 @@ def main():
         o["sg_ix"] = {"n": len(ix), "partial": ix.partial, "nocode": [urllib.parse.unquote(u)[-70:] for u in ix.nocode][:10],
                       "samp": sorted(ix)[:8], "multi": [k for k, v in ix.items() if len(v) > 1][:5]}
         res = {}
-        for c in U.get(H("SUPERGA"), []):
+        for c in U.get(H("수페르가"), []):
             try:
                 g, n = pf._sku_fetch("수페르가", "KR", c, [c], ix)
                 res[c] = {k: (list(v) if isinstance(v, set) else [v[0], (v[1] or {}).get("cur_price"), v[2], v[4], v[5]]) for k, v in g.items()}
@@ -134,7 +134,7 @@ def main():
     # 도이터 목록 품번 → 모델 번호로
     try:
         res = {}
-        for c in U.get(H("DEUTER"), []):
+        for c in U.get(H("도이터"), []):
             q = pf.SKU_BRANDS["도이터"]["q"](c)
             try:
                 g, n = pf._sku_fetch("도이터", "KR", q, [q], None)
