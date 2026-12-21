@@ -1,14 +1,14 @@
-name: probe-kr86
+name: probe-kr88
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 86차 스타일로 29CM·a-rt 판매자 찾기(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 88차 v1.71 실제 SKU 단계(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe86.py
-      - probe86_h.json
+      - probe88.py
+      - price_fetch.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr86.yml
+      - .github/workflows/probe-kr88.yml
 
 permissions:
   contents: read
@@ -20,9 +20,8 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      max-parallel: 2
       matrix:
-        task: [g0, g1, g2, g3]
+        task: [t171]
     steps:
       - name: Wait for update-dashboard
         if: false
@@ -43,8 +42,8 @@ jobs:
         env:
           PROBE_TASK: ${{ matrix.task }}
           PYTHONUNBUFFERED: "1"
-          BUDGET: "720"
+          BUDGET: "780"
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe86.py
+          python probe88.py

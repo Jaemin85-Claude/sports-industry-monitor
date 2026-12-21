@@ -3302,7 +3302,8 @@ SKU_ALIAS = {   # 목록의 브랜드 표기(띄어쓰기·기호·대소문자 
     "멜리사": "melissa|멜리사|minimelissa|mini melissa|미니멜리사",
     "도이터": "deuter|도이터",
     "파타고니아": "patagonia|파타고니아",
-    "라코스테": "lacoste|라코스테"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
+    "라코스테": "lacoste|라코스테",
+    "수페르가": "superga|수페르가"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
 _SKU_KEY = lambda s: re.sub(r"[\s\-_.'’()]+", "", str(s or "")).lower()
 _SKU_AL = {_SKU_KEY(a): k for k, v in SKU_ALIAS.items() for a in [k] + v.split("|")}
 CROCS_HOST = {"KR": "www.crocs.co.kr", "US": "www.crocs.com", "GB": "www.crocs.co.uk", "DE": "www.crocs.de", "JP": "www.crocs.co.jp"}
@@ -3349,6 +3350,11 @@ def _pata_tok(q):
 def _lac_tok(q):
     """v1.70 라코스테 스타일 → 29CM 상품 이름 속 꼴 — 스타일-시즌('AB123C-56N HDE' · 신발은 '-' 없이 'AB1234M56G 042') · 시즌이 붙은 꼴만(이름 속 모델 이름('스타일 LIGHT' 같은 낱말)과 맞추지 않게)"""
     return re.escape(str(q).upper()) + r"-?\d{2}[A-Z]"
+
+
+def _sg_tok(q):
+    """v1.71 수페르가 스타일(영문 1 + 숫자 6) → 29CM 상품 이름 속 꼴 — 스타일 바로 뒤 색상 3자('스타일AB2' 꼴 · 붙여 씀) · 색상이 붙은 꼴만"""
+    return re.escape(str(q).upper()) + r"[0-9A-Z]{3}"
 
 
 def _alessi_tok(q):
@@ -3435,6 +3441,9 @@ SKU_BRANDS = {
     #   국내 판매처 브랜드(v1.55 판매처에 깨끗이 없으면 국내 정가 없음) · 12/21 임시 시험 81·82차
     "파타고니아": {"slug": "patagonia", "cc": ("KR",), "q": _sku_model, "rx": r"^\d{5}(-[A-Z]{3,4})?$", "model": True, "r29": ("PATAGONIA", "34278", ("파타고니아코리아",)), "r29_tok": _pata_tok, "cat": "wear"},
     "라코스테": {"slug": "lacoste", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{3,4}[A-Z]?(-[0-9A-Z]{3})?$", "model": True, "r29": ("LACOSTE", "104193", ("동일라코스테",)), "r29_tok": _lac_tok, "cat": "wear"},
+    # v1.71 수페르가 = 29CM 수페르가 브랜드관(1233)의 국내 공식 수입사 판매자 브랜드네트웍스(주) 상품 — 상품 이름 속 스타일 + 색상 3자(붙여 씀 — _sg_tok) · 모델 단위(ERP 규칙 ②) ·
+    #   국내 공식몰(superga.co.kr)은 묶음('균일가') 상품 페이지가 있어 '없음'을 정할 수 없던 곳(v1.67) · 12/21 임시 시험 86차(스타일로 29CM·a-rt 검색 — 아직 못 읽는 브랜드 모두)
+    "수페르가": {"slug": "superga", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]\d{6}(-[0-9A-Z]{3})?$", "model": True, "r29": ("SUPERGA", "1233", ("브랜드네트웍스",)), "r29_tok": _sg_tok, "cat": "shoe"},
 }
 
 
