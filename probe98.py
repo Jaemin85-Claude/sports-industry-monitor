@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 97차 — 온더스팟 상품 페이지·굿러너 검색 화면 원문 조각(공개 상품만 · 평문)
+# 임시 시험(병합 안 함 · PR 전에 지움): 98차 — 온더스팟 검색 조각으로 어그 품번 찾기(ERP 품번 대조는 암호화) + 조각·상품 페이지 가격 칸(공개 상품 평문)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -261,44 +261,42 @@ def show(lab, t):
 
 
 
-def around(t, pats, w=500, n=2):
-    out = []
-    for p in pats:
-        for m in list(re.finditer(p, t))[:n]:
-            out.append((p, re.sub(r"\s+", " ", t[max(0, m.start() - 200): m.start() + w])))
-    return out
+def frag(q):
+    return pf.get(OTS + "/display/search-word/result/list?searchWord=" + urllib.parse.quote(q) + "&page=1&perPage=40").text
 
 
 def main():
-    for h in ("goodrunner.co.kr", "www.onthespot.co.kr"):
-        pf.HOST_GAP[h] = 3
-    for path in ("/product?prdtNo=2010119130", "/product?prdtNo=2010131787"):
+    pf.HOST_GAP["www.onthespot.co.kr"] = 3
+    if TASK == "struct":
+        t = frag("1016222")
+        print("조각 원문(1016222):", re.sub(r"\s+", " ", t)[:2500])
+        r = pf.get(OTS + "/product?prdtNo=2010119130")
+        print("상품 meta:", re.findall(r'<meta[^>]+(?:property|name)="(?:product:[^"]+|og:price[^"]*)"[^>]*>', r.text)[:8])
+        print("가격 꼴:", sorted(set(re.findall(r"\d{3},\d{3}", r.text)))[:10], "NRMAL" in r.text, "prdtNo" in r.text)
+        return
+    raw, tok = erp_list()
+    if not isinstance(raw, list):
+        enc_out({"err": "목록 못 받음"}); return
+    key = hashlib.pbkdf2_hmac("sha256", tok.encode(), b"kr-none|v1", pf.KR_NONE_ITER, 32)
+    pf._QUIET[0] = True
+    P = snap("main")
+    rows = [r for r in classify(P, raw, key) if r["b"] == "어그"]
+    out = {"rows": [{k: r[k] for k in ("c", "st")} for r in rows], "q": {}}
+    for s in sorted({seg(r["c"]) for r in rows}):
         try:
-            r = pf.get(OTS + path)
-            t = r.text
-            print("=== 온더스팟", path, "HTTP", r.status_code, "len", len(t), "url", r.url)
-            for p, s in around(t, [r"스타일", r"색상", r"(?i)style-code", r"(?i)color-code", r"(?i)normal-price", r"(?i)sell-price", r"ld\+json", r"(?i)og:title", r"(?i)prdtName|prdt-name"], 600, 2):
-                print("  [", p, "]", s[:800])
+            t = frag(s)
+            out["q"][s] = {"n": re.findall(r"result-cnt[^>]*>\s*(\d+)", t)[:1], "cards": re.findall(r'prdtNo=(\d{6,14})', t)[:10],
+                           "txt": re.sub(r"\s+", " ", pf.unescape(re.sub(r"<[^>]+>", " ", t)))[:600]}
         except Exception as e:
-            print("온더스팟 오류", type(e).__name__, str(e)[:200])
-    for kw in ("1162012", "ZZQX99999"):
-        try:
-            r = pf.get(GR + "/product/search.html?keyword=" + kw)
-            t = r.text
-            print("=== 굿러너 검색", kw, "len", len(t))
-            for p, s in around(t, [r"xans-search-result", r"(?i)prdList", r"noData|검색결과가 없|검색된 상품이 없|0개의 상품|개의 상품이 검색", r"(?i)searchResult|search_result"], 700, 3):
-                print("  [", p, "]", s[:900])
-        except Exception as e:
-            print("굿러너 오류", type(e).__name__, str(e)[:200])
-    try:
-        t = pf.get(GR + "/product/detail.html?product_no=4796").text
-        print("=== 굿러너 상품 4796 len", len(t))
-        for p, s in around(t, [r"상품코드", r"span_product_price_custom", r"span_product_price_text", r"span_product_price_sale", r"product:price:amount", r"(?i)\"@type\"\s*:\s*\"Product", r"option_stock_data"], 500, 2):
-            print("  [", p, "]", s[:700])
-    except Exception as e:
-        print("굿러너 상품 오류", type(e).__name__, str(e)[:200])
+            out["q"][s] = {"err": f"{type(e).__name__}: {str(e)[:150]}"}
+    enc_out(out)
 
 
 if __name__ == "__main__":
     import requests
-    main()
+    try:
+        main()
+    except Exception:
+        if TASK == "struct":
+            raise
+        enc_out({"err": traceback.format_exc()[-1500:]})
