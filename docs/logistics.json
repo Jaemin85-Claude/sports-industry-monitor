@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21 16:19 KST",
+ "generated_at": "2026-12-21 16:32 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35660,6 +35660,13 @@
     "ok": false,
     "blocked": false,
     "at": "12-21 16:20"
+   },
+   {
+    "n": 2,
+    "where": "130.131.x.x · Iowa · AS8075 Microsoft Corporation",
+    "ok": false,
+    "blocked": false,
+    "at": "12-21 16:33"
    }
   ],
   "keys": [
