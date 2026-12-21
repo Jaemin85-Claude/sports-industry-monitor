@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.70: (12/21 대표 지시 '국내 SKU 계속 늘려주세요') 임시 시험 81~83차(GitHub 서버 · ERP 품번·결과는 암호화) + 국내 원화 판매처 조사(브랜드 이름만 · 조사 10묶음 + 검증) — ① 어그 아동 품번(…K-CHE)은 29CM 'UGG KIDS' 브랜드관(123762 · 29CM 직접 판매)에 있어 어그 29CM 브랜드관이 하나뿐이라 '거의 같음'(미확인)으로 남던 것 → r29_more(같은 판매자 규칙의 다른 브랜드관도 받음) · ② 파타고니아 = 29CM 파타고니아 브랜드관(34278)의 국내 법인 판매자 (주)파타고니아코리아 상품(국내 공식몰 patagonia.co.kr은 검색을 robots.txt가 막음) — 상품 이름 속 스타일 + 시즌(스타일 5자리 + 영문 1 + 숫자 1 — _pata_tok · 시즌 없는 숫자는 다른 브랜드 상품 이름 속 같은 숫자와 맞추지 않게) · 모델 단위(스타일 색상 정가가 모두 같을 때만 · code = 스타일 — ERP 규칙 ②) · 국내 판매처 브랜드라 29CM에 깨끗이 없으면 국내 정가 없음(v1.55) · ③ 라코스테 = 29CM 라코스테 브랜드관(104193)의 국내 라이선스사 판매자 (주)동일라코스테(lacoste.com/kr은 HTTP 403) — 스타일-시즌(신발은 '-' 없이 — _lac_tok · 이름 속 모델 이름 낱말과 맞추지 않게) · 모델 단위 · 시험해 보고 안 넣은 곳: 단톤(브랜드 한국 경로 danton.com/en-kr 원화 목록 193개는 DNB… 품번 — ERP 품번 체계(DT-…)와 달라 '없음'으로도 셀 수 없음) · 메종마르지엘라 ko-kr(사이트가 막음) · 스케쳐스 코리아(skecherskorea.co.kr HTTP 403) · 에코(Vercel 429) · 캉골(해외 접속 차단 화면) · 휠라·칼하트 WIP·팝마트·비비안웨스트우드(국내 몰 품번 체계가 ERP와 다름) · 랩(국내 경로 목록이 화면 스크립트) · 베어파우(국내 K 품번에 ERP 스타일 없음) · 잔스포츠·로바(국내 몰에 ERP 스타일이 거의 없음) · 언더아머 남은 빈칸은 판매처 모두 없음(실제 SKU 단계 — 차례가 오면 국내 정가 없음) · 뉴에라 국내 공식몰은 상품 페이지 mpn = 글로벌 8자리 품번(찾는 길은 다음 차례).
 v1.69: (12/21 v1.68 배포 뒤 확인 · 대표 지시 '국내 SKU 계속 늘려주세요') 판매처 모델 단위 채우기(어그·호카)가 배포 첫날 거의 안 돎 — 지난번 '없음' 색상은 새로 묻기 뒤로 밀려(v1.56 · 7일에 하루만 예전 순서) 남은 차례가 있는 날엔 못 묻고, 모델 차례 날(모델 번호 해시로 7일에 하루)과 색상의 예전 순서 날이 따로라 겹치는 날이 드묾 → 모델 차례 날에는 그 모델의 지난번 '없음' 색상 일감 하나(판매 중·예정 · 받아 둔 국내 값 없음 · 모델 번호가 품번과 다름 · 목록에 모델 번호 품번이 없고 받아 둔 모델 상품·국내 값이 있는 모델 번호 품번이 없는 모델 — _sku_fetch가 모델로 물을 수 있는 경우와 같게 · 모델마다 한 일감만 — 한 실행에 모델 조회는 한 번)를 예전 순서로 물음(요청 수는 그대로 — 색상은 매일 묻는 품번 · 모델은 7일에 하루) · 독립 검토 12/21 반영.
 v1.68: (대표 지시 12/21 '국내 SKU 계속 늘려주세요' · 대표 결정 11/23 '2가' — 같은 모델 다른 색상의 국내 정가로 채움) 모델 단위 채우기를 국내 판매처 브랜드와 리바이스로 넓힘 — ① 어그·호카(mfill · mq = 색상 품번 → 모델 번호): 목록 색상이 판매처(29CM·그랜드스테이지·ABC마트·슈마커 플러스 — 그 브랜드 차례) 모두에 깨끗이 없을 때(__rnone__)만 같은 일감에서 모델 번호로 판매처 차례를 다시 물어(_kr_model — 언더아머·아식스 a-rt와 같은 모델 단위 읽기: 그 모델 국내 색상 정상가가 모두 같을 때만 · 검색 결과가 한 쪽보다 많으면 안 씀 · 판매처마다 갈리면 __mixed__) 값이면 모델 상품(id s-브랜드-model-모델 · code = 모델 번호 · m.KR.lvl "model" · 판매처 표시 src "retail"·shop·via 그대로 — ERP 규칙 ②)으로 · 이 스레드만 모델 단위로 읽음(_MFORCE — SKU_BRANDS를 바꾸지 않음) · 같은 모델은 한 실행에 한 번(_MF_SEEN)·모델 번호 해시로 7일에 하루(SKU_MFILL_DAYS — 요청을 늘리지 않게) · 모델로 묻다 못 받으면 색상 답(없음) 그대로 · 받아 둔 모델 상품은 그 상품 차례에 모델 번호 일감(색상 품번 없음)으로 다시 받고 받아 둔 판매처부터(_KR_PREF 고정) · 판매처가 바뀌면 새 값(앞 판매처 기록을 이어 쓰지 않음) · 목록 품번 자체가 모델 번호이고 값이 있으면(호카 색상 없는 품번) 모델 상품을 따로 만들지 않음 · 판매처 검색 가드(_retail_guard)가 '없음'을 답 없음으로 돌려도 찾은 모델 값은 남김 · ② 리바이스(mfill — 아미와 같은 길: 국내 공식몰 목록의 같은 스타일 PC9 색상 정가가 모두 같으면 · 품번 칸이 빈 색상 견본 상품(nosku_st)이 있는 스타일은 안 정함) · 임시 시험 75차(GitHub 서버 · ERP 품번·결과는 암호화): 지금 '국내 공식 판매 없음'인 목록 품번 중 어그 4 · 호카 3 · 리바이스 2개가 모델 단위로 채워짐(나머지는 국내 색상 정가가 갈리거나 모델 자체가 판매처에 없음) · 독립 검토 12/21 반영: 판매처 모델 값은 할인 가드 없음·판매처가 바뀌어도 1.5배 넘게 다르면 앞 값으로 보류·보류한 날은 앞 정가의 판매처 표시 그대로(색상 값과 같게) · 호카 붙여 쓴 품번(1147833BWHT·_)은 모델 열쇠로 안 씀(ERP 규칙 ②로 안 덮여 꼬리표 그대로) · 색상 없는 호카 품번의 모델 단위 값이 덮는 색상도 꼬리표를 달지 않음 · 받아 둔 모델 상품·색상 없는 품번 일감·국내 값이 있는 모델 번호 품번이 있는 모델과 받아 둔 국내 값이 있는 색상은 색상 일감에서 모델로 묻지 않음(버릴 답·같은 모델 두 번 묻기 없게) · a-rt 모델 단위는 품번 칸에 색상이 붙은 행(1122550-CHE)도 그 모델로(정상가가 갈리면 슈마커 플러스로 넘어가지 않음) · 차례 날은 단계의 한국 날짜.
 v1.67: (대표 지시 12/21 '국내 SKU 계속 늘려주세요') 도이터 국내 SKU — 국내 공식몰(www.deuterkorea.co.kr 카페24 · 디케이크리에이션 — deuter.com 나라별 공식 수입사 목록과 같음) 모델 번호 검색(CAFE24_SKU — 컨버스·락포트와 같은 길) → 상품 이름(<title>·og:title·JSON-LD)에 모델 번호(7자리)가 따로 떨어진 숫자로 있는 상품 페이지의 카페24 정가(deuter_price) · 한 페이지에 모든 색상·정가 하나라 모델 단위(model · 값 lvl "model" · code = 모델 번호 — ERP 규칙 ② · CAFE24_SKU 값도 브랜드가 model이면 lvl "model") · 색상 선택지에 따로 붙는 값(+n원)이 있으면 안 씀 · 임시 시험 70·73차(GitHub 서버): 공개 모델 3401321 365,000 · 3900223 40,000 · 목록 품번도 모델 값 받음 · 독립 검토(12/21) 반영: 이름에 다른 7자리 모델 번호·묶음 표시가 있으면 안 씀 · 이 상품 카페24 옵션 자료(option_stock_data 첫 덩어리 — 페이지의 추가 구성 상품 값은 빼고 · 임시 시험 72차)의 옵션별 추가 금액·옵션 값이 갈리면 안 씀 · 검색 결과 상품 페이지를 모두 봄(8개 넘으면 안 정함 · 하나라도 못 받으면 그날 안 정함) · 분류 기본값 배낭(cat bag) · 시험해 보고 안 넣은 곳(임시 시험 68~73차 · ERP 품번·결과는 암호화): 수페르가(국내 공식몰 사이트맵 주소 끝 품번으로 색인은 되나 '220사이즈 균일가' 묶음 상품 페이지가 있어 목록 품번이 없다고 정할 수 없음) · 큰 판매처 robots.txt 다시 확인(무신사·SSF샵·SSG·현대H몰·더현대·한섬·아이디룩·A.P.C. 코리아 = robots.txt가 막음 · LF몰·SI빌리지·11번가 = 연결 안 됨 · W컨셉·롯데ON = robots.txt부터 HTTP 403 · 컬리 상품 페이지는 허용이나 수입사 자체 품번) · AK몰(파산 안내 화면) · 칼하트 WIP 국내 공식몰(검색·목록이 화면 스크립트 — 목록 품번은 대부분 메인라인) · 데우스·노아 국내 몰(상품 페이지에 품번 없음) · 알트라(국내 공식몰 54쪽 모두 글로벌 품번 없음) · 로바(상품 페이지에 아티클 번호 없음) · PXG(라이선스사 자체 품번) · 페라가모 한국(HTTP 403) · 구찌 한국(robots.txt 시간 초과) · 디올(목록 품번 주소 404).
@@ -3299,7 +3300,9 @@ SKU_ALIAS = {   # 목록의 브랜드 표기(띄어쓰기·기호·대소문자 
     "캠퍼": "camper|캠퍼", "팀버랜드": "timberland|팀버랜드", "MLB": "mlb|엠엘비", "클락스": "clarks|클락스|clarksoriginals|clarks originals", "알레시": "alessi|알레시",
     "이자벨마랑": "isabelmarant|isabel marant|isabelmarantetoile|isabel marant etoile|isabel marant étoile|이자벨마랑|이자벨 마랑|이자벨마랑에뚜왈|이자벨 마랑 에뚜왈",
     "멜리사": "melissa|멜리사|minimelissa|mini melissa|미니멜리사",
-    "도이터": "deuter|도이터"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
+    "도이터": "deuter|도이터",
+    "파타고니아": "patagonia|파타고니아",
+    "라코스테": "lacoste|라코스테"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
 _SKU_KEY = lambda s: re.sub(r"[\s\-_.'’()]+", "", str(s or "")).lower()
 _SKU_AL = {_SKU_KEY(a): k for k, v in SKU_ALIAS.items() for a in [k] + v.split("|")}
 CROCS_HOST = {"KR": "www.crocs.co.kr", "US": "www.crocs.com", "GB": "www.crocs.co.uk", "DE": "www.crocs.de", "JP": "www.crocs.co.jp"}
@@ -3337,6 +3340,17 @@ def _asics_model(c):
 def _seg1(c):
     """v1.45 품번의 첫 '-' 또는 '.' 앞부분(아미 UKC408-KN0150-185 → UKC408 · 가니 A1170016-683 → A1170016) — ERP 규칙 ②와 같은 자름(모델 단위 상품의 code)"""
     return re.split(r"[-.]", c)[0]
+def _pata_tok(q):
+    """v1.70 파타고니아 스타일(5자리) → 29CM 상품 이름 속 꼴 — 스타일 번호 바로 뒤 시즌(영문 1 + 숫자 1 — 'NNNNNR7' · 'NNNNNR7 (BLK)') · 시즌이 붙은 꼴만
+    (다른 브랜드 상품 이름 속 같은 숫자 '_NNNNN_'과 맞추지 않게 — 12/21 임시 시험 82차)"""
+    return re.escape(str(q).upper()) + r"[A-Z]\d"
+
+
+def _lac_tok(q):
+    """v1.70 라코스테 스타일 → 29CM 상품 이름 속 꼴 — 스타일-시즌('AB123C-56N HDE' · 신발은 '-' 없이 'AB1234M56G 042') · 시즌이 붙은 꼴만(이름 속 모델 이름('스타일 LIGHT' 같은 낱말)과 맞추지 않게)"""
+    return re.escape(str(q).upper()) + r"-?\d{2}[A-Z]"
+
+
 def _alessi_tok(q):
     """v1.54 알레시 품번(AAM01R · A09 · A09B) → 29CM 상품 이름 속 꼴 — 모델(영문+숫자 또는 숫자)과 색상 글자 사이 빈칸 하나 허용('AAM01 R') ·
     색상 글자가 없는 품번(A09)은 뒤에 색상 글자가 붙은 상품(A09 W·A09-W·A09/W·A09 (W) — 다른 색상)과 맞추지 않음"""
@@ -3393,7 +3407,7 @@ SKU_BRANDS = {
     # v1.50 국내 SKU 정가 5곳(대표 지시 12/13) — 어그·수부 = 국내 판매처(29CM 직접 판매 브랜드관 · 어그는 a-rt·슈마커 플러스도 · 대표 결정 11/23 3다) ·
     #   리바이스 = 국내 공식몰 쇼피파이 목록(SHOP_KR · 변형 품번 → PC9 SHOP_KR_SKU) · 락포트 = 국내 공식 수입사몰 카페24 품번 검색(CAFE24_SKU — 컨버스와 같은 길) ·
     #   젠틀몬스터 = 국내 공식몰 한국 상품 사이트맵 주소 이름 → 상품 페이지 JSON-LD(_gm_index · gm_price)
-    "어그": {"slug": "ugg", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$", "r29": ("UGG", "18684", ("29CM",)), "art": "UGG", "smk": "UGG", "mfill": True, "mq": _sku_model,   # v1.68 판매처 모델 단위 채우기
+    "어그": {"slug": "ugg", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$", "r29": ("UGG", "18684", ("29CM",)), "r29_more": (("UGG KIDS", "123762"),), "art": "UGG", "smk": "UGG", "mfill": True, "mq": _sku_model,   # v1.68 판매처 모델 단위 채우기   # v1.70 r29_more — 아동 품번(…K-CHE)은 29CM 'UGG KIDS' 브랜드관(29CM 직접 판매 · 12/21 임시 시험 81·82차)
              "smk_col": {"CHE": "CHESTNUT", "BLK": "BLACK", "SAN": "SAND", "ESP": "ESPRESSO", "NAT": "NATURAL"},   # v1.58 슈마커 플러스 품번 칸은 색상 이름(1122550-CHESTNUT = 목록 1122550-CHE)
              "smk_cm": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$"},
     "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{2}-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",))},
@@ -3416,6 +3430,11 @@ SKU_BRANDS = {
     "미즈노": {"slug": "mizuno", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]\d[A-Z]{2}\d{6}$", "r29": ("MIZUNO", "11150", ("29CM",)), "mdl": lambda c: c[:8]},   # v1.55 mdl = 모델 번호(J1GC2445 · 01 색상)
     # v1.67 도이터 = 국내 공식몰(카페24 · 디케이크리에이션) 모델 번호 검색 → 상품 이름에 모델 번호가 있는 상품 페이지(한 페이지에 모든 색상 · 정가 하나 — 모델 단위)
     "도이터": {"slug": "deuter", "cc": ("KR",), "q": _sku_model, "rx": r"^\d{7}(-\d{4})?$", "model": True, "cat": "bag"},   # cat = 공개 상품 정보 분류 기본값(배낭 — 검토 12/21)
+    # v1.70 파타고니아·라코스테 = 29CM 브랜드관의 국내 공식 판매자(파타고니아코리아 — 국내 법인 · 동일라코스테 — 국내 라이선스사) 상품 — 상품 이름 속 스타일(+시즌) ·
+    #   모델 단위(스타일 색상 정가가 모두 같을 때만 · code = 스타일 — ERP 규칙 ②) · 국내 공식몰(patagonia.co.kr 검색은 robots.txt가 막음 · lacoste.com/kr HTTP 403)이 우리 봇에 막혀
+    #   국내 판매처 브랜드(v1.55 판매처에 깨끗이 없으면 국내 정가 없음) · 12/21 임시 시험 81·82차
+    "파타고니아": {"slug": "patagonia", "cc": ("KR",), "q": _sku_model, "rx": r"^\d{5}(-[A-Z]{3,4})?$", "model": True, "r29": ("PATAGONIA", "34278", ("파타고니아코리아",)), "r29_tok": _pata_tok, "cat": "wear"},
+    "라코스테": {"slug": "lacoste", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{3,4}[A-Z]?(-[0-9A-Z]{3})?$", "model": True, "r29": ("LACOSTE", "104193", ("동일라코스테",)), "r29_tok": _lac_tok, "cat": "wear"},
 }
 
 
@@ -5247,6 +5266,7 @@ def _r29_tokp(brand, q):
 def _r29_search(brand, q):
     """v1.43 29CM 검색 주소로 품번 → (그 브랜드관 상품 hit, 그중 한 상품(묶음 아님) single) — _r29_fetch·판매처 정가 재확인이 함께 씀"""
     eng, bno, sellers = _r29c(brand)
+    halls = {(eng, bno)} | {(str(a).upper(), str(b)) for a, b in SKU_BRANDS[brand].get("r29_more") or ()}   # v1.70 같은 판매자의 다른 브랜드관(어그 아동 'UGG KIDS')
     rx = SKU_BRANDS[brand].get("r29_rx") or SKU_BRANDS[brand].get("rx") or r"^$"   # v1.52 r29_rx — 29CM 상품 이름 속 다른 품번 꼴(아크테릭스 한국 품번 — 묶음 판단)
     if set(R29_HOSTS) & _BLOCKED:
         raise RuntimeError("이번 실행에서 29CM이 막음 — 더 요청 안 함")   # 두 주소 중 하나라도 막으면 둘 다 멈춤(검토 11/24)
@@ -5262,10 +5282,11 @@ def _r29_search(brand, q):
         raise RuntimeError("29CM 검색 결과 형식이 다름")   # v1.55 상품 칸 이름이 바뀜 — 다 못 읽은 것을 '없음'으로 보지 않음
     if its:
         _RETAIL_SEEN["r29"] = True
-    hit = _HitL(it for it in its if isinstance(it, dict) and str(it.get("frontBrandNameEng") or "").upper() == eng and str(it.get("frontBrandNo") or "") == bno
+    hall = lambda it: (str(it.get("frontBrandNameEng") or "").upper(), str(it.get("frontBrandNo") or "")) in halls
+    hit = _HitL(it for it in its if isinstance(it, dict) and hall(it)
                 and tok.search(str(it.get("itemName") or "").upper()) and re.fullmatch(r"\d{1,12}", str(it.get("itemNo") or "")))
     hit.full = len(its) >= R29_PAGE
-    hit.near = any(isinstance(it, dict) and str(it.get("frontBrandNameEng") or "").upper() == eng and str(it.get("frontBrandNo") or "") == bno
+    hit.near = any(isinstance(it, dict) and hall(it)
                    and _rnear(brand, q, it.get("itemName"), name=True) for it in its)   # v1.55 같은 브랜드관에 표기만 다르거나 모델 번호가 같은 상품 — 판매처에 없음으로 보지 않음(검토 12/15)
     hit.near = hit.near or any(isinstance(it, dict) and tok.search(str(it.get("itemName") or "").upper()) for it in its)   # v1.55 브랜드관 이름·번호와 상관없이 이름에 이 품번이 그대로 있는 상품(브랜드관 이름이 바뀌었을 수 있음 · 검토 12/15)
     return hit, [it for it in hit if r29_single(it.get("itemName"), q, rx, _r29_tokp(brand, q))]
@@ -7395,7 +7416,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
             if name and (cc == "KR" or not it.get("name")):
                 it["name"] = name
             if not it.get("cat"):
-                it["cat"] = _sku_cat(name, hint or bcat.get(b, "shoe"))
+                it["cat"] = _sku_cat(name, hint or bcat.get(b) or SKU_BRANDS.get(b, {}).get("cat") or "shoe")   # v1.70 대표 상품이 없는 브랜드는 SKU_BRANDS cat(파타고니아·라코스테 옷 — 검토 12/21)
         # v1.37 국내 확인 상태(ERP 요청 11/23) — 한국 값이 없을 때만: "none" = 이번에 국내 공식몰이 답했는데 이 품번이 없음 · "unread" = 못 받음·정가를 확실히 못 읽음·
         # 보류·덜 끝난(또는 빈) 색인·국내 몰을 읽지 못하는 브랜드·아직 못 물음 · 그날 묻지 않았으면 지난 상태 그대로 · 확인한 날은 싣지 않음(날마다 어느 품번을 물었는지가
         # 공개 파일에 드러나 목록 순서(판매 중 먼저)를 짐작할 수 있어 — 검토 11/23)
@@ -7431,7 +7452,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
             if held:
                 it["held"] = held   # 정가 확인 보류 중인 나라(값·처음 보류한 날) — ERP는 p만 씀
             if not it.get("cat"):
-                it["cat"] = _sku_cat(it.get("name"), bcat.get(b, "shoe"))
+                it["cat"] = _sku_cat(it.get("name"), bcat.get(b) or SKU_BRANDS.get(b, {}).get("cat") or "shoe")
             items[i] = it
             kept.pop(i, None)
     # v1.32 모델 단위 국내 정가(대표 결정 2026-11-23 '2가') — 목록 품번(판매 중·예정)의 그 색상 국내 값이 없고, 같은 모델의 국내 색상 정가가 모두 같으면
@@ -7511,7 +7532,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
             if name:
                 it["name"] = name
             if not it.get("cat"):
-                it["cat"] = _sku_cat(name, hint or bcat.get(b, "shoe"))
+                it["cat"] = _sku_cat(name, hint or bcat.get(b) or SKU_BRANDS.get(b, {}).get("cat") or "shoe")   # v1.70 대표 상품이 없는 브랜드는 SKU_BRANDS cat(파타고니아·라코스테 옷 — 검토 12/21)
         elif r0 and "got" in r0 and "__mixed__" in r0["got"]:
             n_mixed += 1
             continue   # 국내 색상 정가가 서로 다름 — 모델 값을 쓰지 않음 · v1.47 차례가 아닌 받아 둔 모델 상품도 그날 응답으로 뺌(ERP 규칙 ②가 새 색상에 묵은 모델 값을 1월까지 쓰지 않게 · 검토 2차 11/25)
@@ -7519,7 +7540,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
             _stale(o, b, "KR", r.get("err") or (r.get("got") or {}).get("__why__") or "이번엔 공식몰에서 못 찾음")
         if it["m"].get("KR"):
             if not it.get("cat"):
-                it["cat"] = _sku_cat(it.get("name"), bcat.get(b, "shoe"))
+                it["cat"] = _sku_cat(it.get("name"), bcat.get(b) or SKU_BRANDS.get(b, {}).get("cat") or "shoe")
             mout[i] = it
     def mcov(b, c):   # 같은 모델의 국내 모델 단위 값이 이 품번을 덮음(ERP 규칙 ② — 품번의 첫 '-'·'.' 앞 == 모델 번호): 모델 상품(mout) 또는 v1.68 목록 품번 자체가 모델 번호이고
         # 국내 값이 모델 단위인 상품(호카 색상 없는 품번 — 모델 상품을 따로 안 만듦 · 검토 12/21)
