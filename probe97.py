@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 96차 — 온더스팟 어그 전체 목록·상품 페이지 + 굿러너 호카 분류 전체(상품코드·소비자가) — ERP 품번 대조는 암호화
+# 임시 시험(병합 안 함 · PR 전에 지움): 97차 — 온더스팟 상품 페이지·굿러너 검색 화면 원문 조각(공개 상품만 · 평문)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -259,76 +259,46 @@ def show(lab, t):
 
 
 
-def ots_all():
-    seen, pages = [], 0
-    for pg in range(1, 6):
-        t = pf.get(OTS + f"/display/search-word/result/list?searchPageType=brand&brandNo=000071&page={pg}").text
-        pages += 1
-        new = [n for n in dict.fromkeys(re.findall(r'prdtNo=(\d{6,14})', t)) if n not in seen]
-        if not new:
-            break
-        seen += new
-    return seen, pages
 
 
-def gr_all():
-    nos, pages = [], 0
-    for pg in range(1, 12):
-        t = pf.get(GR + f"/category/hoka/77/?page={pg}").text
-        pages += 1
-        new = [n for n in dict.fromkeys(re.findall(r'/product/[^"/]*/(\d{3,6})/category/77/', t) + re.findall(r'product_no=(\d{3,6})&(?:amp;)?cate_no=77', t)) if n not in nos]
-        if not new:
-            break
-        nos += new
-    return nos, pages
-
-
-def codes(raw, key):
-    P = snap("main")
-    rows = classify(P, raw, key)
-    out = {"rows": [{k: r[k] for k in ("b", "c", "st", "shop", "p")} for r in rows], "ots": {}, "gr": {}}
-    t0 = time.time()
-    if TASK in ("codes", "ots"):
-        try:
-            ns, pages = ots_all()
-            out["ots_n"], out["ots_pages"] = len(ns), pages
-            for n in ns[:60]:
-                try:
-                    out["ots"][n] = ots_page(pf.get(OTS + "/product?prdtNo=" + n).text)
-                except Exception as e:
-                    out["ots"][n] = {"err": f"{type(e).__name__}: {str(e)[:120]}"}
-        except Exception as e:
-            out["ots_err"] = f"{type(e).__name__}: {str(e)[:200]}"
-    if TASK in ("codes", "gr"):
-        try:
-            ns, pages = gr_all()
-            out["gr_n"], out["gr_pages"] = len(ns), pages
-            for n in ns[:150]:
-                if time.time() - t0 > 60 * 15:
-                    out["gr_cut"] = True; break
-                try:
-                    out["gr"][n] = cafe24_page(pf.get(GR + "/product/detail.html?product_no=" + n).text)
-                except Exception as e:
-                    out["gr"][n] = {"err": f"{type(e).__name__}: {str(e)[:120]}"}
-        except Exception as e:
-            out["gr_err"] = f"{type(e).__name__}: {str(e)[:200]}"
+def around(t, pats, w=500, n=2):
+    out = []
+    for p in pats:
+        for m in list(re.finditer(p, t))[:n]:
+            out.append((p, re.sub(r"\s+", " ", t[max(0, m.start() - 200): m.start() + w])))
     return out
 
 
 def main():
-    for h in ("www.folderstyle.com", "goodrunner.co.kr", "mabseoul.com", "www.onthespot.co.kr"):
+    for h in ("goodrunner.co.kr", "www.onthespot.co.kr"):
         pf.HOST_GAP[h] = 3
-    raw, tok = erp_list()
-    if not isinstance(raw, list):
-        enc_out({"err": "목록 못 받음"}); return
-    key = hashlib.pbkdf2_hmac("sha256", tok.encode(), b"kr-none|v1", pf.KR_NONE_ITER, 32)
-    pf._QUIET[0] = True
-    enc_out(codes(raw, key))
+    for path in ("/product?prdtNo=2010119130", "/product?prdtNo=2010131787"):
+        try:
+            r = pf.get(OTS + path)
+            t = r.text
+            print("=== 온더스팟", path, "HTTP", r.status_code, "len", len(t), "url", r.url)
+            for p, s in around(t, [r"스타일", r"색상", r"(?i)style-code", r"(?i)color-code", r"(?i)normal-price", r"(?i)sell-price", r"ld\+json", r"(?i)og:title", r"(?i)prdtName|prdt-name"], 600, 2):
+                print("  [", p, "]", s[:800])
+        except Exception as e:
+            print("온더스팟 오류", type(e).__name__, str(e)[:200])
+    for kw in ("1162012", "ZZQX99999"):
+        try:
+            r = pf.get(GR + "/product/search.html?keyword=" + kw)
+            t = r.text
+            print("=== 굿러너 검색", kw, "len", len(t))
+            for p, s in around(t, [r"xans-search-result", r"(?i)prdList", r"noData|검색결과가 없|검색된 상품이 없|0개의 상품|개의 상품이 검색", r"(?i)searchResult|search_result"], 700, 3):
+                print("  [", p, "]", s[:900])
+        except Exception as e:
+            print("굿러너 오류", type(e).__name__, str(e)[:200])
+    try:
+        t = pf.get(GR + "/product/detail.html?product_no=4796").text
+        print("=== 굿러너 상품 4796 len", len(t))
+        for p, s in around(t, [r"상품코드", r"span_product_price_custom", r"span_product_price_text", r"span_product_price_sale", r"product:price:amount", r"(?i)\"@type\"\s*:\s*\"Product", r"option_stock_data"], 500, 2):
+            print("  [", p, "]", s[:700])
+    except Exception as e:
+        print("굿러너 상품 오류", type(e).__name__, str(e)[:200])
 
 
 if __name__ == "__main__":
     import requests
-    try:
-        main()
-    except Exception:
-        enc_out({"err": traceback.format_exc()[-1500:]})
+    main()
