@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21 16:34 KST",
+ "generated_at": "2026-12-21 17:12 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -8544,7 +8544,8 @@
    }
   ],
   "fetched": "2026-12-21",
-  "label": "해협 통과"
+  "label": "해협 통과",
+  "stale_since": "2026-12-21"
  },
  "ports": {
   "fields": [
@@ -35643,7 +35644,7 @@
    "관세청 해상 수입",
    "관세청 해상 수출",
    "관세청 항공 수입",
-   "해협 통과(희망봉)",
+   "해협 통과",
    "항만 입항",
    "적출 거점 입항",
    "부산 입항 선박"
@@ -35652,28 +35653,28 @@
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "50749794467",
+  "run": "50755234339",
   "tries": [
    {
     "n": 1,
-    "where": "52.225.x.x · California · AS8075 Microsoft Corporation",
+    "where": "20.97.x.x · Virginia · AS8075 Microsoft Corporation",
     "ok": false,
     "blocked": false,
-    "at": "12-21 16:20"
+    "at": "12-21 16:58"
    },
    {
     "n": 2,
-    "where": "130.131.x.x · Iowa · AS8075 Microsoft Corporation",
+    "where": "13.66.x.x · Washington · AS8075 Microsoft Corporation",
     "ok": false,
     "blocked": false,
-    "at": "12-21 16:33"
+    "at": "12-21 17:10"
    },
    {
     "n": 3,
-    "where": "3.42.x.x · Oregon · AS16509 Amazon.com, Inc.",
+    "where": "3.41.x.x · Virginia · AS14618 Amazon.com, Inc.",
     "ok": false,
     "blocked": true,
-    "at": "12-21 16:34"
+    "at": "12-21 17:12"
    }
   ],
   "since": "2026-12-21",
