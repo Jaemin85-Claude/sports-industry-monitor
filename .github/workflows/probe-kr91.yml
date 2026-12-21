@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [ugg, hoka, tls]
+        task: [ugg, hoka]
     steps:
       - name: Wait for update-dashboard
         if: false

@@ -57,6 +57,10 @@ def snap(sha):
 BRANDS = ("어그", "호카")
 
 
+def seg(c):
+    return re.split(r"[-.]", c)[0]
+
+
 def classify(P, raw, key):
     """어그·호카 판매 중 품번 → [(브랜드, 품번, 상태)] 상태 = r1·r2·r3·none·gap"""
     items = P.get("items") or []
