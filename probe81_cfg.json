@@ -1,0 +1,272 @@
+[
+ {
+  "task": "sA",
+  "name": "danton-en-kr",
+  "erp": [
+   "DANTON"
+  ],
+  "base": "https://danton.com/en-kr",
+  "shopify": "https://danton.com/en-kr/products.json?limit=250&page={p}",
+  "max_pages": 4
+ },
+ {
+  "task": "sA",
+  "name": "fila-kr",
+  "erp": [
+   "FILA"
+  ],
+  "base": "https://www.fila.co.kr",
+  "shopify": "https://www.fila.co.kr/products.json?limit=250&page={p}",
+  "max_pages": 3
+ },
+ {
+  "task": "sA",
+  "name": "margiela-ko-kr",
+  "erp": [
+   "MAISON MARGIELA",
+   "MMM",
+   "MM6",
+   "MM6 MAISON MARGIELA"
+  ],
+  "base": "https://www.maisonmargiela.com",
+  "sitemaps": [
+   "https://www.maisonmargiela.com/ko-kr/sitemap_index.xml"
+  ],
+  "prx": "/ko-kr/",
+  "max_pages": 4
+ },
+ {
+  "task": "sA",
+  "name": "parajumpers-kr",
+  "erp": [
+   "PARAJUMPERS"
+  ],
+  "base": "https://www.parajumpers.it",
+  "sitemaps": [
+   "https://www.parajumpers.it/sitemap_index.xml"
+  ],
+  "prx": "/kr/",
+  "max_pages": 3
+ },
+ {
+  "task": "sB",
+  "name": "popmart-kr",
+  "erp": [
+   "POP MART",
+   "POPMART"
+  ],
+  "base": "https://www.popmart.com",
+  "sitemaps": [
+   "https://www.popmart.com/sitemap.xml"
+  ],
+  "prx": "/kr/products/",
+  "max_pages": 6
+ },
+ {
+  "task": "sB",
+  "name": "carhartt-wip-kr",
+  "erp": [
+   "CARHARTT",
+   "CARHARTT WIP"
+  ],
+  "base": "https://www.carhartt-wip.co.kr",
+  "sitemaps": [
+   "https://www.carhartt-wip.co.kr/sitemap.xml"
+  ],
+  "prx": "/products/",
+  "max_pages": 6
+ },
+ {
+  "task": "sB",
+  "name": "bottega-ko-kr",
+  "erp": [
+   "BOTTEGA VENETA"
+  ],
+  "base": "https://www.bottegaveneta.com",
+  "list_pages": [
+   "https://www.bottegaveneta.com/ko-kr/sitemap"
+  ],
+  "link_rx": "href=\"((?:https://www\\.bottegaveneta\\.com)?/ko-kr/[^\"]+?\\.html)\"",
+  "max_pages": 3
+ },
+ {
+  "task": "sB",
+  "name": "birkenstock-kr",
+  "erp": [
+   "BIRKENSTOCK"
+  ],
+  "base": "https://www.birkenstock.com",
+  "list_pages": [
+   "https://www.birkenstock.com/kr/",
+   "https://www.birkenstock.com/kr/sitemap_index.xml"
+  ],
+  "link_rx": "(?:href=\"|<loc>)((?:https://www\\.birkenstock\\.com)?/kr/[^\"<]+?\\.html)",
+  "max_pages": 8
+ },
+ {
+  "task": "sB",
+  "name": "vivienne-kr",
+  "erp": [
+   "VIVIENNE WESTWOOD"
+  ],
+  "base": "https://viviennewestwood.kr",
+  "sitemaps": [
+   "https://viviennewestwood.kr/vww_sitemap_2025_01.xml"
+  ],
+  "prx": "product_view",
+  "max_pages": 4
+ },
+ {
+  "task": "sB",
+  "name": "hydroflask-kr",
+  "erp": [
+   "HYDROFLASK",
+   "HYDRO FLASK"
+  ],
+  "base": "https://hydro-flask.co.kr",
+  "sitemaps": [
+   "https://hydro-flask.co.kr/sitemap.xml"
+  ],
+  "prx": "/product/",
+  "max_pages": 6
+ },
+ {
+  "task": "sC",
+  "name": "rab-kr",
+  "erp": [
+   "RAB"
+  ],
+  "base": "https://rab.equipment",
+  "list_pages": [
+   "https://rab.equipment/kr/mens/all-jackets",
+   "https://rab.equipment/kr/womens/all-jackets",
+   "https://rab.equipment/kr/mens/fleece"
+  ],
+  "link_rx": "href=\"(https://rab\\.equipment/kr/[a-z0-9]+(?:-[a-z0-9]+){2,})\"",
+  "max_pages": 10
+ },
+ {
+  "task": "sC",
+  "name": "lowa-kr",
+  "erp": [
+   "LOWA"
+  ],
+  "base": "https://lowakorea.com",
+  "list_pages": [
+   "https://lowakorea.com/product/list.html?cate_no=563",
+   "https://lowakorea.com/product/list.html?cate_no=639",
+   "https://lowakorea.com/product/list.html?cate_no=783"
+  ],
+  "link_rx": "href=\"(/product/[^\"]+?/\\d+/)",
+  "max_pages": 12
+ },
+ {
+  "task": "sC",
+  "name": "jansport-kr",
+  "erp": [
+   "JANSPORT"
+  ],
+  "base": "https://jansport.co.kr",
+  "list_pages": [
+   "https://jansport.co.kr/category/all-products/63/",
+   "https://jansport.co.kr/category/all-products/63/?page=2",
+   "https://jansport.co.kr/category/all-products/63/?page=3"
+  ],
+  "link_rx": "href=\"(/product/[^\"]+?/\\d+/)",
+  "max_pages": 10
+ },
+ {
+  "task": "sC",
+  "name": "mulawear-kr",
+  "erp": [
+   "MULAWEAR"
+  ],
+  "base": "https://www.mulawear.co.kr",
+  "list_pages": [
+   "https://www.mulawear.co.kr/"
+  ],
+  "link_rx": "href=\"(/product/[^\"]+?/\\d+/)",
+  "max_pages": 6
+ },
+ {
+  "task": "sC",
+  "name": "noah-kr",
+  "erp": [
+   "NOAH"
+  ],
+  "base": "https://noahkr.com",
+  "list_pages": [
+   "https://noahkr.com/"
+  ],
+  "link_rx": "href=\"(/product/[^\"]+?/\\d+/)",
+  "max_pages": 6
+ },
+ {
+  "task": "sC",
+  "name": "ozwear-kr",
+  "erp": [
+   "OZWEAR"
+  ],
+  "base": "https://ozuggwear.co.kr",
+  "list_pages": [
+   "https://ozuggwear.co.kr/product/list.html?cate_no=23",
+   "https://ozuggwear.co.kr/product/list.html?cate_no=24",
+   "https://ozuggwear.co.kr/product/list.html?cate_no=29"
+  ],
+  "link_rx": "href=\"(/product/[^\"]+?/\\d+/)",
+  "max_pages": 6
+ },
+ {
+  "task": "sC",
+  "name": "bearpaw-kr",
+  "erp": [
+   "BEARPAW"
+  ],
+  "base": "https://bearpaw.co.kr",
+  "list_pages": [
+   "https://bearpaw.co.kr/"
+  ],
+  "link_rx": "href=\"(/product/[^\"]+?/\\d+/)",
+  "max_pages": 6
+ },
+ {
+  "task": "sC",
+  "name": "champion-kr",
+  "erp": [
+   "CHAMPION"
+  ],
+  "base": "https://www.championkorea.com",
+  "list_pages": [
+   "https://www.championkorea.com/"
+  ],
+  "link_rx": "href=\"([^\"]*goods_view\\.php\\?goodsNo=\\d+)",
+  "max_pages": 6
+ },
+ {
+  "task": "sC",
+  "name": "dickies-kr",
+  "erp": [
+   "DICKIES"
+  ],
+  "base": "https://dickieskr.com",
+  "list_pages": [
+   "https://dickieskr.com/"
+  ],
+  "link_rx": "href=\"(/product/[^\"]+?/\\d+/)",
+  "max_pages": 4
+ },
+ {
+  "task": "sC",
+  "name": "fjallraven-kr",
+  "erp": [
+   "FJALL RAVEN",
+   "FJALLRAVEN"
+  ],
+  "base": "https://www.fjallraven.co.kr",
+  "list_pages": [
+   "https://www.fjallraven.co.kr/"
+  ],
+  "link_rx": "href=\"([^\"]*/app/product/detail/\\d+[^\"]*)",
+  "max_pages": 3
+ }
+]
