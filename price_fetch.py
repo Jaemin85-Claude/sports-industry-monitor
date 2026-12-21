@@ -3299,7 +3299,9 @@ SKU_ALIAS = {   # 목록의 브랜드 표기(띄어쓰기·기호·대소문자 
     "캠퍼": "camper|캠퍼", "팀버랜드": "timberland|팀버랜드", "MLB": "mlb|엠엘비", "클락스": "clarks|클락스|clarksoriginals|clarks originals", "알레시": "alessi|알레시",
     "이자벨마랑": "isabelmarant|isabel marant|isabelmarantetoile|isabel marant etoile|isabel marant étoile|이자벨마랑|이자벨 마랑|이자벨마랑에뚜왈|이자벨 마랑 에뚜왈",
     "멜리사": "melissa|멜리사|minimelissa|mini melissa|미니멜리사",
-    "도이터": "deuter|도이터"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
+    "도이터": "deuter|도이터",
+    "파타고니아": "patagonia|파타고니아",
+    "라코스테": "lacoste|라코스테"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
 _SKU_KEY = lambda s: re.sub(r"[\s\-_.'’()]+", "", str(s or "")).lower()
 _SKU_AL = {_SKU_KEY(a): k for k, v in SKU_ALIAS.items() for a in [k] + v.split("|")}
 CROCS_HOST = {"KR": "www.crocs.co.kr", "US": "www.crocs.com", "GB": "www.crocs.co.uk", "DE": "www.crocs.de", "JP": "www.crocs.co.jp"}
@@ -3337,6 +3339,17 @@ def _asics_model(c):
 def _seg1(c):
     """v1.45 품번의 첫 '-' 또는 '.' 앞부분(아미 UKC408-KN0150-185 → UKC408 · 가니 A1170016-683 → A1170016) — ERP 규칙 ②와 같은 자름(모델 단위 상품의 code)"""
     return re.split(r"[-.]", c)[0]
+def _pata_tok(q):
+    """v1.70 파타고니아 스타일(25551) → 29CM 상품 이름 속 꼴 — 스타일 번호 바로 뒤 시즌(영문 1 + 숫자 1 — 25551R7 · 38518R7 (BLK)) · 시즌이 붙은 꼴만
+    (다른 브랜드 상품 이름 속 숫자 '_23048_'과 맞추지 않게 — 12/21 임시 시험 82차)"""
+    return re.escape(str(q).upper()) + r"[A-Z]\d"
+
+
+def _lac_tok(q):
+    """v1.70 라코스테 스타일(L1212) → 29CM 상품 이름 속 꼴 — 스타일-시즌(L1212-54G 316 · BF365E-56N HDE) · 시즌이 붙은 꼴만(이름 속 모델 이름 'L1212 LIGHT'와 맞추지 않게)"""
+    return re.escape(str(q).upper()) + r"-?\d{2}[A-Z]"
+
+
 def _alessi_tok(q):
     """v1.54 알레시 품번(AAM01R · A09 · A09B) → 29CM 상품 이름 속 꼴 — 모델(영문+숫자 또는 숫자)과 색상 글자 사이 빈칸 하나 허용('AAM01 R') ·
     색상 글자가 없는 품번(A09)은 뒤에 색상 글자가 붙은 상품(A09 W·A09-W·A09/W·A09 (W) — 다른 색상)과 맞추지 않음"""
@@ -3393,7 +3406,7 @@ SKU_BRANDS = {
     # v1.50 국내 SKU 정가 5곳(대표 지시 12/13) — 어그·수부 = 국내 판매처(29CM 직접 판매 브랜드관 · 어그는 a-rt·슈마커 플러스도 · 대표 결정 11/23 3다) ·
     #   리바이스 = 국내 공식몰 쇼피파이 목록(SHOP_KR · 변형 품번 → PC9 SHOP_KR_SKU) · 락포트 = 국내 공식 수입사몰 카페24 품번 검색(CAFE24_SKU — 컨버스와 같은 길) ·
     #   젠틀몬스터 = 국내 공식몰 한국 상품 사이트맵 주소 이름 → 상품 페이지 JSON-LD(_gm_index · gm_price)
-    "어그": {"slug": "ugg", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$", "r29": ("UGG", "18684", ("29CM",)), "art": "UGG", "smk": "UGG", "mfill": True, "mq": _sku_model,   # v1.68 판매처 모델 단위 채우기
+    "어그": {"slug": "ugg", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$", "r29": ("UGG", "18684", ("29CM",)), "r29_more": (("UGG KIDS", "123762"),), "art": "UGG", "smk": "UGG", "mfill": True, "mq": _sku_model,   # v1.68 판매처 모델 단위 채우기   # v1.70 r29_more — 아동 품번(…K-CHE)은 29CM 'UGG KIDS' 브랜드관(29CM 직접 판매 · 12/21 임시 시험 81·82차)
              "smk_col": {"CHE": "CHESTNUT", "BLK": "BLACK", "SAN": "SAND", "ESP": "ESPRESSO", "NAT": "NATURAL"},   # v1.58 슈마커 플러스 품번 칸은 색상 이름(1122550-CHESTNUT = 목록 1122550-CHE)
              "smk_cm": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$"},
     "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{2}-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",))},
@@ -3416,6 +3429,11 @@ SKU_BRANDS = {
     "미즈노": {"slug": "mizuno", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]\d[A-Z]{2}\d{6}$", "r29": ("MIZUNO", "11150", ("29CM",)), "mdl": lambda c: c[:8]},   # v1.55 mdl = 모델 번호(J1GC2445 · 01 색상)
     # v1.67 도이터 = 국내 공식몰(카페24 · 디케이크리에이션) 모델 번호 검색 → 상품 이름에 모델 번호가 있는 상품 페이지(한 페이지에 모든 색상 · 정가 하나 — 모델 단위)
     "도이터": {"slug": "deuter", "cc": ("KR",), "q": _sku_model, "rx": r"^\d{7}(-\d{4})?$", "model": True, "cat": "bag"},   # cat = 공개 상품 정보 분류 기본값(배낭 — 검토 12/21)
+    # v1.70 파타고니아·라코스테 = 29CM 브랜드관의 국내 공식 판매자(파타고니아코리아 — 국내 법인 · 동일라코스테 — 국내 라이선스사) 상품 — 상품 이름 속 스타일(+시즌) ·
+    #   모델 단위(스타일 색상 정가가 모두 같을 때만 · code = 스타일 — ERP 규칙 ②) · 국내 공식몰(patagonia.co.kr 검색은 robots.txt가 막음 · lacoste.com/kr HTTP 403)이 우리 봇에 막혀
+    #   국내 판매처 브랜드(v1.55 판매처에 깨끗이 없으면 국내 정가 없음) · 12/21 임시 시험 81·82차
+    "파타고니아": {"slug": "patagonia", "cc": ("KR",), "q": _sku_model, "rx": r"^\d{5}(-[A-Z]{3,4})?$", "model": True, "r29": ("PATAGONIA", "34278", ("파타고니아코리아",)), "r29_tok": _pata_tok},
+    "라코스테": {"slug": "lacoste", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{3,4}[A-Z]?(-[0-9A-Z]{3})?$", "model": True, "r29": ("LACOSTE", "104193", ("동일라코스테",)), "r29_tok": _lac_tok},
 }
 
 
@@ -5247,6 +5265,7 @@ def _r29_tokp(brand, q):
 def _r29_search(brand, q):
     """v1.43 29CM 검색 주소로 품번 → (그 브랜드관 상품 hit, 그중 한 상품(묶음 아님) single) — _r29_fetch·판매처 정가 재확인이 함께 씀"""
     eng, bno, sellers = _r29c(brand)
+    halls = {(eng, bno)} | {(str(a).upper(), str(b)) for a, b in SKU_BRANDS[brand].get("r29_more") or ()}   # v1.70 같은 판매자의 다른 브랜드관(어그 아동 'UGG KIDS')
     rx = SKU_BRANDS[brand].get("r29_rx") or SKU_BRANDS[brand].get("rx") or r"^$"   # v1.52 r29_rx — 29CM 상품 이름 속 다른 품번 꼴(아크테릭스 한국 품번 — 묶음 판단)
     if set(R29_HOSTS) & _BLOCKED:
         raise RuntimeError("이번 실행에서 29CM이 막음 — 더 요청 안 함")   # 두 주소 중 하나라도 막으면 둘 다 멈춤(검토 11/24)
@@ -5262,10 +5281,11 @@ def _r29_search(brand, q):
         raise RuntimeError("29CM 검색 결과 형식이 다름")   # v1.55 상품 칸 이름이 바뀜 — 다 못 읽은 것을 '없음'으로 보지 않음
     if its:
         _RETAIL_SEEN["r29"] = True
-    hit = _HitL(it for it in its if isinstance(it, dict) and str(it.get("frontBrandNameEng") or "").upper() == eng and str(it.get("frontBrandNo") or "") == bno
+    hall = lambda it: (str(it.get("frontBrandNameEng") or "").upper(), str(it.get("frontBrandNo") or "")) in halls
+    hit = _HitL(it for it in its if isinstance(it, dict) and hall(it)
                 and tok.search(str(it.get("itemName") or "").upper()) and re.fullmatch(r"\d{1,12}", str(it.get("itemNo") or "")))
     hit.full = len(its) >= R29_PAGE
-    hit.near = any(isinstance(it, dict) and str(it.get("frontBrandNameEng") or "").upper() == eng and str(it.get("frontBrandNo") or "") == bno
+    hit.near = any(isinstance(it, dict) and hall(it)
                    and _rnear(brand, q, it.get("itemName"), name=True) for it in its)   # v1.55 같은 브랜드관에 표기만 다르거나 모델 번호가 같은 상품 — 판매처에 없음으로 보지 않음(검토 12/15)
     hit.near = hit.near or any(isinstance(it, dict) and tok.search(str(it.get("itemName") or "").upper()) for it in its)   # v1.55 브랜드관 이름·번호와 상관없이 이름에 이 품번이 그대로 있는 상품(브랜드관 이름이 바뀌었을 수 있음 · 검토 12/15)
     return hit, [it for it in hit if r29_single(it.get("itemName"), q, rx, _r29_tokp(brand, q))]

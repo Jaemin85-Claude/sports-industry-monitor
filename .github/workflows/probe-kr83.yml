@@ -1,14 +1,15 @@
-name: probe-kr82
+name: probe-kr83
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 82차 국내 몰·29CM 브랜드관 자세히(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 83차 v1.70 실제 SKU 단계·뉴에라·바버(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe82.py
+      - probe83.py
       - probe81_cfg.json
+      - price_fetch.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr82.yml
+      - .github/workflows/probe-kr83.yml
 
 permissions:
   contents: read
@@ -21,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [ua10, deep]
+        task: [t170, ne]
     steps:
       - name: Wait for update-dashboard
         if: false
@@ -46,4 +47,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe82.py
+          python probe83.py

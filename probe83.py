@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 82차 — 81차에서 길이 보인 국내 몰·29CM 브랜드관 자세히 + 언더아머·어그·반스 빈칸을 실제 SKU 단계로(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 83차 — price_fetch v1.70(어그 아동 29CM 브랜드관 · 파타고니아·라코스테 29CM 공식 판매자)을 실제 SKU 단계로 + 뉴에라·바버 국내 몰 찾는 길(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -702,6 +702,54 @@ def r29_codes(brand_hint, codes, q_of=lambda c: c, pages_n=1):
     return out
 
 
+def deep_newera2(codes):
+    o = {"n_codes": len(codes)}
+    t = kget("https://www.neweracapkorea.com/").text
+    o["forms"] = [f[:300] for f in re.findall(r"(?is)<form[^>]*>", t)][:10]
+    o["inputs"] = sorted(set(re.findall(r'(?is)<input[^>]*name="([^"]+)"', t)))[:40]
+    o["search_js"] = re.findall(r"(?is)(shopbrand\.html\?[^\"'<> ]{0,120})", t)[:10] + re.findall(r"(?is)(search[_a-z]*\.html[^\"'<> ]{0,80})", t)[:10]
+    try:
+        r = kget("https://www.neweracapkorea.com/sitemap.xml")
+        o["sitemap"] = {"st": r.status_code, "len": len(r.text), "head": r.text[:300], "n_loc": len(locs(r.text))}
+    except Exception as e:
+        o["sitemap"] = f"{type(e).__name__}: {str(e)[:150]}"
+    tries = []
+    for c in codes[:2]:
+        for u in (f"https://www.neweracapkorea.com/shop/shopbrand.html?search={c}&type=X",
+                  f"https://www.neweracapkorea.com/shop/shopbrand.html?search={c}",
+                  f"https://www.neweracapkorea.com/m/search.html?search={c}"):
+            try:
+                tt = kget(u).text
+                tries.append({"u": u.replace(c, "<c>"), "len": len(tt), "links": len(set(re.findall(r"branduid=(\d+)", tt))), "has_code": NK(c) in NK(tt),
+                              "noresult": bool(re.search(r"검색결과가 없|검색된 상품이 없|상품이 없습니다", tt))})
+            except Exception as e:
+                tries.append({"u": u.replace(c, "<c>"), "err": f"{type(e).__name__}: {str(e)[:120]}"})
+    o["tries"] = tries
+    # 분류 목록 쪽 상품 수
+    cats = sorted(set(re.findall(r'shopbrand\.html\?xcode=(\d+)', t)))
+    o["n_xcode"] = len(cats)
+    return o
+
+
+def deep_barbour2(codes):
+    o = {"n_codes": len(codes)}
+    t = kget("https://www.barbour.kr/").text
+    cats = hrefs(t, r'href="([^"]*goods_list\.php\?cateCd=\d+)"')
+    o["cats"] = cats[:5]
+    for cu in cats[:2]:
+        tt = kget(urllib.parse.urljoin("https://www.barbour.kr/", cu)).text
+        o.setdefault("cat_pages", []).append({"u": cu, "len": len(tt), "hrefs": sorted(set(re.findall(r'href="([^"]*goods[^"]*)"', tt)))[:15],
+                                              "codes": sorted(set(re.findall(r"\b([A-Z]{3}\d{4}[A-Z]{0,2}\d{0,2})\b", tt)))[:20]})
+        gv = re.findall(r'goods_view\.php\?goodsNo=(\d+)', tt)
+        for g in gv[:2]:
+            pt = kget(f"https://www.barbour.kr/goods/goods_view.php?goodsNo={g}").text
+            o.setdefault("pages", []).append({"g": g, "codes": sorted(set(re.findall(r"\b([A-Z]{3}\d{4}[A-Z]{0,2}\d{0,2})\b", pt)))[:12],
+                                               "labels": re.findall(r"(상품코드|자체상품코드|모델명|품번|모델번호)[^<]{0,10}</[^>]+>\s*<[^>]+>\s*([^<]{1,40})", pt)[:6],
+                                               "fixed": re.findall(r"set_goods_fixedPrice[^0-9]{0,20}([0-9.]+)", pt)[:2], "price": re.findall(r"set_goods_price[^0-9]{0,20}([0-9.]+)", pt)[:2],
+                                               "hit": [c for c in codes if NK(c) in NK(pt) or NK(c.split("-")[0]) in NK(pt)]})
+    return o
+
+
 SCAN = json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "probe81_cfg.json")).read())
 
 
@@ -774,11 +822,25 @@ def main():
         run("rab", lambda: deep_rab(cod("RAB")))
         run("bearpaw", lambda: deep_bearpaw(cod("BEARPAW")))
         o["deep"] = d
-    elif TASK == "ua10":
+    elif TASK == "ne":
+        cod = lambda *ns: erp_codes_for(raw, ns)
+        d = {}
+        for k, f in (("newera", lambda: deep_newera2(cod("NEW ERA", "NEWERA"))), ("barbour", lambda: deep_barbour2(cod("BARBOUR")))):
+            try:
+                d[k] = f()
+            except Exception:
+                d[k] = {"err": traceback.format_exc()[-800:]}
+        o["ne"] = d
+    elif TASK in ("ua10", "t170"):
         P = json.load(open("docs/prices.json"))
         key = hashlib.pbkdf2_hmac("sha256", tok.encode(), b"kr-none|v1", pf.KR_NONE_ITER, 32)
         r = count(P, raw, key)
-        unc = {b: v for b, v in (r.get("unc") or {}).items() if b in ("언더아머", "어그", "반스")}
+        BR = ("언더아머", "어그", "반스") if TASK == "ua10" else ("파타고니아", "라코스테", "어그")
+        unc = {b: v for b, v in (r.get("unc") or {}).items() if b in BR}
+        if TASK == "t170":
+            uk = sorted({str(it.get("code") or "").strip().upper() for it in raw if isinstance(it, dict) and pf._SKU_AL.get(pf._SKU_KEY(str(it.get("brand") or ""))) == "어그"
+                         and str(it.get("status") or "").lower() != "planned" and re.match(r"^\d{4,7}K-", str(it.get("code") or "").strip().upper())})
+            unc["어그"] = sorted(set(unc.get("어그", [])) | set(uk))
         rawb = {}
         for it in raw:
             if isinstance(it, dict):
@@ -815,7 +877,7 @@ def main():
         except Exception:
             o["err"] = traceback.format_exc()[-1500:]
         lg = buf.getvalue().splitlines()
-        o["log"] = [l[:400] for l in lg if any(x in l for x in ("언더아머", "어그", "반스", "SKU 정가", "판매처", "a-rt", "29CM"))][-200:]
+        o["log"] = [l[:400] for l in lg if any(x in l for x in ("언더아머", "어그", "반스", "파타고니아", "라코스테", "SKU 정가", "판매처", "a-rt", "29CM"))][-200:]
     elif TASK.startswith("art"):
         key = hashlib.pbkdf2_hmac("sha256", tok.encode(), b"kr-none|v1", pf.KR_NONE_ITER, 32)
         P = json.load(open("docs/prices.json"))
