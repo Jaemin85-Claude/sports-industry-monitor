@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21 15:05 KST",
+ "generated_at": "2026-12-21 16:19 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -8539,12 +8539,12 @@
      87.7,
      20.2
     ],
-    "last_date": "2026-12-13"
+    "last_date": "2026-12-13",
+    "stale_since": "2026-12-21"
    }
   ],
   "fetched": "2026-12-21",
-  "label": "해협 통과",
-  "stale_since": "2026-12-21"
+  "label": "해협 통과"
  },
  "ports": {
   "fields": [
@@ -35629,37 +35629,41 @@
   "missing": 0,
   "stay_cap": 96,
   "fetched": "2026-12-21",
-  "label": "부산 입항 선박"
+  "label": "부산 입항 선박",
+  "stale_since": "2026-12-21"
  },
  "status": {
   "ok": [
    "KCCI 부산발 운임",
    "전 세계 정시율",
    "관세청 국가별 수입 물동량",
-   "관세청 국가별 수출 물동량",
-   "부산 입항 선박"
+   "관세청 국가별 수출 물동량"
   ],
   "kept": [
    "관세청 해상 수입",
    "관세청 해상 수출",
    "관세청 항공 수입",
-   "해협 통과",
+   "해협 통과(희망봉)",
    "항만 입항",
-   "적출 거점 입항"
+   "적출 거점 입항",
+   "부산 입항 선박"
   ],
   "failed": []
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "50739855531",
+  "run": "50749794467",
   "tries": [
    {
     "n": 1,
-    "where": "3.41.x.x · Virginia · AS14618 Amazon.com, Inc.",
-    "ok": true,
+    "where": "52.225.x.x · California · AS8075 Microsoft Corporation",
+    "ok": false,
     "blocked": false,
-    "at": "12-21 15:07"
+    "at": "12-21 16:20"
    }
+  ],
+  "keys": [
+   "busan_calls"
   ]
  },
  "gap_told": {
