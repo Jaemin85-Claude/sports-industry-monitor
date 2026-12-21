@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 93차 — 호카·어그 국내 판매처 폴더(에이비씨마트 코리아)·온더스팟·러닝 전문점(굿러너·마브서울) 읽는 길(사이트 구조는 평문 · ERP 품번 대조는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 94차 — 폴더·온더스팟·굿러너 화면 구조(검색 주소·상품 목록 꼴 — 공개 품번만 · 평문)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -237,122 +237,81 @@ def folder_search(kw):
     return out
 
 
+
+
+def snip(t, pat, n=3, w=300):
+    out = []
+    for m in re.finditer(pat, t):
+        out.append(re.sub(r"\s+", " ", t[max(0, m.start() - 80): m.start() + w]))
+        if len(out) >= n:
+            break
+    return out
+
+
+def show(lab, t):
+    print(f"--- {lab}: len {len(t)}")
+    print("  forms:", [re.sub(r"\s+", " ", f)[:300] for f in re.findall(r"<form[^>]*>.*?</form>", t, re.S)[:4]])
+    print("  inputs(search):", sorted(set(re.findall(r'<input[^>]*name="([^"]*(?:search|keyword|word|prize)[^"]*)"', t, re.I)))[:10])
+    print("  links sample:", sorted(set(re.findall(r'href="([^"]{5,120})"', t)))[:80])
+    print("  ajax/url hints:", sorted(set(re.findall(r'["\'](/[a-zA-Z0-9_/\-]*(?:list|search|product|goods)[a-zA-Z0-9_/\-]*(?:\.html|\.do|\.php)?)["\']', t)))[:40])
+
+
 def struct():
-    tests = [(FOLDER, ["/m/brand.html?brand_type=BRAND&brand_id=2433"]), (GR, ["/product/search.html?keyword=1162012"]), (MAB, ["/product/search.html?keyword=1168872"]),
-             (OTS, ["/product/brand/page?brandNo=000071"])]
-    for base, paths in tests:
-        for lab, ua in (("지금 이름", pf.UA), ("옛 이름", pf.OLD_UA)):
-            try:
-                t0 = time.time()
-                r = g(base + "/robots.txt", ua)
-                print(f"{base} robots.txt({lab}): HTTP", r.status_code, f"{time.time()-t0:.1f}초", (r.text[:500].replace("\n", " | ") if r.status_code == 200 and lab == "지금 이름" else ""))
-                for p in paths:
-                    r = g(base + p, ua)
-                    print(f"   {p}({lab}): HTTP", r.status_code, r.headers.get("Location", ""), "len", len(r.text), "봇 확인?", pf._challenge(r),
-                          "turnstile" if "turnstile" in r.text.lower() or "veritas" in r.text.lower() else "")
-            except Exception as e:
-                print(f"{base} ({lab}) 오류", type(e).__name__, str(e)[:200])
-    # 폴더 — 공개 품번(본디 9 1162011 · 클래식 미니 II 1016222)
-    for kw in ("1162011", "1016222"):
-        try:
-            s = folder_search(kw)
-            print("폴더 검색", kw, json.dumps(s, ensure_ascii=False)[:900])
-            bu = next((v["bu"] for v in s.values() if v.get("bu")), [])
-            if bu:
-                for path in ("/m/product.html?branduid=", "/shop/shopdetail.html?branduid="):
-                    try:
-                        r = pf.get(FOLDER + path + bu[0])
-                        print("  폴더 상품", path, bu[0], "HTTP", r.status_code, "len", len(r.text), json.dumps(folder_page(r.text), ensure_ascii=False)[:1400])
-                        break
-                    except Exception as e:
-                        print("  폴더 상품 오류", path, type(e).__name__, str(e)[:150])
-        except Exception as e:
-            print("폴더 검색 오류", kw, type(e).__name__, str(e)[:200])
-    for base, kw in ((GR, "1162012"), (MAB, "1168872")):
-        try:
-            s = cafe24_search(base, kw)
-            print(base, "검색", kw, json.dumps(s, ensure_ascii=False)[:700])
-            if s["nos"]:
-                r = pf.get(base + "/product/detail.html?product_no=" + s["nos"][0])
-                print("  상품", s["nos"][0], "HTTP", r.status_code, json.dumps(cafe24_page(r.text), ensure_ascii=False)[:1200])
-            s = cafe24_search(base, "ZZQX99999")
-            print("  없는 검색어:", json.dumps(s, ensure_ascii=False)[:300])
-        except Exception as e:
-            print(base, "오류", type(e).__name__, str(e)[:200])
     try:
-        r = pf.get(OTS + "/display/search-word/result?searchWord=1016222")
-        c = ots_cards(r.text)
-        print("온더스팟 검색 1016222: 상품", c[:5])
-        if c:
-            print("  상품", c[0], json.dumps(ots_page(pf.get(OTS + "/product?prdtNo=" + c[0]).text), ensure_ascii=False)[:1200])
+        show("폴더 첫 화면", pf.get(FOLDER + "/m/").text)
+    except Exception as e:
+        print("폴더 첫 화면 오류", type(e).__name__, str(e)[:200])
+    try:
+        t = pf.get(FOLDER + "/m/brand.html?brand_type=BRAND&brand_id=2433").text
+        show("폴더 브랜드 2433", t)
+        print("  branduid:", sorted(set(re.findall(r"branduid=(\d+)", t)))[:30])
+        print("  [코드]:", sorted(set(re.findall(r"\[[0-9A-Z\-/]{6,30}\]", t)))[:30])
+        print("  snip price:", snip(t, r"price", 3))
+    except Exception as e:
+        print("폴더 브랜드 오류", type(e).__name__, str(e)[:200])
+    for p in ("/m/search.html?search=1162011", "/m/search.html?search_word=1162011", "/m/product_list.html?search=1162011", "/shop/search_result.html?search=1162011", "/m/search.html?search=%ED%98%B8%EC%B9%B4"):
+        try:
+            t = pf.get(FOLDER + p).text
+            bu = sorted(set(re.findall(r'branduid=(\d+)', t)))[:12]
+            cd = sorted(set(re.findall(r'\[[0-9A-Z\-/]{6,30}\]', t)))[:6]
+            print("폴더", p, "len", len(t), "branduid", bu, "코드", cd, "결과없음", ('검색결과가 없' in t or '검색된 상품이 없' in t))
+        except Exception as e:
+            print(f"폴더 {p} 오류", type(e).__name__, str(e)[:150])
+    try:
+        t = pf.get(OTS + "/display/search-word/result?searchWord=1016222").text
+        show("온더스팟 검색 1016222", t)
+        print("  prdt hints:", snip(t, r"(?i)prdt", 5, 200))
+        print("  PRODUCTS:", snip(t, r"PRODUCTS", 2, 200))
+        t = pf.get(OTS + "/product/brand/page?brandNo=000071").text
+        show("온더스팟 UGG 브랜드", t)
+        print("  prdt hints:", snip(t, r"(?i)prdt", 5, 200))
     except Exception as e:
         print("온더스팟 오류", type(e).__name__, str(e)[:200])
-
-
-def codes(raw, key):
-    P = snap("main")
-    rows = classify(P, raw, key)
-    out = {"rows": [{k: r[k] for k in ("b", "c", "st")} for r in rows if r["st"] in ("none", "gap")], "q": {}}
-    styles = sorted({(r["b"], seg(r["c"])) for r in rows if r["st"] in ("none", "gap")})
-    t0 = time.time()
-    for b, s in styles:
-        if time.time() - t0 > 60 * 13:
-            out["cut"] = True; break
-        e = {}
-        chans = (("folder", folder_search), ("ots", None)) if TASK == "codes_a" else (("gr", GR), ("mab", MAB))
-        for lab, fn in chans:
-            try:
-                if lab == "folder":
-                    e[lab] = fn(s)
-                    bu = next((v["bu"] for v in e[lab].values() if isinstance(v, dict) and v.get("bu")), [])
-                    e[lab + "_pages"] = {}
-                    for n in bu[:6]:
-                        try:
-                            e[lab + "_pages"][n] = folder_page(pf.get(FOLDER + "/m/product.html?branduid=" + n).text)
-                        except Exception as ex:
-                            e[lab + "_pages"][n] = {"err": f"{type(ex).__name__}: {str(ex)[:120]}"}
-                elif lab == "ots":
-                    if b != "어그":
-                        continue
-                    t = pf.get(OTS + "/display/search-word/result?searchWord=" + urllib.parse.quote(s)).text
-                    c = ots_cards(t)
-                    e[lab] = {"cards": c, "nodata": "등록된 제품이 없습니다" in t, "pages": {}}
-                    for n in c[:6]:
-                        try:
-                            e[lab]["pages"][n] = ots_page(pf.get(OTS + "/product?prdtNo=" + n).text)
-                        except Exception as ex:
-                            e[lab]["pages"][n] = {"err": f"{type(ex).__name__}: {str(ex)[:120]}"}
-                else:
-                    sr = cafe24_search(fn, s)
-                    e[lab] = sr
-                    e[lab + "_pages"] = {}
-                    for n in sr["nos"][:6]:
-                        try:
-                            e[lab + "_pages"][n] = cafe24_page(pf.get(fn + "/product/detail.html?product_no=" + n).text)
-                        except Exception as ex:
-                            e[lab + "_pages"][n] = {"err": f"{type(ex).__name__}: {str(ex)[:120]}"}
-            except Exception as ex:
-                e[lab] = {"err": f"{type(ex).__name__}: {str(ex)[:150]}"}
-        out["q"][f"{b}|{s}"] = e
-    return out
+    for p in ("/display/search-word/result/list?searchWord=1016222&page=1&perPage=40", "/display/search-word/result/list?searchWord=1016222"):
+        try:
+            t = pf.get(OTS + p).text
+            pn = sorted(set(re.findall(r'prdtNo[="\':]+\s*(\d{6,14})', t)))[:10]
+            print("온더스팟", p, "len", len(t), "prdtNo", pn, snip(t, r"(?i)prdt", 2, 200))
+        except Exception as e:
+            print(f"온더스팟 {p} 오류", type(e).__name__, str(e)[:150])
+    try:
+        t = pf.get(GR + "/product/search.html?keyword=1162012").text
+        show("굿러너 검색 1162012", t)
+        print("  검색 결과 칸:", snip(t, r"(?i)searchResult|prdList|xans-search|ec-base-product", 4, 400))
+        t = pf.get(GR + "/category/hoka/77/").text
+        print("굿러너 호카 분류: len", len(t), "product_no", sorted(set(re.findall(r'(?:product_no=|/product/[^"/]*/)(\d{1,7})(?=[/&"])', t)))[:40], "alt", [a for a in re.findall(r'alt="([^"]{4,100})"', t) if "호카" in a or "HOKA" in a.upper()][:10])
+        r = pf.get(GR + "/sitemap.xml")
+        print("굿러너 sitemap: HTTP", r.status_code, "len", len(r.text), "loc", len(re.findall(r"<loc>", r.text)), [x for x in re.findall(r"<loc>([^<]+)</loc>", r.text)][:5])
+    except Exception as e:
+        print("굿러너 오류", type(e).__name__, str(e)[:200])
 
 
 def main():
     for h in ("www.folderstyle.com", "goodrunner.co.kr", "mabseoul.com", "www.onthespot.co.kr"):
         pf.HOST_GAP[h] = 3
-    if TASK == "struct":
-        struct(); return
-    raw, tok = erp_list()
-    if not isinstance(raw, list):
-        enc_out({"err": "목록 못 받음"}); return
-    key = hashlib.pbkdf2_hmac("sha256", tok.encode(), b"kr-none|v1", pf.KR_NONE_ITER, 32)
-    pf._QUIET[0] = True
-    enc_out(codes(raw, key))
+    struct()
 
 
 if __name__ == "__main__":
     import requests
-    try:
-        main()
-    except Exception:
-        enc_out({"err": traceback.format_exc()[-1500:]})
+    main()

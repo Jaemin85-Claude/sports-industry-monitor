@@ -1,13 +1,13 @@
-name: probe-kr93
+name: probe-kr94
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 93차 호카·어그 폴더·온더스팟·러닝 전문점(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 94차 폴더·온더스팟·굿러너 화면 구조(평문 · 공개 품번만)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe93.py
+      - probe94.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr93.yml
+      - .github/workflows/probe-kr94.yml
 
 permissions:
   contents: read
@@ -16,11 +16,11 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        task: [struct, codes_a, codes_b]
+        task: [struct]
     steps:
       - name: Wait for update-dashboard
         if: false
@@ -45,4 +45,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe93.py
+          python probe94.py
