@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 70차 — price_fetch v1.67 도이터·수페르가 실제 코드(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 71차 — price_fetch v1.67 도이터 검토 반영 코드(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -111,26 +111,6 @@ def main():
     U = erp_unc() or {}
     o = {}
     pf._QUIET[0] = True
-    # 수페르가 색인 + 목록 품번
-    try:
-        ix = pf._sku_index("수페르가", "KR", None, time.time() + 120)
-        o["sg_ix"] = {"n": len(ix), "partial": ix.partial, "nocode": [urllib.parse.unquote(u)[-70:] for u in ix.nocode][:10],
-                      "samp": sorted(ix)[:8], "multi": [k for k, v in ix.items() if len(v) > 1][:5]}
-        res = {}
-        for c in U.get(H("수페르가"), []):
-            try:
-                g, n = pf._sku_fetch("수페르가", "KR", c, [c], ix)
-                res[c] = {k: (list(v) if isinstance(v, set) else [v[0], (v[1] or {}).get("cur_price"), v[2], v[4], v[5]]) for k, v in g.items()}
-            except Exception as e:
-                res[c] = f"{type(e).__name__}: {str(e)[:150]}"
-        o["sg"] = res
-        # 사이트맵의 품번 하나로 실제 값 읽기
-        k0 = sorted(ix)[len(ix) // 2]
-        g, n = pf._sku_fetch("수페르가", "KR", k0, [k0], ix)
-        o["sg_one"] = [k0, {k: (list(v) if isinstance(v, set) else [v[0], (v[1] or {}).get("cur_price"), v[2], v[4], v[5]]) for k, v in g.items()}]
-        o["sg_alive"] = pf._sm_alive("수페르가", ix, None)
-    except Exception:
-        o["sg_err"] = traceback.format_exc()[-900:]
     # 도이터 목록 품번 → 모델 번호로
     try:
         res = {}
@@ -143,7 +123,7 @@ def main():
                 res[c] = f"{type(e).__name__}: {str(e)[:150]}"
         o["dt"] = res
         # 다른 모델 두 개(공개 대표 모델)로 읽는 법 확인
-        for q in ("3401321", "3900223"):
+        for q in ("3401321", "3900223", "3320022", "3400121"):
             try:
                 g, n = pf._sku_fetch("도이터", "KR", q, [q], None)
                 o.setdefault("dt_pub", {})[q] = {k: (list(v) if isinstance(v, set) else [v[0], (v[1] or {}).get("cur_price"), v[2], v[4], v[5]]) for k, v in g.items()}

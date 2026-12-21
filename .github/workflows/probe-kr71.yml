@@ -1,14 +1,14 @@
-name: probe-kr70
+name: probe-kr71
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 70차 v1.67 도이터·수페르가(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 71차 v1.67 도이터(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe70.py
+      - probe71.py
       - probe_kr13.pub
       - price_fetch.py
-      - .github/workflows/probe-kr70.yml
+      - .github/workflows/probe-kr71.yml
 
 permissions:
   contents: read
@@ -46,4 +46,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe70.py
+          python probe71.py
