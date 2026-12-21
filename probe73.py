@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 71차 — price_fetch v1.67 도이터 검토 반영 코드(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 73차 — price_fetch v1.67 도이터 최종 코드(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
