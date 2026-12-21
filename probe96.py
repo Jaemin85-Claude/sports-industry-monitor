@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 95차 — 폴더(에이비씨마트 코리아) 호카·어그 브랜드 목록·상품 페이지 가격 칸 + 온더스팟 어그 목록 조각(사이트 구조는 평문 · ERP 품번 대조는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 96차 — 온더스팟 어그 전체 목록·상품 페이지 + 굿러너 호카 분류 전체(상품코드·소비자가) — ERP 품번 대조는 암호화
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -257,113 +257,67 @@ def show(lab, t):
 
 
 
-CARD = re.compile(r"\[([0-9A-Z]{4,12}(?:-[0-9A-Z]{2,6})?)/(\d{5,8})\]")
 
 
-def folder_brand(bid, maxp=8):
-    """폴더 브랜드 목록 → [(branduid, [코드/내부], 이름, 가격 글)] · 쪽 수"""
-    out, pages = [], 0
-    for pg in range(1, maxp + 1):
-        t = pf.get(FOLDER + f"/m/brand.html?brand_type=BRAND&brand_id={bid}&brand_mid=0&brand_sid=0&brand_sort=order&page={pg}&viewtype=gallery").text
+def ots_all():
+    seen, pages = [], 0
+    for pg in range(1, 6):
+        t = pf.get(OTS + f"/display/search-word/result/list?searchPageType=brand&brandNo=000071&page={pg}").text
         pages += 1
-        got = 0
-        for m in re.finditer(r'branduid=(\d{8,12})', t):
-            bu = m.group(1)
-            if any(bu == o[0] for o in out):
-                continue
-            seg_ = t[m.start(): m.start() + 2500]
-            nxt = seg_.find("branduid=", 20)
-            seg_ = seg_[: nxt if nxt > 0 else 2500]
-            cm = CARD.search(seg_)
-            nums = re.findall(r"(\d{1,3}(?:,\d{3})+)\s*원?", txt(seg_))
-            out.append((bu, cm.group(0) if cm else None, txt(seg_)[:160], nums[:4]))
-            got += 1
-        if not got:
+        new = [n for n in dict.fromkeys(re.findall(r'prdtNo=(\d{6,14})', t)) if n not in seen]
+        if not new:
             break
-    return out, pages
+        seen += new
+    return seen, pages
 
 
-def struct():
-    for bid in (2416, 2423, 2426, 2431, 2433, 2436):
-        try:
-            t = pf.get(FOLDER + f"/m/brand.html?brand_type=BRAND&brand_id={bid}").text
-            m = re.search(r"<title>(.*?)</title>", t, re.S)
-            hd = re.findall(r'class="[^"]*(?:brand|tit)[^"]*"[^>]*>\s*([^<]{2,40})<', t)[:6]
-            print("폴더 브랜드", bid, "제목", txt(m.group(1))[:60] if m else None, "머리", hd, "카드 코드", sorted(set(c.group(0) for c in CARD.finditer(t)))[:4])
-        except Exception as e:
-            print("폴더 브랜드", bid, "오류", type(e).__name__, str(e)[:150])
-    try:
-        cards, pages = folder_brand(2433)
-        print("폴더 호카 목록:", pages, "쪽", len(cards), "상품")
-        for c in cards[:10]:
-            print("   ", c)
-        t = pf.get(FOLDER + "/m/brand.html?brand_type=BRAND&brand_id=2433").text
-        i = t.find(cards[0][0]) if cards else -1
-        print("  카드 HTML:", re.sub(r"\s+", " ", t[max(0, i - 300): i + 2200]) if i > 0 else "")
-        for bu in [c[0] for c in cards[:2]]:
-            for path in ("/m/product.html?branduid=", "/shop/shopdetail.html?branduid="):
-                r = pf.get(FOLDER + path + bu)
-                h = r.text
-                print("  상품", path, bu, "HTTP", r.status_code, "len", len(h), json.dumps(folder_page(h), ensure_ascii=False)[:1600])
-                for k in ("price", "consumer", "정가", "판매가", "할인"):
-                    j = h.find(k, 60000) if len(h) > 60000 else h.find(k)
-                print("   가격 둘레:", [re.sub(r"\s+", " ", h[max(0, m.start() - 200): m.start() + 300]) for m in re.finditer(r"(?:consumer|price_sale|org_price|price-org|strike|line-through|<del)", h)][:5])
-    except Exception as e:
-        print("폴더 호카 오류", type(e).__name__, str(e)[:300])
-    for q in ("1016222", "UGG", "%EC%96%B4%EA%B7%B8", "1123112"):
-        try:
-            t = pf.get(FOLDER + "/m/search.html?s=" + q).text
-            print("폴더 검색 s=", q, "len", len(t), "branduid", sorted(set(re.findall(r"branduid=(\d{8,12})", t)))[:8], "코드", sorted(set(c.group(0) for c in CARD.finditer(t)))[:6],
-                  "브랜드 링크", sorted(set(re.findall(r"brand_id=(\d+)", t)))[:20])
-        except Exception as e:
-            print("폴더 검색 오류", q, type(e).__name__, str(e)[:150])
-    for p in ("/display/search-word/result/list?searchPageType=brand&brandNo=000071&page=1", "/product/brand/list?brandNo=000071&page=1", "/display/search-word/result/list?brandNo=000071&searchPageType=brand", "/product/brand/page/list?brandNo=000071&page=1"):
-        try:
-            t = pf.get(OTS + p).text
-            pn = sorted(set(re.findall(r'prdtNo=(\d{6,14})', t)))
-            print("온더스팟", p, "len", len(t), "상품", len(pn), pn[:5])
-        except Exception as e:
-            print("온더스팟", p, "오류", type(e).__name__, str(e)[:150])
+def gr_all():
+    nos, pages = [], 0
+    for pg in range(1, 12):
+        t = pf.get(GR + f"/category/hoka/77/?page={pg}").text
+        pages += 1
+        new = [n for n in dict.fromkeys(re.findall(r'/product/[^"/]*/(\d{3,6})/category/77/', t) + re.findall(r'product_no=(\d{3,6})&(?:amp;)?cate_no=77', t)) if n not in nos]
+        if not new:
+            break
+        nos += new
+    return nos, pages
 
 
 def codes(raw, key):
     P = snap("main")
     rows = classify(P, raw, key)
-    out = {"rows": [{k: r[k] for k in ("b", "c", "st", "shop", "p")} for r in rows], "folder": {}, "folder_pages": {}, "ots": {}}
-    want = {seg(r["c"]) for r in rows}
-    for bid in (2433,) + tuple(int(x) for x in os.environ.get("FOLDER_UGG", "").split(",") if x):
+    out = {"rows": [{k: r[k] for k in ("b", "c", "st", "shop", "p")} for r in rows], "ots": {}, "gr": {}}
+    t0 = time.time()
+    if TASK in ("codes", "ots"):
         try:
-            cards, pages = folder_brand(bid)
-            out["folder"][bid] = {"pages": pages, "cards": cards}
-            for bu, code, nm, nums in cards:
-                if code and code.strip("[]").split("/")[0].split("-")[0] in want:
-                    try:
-                        out["folder_pages"][bu] = folder_page(pf.get(FOLDER + "/m/product.html?branduid=" + bu).text)
-                    except Exception as e:
-                        out["folder_pages"][bu] = {"err": f"{type(e).__name__}: {str(e)[:120]}"}
-        except Exception as e:
-            out["folder"][bid] = {"err": f"{type(e).__name__}: {str(e)[:150]}"}
-    for s in sorted({seg(r["c"]) for r in rows if r["b"] == "어그"}):
-        try:
-            t = pf.get(OTS + "/display/search-word/result/list?searchWord=" + urllib.parse.quote(s) + "&page=1&perPage=40").text
-            pn = sorted(set(re.findall(r'prdtNo=(\d{6,14})', t)))
-            e = {"cards": pn, "pages": {}}
-            for n in pn[:8]:
+            ns, pages = ots_all()
+            out["ots_n"], out["ots_pages"] = len(ns), pages
+            for n in ns[:60]:
                 try:
-                    e["pages"][n] = ots_page(pf.get(OTS + "/product?prdtNo=" + n).text)
-                except Exception as ex:
-                    e["pages"][n] = {"err": f"{type(ex).__name__}: {str(ex)[:120]}"}
-            out["ots"][s] = e
-        except Exception as ex:
-            out["ots"][s] = {"err": f"{type(ex).__name__}: {str(ex)[:150]}"}
+                    out["ots"][n] = ots_page(pf.get(OTS + "/product?prdtNo=" + n).text)
+                except Exception as e:
+                    out["ots"][n] = {"err": f"{type(e).__name__}: {str(e)[:120]}"}
+        except Exception as e:
+            out["ots_err"] = f"{type(e).__name__}: {str(e)[:200]}"
+    if TASK in ("codes", "gr"):
+        try:
+            ns, pages = gr_all()
+            out["gr_n"], out["gr_pages"] = len(ns), pages
+            for n in ns[:150]:
+                if time.time() - t0 > 60 * 15:
+                    out["gr_cut"] = True; break
+                try:
+                    out["gr"][n] = cafe24_page(pf.get(GR + "/product/detail.html?product_no=" + n).text)
+                except Exception as e:
+                    out["gr"][n] = {"err": f"{type(e).__name__}: {str(e)[:120]}"}
+        except Exception as e:
+            out["gr_err"] = f"{type(e).__name__}: {str(e)[:200]}"
     return out
 
 
 def main():
     for h in ("www.folderstyle.com", "goodrunner.co.kr", "mabseoul.com", "www.onthespot.co.kr"):
         pf.HOST_GAP[h] = 3
-    if TASK == "struct":
-        struct(); return
     raw, tok = erp_list()
     if not isinstance(raw, list):
         enc_out({"err": "목록 못 받음"}); return
@@ -377,6 +331,4 @@ if __name__ == "__main__":
     try:
         main()
     except Exception:
-        if TASK == "struct":
-            raise
         enc_out({"err": traceback.format_exc()[-1500:]})
