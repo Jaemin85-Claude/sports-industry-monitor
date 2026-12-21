@@ -1,13 +1,14 @@
-name: probe-kr100
+name: probe-kr101
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 100차 굿러너 호카 분류 목록 원문(평문 · 공개)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 101차 v1.72 어그·호카 실제 SKU 단계(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe100.py
+      - probe101.py
+      - price_fetch.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr100.yml
+      - .github/workflows/probe-kr101.yml
 
 permissions:
   contents: read
@@ -16,11 +17,11 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        task: [raw]
+        task: [x]
     steps:
       - name: Wait for update-dashboard
         if: false
@@ -45,4 +46,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe100.py
+          python probe101.py
