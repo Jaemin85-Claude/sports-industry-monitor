@@ -152,6 +152,8 @@ def main():
             if time.time() > T_END - 120:
                 res[c] = "time"; continue
             q = pf.SKU_BRANDS[b]["q"](c)
+            if pf._mq(b, c) != c:
+                pf._MF_ASK.add((b, c))   # 단계가 채우는 '물을 수 있는 색상'(국내 값 없음 · 판매 중) — 시험은 지금 국내 공식 판매 없음 품번만
             try:
                 g, n = pf._sku_fetch(b, "KR", q, [c], None)
                 res[c] = {k: (sorted(v) if isinstance(v, set) else ([v[0], {kk: v[1].get(kk) for kk in ("src", "shop", "via", "cur_price")}, (v[2] or "")[:30], v[5]] if isinstance(v, tuple) else v)) for k, v in g.items()}
