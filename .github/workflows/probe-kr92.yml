@@ -1,13 +1,13 @@
-name: probe-kr91
+name: probe-kr92
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 91차 어그·호카 빈칸 진단 + hoka.co.kr 인증서(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 92차 어그 온더스팟·신세계V(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe91.py
+      - probe92.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr91.yml
+      - .github/workflows/probe-kr92.yml
 
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [ugg, hoka]
+        task: [struct, codes]
     steps:
       - name: Wait for update-dashboard
         if: false
@@ -45,4 +45,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe91.py
+          python probe92.py
