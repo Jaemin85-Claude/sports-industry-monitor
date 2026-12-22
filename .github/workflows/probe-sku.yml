@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plan: [fix13, add13]
+        plan: [add13b]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
