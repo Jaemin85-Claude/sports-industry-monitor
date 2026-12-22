@@ -1,0 +1,185 @@
+[
+ {
+  "t": "net",
+  "hosts": [
+   "www.neweracapkorea.com",
+   "kr.ecco.com",
+   "www.lfmall.co.kr",
+   "www.sivillage.com",
+   "www.thehyundai.com"
+  ]
+ },
+ {
+  "t": "reopen",
+  "sites": [
+   {
+    "host": "kr.ecco.com",
+    "path": "/"
+   },
+   {
+    "host": "www.ralphlauren.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "kr.maxmara.com",
+    "path": "/"
+   },
+   {
+    "host": "www.skechers.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.oakley.com",
+    "path": "/ko-kr"
+   },
+   {
+    "host": "www.humanmade.jp",
+    "path": "/"
+   },
+   {
+    "host": "www.kenzo.com",
+    "path": "/ko-kr"
+   },
+   {
+    "host": "www.marni.com",
+    "path": "/"
+   },
+   {
+    "host": "www.jacquemus.com",
+    "path": "/"
+   },
+   {
+    "host": "www.tods.com",
+    "path": "/"
+   },
+   {
+    "host": "www.apc-korea.com",
+    "path": "/"
+   },
+   {
+    "host": "www.thehandsome.com",
+    "path": "/"
+   },
+   {
+    "host": "www.ssfshop.com",
+    "path": "/"
+   },
+   {
+    "host": "www.lfmall.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.sivillage.com",
+    "path": "/"
+   },
+   {
+    "host": "www.wconcept.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.lotteon.com",
+    "path": "/"
+   },
+   {
+    "host": "www.musinsa.com",
+    "path": "/"
+   },
+   {
+    "host": "www.nbkorea.com",
+    "path": "/"
+   },
+   {
+    "host": "www.adidas.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.vans.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.thenorthfacekorea.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.ugg.com",
+    "path": "/kr/"
+   },
+   {
+    "host": "www.neweracapkorea.com",
+    "path": "/"
+   },
+   {
+    "host": "www.patagonia.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.fila.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.calvinklein.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.birkenstock.com",
+    "path": "/kr/"
+   },
+   {
+    "host": "www.lacoste.com",
+    "path": "/kr/"
+   },
+   {
+    "host": "www.moncler.com",
+    "path": "/ko-kr/"
+   },
+   {
+    "host": "kr.toteme.com",
+    "path": "/"
+   },
+   {
+    "host": "www.kurly.com",
+    "path": "/"
+   },
+   {
+    "host": "www.ssg.com",
+    "path": "/"
+   },
+   {
+    "host": "www.thehyundai.com",
+    "path": "/"
+   },
+   {
+    "host": "hydro-flask.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.colehaan.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.hoka.com",
+    "path": "/kr/"
+   },
+   {
+    "host": "www.eastpak.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.barbour.com",
+    "path": "/"
+   },
+   {
+    "host": "www.pyrenex-fashion.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.asics.co.kr",
+    "path": "/"
+   },
+   {
+    "host": "www.salomon.com",
+    "path": "/ko-kr/"
+   }
+  ]
+ }
+]
