@@ -1,0 +1,47 @@
+[
+ {
+  "t": "robotsraw",
+  "hosts": [
+   "www.neweracapkorea.com"
+  ],
+  "max": 300
+ },
+ {
+  "t": "rxpage",
+  "urls": [
+   "https://www.neweracapkorea.com/"
+  ],
+  "rx": [
+   "shop(?:brand|detail)\\.html\\?[^\"'<> ]{1,120}",
+   "xcode=\\d{2,3}[^\"'<> ]{0,40}",
+   "branduid=\\d+",
+   "/product/[^\"'<> ]{1,80}",
+   "\"mpn\"\\s*:\\s*\"[^\"]+\""
+  ],
+  "max": 120
+ },
+ {
+  "t": "jsfollow",
+  "urls": [
+   "https://www.neweracapkorea.com/"
+  ],
+  "rx": "xcode=\\d{2,3}[^\"'<> ]{0,40}|shopbrand\\.html[^\"'<> ]{0,60}",
+  "max_js": 40,
+  "show": 60
+ },
+ {
+  "t": "rxpage",
+  "urls": [
+   "https://www.neweracapkorea.com/shop/shopbrand.html?xcode=001&type=X",
+   "https://www.neweracapkorea.com/shop/shopbrand.html?xcode=002&type=X",
+   "https://www.neweracapkorea.com/shop/shopbrand.html?xcode=001&type=Y"
+  ],
+  "rx": [
+   "branduid=\\d+",
+   "<title[^>]*>[^<]{0,80}",
+   "total[^<]{0,40}\\d+",
+   "page=\\d+"
+  ],
+  "max": 80
+ }
+]
