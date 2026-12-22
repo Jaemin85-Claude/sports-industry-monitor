@@ -281,6 +281,24 @@ def main():
     codes = sorted({c for c in erp.get("MULAWEAR", []) if c})
     rx = pf.SKU_BRANDS["뮬라웨어"]["rx"]
     res = []
+    dbg = {}
+    B = "https://www.mulawear.co.kr"
+    for u in (B + "/robots.txt", B + "/product/search.html?keyword=AWNETS709"):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": pf.UA}), timeout=20) as r_:
+                dbg["plain " + u[-30:]] = r_.status
+        except urllib.error.HTTPError as e:
+            dbg["plain " + u[-30:]] = [e.code, e.read(300).decode("utf-8", "replace")[:160]]
+        except Exception as e:
+            dbg["plain " + u[-30:]] = f"{type(e).__name__} {str(e)[:80]}"
+        time.sleep(4)
+    try:
+        dbg["pf search"] = pf.get(B + "/product/search.html?keyword=AWNETS709").status_code
+    except Exception as e:
+        dbg["pf search"] = f"{type(e).__name__} {str(e)[:120]}"
+    dbg["rob"] = {k: (v if isinstance(v, str) else type(v).__name__) for k, v in pf._ROB.items()}
+    dbg["blocked"] = sorted(pf._BLOCKED)
+    out["dbg"] = dbg
     for q in codes + ["AWWEBR002", "AWNETS709", "AWNFBS701", "AWZZZZ999"]:   # ERP 품번 + 공개 대조(정가 짝 확인 못 함 · 정상 · 묶음과 같은 품번 · 없는 품번)
         r = {"q": q, "erp": q in codes, "rx": bool(re.fullmatch(rx, q))}
         try:
