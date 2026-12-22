@@ -3355,6 +3355,7 @@ SKU_ALIAS = {   # 목록의 브랜드 표기(띄어쓰기·기호·대소문자 
     "이자벨마랑": "isabelmarant|isabel marant|isabelmarantetoile|isabel marant etoile|isabel marant étoile|이자벨마랑|이자벨 마랑|이자벨마랑에뚜왈|이자벨 마랑 에뚜왈",
     "멜리사": "melissa|멜리사|minimelissa|mini melissa|미니멜리사",
     "도이터": "deuter|도이터",
+    "뮬라웨어": "mulawear|mula wear|뮬라웨어",
     "파타고니아": "patagonia|파타고니아",
     "라코스테": "lacoste|라코스테"}   # v1.45 감시 브랜드 밖 — 국내 공식 온라인몰(원화)을 읽는 브랜드(대표 지시 11/23 '90% 이상') · v1.40 국내 판매처(29CM) 정가로 읽는 브랜드(공식몰이 우리 봇을 막음 — 대표 결정 11/23 3다 '추천대로') · v1.38 감시 브랜드 밖이지만 국내 공식몰을 읽는 브랜드(ERP 판매 중 품번 — 대표 지시 11/23 '스포츠 브랜드가 제일 중요')
 _SKU_KEY = lambda s: re.sub(r"[\s\-_.'’()]+", "", str(s or "")).lower()
@@ -3484,6 +3485,8 @@ SKU_BRANDS = {
     "미즈노": {"slug": "mizuno", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]\d[A-Z]{2}\d{6}$", "r29": ("MIZUNO", "11150", ("29CM",)), "mdl": lambda c: c[:8]},   # v1.55 mdl = 모델 번호(J1GC2445 · 01 색상)
     # v1.67 도이터 = 국내 공식몰(카페24 · 디케이크리에이션) 모델 번호 검색 → 상품 이름에 모델 번호가 있는 상품 페이지(한 페이지에 모든 색상 · 정가 하나 — 모델 단위)
     "도이터": {"slug": "deuter", "cc": ("KR",), "q": _sku_model, "rx": r"^\d{7}(-\d{4})?$", "model": True, "cat": "bag"},   # cat = 공개 상품 정보 분류 기본값(배낭 — 검토 12/21)
+    # v1.74 뮬라웨어 = 브랜드 국내 공식몰(카페24 · 주식회사 뮬라) 품번 검색 → 상품 페이지 '모델명' 칸이 이 품번일 때만(mula_price) — 색상·사이즈는 한 페이지(품번 하나)
+    "뮬라웨어": {"slug": "mula", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{6}\d{3}$", "cat": "wear"},
     # v1.70 파타고니아·라코스테 = 29CM 브랜드관의 국내 공식 판매자(파타고니아코리아 — 국내 법인 · 동일라코스테 — 국내 라이선스사) 상품 — 상품 이름 속 스타일(+시즌) ·
     #   모델 단위(스타일 색상 정가가 모두 같을 때만 · code = 스타일 — ERP 규칙 ②) · 국내 공식몰(patagonia.co.kr 검색은 robots.txt가 막음 · lacoste.com/kr HTTP 403)이 우리 봇에 막혀
     #   국내 판매처 브랜드(v1.55 판매처에 깨끗이 없으면 국내 정가 없음) · 12/21 임시 시험 81·82차
@@ -3726,6 +3729,7 @@ SHOP_KR = {"스투시": ("https://kr.stussy.com", "", None), "아미": ("https:/
 SHOP_KR_SKU = {"리바이스": lambda s: f"{s[:5]}-{s[5:9]}" if re.fullmatch(r"[0-9A-Z]{9}(?:\d{4}|\d{1,2}-?|[A-Z]{2}-?)", s) else ""}   # v1.61 영문이 섞인 PC9 + 사이즈 4자리(A588100017676 = A5881-0001) · 소품 사이즈 OS(007ZH0000OS- = 007ZH-0000)·한 자리(007YM00011-) 꼴도 — 12/18 임시 시험 48·50차: 국내 몰 상품 968개 중 500개가 이 꼴이라 목록이 늘 덜 끝남으로 잡힘   # v1.59 PC9 + 사이즈 2자리(+'-') 꼴도(29945003680- = 29945-0036 · 008C5000585- = 008C5-0005 — 12/17 임시 시험 45차: 목록 968개 중 13자리 꼴은 92개뿐)   # v1.50 변형 품번 → 목록 품번 꼴(리바이스 0050101347276 = PC9 00501-0134 + 사이즈 7276 · 12/13 시험) — 없으면 그대로
 DEUTER_KR = "https://www.deuterkorea.co.kr"   # v1.67 도이터 국내 공식몰(카페24 · 디케이크리에이션 — deuter.com 나라별 공식 수입사 목록과 같음) — 모델 번호 검색 → 상품 페이지
 ROCKPORT_KR = "https://rockportkorea.com"   # v1.50 락포트 국내 공식 수입사몰(카페24 · 브랜드웍스코리아) — 품번 검색 → 상품 페이지(컨버스와 같은 길)
+MULA_KR = "https://www.mulawear.co.kr"   # v1.74 뮬라웨어 국내 공식몰(카페24 · 브랜드 회사 주식회사 뮬라 직접 운영 · robots.txt * 그룹은 /admin·/api·/exec/front/·/member/ 등만 막음 — 검색·상품 페이지 허용) — 품번 검색 → 상품 페이지
 CAFE24_DEAL = re.compile(r"웰컴딜|신규\s*회원|회원\s*전용|첫\s*구매")   # v1.50 회원 전용 혜택 상품 페이지(이름) — 판매가가 누구나 사는 값이 아니고 소비자가 칸이 없을 수 있어 정가·지금 값에 모두 쓰지 않음(건너뜀 · 검토 12/13)
 GM_KR = "https://www.gentlemonster.com"   # v1.50 젠틀몬스터 국내 공식몰(/kr/ko) — 한국 상품 사이트맵(robots.txt에 적힌 색인)의 상품 주소 이름으로 색인
 GM_SM = GM_KR + "/legacy/sitemap-index.xml"
@@ -4203,7 +4207,7 @@ DD_KOLON = {"W2BAS26023": None, "W2BAS26024": "8943", "W2BAS26025": "8892", "W2B
 DD_NOGLOB = ("juventus",)   # v1.63 표에서 글로벌 번호가 없는(None) 코오롱몰 모델의 영문 이름 — 글로벌 몰 상품 이름에 나타나면 그 모델 번호를 몰라 '없음'을 정하지 않음
 DD_GLOBAL = "https://dragondiffusion.com"
 KOLON_PAGES = 10   # v1.46 목록 쪽 한도(쪽마다 60개 — 넘으면 덜 끝난 색인)
-SKU_KR_HOSTS = ("shopmelissa.kr", "intl.isabelmarant.com", "www.mlb-korea.com", "www.camper.com", "www.timberland.co.kr", "www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com", "www.deuterkorea.co.kr", "goodrunner.co.kr")   # v1.72 굿러너(호카)   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
+SKU_KR_HOSTS = ("shopmelissa.kr", "intl.isabelmarant.com", "www.mlb-korea.com", "www.camper.com", "www.timberland.co.kr", "www.converse.co.kr", "search-api.29cm.co.kr", "www.29cm.co.kr", "grandstage.a-rt.com", "abcmart.a-rt.com", "plus.shoemarker.co.kr", "kr.stussy.com", "www.kolonmall.com", "levi.co.kr", "rockportkorea.com", "www.gentlemonster.com", "www.deuterkorea.co.kr", "goodrunner.co.kr", "www.mulawear.co.kr")   # v1.74 뮬라웨어   # v1.72 굿러너(호카)   # v1.50 리바이스·락포트·젠틀몬스터 국내 몰 · v1.46 코오롱몰 · v1.45 스투시 한국 몰 · v1.38 SKU 단계에서만 읽는 한국 몰 — 요청 간격 KR_GAP · v1.40 29CM
 R29_SEARCH = "https://search-api.29cm.co.kr/api/v4/products?keyword={}"   # v1.40 29CM 화면이 부르는 검색 주소 — 품번으로 상품을 찾는 데만(대표 결정 11/23 '네' · robots.txt 없음(404) = 허용)
 R29_WWW = "https://www.29cm.co.kr"
 R29_HOSTS = ("search-api.29cm.co.kr", "www.29cm.co.kr")
@@ -4446,6 +4450,32 @@ def deuter_price(html, code):
     return cafe24_full(html)
 
 
+MULA_MDL = re.compile(r">\s*모델명\s*(?:</[^>]+>\s*)+(?:<[^>]+>\s*)*([^<]{1,40}?)\s*<")   # v1.74 뮬라웨어 상품 정보 칸 '모델명' 값(12/22 임시 시험 110·111차 — 모든 상품 페이지에 한 칸 · 영문 6 + 숫자 3)
+
+
+def mula_price(html, code):
+    """v1.74 뮬라웨어 국내 공식몰(카페24) 상품 페이지 → (정가, extra) — 상품 정보 칸 '모델명'이 하나이고 이 품번일 때만 · 상품 이름(<title>·og:title·JSON-LD)에도 이 품번이 낱말로 있어야 함
+    (12/22 임시 시험 110·111차 — 공개 상품: '립 크롭 브라탑 AWWEBR002' 모델명 AWWEBR002 · 상품 250쪽 모두 모델명 칸) · 묶음·세트('[3PACK]'·세트상품 칸·세트할인)면 안 씀 ·
+    옵션마다 붙는 값(+n원 · 카페24 옵션 자료 stock_price)이 있으면 사이즈·색상마다 값이 달라 안 씀 · 정가는 컨버스·락포트와 같은 카페24 칸(cafe24_full — 소비자가 칸이 이 상품 판매가와 짝일 때만 ·
+    짝을 확인 못 하면 실패)"""
+    ms = {unescape(x).strip().upper() for x in MULA_MDL.findall(html or "")} - {""}
+    if ms != {code.upper()}:
+        raise RuntimeError("상품 정보 칸 품번(모델명)이 다름 — 다른 상품")
+    ts = _c24_title(html)
+    if not any(re.search(r"(?<![0-9A-Z])" + re.escape(code.upper()) + r"(?![0-9A-Z])", t.upper()) for t in ts):
+        raise RuntimeError("상품 이름에 이 품번이 없음 — 다른 상품")
+    i_ = (html or "").find('id="span_product_price_text"')
+    pb = html[max(0, i_ - 3000): i_ + 3000] if i_ >= 0 else ""   # 이 상품 가격 칸 둘레만(메뉴·다른 상품 칸의 '세트' 글자에 걸리지 않게)
+    if any(DEUTER_BUNDLE.search(t) or CAFE24_DEAL.search(t) for t in ts) or re.search(r"세트상품|세트\s*할인", pb):
+        raise RuntimeError("묶음·세트·혜택 상품 — 한 상품 정가가 아니라 안 씀")
+    if DEUTER_OPT.search(html or ""):
+        raise RuntimeError("옵션마다 붙는 값(+n원)이 있음 — 한 품번 정가가 아니라 안 씀")
+    m = re.search(r"option_stock_data\s*=\s*'((?:[^'\\]|\\.)*)'", html or "")
+    if any(abs(float(x)) > 0.5 for x in re.findall(r'stock_price\\*"\s*:\s*\\*"?(-?[\d.]+)', m.group(1) if m else "")):
+        raise RuntimeError("카페24 옵션 자료에 옵션마다 다른 값이 있음 — 한 품번 정가가 아니라 안 씀")
+    return cafe24_full(html)
+
+
 CAFE24_EMPTY = re.compile(r'일치하는 정보가 없습니다|class="noData\s*">\s*<h3[^>]*>\s*검색결과가 없습니다')   # v1.56 카페24 검색 '결과 없음' 화면 표시(12/16 GitHub 서버 시험 — 컨버스 '… 에 대한 일치하는 정보가 없습니다.' · 락포트 숨기지 않은 noData 칸 '검색결과가 없습니다.' · 결과가 있으면 noData displaynone)
 
 
@@ -4456,7 +4486,7 @@ def _cafe24_empty(r):
     return (not pth or pth.endswith("/product/search.html")) and bool(CAFE24_EMPTY.search(r.text or ""))
 
 
-CAFE24_SKU = {"컨버스": (CONVERSE_KR, converse_price), "락포트": (ROCKPORT_KR, rockport_price), "도이터": (DEUTER_KR, deuter_price)}   # v1.50 카페24 품번 검색으로 읽는 국내 몰 — (몰, 상품 페이지 읽는 법)
+CAFE24_SKU = {"컨버스": (CONVERSE_KR, converse_price), "락포트": (ROCKPORT_KR, rockport_price), "도이터": (DEUTER_KR, deuter_price), "뮬라웨어": (MULA_KR, mula_price)}   # v1.50 카페24 품번 검색으로 읽는 국내 몰 — (몰, 상품 페이지 읽는 법)
 
 
 def gm_price(html, url):
