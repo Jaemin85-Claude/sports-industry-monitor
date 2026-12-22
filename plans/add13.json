@@ -1,0 +1,146 @@
+[
+{
+"t": "tryp",
+"prods": [
+{
+"id": "try-crocs-206121",
+"cat": "sandal",
+"brand": "크록스",
+"name": "클래식 슬라이드",
+"code": "206121",
+"src": "page",
+"hint": "",
+"urls": {
+"KR": "https://www.crocs.co.kr/p/x/206121.html",
+"US": "https://www.crocs.com/p/x/206121.html",
+"GB": "https://www.crocs.co.uk/p/x/206121.html",
+"DE": "https://www.crocs.de/p/x/206121.html",
+"JP": "https://www.crocs.co.jp/p/x/206121.html"
+}
+},
+{
+"id": "try-crocs-207713",
+"cat": "sandal",
+"brand": "크록스",
+"name": "클래식 플립",
+"code": "207713",
+"src": "page",
+"hint": "",
+"urls": {
+"KR": "https://www.crocs.co.kr/p/x/207713.html",
+"US": "https://www.crocs.com/p/x/207713.html",
+"GB": "https://www.crocs.co.uk/p/x/207713.html",
+"DE": "https://www.crocs.de/p/x/207713.html",
+"JP": "https://www.crocs.co.jp/p/x/207713.html"
+}
+},
+{
+"id": "try-crocs-206761",
+"cat": "sandal",
+"brand": "크록스",
+"name": "클래식 샌들",
+"code": "206761",
+"src": "page",
+"hint": "",
+"urls": {
+"KR": "https://www.crocs.co.kr/p/x/206761.html",
+"US": "https://www.crocs.com/p/x/206761.html",
+"GB": "https://www.crocs.co.uk/p/x/206761.html",
+"DE": "https://www.crocs.de/p/x/206761.html",
+"JP": "https://www.crocs.co.jp/p/x/206761.html"
+}
+},
+{
+"id": "try-crocs-207446",
+"cat": "sandal",
+"brand": "크록스",
+"name": "클래식 코지 샌들",
+"code": "207446",
+"src": "page",
+"hint": "",
+"urls": {
+"KR": "https://www.crocs.co.kr/p/x/207446.html",
+"US": "https://www.crocs.com/p/x/207446.html",
+"GB": "https://www.crocs.co.uk/p/x/207446.html",
+"DE": "https://www.crocs.de/p/x/207446.html",
+"JP": "https://www.crocs.co.jp/p/x/207446.html"
+}
+},
+{
+"id": "try-crocs-209402",
+"cat": "sandal",
+"brand": "크록스",
+"name": "클래식 플립 v2",
+"code": "209402",
+"src": "page",
+"hint": "",
+"urls": {
+"KR": "https://www.crocs.co.kr/p/x/209402.html",
+"US": "https://www.crocs.com/p/x/209402.html",
+"GB": "https://www.crocs.co.uk/p/x/209402.html",
+"DE": "https://www.crocs.de/p/x/209402.html",
+"JP": "https://www.crocs.co.jp/p/x/209402.html"
+}
+}
+]
+},
+{
+"t": "robots",
+"hosts": [
+"saucony.co.kr",
+"kor.mizuno.com",
+"www.onitsukatiger.com"
+]
+},
+{
+"t": "pages",
+"urls": [
+"https://saucony.co.kr/",
+"https://kor.mizuno.com/"
+],
+"link_rx": "/(?:product|category)/[^\"' <>]{1,120}?/\\d{1,6}/",
+"show": 120
+},
+{
+"t": "codes",
+"key": "ot",
+"otnorm": true,
+"rx": "/(?:product/[^/]+/|p/)(1183[a-z0-9]{4}[._-][a-z0-9]{3})(?:\\.html)?$",
+"base": "KR",
+"show": 60,
+"max_maps": 25,
+"per_host": 160,
+"sites": {
+"KR": {
+"host": "www.onitsukatiger.com",
+"path": "/kr/ko-kr/",
+"start": [
+"https://www.onitsukatiger.com/sitemaps/sitemap-index.xml"
+],
+"kid_pref": [
+"kr"
+]
+},
+"GB": {
+"host": "www.onitsukatiger.com",
+"path": "/gb/en-gb/",
+"start": [
+"https://www.onitsukatiger.com/sitemaps/sitemap-index.xml"
+],
+"kid_pref": [
+"gb"
+]
+},
+"DE": {
+"host": "www.onitsukatiger.com",
+"path": "/de/de-de/",
+"start": [
+"https://www.onitsukatiger.com/sitemaps/sitemap-index.xml"
+],
+"kid_pref": [
+"de"
+]
+}
+}
+}
+]
