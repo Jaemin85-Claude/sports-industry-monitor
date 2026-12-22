@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.73: (12/22 SKU 13차 · 정기 차례) 대표 상품 정리·추가 — 못 받던 값 정리: 푸마 디비에이트 나이트로 엘리트 트레일 여성·포에버런 나이트로 2 여성 독일 뺌(독일 몰 404·가격 데이터 없음 · 독일 사이트맵에 없음) · 우포스 Roam Thermo 남성 미국 뺌(미국 몰에서 남성 블랙이 빠짐 — 한국 값은 그대로) · 크록스 인모션 미국(변형 없음)·라이트라이드 360 영국·독일(모든 변형 품절) 뺌 · 온러닝 클라우드몬스터 1(한국 몰에서 빠짐) → 클라우드틸트 문(5개 나라) · 늘림: 크록스 퀵 트레일 로우(→ 20) · 오니츠카타이거 +5(→ 10 · 사이트맵이 /sitemaps/sitemap-index.xml로 바뀜) · 미즈노 +6(→ 13 · 한국 상품 주소는 Firecrawl 검색 4번 8크레딧 — 페이지는 우리 봇) · 블프 검사 모두 브랜드 가운데값의 0.85~1.18배 · 접속 막힌 사이트(브룩스 한국 연결 안 됨 · 언더아머 한국·영국·독일 봇 확인 화면 · 푸마 일본 403)는 지금 이름·OLD_UA 둘 다 그대로 막힘 · 상품 281 → 293
 v1.72: (12/21 대표 지시 '국내 SKU 계속 늘려주세요'·'ugg, hoka 먼저 집중적으로' · 대표 결정 12/21 '굿러너만 사용') 호카 국내 정가 — 호카 공식몰(hoka.co.kr · 옛 수입사 조이웍스)은 본사 계약 해지로 11/12 닫힘(12/21 GitHub 서버 시험: 도메인 조회 안 됨) · 새 수입사 이랜드 공식몰은 2027년 1분기 예정 · 슈마커 플러스 호카는 26개뿐이라 국내 판매처 차례 끝에 러닝 전문점 굿러너컴퍼니(goodrunner.co.kr 카페24 · '호카 공식 입점' 표시 · robots.txt 상품·분류 화면 허용 · 지금 이름·11-23 전 이름 모두 열림)를 더함(KR_RETAIL gr · 슈마커 플러스 다음) — 굿러너 검색은 같은 모델 색상을 다 보여 주지 않아(12/21 임시 시험 99차: 본디 9 여성 2색 중 1색) 호카 분류 목록(/category/hoka/77/ · 쪽마다 20개 · 6쪽 113개) → 상품 페이지 '상품코드' 칸 품번 지도(PM_GR · prices.json 최상위 gr_pages — 굿러너 공개 상품 목록이라 공개 · ERP 품번과 상관없음 · 화면 자료에서는 뺌 — build_dashboard v33.48)를 메종키츠네·멜리사와 같은 일꾼(_pm_crawl — 한 실행 GR_CRAWL_MAX 60쪽 · GR_RECHECK 6일마다 다시 읽음 · 8일 넘게 못 다시 읽은 칸이 있으면 다 모이지 않음)으로 만들고 묻는 품번은 지도에서 찾아 그 상품 페이지(같은 상품코드 · 브랜드 HOKA)의 카페24 정가(cafe24_full — 소비자가 칸 · 할인판매가는 지금 값)로 · 색상 단위 = 상품코드가 같은 페이지(GR_DUP 3개까지 정가가 모두 같을 때만) · 모델 단위(판매처 모델 단위 채우기 _kr_model · 색상 없는 품번) = 지도가 다 모인 날 그 모델 상품코드 페이지를 모두(GR_MODEL_MAX 8개까지) 열어 소비자가가 모두 같을 때만(갈리면 _Mixed) · 지도가 다 모인 날 지도에 없는 품번은 깨끗한 '없음'(같은 모델 다른 색상만 있어도 — 호카 색상 코드는 표기가 같음 · 그 모델은 모델 단위 채우기가 물음) · 지도가 덜 모였으면 답 없음(앞 상태 유지 — 국내 상태가 날마다 엇갈리지 않게) · 브랜드는 상품 정보 표 '브랜드' 칸(상품 JSON-LD가 없는 페이지도 있음) · 값 m.KR.src "retail" · shop "goodrunner"(ERP에 알림) · 판매처 정가 재확인(audit_retail)에 굿러너 상품 페이지 대조(상품코드 칸·소비자가)와 슈마커 플러스 대조 · 12/21 임시 시험 96차(GitHub 서버 · ERP 품번·결과는 암호화)로 ERP 판매 중 호카 품번이 굿러너에 같은 품번·같은 모델 색상(소비자가 모두 같음)으로 있음을 확인(수는 대화로만) · ② 어그·호카 집중(KR_FRESH — 12/29까지): 지난번 '없음' 품번도 새로 묻기 뒤로 밀지 않고 판매처 모델 단위 채우기를 매일(SKU_MFILL_DAYS 7일 대신) — 이미 넣은 모델 단위 값(어그 29CM·그랜드스테이지 7개)이 12/26까지 나눠 들어오던 것을 다음 실행에 · 시험해 보고 안 넣은 곳(임시 시험 91~100차): 온더스팟(에이비씨마트 코리아 — 어그 24개 · 상품 페이지 가격·품번을 화면 스크립트로만 그림 · 지금 '없음' 품번 중 1개뿐) · 폴더(에이비씨마트 코리아 — 주소의 브랜드·상품 번호와 상관없이 같은 화면을 줌) · 신세계V(어그 공식 수입사 신세계인터내셔날 — GitHub 서버에서 연결 시간 초과 · 상품 페이지에 수입사 자체 품번) · K.VILLAGE·더카트(호카 병행수입·입점 판매자) · 플릿러너·마브서울(대표 결정 '굿러너만').
 v1.71: (12/21 대표 지시 '국내 SKU 계속 늘려주세요') 임시 시험 86~89차(GitHub 서버 · ERP 품번·결과는 암호화) — 아직 못 읽는 브랜드 모두의 ERP 품번을 스타일(첫 칸)로 29CM·그랜드스테이지 검색해 판매자를 봄(v1.70 파타고니아처럼 상품 이름에 스타일만 있는 곳 찾기 · 브랜드마다 스타일 12개까지) — 새 국내 공식 판매자 브랜드관은 수페르가(29CM 1233 · 국내 공식 수입사 브랜드네트웍스(주))뿐인데, 국내 공식몰(superga.co.kr)에서 같은 스타일 색상 정가가 갈려(51,000·55,000·65,000원) 29CM 몇 색상으로 모델 단위 값을 정할 수 없어 안 넣음 · 그 밖 29CM 검색에 걸린 것은 29CM 직접 해외 직수입(대표 결정 12/15 E 묶음 — 안 씀)이거나 다른 상품(이름 속 낱말) · 뉴에라 국내 공식몰 사이트맵(500개)은 옛 상품 주소(빈 페이지)라 못 씀 · v1.70 파타고니아·라코스테 29CM 묶음 판단 보강: r29_rx(29CM 이름 속 품번 꼴 — '+'로 이어진 다른 스타일을 묶음으로 봄 · 검토 12/21).
 v1.70: (12/21 대표 지시 '국내 SKU 계속 늘려주세요') 임시 시험 81~83차(GitHub 서버 · ERP 품번·결과는 암호화) + 국내 원화 판매처 조사(브랜드 이름만 · 조사 10묶음 + 검증) — ① 어그 아동 품번(…K-CHE)은 29CM 'UGG KIDS' 브랜드관(123762 · 29CM 직접 판매)에 있어 어그 29CM 브랜드관이 하나뿐이라 '거의 같음'(미확인)으로 남던 것 → r29_more(같은 판매자 규칙의 다른 브랜드관도 받음) · ② 파타고니아 = 29CM 파타고니아 브랜드관(34278)의 국내 법인 판매자 (주)파타고니아코리아 상품(국내 공식몰 patagonia.co.kr은 검색을 robots.txt가 막음) — 상품 이름 속 스타일 + 시즌(스타일 5자리 + 영문 1 + 숫자 1 — _pata_tok · 시즌 없는 숫자는 다른 브랜드 상품 이름 속 같은 숫자와 맞추지 않게) · 모델 단위(스타일 색상 정가가 모두 같을 때만 · code = 스타일 — ERP 규칙 ②) · 국내 판매처 브랜드라 29CM에 깨끗이 없으면 국내 정가 없음(v1.55) · ③ 라코스테 = 29CM 라코스테 브랜드관(104193)의 국내 라이선스사 판매자 (주)동일라코스테(lacoste.com/kr은 HTTP 403) — 스타일-시즌(신발은 '-' 없이 — _lac_tok · 이름 속 모델 이름 낱말과 맞추지 않게) · 모델 단위 · 시험해 보고 안 넣은 곳: 단톤(브랜드 한국 경로 danton.com/en-kr 원화 목록 193개는 DNB… 품번 — ERP 품번 체계(DT-…)와 달라 '없음'으로도 셀 수 없음) · 메종마르지엘라 ko-kr(사이트가 막음) · 스케쳐스 코리아(skecherskorea.co.kr HTTP 403) · 에코(Vercel 429) · 캉골(해외 접속 차단 화면) · 휠라·칼하트 WIP·팝마트·비비안웨스트우드(국내 몰 품번 체계가 ERP와 다름) · 랩(국내 경로 목록이 화면 스크립트) · 베어파우(국내 K 품번에 ERP 스타일 없음) · 잔스포츠·로바(국내 몰에 ERP 스타일이 거의 없음) · 언더아머 남은 빈칸은 판매처 모두 없음(실제 SKU 단계 — 차례가 오면 국내 정가 없음) · 뉴에라 국내 공식몰은 상품 페이지 mpn = 글로벌 8자리 품번(찾는 길은 다음 차례).
@@ -585,7 +586,7 @@ PACE_EXTRA = {"arcteryx.jp": "shopify", "dragondiffusion.com": "shopify",   # v1
               "grandstage.a-rt.com": "a-rt", "abcmart.a-rt.com": "a-rt", "plus.shoemarker.co.kr": "smk", "goodrunner.co.kr": "cafe24",
               "kr.stussy.com": "shopify", "www.amiparis.com": "shopify", "levi.co.kr": "shopify", "rockportkorea.com": "cafe24", "www.deuterkorea.co.kr": "cafe24",
               "intl.isabelmarant.com": "shopify", "shopmelissa.kr": "cafe24"}   # v1.66 이자벨마랑 한국 몰(쇼피파이)·멜리사 국내 공식몰(카페24)   # v1.50 리바이스(쇼피파이)·락포트(카페24) 국내 몰   # v1.42 국내 판매처 그랜드스테이지·ABC마트(같은 회사 a-rt.com — 한 줄) · v1.40 국내 판매처 29CM(검색 주소·상품 페이지) — 두 주소를 한 줄로     # SFCC형 몰(푸마·언더아머·써코니 해외)은 브랜드마다 따로 운영(자체 CDN)이라 넣지 않음 — 사이트별 간격만
-HOST_GAP = {"www.salomon.com": 8, "www.gentlemonster.com": 10, "www.camper.com": 5}   # v1.51 캠퍼 robots.txt Crawl-delay 5   # v1.50 젠틀몬스터 국내 몰 — 12/13 시험에서 3초 간격 요청 몇 번 뒤 HTTP 202 대기 화면(봇 확인으로 보고 멈춤) → 천천히   # 초 — 같은 사이트 요청 사이 최소 간격(v1.3 · 10/22 브랜치 시험에서 살로몬 해외가 9번째 요청 뒤 403 — 천천히 요청)
+HOST_GAP = {"www.salomon.com": 8, "www.gentlemonster.com": 10, "www.camper.com": 5, "www.onitsukatiger.com": 9}   # v1.73 오니츠카타이거 — 페이지 하나가 약 10~12초라 9초(요청 시작 사이 간격)는 요청을 거의 늦추지 않고, 묶음 예상 시간(est)을 실제에 맞춰 이 묶음이 먼저 시작하게 함(전에는 est가 값 × 1.5초라 16묶음 중 14번째로 시작해 전체 받기 날 마지막에 끝남 — 독립 검토 12/22)   # v1.51 캠퍼 robots.txt Crawl-delay 5   # v1.50 젠틀몬스터 국내 몰 — 12/13 시험에서 3초 간격 요청 몇 번 뒤 HTTP 202 대기 화면(봇 확인으로 보고 멈춤) → 천천히   # 초 — 같은 사이트 요청 사이 최소 간격(v1.3 · 10/22 브랜치 시험에서 살로몬 해외가 9번째 요청 뒤 403 — 천천히 요청)
 HOST_CAP = {"www.salomon.com": 8}   # v1.8 한 실행에서 그 사이트에 보낼 상품 페이지 요청 수 — 살로몬 해외는 간격과 상관없이 10번째 요청에서 403(10/22·10/23·10/26 실행 4번 모두)
                                     # → 8건까지만 받고 나머지는 다음 실행(다음 날 다시 받기)으로 미룸 — 차단을 일으키지 않게(우회 아님 · 실패로 세지 않음)
 JUMP = 1.5          # 배 — 정가가 이만큼 넘게 바뀌면 다음 확인 때 같아야 반영
@@ -784,8 +785,7 @@ PRODUCTS = [
     {"id": "puma-dnetrailw", "cat": "shoe", "brand": "푸마", "name": "디비에이트 나이트로 엘리트 트레일(여성)", "code": "310468", "src": "page", "hint": "deviate nitro elite trail", "urls": {
         "KR": "https://kr.puma.com/kr/ko/pd/%EB%94%94%EB%B9%84%EC%97%90%EC%9D%B4%ED%8A%B8-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-%EC%97%98%EB%A6%AC%ED%8A%B8-%ED%8A%B8%EB%A0%88%EC%9D%BC-%EC%9A%B0%EB%A8%BC%EC%8A%A4-%3Cbr%3Edeviate-nitro-elite-trail-wn/310468.html",
         "US": "https://us.puma.com/us/en/pd/deviate-nitro-elite-womens-trail-running-shoes/310468",
-        "DE": "https://eu.puma.com/de/de/pd/deviate-nitro-elite-trailrunning-laufschuhe-damen/310468",
-        "MX": "https://mx.puma.com/mx/es/pd/deviate-nitrotm-elite-trail-running-shoes-women/310468.html"}},   # 영국 몰은 상품 가격 데이터(JSON-LD) 없음(11/17 · 11/21) · 두바이 몰에 없음(11/17 · 11/21 사이트맵) · 멕시코는 11/21 사이트맵에 없고 JSON-LD 없음(11/17부터 이전 값 — 이어지면 다음 차례에 뺌)
+        "MX": "https://mx.puma.com/mx/es/pd/deviate-nitrotm-elite-trail-running-shoes-women/310468.html"}},   # v1.73 DE 뺌: 독일 몰 HTTP 404 · 독일 사이트맵에 없음(12/11부터 · 12/22 확인) · 영국 몰은 상품 가격 데이터(JSON-LD) 없음(11/17 · 11/21) · 두바이 몰에 없음(11/17 · 11/21 사이트맵) · 멕시코는 11/21 사이트맵에 없고 JSON-LD 없음(11/17부터 이전 값 — 이어지면 다음 차례에 뺌)
     {"id": "puma-foreverrun2", "cat": "shoe", "brand": "푸마", "name": "포에버런 나이트로 2(남성)", "code": "310109", "src": "page", "hint": "foreverrun nitro 2", "urls": {
         "KR": "https://kr.puma.com/kr/ko/pd/%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-2-%3Cbr%3Eforeverrun-nitro-2/310109.html",
         "US": "https://us.puma.com/us/en/pd/foreverrun-nitro-2-mens-road-running-shoes/310109",
@@ -801,8 +801,7 @@ PRODUCTS = [
     {"id": "puma-foreverrun2w", "cat": "shoe", "brand": "푸마", "name": "포에버런 나이트로 2(여성)", "code": "310471", "src": "page", "hint": "foreverrun nitro 2", "urls": {
         "KR": "https://kr.puma.com/kr/ko/pd/%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-2-%EC%9A%B0%EB%A8%BC%EC%8A%A4-%3Cbr%3Eforeverrun-nitro-2-wn/310471.html",
         "US": "https://us.puma.com/us/en/pd/foreverrun-nitro-2-womens-road-running-shoes/310471",
-        "DE": "https://eu.puma.com/de/de/pd/foreverrun-nitro-2-laufschuhe-damen/310471",
-        "AE": "https://ae.puma.com/ae/en/pd/foreverrun-nitrotm-2-running-shoes-women/310471.html"}},   # 영국·멕시코 몰에 없음(멕시코 11/21 사이트맵도) · 11/20 네 나라 모두 할인 중(정가는 취소선 정가)
+        "AE": "https://ae.puma.com/ae/en/pd/foreverrun-nitrotm-2-running-shoes-women/310471.html"}},   # v1.73 DE 뺌: 독일 페이지에 가격 데이터 없음 · 독일 사이트맵에 없음(12/11부터 · 12/22 확인) · 영국·멕시코 몰에 없음(멕시코 11/21 사이트맵도) · 11/20 네 나라 모두 할인 중(정가는 취소선 정가)
     {"id": "puma-foreverrun3", "cat": "shoe", "brand": "푸마", "name": "포에버런 나이트로 3(남성)", "code": "312942", "src": "page", "hint": "foreverrun nitro 3", "urls": {
         "KR": "https://kr.puma.com/kr/ko/pd/%ED%8F%AC%EC%97%90%EB%B2%84%EB%9F%B0-%EB%82%98%EC%9D%B4%ED%8A%B8%EB%A1%9C-3-%3Cbr%3Eforeverrun-nitro-3/312942.html",
         "US": "https://us.puma.com/us/en/pd/foreverrun-nitro-3-mens-road-running-shoes/312942",
@@ -862,8 +861,9 @@ PRODUCTS = [
     #   매그맥스 나이트로 여성(310089) — 새 모델 매그맥스 나이트로 2가 나와 미국 −30%·두바이 −50% 재고 정리 중이라 뺌
     # v1.20 옛 클라우드몬스터(61.98434 올 화이트)는 11/10부터 한국 몰에서 빠짐(상품 주소가 목록 /shop으로 넘어감 · 일본은 재고 정리 할인 중) → 같은 모델 새 품번 '클라우드몬스터 1'(3MF3074) 블랙 —
     # 한국 몰에 있는 색상은 이것뿐 · 일본 몰에는 남성 클라우드몬스터 1이 없어 뺌 · 두바이(on.ae)는 이 색상 없음(11/11 나라별 상품 사이트맵·정가 읽기 확인)
-    {"id": "on-cloudmonster", "cat": "shoe", "brand": "온러닝", "name": "클라우드몬스터 1", "code": "3MF30740553", "src": "page", "hint": "cloudmonster", "urls": {
-        cc: u for cc, u in _on("cloudmonster-1-m-3mf3074/mens/black-shoes-3MF30740553").items() if cc != "JP"}},
+    # v1.73 바꿈: 클라우드몬스터 1 블랙(3MF30740553)은 12/21부터 한국 몰에서 빠짐(상품 주소가 목록 /ko-kr/shop으로 넘어감) → 5개 나라 몰에 같은 품번이 있는 클라우드틸트 문 블랙
+    #   (나라별 products.xml 대조 · GitHub 서버 정가 읽기 12/22: 259,000원 · $200 · £170 · €190 · ¥28,600 · 블프 검사 온러닝 가운데값의 0.95~1.11배)
+    {"id": "on-cloudtiltmoon", "cat": "shoe", "brand": "온러닝", "name": "클라우드틸트 문", "code": "3MF30671043", "src": "page", "hint": "cloudtilt moon", "urls": _on("cloudtilt-moon-m-3mf3067/mens/black-black-shoes-3MF30671043")},
     # v1.17 온러닝 두바이 = on.ae(Seddiqi 운영 쇼피파이 · 변형 품번 = 글로벌 품번 + 사이즈) — 모델 상품 .json에서 이 색상 품번 변형만(SHOP_MODEL)
     {"id": "on-cloud6", "cat": "shoe", "brand": "온러닝", "name": "클라우드 6", "code": "3MF10071200", "src": "page", "hint": "cloud 6", "urls": _on("cloud-6-m-3mf1007/mens/white-white-shoes-3MF10071200", "cloud-6")},
     {"id": "on-cloudsurfer2", "cat": "shoe", "brand": "온러닝", "name": "클라우드서퍼 2", "code": "3MF10121043", "src": "page", "hint": "cloudsurfer", "urls": _on("cloudsurfer-2-3mf1012/mens/black-black-shoes-3MF10121043", "cloudsurfer-2")},
@@ -1410,8 +1410,8 @@ PRODUCTS = [
      "urls": _oofos("1000000054", "womens-ooyea-slide-sandal-black")},
     {"id": "oofos-oocoozie", "cat": "sandal", "brand": "우포스", "name": "OOcoozie Thermo 뮬(남성 · 블랙)", "code": "5286", "cc_code": {"KR": "5286 Black", "US": "5286BLACK"}, "src": "page", "hint": "oocoozie",
      "urls": _oofos("1000000148", "mens-oocoozie-thermo-mule-black")},   # 11/21 미국 할인 중($119.95 → $95.96)
-    {"id": "oofos-roamthermo", "cat": "shoe", "brand": "우포스", "name": "Roam Thermo 방한화(남성 · 블랙)", "code": "5388", "cc_code": {"KR": "5388 Black", "US": "5388BLACK"}, "src": "page", "hint": "roam thermo",
-     "urls": _oofos("1000000145", "mens-roam-thermo-black")},   # 미국 상품 분류 Shoe · 11/21 미국 할인 중($139.95 → $111.96)
+    {"id": "oofos-roamthermo", "cat": "shoe", "brand": "우포스", "name": "Roam Thermo 방한화(남성 · 블랙)", "code": "5388", "cc_code": {"KR": "5388 Black"}, "src": "page", "hint": "roam thermo",
+     "urls": {"KR": _oofos("1000000145", "mens-roam-thermo-black")["KR"]}},   # v1.73 US 뺌: 미국 몰에서 남성 블랙이 빠짐(12/15부터 HTTP 404 · 12/22 미국 목록에 남성은 알파인 모스 5388BKALPMO뿐 — 한국 블랙과 색이 다름)
     {"id": "oofos-roamthermow", "cat": "shoe", "brand": "우포스", "name": "Roam Thermo 방한화(여성 · 블랙)", "code": "5378", "cc_code": {"KR": "5378 Black", "US": "5378BLACK"}, "src": "page", "hint": "roam thermo",
      "urls": _oofos("1000000149", "womens-roam-thermo-black")},   # 여성은 모델 번호가 다름(남성 5388) · 11/21 미국 할인 중($139.95 → $111.96)
     {"id": "oofos-posh", "cat": "sandal", "brand": "우포스", "name": "OOmega Posh 뮬(여성 · 블랙)", "code": "5374", "cc_code": {"KR": "5374 Black", "US": "5374BLACK"}, "src": "page", "hint": "posh",
@@ -1841,21 +1841,28 @@ PRODUCTS = [
         "GB": "https://www.crocs.co.uk/p/x/214289.html",
         "DE": "https://www.crocs.de/p/x/214289.html",
         "JP": "https://www.crocs.co.jp/p/x/214289.html"}},
-    {"id": "crocs-inmotion", "cat": "sandal", "brand": "크록스", "name": "인모션 라이트라이드 클로그", "code": "209964", "src": "page", "hint": "", "urls": {
+    {"id": "crocs-inmotion", "cat": "sandal", "brand": "크록스", "name": "인모션 라이트라이드 클로그", "code": "209964", "src": "page", "hint": "", "urls": {   # v1.73 US 뺌: 미국 화면 데이터에 이 상품 변형 없음(12/11부터 값 없음 · 12/22 확인)
         "KR": "https://www.crocs.co.kr/p/x/209964.html",
-        "US": "https://www.crocs.com/p/x/209964.html",
         "GB": "https://www.crocs.co.uk/p/x/209964.html",
         "DE": "https://www.crocs.de/p/x/209964.html",
         "JP": "https://www.crocs.co.jp/p/x/209964.html"}},
     # 미국: 화면 데이터에 206708 변형 없음(미국 몰에서 안 팖) · 일본도 변형 없음
     {"id": "crocs-literide360", "cat": "sandal", "brand": "크록스", "name": "라이트라이드 360 클로그", "code": "206708", "src": "page", "hint": "", "urls": {
-        "KR": "https://www.crocs.co.kr/p/x/206708.html",
-        "GB": "https://www.crocs.co.uk/p/x/206708.html",
-        "DE": "https://www.crocs.de/p/x/206708.html"}},
+        "KR": "https://www.crocs.co.kr/p/x/206708.html"}},   # v1.73 GB·DE 뺌: 영국·독일 모든 변형 판매 가격 없음(12/11부터 품절 · 12/22 확인) — 한국 정가는 그대로(국내 MSRP)
+    # v1.73 SKU 13차(12/22): 퀵 트레일 로우(209350 · 공개 SKU 상품 중 5개 나라에 있는 것 · GitHub 서버 정가 읽기: 139,000원(지금 79,900) · $100 · £100(지금 45) · €100(지금 50) · ¥14,300 ·
+    #   블프 검사 크록스 가운데값의 0.93~1.01배) · 뺌: 클래식 슬라이드(206121)·클래식 플립(207713)·클래식 샌들(206761)·클래식 코지 샌들(207446)·클래식 플립 v2(209402) —
+    #   클래식 슬라이드는 한국·미국 화면 데이터에 변형 없음(나머지 나라 판매 가격 없음) · 나머지 넷은 한국 '판매 가격 없음'(품절)·미국 변형 없음 ·
+    #   클래식 라인드 오버퍼프(210059) — 미국 변형 없음 · 한국·영국·독일·일본 판매 가격 없음
+    {"id": "crocs-quicktraillow", "cat": "shoe", "brand": "크록스", "name": "퀵 트레일 로우", "code": "209350", "src": "page", "hint": "", "urls": {
+        "KR": "https://www.crocs.co.kr/p/x/209350.html",
+        "US": "https://www.crocs.com/p/x/209350.html",
+        "GB": "https://www.crocs.co.uk/p/x/209350.html",
+        "DE": "https://www.crocs.de/p/x/209350.html",
+        "JP": "https://www.crocs.co.jp/p/x/209350.html"}},
     # 뺌: 에코 클로그(207937 — 나가는 모델: 후속 에코 II 212810이 미국·영국·독일 사이트맵에 있고(crocs6) 미국 몰은 207937 변형이 이미 없음 · 한국 몰에도 에코 II(crocs5 /p/ii/212810) ·
     #   나라마다 정가의 40~50%로 정리 중(한국 37,900/94,900 · 영국·독일 35/69.99 · 일본 4,620/11,550) — v1.48 에코 II 212810으로 넣음)
     # 뺌: 멜로우 리커버리 클로그(208493 — 한국만 OK · 일본 변형 없음 · 미국·영국·독일 사이트맵에 없음 — 그 나라는 멜로우 2 리커버리 클로그 214289로 바뀜 · v1.48 214289를 넣음)
-    # 라이트라이드 360 클로그(206708)는 11/21 한국만 OK(미국·영국·독일 사이트맵에 없음)였으나 v1.48 영국·독일 /p/x/ 주소로 열려 넣음(위)
+    # 라이트라이드 360 클로그(206708)는 11/21 한국만 OK(미국·영국·독일 사이트맵에 없음)였으나 v1.48 영국·독일 /p/x/ 주소로 열려 넣음 → v1.73 영국·독일 다시 뺌(모든 변형 품절 — 위)
     # 뺌: 클래식 코지 슬리퍼(209386 — 한국 'KRW 판매 가격 없음')·클래식 퍼즈 스커프(212143)·클래식 카페 슬리퍼(213622 — 한국 화면 데이터에 변형 없음) — 한국 몰에서 안 팖(해외는 정가 읽기 OK)
     # 뺌: 클래식 슬라이드 2.0(짐작 품번 209401 — 한국 '판매 가격 없음' · 미국 변형 없음)
     # 오니츠카타이거 SKU 4차(11/21) — +5
@@ -1896,6 +1903,30 @@ PRODUCTS = [
         "KR": "https://www.onitsukatiger.com/kr/ko-kr/product/tokuten/1183c429.250",
         "GB": "https://www.onitsukatiger.com/gb/en-gb/tokuten/p/1183c429-250.html",
         "DE": "https://www.onitsukatiger.com/de/de-de/tokuten/p/1183c429-250.html"}},   # 210,000원 · £160 · €175
+    # v1.73 SKU 13차(12/22) — 오니츠카타이거 +5(→ 10): 사이트맵이 /sitemaps/sitemap-index.xml로 바뀜(한국 /kr/sitemap_web_kr_ko.xml 632 · 영국 /gb/en-gb/sitemap-en-gb.xml 521 ·
+    #   독일 /de/de-de/sitemap-de-de.xml 521 — 세 나라 같은 품번 471) · GitHub 서버 정가 읽기(ot_price) · 블프 검사 오니츠카 가운데값의 0.92~1.18배 ·
+    #   이 호스트 페이지가 느려(값 하나 약 11초) 전체 받기 날 오니츠카 묶음 약 6분(12/15 177초 + 15값) → HOST_GAP 9초로 묶음 예상 시간을 실제에 맞춰 먼저 시작하게 함
+    #   (독립 검토 12/22 — 그대로면 16묶음 중 14번째로 약 330초에 시작해 단계가 약 620~710초에 끝나 전체 받기 날 SKU 단계가 '남은 시간 부족'으로 건너뛰어짐 · 고친 뒤 재현 약 450~490초)
+    {"id": "ot-gsm", "cat": "shoe", "brand": "오니츠카타이거", "name": "GSM", "code": "1183A353.200", "src": "page", "hint": "gsm", "urls": {
+        "KR": "https://www.onitsukatiger.com/kr/ko-kr/product/gsm/1183a353.200",
+        "GB": "https://www.onitsukatiger.com/gb/en-gb/gsm/p/1183a353-200.html",
+        "DE": "https://www.onitsukatiger.com/de/de-de/gsm/p/1183a353-200.html"}},   # 180,000원 · £150 · €160
+    {"id": "ot-california78ex", "cat": "shoe", "brand": "오니츠카타이거", "name": "캘리포니아 78 EX", "code": "1183A355.002", "src": "page", "hint": "california 78 ex", "urls": {
+        "KR": "https://www.onitsukatiger.com/kr/ko-kr/product/california-78-ex/1183a355.002",
+        "GB": "https://www.onitsukatiger.com/gb/en-gb/california-78-ex/p/1183a355-002.html",
+        "DE": "https://www.onitsukatiger.com/de/de-de/california-78-ex/p/1183a355-002.html"}},   # 180,000원 · £130 · €140
+    {"id": "ot-mexico66slipon", "cat": "shoe", "brand": "오니츠카타이거", "name": "멕시코 66 슬립온", "code": "1183A360.205", "src": "page", "hint": "mexico 66 slip-on", "urls": {
+        "KR": "https://www.onitsukatiger.com/kr/ko-kr/product/mexico-66-slip-on/1183a360.205",
+        "GB": "https://www.onitsukatiger.com/gb/en-gb/mexico-66-slip-on/p/1183a360-205.html",
+        "DE": "https://www.onitsukatiger.com/de/de-de/mexico-66-slip-on/p/1183a360-205.html"}},   # 160,000원 · £120 · €130
+    {"id": "ot-delegationex", "cat": "shoe", "brand": "오니츠카타이거", "name": "델리게이션 EX", "code": "1183A559.109", "src": "page", "hint": "delegation ex", "urls": {
+        "KR": "https://www.onitsukatiger.com/kr/ko-kr/product/delegation-ex/1183a559.109",
+        "GB": "https://www.onitsukatiger.com/gb/en-gb/delegation-ex/p/1183a559-109.html",
+        "DE": "https://www.onitsukatiger.com/de/de-de/delegation-ex/p/1183a559-109.html"}},   # 240,000원 · £155 · €170
+    {"id": "ot-taichinm", "cat": "shoe", "brand": "오니츠카타이거", "name": "타이치 NM", "code": "1183A913.100", "src": "page", "hint": "tai chi nm", "urls": {
+        "KR": "https://www.onitsukatiger.com/kr/ko-kr/product/tai-chi-nm/1183a913.100",
+        "GB": "https://www.onitsukatiger.com/gb/en-gb/tai-chi-nm/p/1183a913-100.html",
+        "DE": "https://www.onitsukatiger.com/de/de-de/tai-chi-nm/p/1183a913-100.html"}},   # 340,000원 · £275 · €300
     # 미즈노 SKU 4차(11/21) — +5
     # 미즈노(SKU 4차 11/21 · 판정 브랜드 첫 해외 정가 · 감시 브랜드 '미즈노' · CHK_CUR JPY): 한국 kor.mizuno.com(카페24) · 일본 jpn.mizuno.com · 미국 usa.mizuno.com(빅커머스)
     # 읽기: 한국 = JSON-LD sku가 카페24 번호라 이름(hint) + 페이지 '모델' 칸 글로벌 품번(code_in_page) · 블프 판매가면 v1.27 cafe24_id_list(소비자가 칸 span_product_price_custom
@@ -1943,11 +1974,32 @@ PRODUCTS = [
     {"id": "mizuno-neozen2", "cat": "shoe", "brand": "미즈노", "name": "네오 젠 2", "code": "J1GS2611", "src": "page", "hint": "neo zen 2", "code_in_page": True, "urls": {
         "KR": "https://kor.mizuno.com/product/mizuno-neo-zen-2/12338/",
         "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GS2611/"}},
+    # v1.73 SKU 13차(12/22) — 미즈노 +6(→ 13): 한국 상품 번호는 Firecrawl 검색으로 주소만 찾음(검색 4번 · 8크레딧 · 한국몰 검색 결과·분류 화면은 화면 스크립트라 상품 번호가 HTML에 없음) ·
+    #   한국 페이지 '모델' 칸 품번(code_in_page)·일본 attgrp/{품번} GitHub 서버 정가 읽기 · 한국은 기간 할인 중(12/07~1/1 — v1.49 C24_DISC로 소비자가 칸) ·
+    #   블프 검사 미즈노 한국↔일본 가운데값 대비 0.85~1.07배 · 미국은 빅커머스 스타일 번호를 확인 못 해 뺌(스카이 프라임 남성 411625 $200 — 다음 차례에 확인)
+    {"id": "mizuno-rebellionflash3", "cat": "shoe", "brand": "미즈노", "name": "웨이브 리벨리온 플래시 3(남성)", "code": "J1GC2536", "src": "page", "hint": "wave rebellion flash 3", "code_in_page": True, "urls": {
+        "KR": "https://kor.mizuno.com/product/wave-rebellion-flash-3/11323/",
+        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GC2536/"}},   # 199,000원(지금 159,200) · ¥20,900
+    {"id": "mizuno-wavesky9w", "cat": "shoe", "brand": "미즈노", "name": "웨이브 스카이 9(여성)", "code": "J1GD2502", "src": "page", "hint": "wave sky 9", "code_in_page": True, "urls": {
+        "KR": "https://kor.mizuno.com/product/wave-sky-9-w/11350/",
+        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GD2502/"}},   # 189,000원(지금 151,200) · ¥19,800
+    {"id": "mizuno-inspire22w", "cat": "shoe", "brand": "미즈노", "name": "웨이브 인스파이어 22(여성)", "code": "J1GD2644", "src": "page", "hint": "wave inspire 22", "code_in_page": True, "urls": {
+        "KR": "https://kor.mizuno.com/product/wave-inspire-22-w/11363/",
+        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GD2644/"}},   # 169,000원(지금 135,200) · ¥16,500
+    {"id": "mizuno-hyperwarppro", "cat": "shoe", "brand": "미즈노", "name": "하이퍼워프 프로", "code": "J1GC2689", "src": "page", "hint": "hyperwarp pro", "code_in_page": True, "urls": {
+        "KR": "https://kor.mizuno.com/product/hyperwarp-pro/12337/",
+        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GC2689/"}},   # 249,000원(지금 199,200) · ¥30,800
+    {"id": "mizuno-hyperwarpelite", "cat": "shoe", "brand": "미즈노", "name": "하이퍼워프 엘리트", "code": "J1GC2671", "src": "page", "hint": "hyperwarp elite", "code_in_page": True, "urls": {
+        "KR": "https://kor.mizuno.com/product/hyperwarp-elite/11319/",
+        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GC2671/"}},   # 279,000원(지금 223,200) · ¥29,700
+    {"id": "mizuno-skyprime", "cat": "shoe", "brand": "미즈노", "name": "미즈노 스카이 프라임(남성)", "code": "J1GM2650", "src": "page", "hint": "sky prime", "code_in_page": True, "urls": {
+        "KR": "https://kor.mizuno.com/product/mizuno-sky-prime/12357/",
+        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GM2650/"}},   # 239,000원(지금 191,200) · ¥24,200
     # 다음 차례 후보:
-    #   미즈노 스카이 프라임(한국 12357 J1GM2650 239,000 · 12359 J1GU2650 249,000 · 미국 남성 411625 $200 · 일본 미시험)
-    #   하이퍼워프 퓨어·엘리트·프로(한국 12335~12337 J1GC2687~2689 309,000·279,000·249,000 · 다른 색 12097~12099 J1GC2670~2672 · 미국 Hyperwarp Pure 2 411636 $300 — 같은 모델인지 확인 · 일본 미시험)
+    #   (v1.73 넣음: 스카이 프라임 J1GM2650 · 하이퍼워프 프로 J1GC2689 · 하이퍼워프 엘리트 J1GC2671 · 리벨리온 플래시 3 J1GC2536 — 미국 칸은 아직)
+    #   하이퍼워프 퓨어(한국 12335 J1GC2687 309,000 · 미국 Hyperwarp Pure 2 411636 $300 — 같은 모델인지 확인 · 일본 미시험)
     #   네오 젠 2 남성(일본 J1GC2686 ¥17,600 OK · 한국 같은 품번 페이지를 더 찾음 · 미국 남성 411559 할인 전 $160)
-    #   웨이브 리벨리온 플래시 3(J1GC2535 · 일본 ¥20,900 OK · 미국 411524 할인 전 $180 · 한국 러닝 분류에 안 보임) · 웨이브 호라이즌 9(J1GC2626 · 일본 attgrp 404 · 미국 411564 $180 · 한국에 안 보임)
+    #   (v1.73: 리벨리온 플래시 3은 한국 11323 페이지 품번 J1GC2536으로 넣음 — 예전 메모의 J1GC2535·미국 411524가 J1GC2536과 같은 상품인지는 미국 칸을 넣을 때 확인) · 웨이브 호라이즌 9(J1GC2626 · 일본 attgrp 404 · 미국 411564 $180 · 한국에 안 보임)
     #   한국 이름 미확인 품번: J1GC2650(12205·11836·11837) · J1GC2600(11369) · J1GM2680(12206) · J1GM2683(12204) · J1GU2612·J1GM2612(12186~12188) — 상품 페이지로 이름 확인
 ]
 # v1.23 분류 cat(화면 착지 무게·관세 — build_dashboard LAND.cat과 같은 이름) — 새 상품은 반드시 넣음(빠지면 불러오기에서 멈춤 → check-files 실패)
