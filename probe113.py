@@ -291,27 +291,24 @@ def main():
             r["err"] = f"{type(e).__name__}: {str(e)[:160]}"
         res.append(r)
     out["res"] = res
-    # 몰 상품 60쪽 — 페이지마다 제 모델명으로 mula_price(묶음 판정이 낱개를 건너뛰지 않는지)
-    prods, names, st = crawl("https://www.mulawear.co.kr", t_stop=time.time() + 240)
-    out["crawl"] = {k: st.get(k) for k in ("cats", "list_pages", "n_prod", "cut")}
-    stat = collections.Counter(); samples = collections.defaultdict(list)
-    for no, u in list(sorted(prods.items()))[:60]:
+    # 실제 상품 이름에 묶음 판정(검색 화면 2장 — 요청을 줄임)
+    stat = collections.Counter(); samples = collections.defaultdict(list); seen = set()
+    for kw in ("AW", "MW"):
         try:
-            t = kget(u).text
+            t = kget(f"https://www.mulawear.co.kr/product/search.html?keyword={kw}", gap=5.0).text
         except Exception as e:
             stat["fetch_err"] += 1; continue
-        ms = sorted({unescape(x).strip().upper() for x in pf.MULA_MDL.findall(t)} - {""})
-        if len(ms) != 1:
-            stat[f"mdl_{len(ms)}"] += 1; continue
-        try:
-            full, ex = pf.mula_price(t, ms[0]); k = "ok"
-        except pf._C24Skip as e:
-            k = "skip"
-        except Exception as e:
-            k = "err:" + str(e)[:40]
-        stat[k] += 1
-        if len(samples[k]) < 6:
-            samples[k].append(" | ".join(pf._c24_title(t)[:1])[:70])
+        for nm in re.findall(r'(?s)class="name".{0,400}?>([^<]{3,160})</', t):
+            nm = unescape(nm).strip()
+            cs = re.findall(r"[A-Z]{6}\d{3}", nm.upper())
+            if not cs or nm in seen:
+                continue
+            seen.add(nm)
+            tok = re.compile(r"(?<![0-9A-Z])" + cs[0] + r"(?![0-9A-Z])")
+            k = "skip" if pf.MULA_BUNDLE.search(tok.sub(" ", nm.upper())) else "ok"
+            stat[k] += 1
+            if len(samples[k]) < 25:
+                samples[k].append(nm[:60])
     out["mall_scan"] = {"stat": dict(stat), "samples": dict(samples)}
     out["blocked"] = sorted(pf._BLOCKED)
     enc_out(out)
