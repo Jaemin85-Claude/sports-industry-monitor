@@ -114,7 +114,7 @@ def pages(j):   # 페이지를 받아 제목·JSON-LD 이름·가격·품번 후
         if fol:
             for m in re.finditer(fol["rx"], h):
                 x = m.group(1)
-                if x not in ids and x not in fol.get("skip", []) and len(ids) < fol.get("max", 40): ids.append(x)
+                if x not in ids and x not in fol.get("skip", []) and x.rsplit("/", 1)[-1] not in fol.get("skip_nos", []) and len(ids) < fol.get("max", 40): ids.append(x)
     if fol and ids:
         out("FOLLOW", n=len(ids), ids=ids)
         pages({"urls": [fol["url"].format(x) for x in ids], "code_rx": fol.get("code_rx", r"$^"), "link_rx": fol.get("link_rx"),

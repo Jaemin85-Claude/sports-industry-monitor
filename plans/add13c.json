@@ -1,0 +1,77 @@
+[
+ {
+  "t": "tryp",
+  "prods": [
+   {
+    "id": "try-sau-S11058",
+    "cat": "shoe",
+    "brand": "써코니",
+    "name": "가이드 19(여성)",
+    "code": "S11058",
+    "src": "page",
+    "hint": "가이드 19",
+    "code_in_page": true,
+    "urls": {
+     "KR": "https://saucony.co.kr/product/%EC%97%AC%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C-19-triple-black/366/",
+     "US": "https://www.saucony.com/en/guide-19/60838W.html",
+     "GB": "https://www.saucony.com/UK/en_GB/guide-19/60838W.html",
+     "DE": "https://www.saucony.com/DE/de_DE/guide-19/60838W.html"
+    }
+   },
+   {
+    "id": "try-sau-S11055",
+    "cat": "shoe",
+    "brand": "써코니",
+    "name": "라이드 19(여성)",
+    "code": "S11055",
+    "src": "page",
+    "hint": "라이드 19",
+    "code_in_page": true,
+    "urls": {
+     "KR": "https://saucony.co.kr/product/%EC%97%AC%EC%84%B1-%EB%9D%BC%EC%9D%B4%EB%93%9C-19-whitesilk/318/",
+     "US": "https://www.saucony.com/en/ride-19/60823W.html",
+     "GB": "https://www.saucony.com/UK/en_GB/ride-19/60823W.html",
+     "DE": "https://www.saucony.com/DE/de_DE/ride-19/60823W.html"
+    }
+   }
+  ]
+ },
+ {
+  "t": "pages",
+  "urls": [
+   "https://kor.mizuno.com/product/search.html?keyword=wave%20horizon",
+   "https://kor.mizuno.com/product/search.html?keyword=%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%ED%98%B8%EB%9D%BC%EC%9D%B4%EC%A6%8C",
+   "https://kor.mizuno.com/product/search.html?keyword=hyperwarp",
+   "https://kor.mizuno.com/product/search.html?keyword=%ED%95%98%EC%9D%B4%ED%8D%BC%EC%9B%8C%ED%94%84",
+   "https://kor.mizuno.com/product/search.html?keyword=wave%20ultima",
+   "https://kor.mizuno.com/product/search.html?keyword=wave%20rebellion%20flash",
+   "https://kor.mizuno.com/product/search.html?keyword=wave%20sky",
+   "https://kor.mizuno.com/product/search.html?keyword=wave%20rider",
+   "https://kor.mizuno.com/product/search.html?keyword=neo%20vista",
+   "https://kor.mizuno.com/product/search.html?keyword=wave%20creation",
+   "https://kor.mizuno.com/product/search.html?keyword=wave%20inspire",
+   "https://kor.mizuno.com/product/search.html?keyword=wave%20daichi",
+   "https://kor.mizuno.com/product/search.html?keyword=wave%20mujin"
+  ],
+  "link_rx": "/product/[^\"'<> /]{1,80}/\\d{4,6}/",
+  "show": 30,
+  "code_rx": "J1G[A-Z]\\d{4}|U1G[A-Z]\\d{4}",
+  "follow": {
+   "rx": "/product/([^\"'<> /]{1,80}/\\d{4,6})/",
+   "url": "https://kor.mizuno.com/product/{}/",
+   "max": 45,
+   "skip": [],
+   "code_rx": "J1G[A-Z]\\d{4}|U1G[A-Z]\\d{4}",
+   "show": 3,
+   "skip_nos": [
+    "12026",
+    "12065",
+    "11361",
+    "11346",
+    "10605",
+    "11371",
+    "12338"
+   ]
+  }
+ }
+]
