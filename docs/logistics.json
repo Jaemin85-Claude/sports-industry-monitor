@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21 20:05 KST",
+ "generated_at": "2026-12-22 09:38 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -6040,7 +6040,7 @@
    ]
   ],
   "latest": "2026-12-21",
-  "fetched": "2026-12-21",
+  "fetched": "2026-12-22",
   "label": "KCCI 부산발 운임"
  },
  "choke": {
@@ -18694,7 +18694,7 @@
   "fmt_skip": {
    "https://www.sea-intelligence.com/press-room/268-global-schedule-reliability-dropped-back-to-january-2024-levels": 2
   },
-  "fetched": "2026-12-21",
+  "fetched": "2026-12-22",
   "label": "전 세계 정시율"
  },
  "vol_in": {
@@ -24102,7 +24102,7 @@
    },
    "odd_seen": []
   },
-  "fetched": "2026-12-21",
+  "fetched": "2026-12-22",
   "label": "관세청 국가별 수입 물동량"
  },
  "vol_out": {
@@ -29510,7 +29510,7 @@
    },
    "odd_seen": []
   },
-  "fetched": "2026-12-21",
+  "fetched": "2026-12-22",
   "label": "관세청 국가별 수출 물동량"
  },
  "busan_calls": {
@@ -35653,28 +35653,28 @@
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "50783627494",
+  "run": "50934053125",
   "tries": [
    {
     "n": 1,
-    "where": "20.42.x.x · Virginia · AS8075 Microsoft Corporation",
+    "where": "172.184.x.x · California · AS8075 Microsoft Corporation",
     "ok": false,
     "blocked": false,
-    "at": "12-21 19:52"
+    "at": "12-22 09:25"
    },
    {
     "n": 2,
-    "where": "172.182.x.x · Arizona · AS8075 Microsoft Corporation",
+    "where": "172.174.x.x · Virginia · AS8075 Microsoft Corporation",
     "ok": false,
     "blocked": false,
-    "at": "12-21 20:04"
+    "at": "12-22 09:37"
    },
    {
     "n": 3,
-    "where": "20.169.x.x · Arizona · AS8075 Microsoft Corporation",
+    "where": "172.134.x.x · Iowa · AS8075 Microsoft Corporation",
     "ok": false,
     "blocked": false,
-    "at": "12-21 20:05"
+    "at": "12-22 09:38"
    }
   ],
   "since": "2026-12-21",
