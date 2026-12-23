@@ -1,14 +1,13 @@
-name: probe-kr126
+name: probe-kr127
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 126차 v1.78 확인(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 127차 컨버스 검색 화면(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe126.py
+      - probe127.py
       - probe_kr13.pub
-      - price_fetch.py
-      - .github/workflows/probe-kr126.yml
+      - .github/workflows/probe-kr127.yml
 
 permissions:
   contents: read
@@ -46,4 +45,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe126.py
+          python probe127.py

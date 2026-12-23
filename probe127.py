@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 126차 — v1.78 확인: 고친 코드로 SKU 단계 시험(언더아머 꼬리표 · 젠틀몬스터 · 수부 · 컨버스) + 카페24 공식몰 '결과 없음' 표시 대조(받아 둔 품번 — 결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 127차 — 컨버스 공식몰 검색 화면: 받아 둔 품번에도 '결과 없음' 표시가 뜨는 까닭(검색 결과 칸·숨김 표시·상품 고리) — 결과는 암호화
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -217,22 +217,35 @@ def smk_dump(b, q):
 def deep(gaps):
     D = {}
     P = json.load(open("docs/prices.json"))
-    # 카페24 공식몰 — 받아 둔 공식몰 값 품번(공개)으로 검색: '결과 없음' 표시가 뜨면 안 됨 · 값도 그대로 읽혀야
-    for b, (base, rd) in pf.CAFE24_SKU.items():
-        cs = [it for it in P.get("items") or [] if it.get("kind") == "sku" and it.get("brand") == b and ((it.get("m") or {}).get("KR") or {}).get("p")
-              and not ((it.get("m") or {}).get("KR") or {}).get("shop")]
-        for it in cs[:4]:
-            c = str(it.get("code")); q = pf.SKU_BRANDS[b]["q"](c)
-            try:
-                r = pf.get(f"{base}/product/search.html?keyword={urllib.parse.quote(q)}")
-                e = {"empty": pf._cafe24_empty(r), "p": ((it.get("m") or {}).get("KR") or {}).get("p")}
-                e["main"] = tryf(pf._sku_fetch_main, b, "KR", q, [c], None)
-            except Exception as ex:
-                e = {"err": str(ex)[:200]}
-            D[f"c24ok|{b}|{c}"] = e
-    for b in ("컨버스",):
-        for c in gaps.get(b, []):
-            D[f"c24gap|{b}|{c}"] = tryf(pf._sku_fetch_main, b, "KR", c, [c], None)
+    base, rd = pf.CAFE24_SKU["컨버스"]
+    cs = [str(it.get("code")) for it in P.get("items") or [] if it.get("kind") == "sku" and it.get("brand") == "컨버스" and ((it.get("m") or {}).get("KR") or {}).get("p")
+          and not ((it.get("m") or {}).get("KR") or {}).get("shop")]
+    for c in cs[:5] + gaps.get("컨버스", []):
+        try:
+            r = pf.get(f"{base}/product/search.html?keyword={urllib.parse.quote(c)}"); t = r.text
+            m = pf.CAFE24_EMPTY.search(t)
+            ls = list(dict.fromkeys(re.findall(r'href="(/product/[^"?#]+?/\d+/)(?:category/\d+/display/\d+/?)?"', t)))
+            # 결과 없음 문구를 감싼 칸들(가장 가까운 앞쪽 class 3개)
+            pre = t[max(0, (m.start() if m else 0) - 3000):(m.start() if m else 0)]
+            cls = re.findall(r'class="([^"]*)"', pre)[-8:]
+            # 검색 결과 칸(카페24 xans-search-result / prdList) 안의 상품 고리
+            res_blk = re.search(r'xans-search-result[^>]*>(.*?)(?:xans-search-paging|</ul>\s*</div>\s*</div>)', t, re.S)
+            in_res = sorted(set(re.findall(r'/product/[^"?#]+?/(\d+)/', res_blk.group(1)))) if res_blk else None
+            pages = []
+            for l_ in ls[:12]:
+                try:
+                    rr = pf.get(base + l_)
+                    ok = tryf(rd, rr.text, c)
+                    pages.append([l_[-40:], ok.get("ok", "")[:60] or ok.get("err", "")[:60]])
+                except Exception as ex:
+                    pages.append([l_[-40:], "ERR " + str(ex)[:60]])
+                if any("품번이 다름" not in x[1] and not x[1].startswith("ERR") for x in pages):
+                    break
+            D[f"cv|{c}|{'ok' if c in cs else 'gap'}"] = {"empty": pf._cafe24_empty(r), "marker_ctx_cls": cls, "n_ls": len(ls), "in_res": in_res,
+                                                        "res_blk": bool(res_blk), "res_cls": re.findall(r'class="(xans-element-[^"]*xans-search[^"]*)"', t)[:10], "pages": pages,
+                                                        "count_txt": re.findall(r'(?:총|검색결과)\s*<[^>]*>\s*([\d,]+)\s*<', t)[:3] + re.findall(r'<strong[^>]*>\s*([\d,]+)\s*</strong>\s*개', t)[:3]}
+        except Exception as ex:
+            D[f"cv|{c}"] = {"err": str(ex)[:200]}
     return D
 
 
@@ -268,6 +281,7 @@ def main():
             if b:
                 rawb.setdefault(b, str(it.get("brand")))
     test = [{"brand": rawb.get(b, b), "code": c, "status": "selling"} for b, cs in gaps.items() for c in cs if b in pf.SKU_BRANDS]
+    o["secs"] = int(time.time() - t0); enc_out(o); return
     os.environ[pf.SKU_ENV_TEST] = json.dumps(test, ensure_ascii=False)
     TR = []
     def wrap(name):
