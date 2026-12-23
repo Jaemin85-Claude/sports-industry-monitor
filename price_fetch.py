@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.78: (12/23 대표 지시 '국내 SKU 계속 늘려주세요') 임시 시험 123~127차(GitHub 서버 · ERP 품번·결과는 암호화)로 읽는 브랜드 남은 빈칸을 품번별로 다시 진단 — ① 모델 단위 브랜드(언더아머 — 파일 상품 code = 모델 번호)는 파일에 남은 모델 상품의 kr_status "none"을 ERP가 목록 색상 품번(모델 번호-색상)으로 맞출 길이 없어(ERP 규칙 ① code 같음 · ②는 한국 모델 단위 값이 있을 때만) '국내 공식 판매 없음'인 품번이 빈칸으로 셈 → 그 색상 품번도 kr_none 꼬리표로(목록 품번이 곧 파일 code인 것은 예전처럼 kr_status만) · ② 젠틀몬스터 품번 꼴에 모델 이름 속 '-'('모델-번호-색상' 꼴 — 사이트맵 주소 이름은 기호를 뺀 글자로 대조)도 — 전에는 '품번 모양이 다름'으로 묻지 않음(임시 시험 124차: 국내 공식몰 정가 읽힘) · ③ 수부 29CM 검색어에 브랜드 이름('수부 품번' — 품번만으로는 다른 브랜드 상품 48개로 쪽이 꽉 차 '없음'을 못 정함 · 받아 둔 29CM 값 품번은 그대로 찾음 · '판매처 모두 없음' 전에 받아 둔 수부 품번 2개까지 같은 꼴로 검색해 나와야 — _r29_brand_alive · 수부 검색 결과는 29CM 품번 검색 확인(_RETAIL_SEEN·_retail_alive)에 안 씀 · 독립 검토 12/23) · 시험해 보고 안 바꾼 것: 캠퍼 품절 색상(상품 자료에 사이즈·가격 없음 — 같은 모델 다른 색상 정가는 같은 페이지 brandProducts에 있으나 캠퍼 모델 단위 채우기는 다음 차례) · 팀버랜드 상품 주소 404(robots.txt 사이트맵이 localhost · 검색은 품번과 상관없는 목록 — 미확인 그대로) · 크록스 모델 페이지에 상품 자료가 없는 화면(없는 상품인지 화면 꼴 바뀜인지 못 가름 — 답 없음 그대로) · 반스 29CM 이름 품번 끝 한 글자 다름(같은 상품인지 몰라 미확인) · 라코스테 같은 색상이 두 시즌 정가(모델 값 안 씀 그대로) · 컨버스 공식몰 검색 '결과 없음' 글은 숨김 칸에 늘 있음(결과 고리가 없을 때만 깨끗한 결과 없음 — 그대로)
 v1.77: (12/23 대표 지시 '원인 확인' — 브룩스 일본 HTTP 401) 브룩스 일본 공식몰(brooksrunning.co.jp 쇼피파이)을 수집 멈춤(PAUSED)에 넣음 — 임시 시험 121차(GitHub 서버 · 지금 이름·11-23 전 이름 같은 결과): 첫 화면·상품 페이지·목록이 /password(쇼피파이 비밀번호 화면)로 넘어가고 상품 .json·products.json은 HTTP 401 · 화면 글 'BROOKS公式オンラインストアは、現在リニューアル準備のため一時クローズしております。2027年2月上旬頃の再オープンを予定しております' — 리뉴얼 준비로 임시 휴점(2027년 2월 초 다시 열 예정) · 우리 봇 차단 아님(robots.txt 'User-agent: * Allow: /') · 12/22부터 일본 값 4개 HTTP 401 → 한국 몰도 수집 멈춤이라 브룩스 값이 하나도 없어 12/23 다시 받기 날 '해외 정가 다시 받기도 못 받음(6/6 · 브룩스 전부)' 빨간 X · 브룩스 한국과 같은 처리(대표 결정 11/10 '리뉴얼 표시 + 알림 끔' — 요청 안 함 · 이전 값(12-18 받은 값) 그대로 + paused · 셈·21일 알림에서 뺌 · 화면 꼬리표 '리뉴얼 중') · 주 1회 SKU 차례에서 다시 열렸는지 확인(2월 초 — 열리면 상품 주소·품번을 확인하고 여기서 뺌).
 v1.76: (12/23 대표 지시 '묶음 늘리기 시험') 해외 정가 동시 묶음 6 → 8(LANES) + 시작 순서에 플랫폼 줄 몫(LINE_EST) — 전체 받기 날은 쇼피파이 줄(여러 몰이 함께 쓰는 1.5초 한 줄 · 값 329 + 사이트 robots.txt 19 = 348번 ≈ 522초)이 끝나야 단계가 끝남(묶음 수와 상관없는 바닥) · 6묶음은 쇼피파이 값 99개인 톰브라운 묶음이 예상 시간(est) 8번째라 171초에 늦게 시작해 쇼피파이 줄이 처음 2분 동안 거의 비어 625초 · 8묶음만으로는 톰브라운이 예상 시간 8위 안일 때만 효과라(나이키 값 5개만 늘어도 9위 → 625초 · 시뮬레이터) 예상 시간에 플랫폼 줄(쇼피파이·카페24·고도몰 등 PACE) 값 × GAP × 0.5를 더함(LINE_EST — 톰브라운 3위 · 시뮬레이터: 8묶음 521초가 묶음 예상 시간 ±25% 흔들림·플랫폼 밖 응답 1.5배 느려짐에도 그대로 · 6묶음은 응답이 느리면 555~579초) · 브랜치 시험 12/23 2번(price_force): v1.75 + price_lanes 8 → 521초 · v1.76(기본 8 + LINE_EST) → 521초(한도 780초의 67% — 시뮬레이터 예측과 같음 · 톰브라운 처음부터 338초 · 맨 늦게 끝난 묶음 킨+우포스 521초) · 받음 1136/1143(못 받음은 예전 6 + 푸마 스웨이드 한국 404 1 — 두 시험 모두 · 묶음 수와 상관없음) · 403·429·430 없음 · 사이트·플랫폼별 요청 빠르기는 그대로(한 사이트는 늘 한 묶음 · 플랫폼 줄은 묶음을 넘어 한 줄 — 동시에 요청하는 사이트만 6 → 8곳) · 10묶음 넘게는 효과 없음(시뮬레이터 — 쇼피파이 줄 바닥) · 로그 '해외 정가 묶음' 줄은 끝난 시각 순(맨 앞 = 단계 끝 · 안 끝난 묶음이 맨 앞) · 늦게 시작한 묶음은 'n초부터' · 시작 못 한 묶음은 '안 시작함' · 전체 받기 날은 끝에 '쇼피파이 줄 n번 ≈ m초(바닥)'(값 + 사이트 robots.txt — 해외 값을 더 늘릴 때 이것으로 봄: 쇼피파이 값 1개 1.5초 · 새 쇼피파이 몰 1곳 robots.txt 1.5초 + 값마다 1.5초 · 다시 받기 날은 안 찍음 — 받지 않는 값까지 셈이라) · SKU 단계(SKU_LANES 6)는 그대로 — 전체 받기 날 SKU 단계 시간 1분 47초 → 4분 4초(두 번째 차례까지) · 독립 검토 12/23 반영.
 v1.75: (12/23 대표 지시 '브랜드 갯수 늘리기'·'열린 4곳 먼저 시험') 해외 정가 대표 상품에 새 브랜드 3곳 20개 — 캠퍼 8(본사 몰 camper.com 나라 경로 · 한국 ko_KR = 국내 공식 수입사 비엔에프통상과 함께 운영하는 한국 몰 · 미국·영국·독일 + 일본 3개 — 일본은 사이즈 값이 빈 상품이 많아 읽힌 것만) · 스투시 6(나라별 공식몰 kr·www·uk·eu·jp.stussy.com 쇼피파이 · 한국 = 코리아트라이브 · 독일 칸 = 유럽 공통 eu.stussy.com 유로 · 상시 베이직·스톡 라인 — 블랙 5 · 서멀은 본) · 아미 6(브랜드 공식몰 amiparis.com 쇼피파이 마켓 — 나라 경로마다 그 나라 통화 · 국내 수입사 삼성물산 SSF샵은 robots.txt가 막아 국내 SKU v1.45와 같은 한국 경로 · 아미 드 꾀흐 상시 라인) · 캠퍼 읽는 법 = 국내 SKU의 camper_price(상품 자료 productSheet 사이즈별 할인 전 값 — 통화 cur · 독일은 기호 € → CAMPER_CUR · JSON-LD 통화도 같게 · 대표 상품은 mixed_ok — 정가 한 가지에 일부 사이즈만 할인이면 할인가 = 가장 싼 값, 국내 SKU는 예전처럼 한 가지일 때만 · fetch_one에서 www.camper.com이면 이것 — 넘겨진 최종 주소의 나라 경로가 다르면 실패) · 스투시·아미 = 쇼피파이 상품 .json(shopify_price — 변형 품번 · 통화 칸 확인 · compare_at) · 임시 시험 116차(26개 브랜드 해외 공식몰 첫 화면 — 지금 이름·11-23 전 이름 모두 · robots.txt 준수)·118차(나라별 상품 목록 같은 품번 대조 — 캠퍼 한국 926개 중 527개가 해외 2곳 이상 · 스투시 한국 391 스타일 중 356 · 아미 810개 모두)·119차(정가 읽기 — 브랜드 안 '한국 ÷ 현지 × 환율'이 고름 · PRODUCTS 주석) · 새 브랜드 3곳은 네이버 감시 브랜드가 아니라 해외 정가 화면에서 '판정 없음'(build_dashboard v33.49 — 브랜드 묶음 줄을 누르는 곳으로 만들지 않음) · 착지 분류 CATS에 모자 hat(캡·비니·버킷햇 — build_dashboard LAND.cat · 관세는 확인 전이라 기본 13%) · 긴팔 티는 wear · 쇼피파이 요청 줄(PACE shopify — .json 주소는 저절로)에 전체 받기 날 60번(한국만 받는 날 12번) 더함 · 12/23 브랜치 전체 받기 실측 해외 정가 625초(한도의 80% — 12/22 main 526초 · 새 값 95개 모두 받음(캠퍼 35 · 스투시 30 · 아미 30)) · 독립 검토 반영(일부 사이즈 할인 · 나라 경로 넘김 · 모자 분류 · 문구) · 안 넣은 곳: 클락스(PRODUCTS 끝 주석 — 한국 칸 a-rt·해외 할인 전 칸 읽는 법 필요) · 해외 공식몰이 우리 봇을 막음(116차 — 아디다스·뉴발란스·노스페이스·어그·호카·아식스·컨버스·반스·팀버랜드·라코스테·리바이스 미국·영국·독일(반스·팀버랜드·컨버스·라코스테·리바이스는 일본 몰만 열림) · 멜리사 브라질 몰은 지금 이름만 막음 — 막힌 것으로 봄) · 파타고니아(화면 스크립트로만 그림)
@@ -3534,10 +3535,10 @@ SKU_BRANDS = {
     "어그": {"slug": "ugg", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$", "r29": ("UGG", "18684", ("29CM",)), "r29_more": (("UGG KIDS", "123762"),), "art": "UGG", "smk": "UGG", "mfill": True, "mq": _sku_model,   # v1.68 판매처 모델 단위 채우기   # v1.70 r29_more — 아동 품번(…K-CHE)은 29CM 'UGG KIDS' 브랜드관(29CM 직접 판매 · 12/21 임시 시험 81·82차)
              "smk_col": {"CHE": "CHESTNUT", "BLK": "BLACK", "SAN": "SAND", "ESP": "ESPRESSO", "NAT": "NATURAL"},   # v1.58 슈마커 플러스 품번 칸은 색상 이름(1122550-CHESTNUT = 목록 1122550-CHE)
              "smk_cm": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$"},
-    "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{2}-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",))},
+    "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{2}-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",)), "r29_q": lambda q: f"수부 {q}"},   # v1.78 29CM 검색어에 브랜드 이름(품번만으로는 다른 브랜드 상품 48개로 쪽이 꽉 차 '없음'을 못 정함 — '수부 품번'은 그 브랜드관 상품만 · 받아 둔 29CM 값 품번은 그대로 찾음 · 12/23 임시 시험 125차)
     "리바이스": {"slug": "levis", "cc": ("KR",), "q": _seg1, "rx": r"^\d{5}-\d{4}$", "idx": True, "mfill": True},   # v1.68 국내 공식몰 같은 스타일 색상 정가가 모두 같으면 모델 단위(아미와 같은 길 · 원단 판단 없음)
     "락포트": {"slug": "rockport", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{4,5}(?:-[A-Z]{1,2})?$", "kr_official": True, "art": "ROCKPORT", "smk": "ROCKPORT", "smk_cut": True},   # v1.56 공식 수입사몰 → 그랜드스테이지·ABC마트 → 슈마커 플러스
-    "젠틀몬스터": {"slug": "gm", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z][A-Z0-9.]{1,15}-[0-9A-Z]{1,4}$", "idx": True, "smwait": "kr"},
+    "젠틀몬스터": {"slug": "gm", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z][A-Z0-9.]{1,15}(?:-[0-9A-Z]{1,4}){1,2}$", "idx": True, "smwait": "kr"},   # v1.78 모델 이름에 '-'가 든 꼴('모델-번호-색상' — 사이트맵 열쇠는 기호를 뺀 글자 · 12/23 임시 시험 124차)도
     # v1.51 캠퍼 = 국내 공식몰 한국 상품 사이트맵(_camper_index · camper_price) · 팀버랜드 = 국내 공식몰 /product/{품번}(timberland_price)
     "캠퍼": {"slug": "camper", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]\d{6}|\d{5})-\d{3}$", "idx": True, "smwait": "kr"},
     "팀버랜드": {"slug": "timberland", "cc": ("KR",), "q": lambda c: c, "rx": r"^TB[0-9A-Z]{10}$"},
@@ -5553,8 +5554,8 @@ def _r29_search(brand, q):
     its = d.get("data") or []
     if its and not any(isinstance(it, dict) and "itemName" in it and "frontBrandNo" in it and "frontBrandNameEng" in it for it in its):
         raise RuntimeError("29CM 검색 결과 형식이 다름")   # v1.55 상품 칸 이름이 바뀜 — 다 못 읽은 것을 '없음'으로 보지 않음
-    if its:
-        _RETAIL_SEEN["r29"] = True
+    if its and not SKU_BRANDS[brand].get("r29_q"):
+        _RETAIL_SEEN["r29"] = True   # v1.78 검색어를 바꾸는 브랜드(수부 '브랜드 이름 + 품번')의 결과는 29CM 품번 검색이 살아 있다는 증거가 아님(품번 검색만 고장 나도 브랜드 이름 검색은 나올 수 있어 — 독립 검토 12/23)
     hall = lambda it: (str(it.get("frontBrandNameEng") or "").upper(), str(it.get("frontBrandNo") or "")) in halls
     hit = _HitL(it for it in its if isinstance(it, dict) and hall(it)
                 and tok.search(str(it.get("itemName") or "").upper()) and re.fullmatch(r"\d{1,12}", str(it.get("itemNo") or "")))
@@ -5994,7 +5995,7 @@ def _retail_alive(src):
     with _RA_LOCK:
         if src not in _RETAIL_ALIVE:
             ok = False
-            for b, q in (_RETAIL_CANARY.get(src) or [])[:3]:
+            for b, q in [x for x in (_RETAIL_CANARY.get(src) or []) if src != "r29" or not SKU_BRANDS[x[0]].get("r29_q")][:3]:   # v1.78 29CM 품번 검색 확인에 검색어를 바꾸는 브랜드(수부)는 안 씀 — 그 브랜드는 _r29_brand_alive가 따로
                 try:
                     ok = bool((_r29_search(b, q) if src == "r29" else _art_search(b, q) if src == "art" else _smk_search(b, q))[0])
                 except Exception:
@@ -6003,6 +6004,27 @@ def _retail_alive(src):
                     break
             _RETAIL_ALIVE[src] = ok
         return _RETAIL_ALIVE[src]
+
+
+_R29B_ALIVE = {}   # v1.78 브랜드 → 이번 실행에 그 브랜드 검색어 꼴(r29_q — 수부 '브랜드 이름 + 품번')로 받아 둔 그 브랜드 29CM 값 품번을 검색해 그 상품이 나왔는지(실행마다 한 번)
+
+
+def _r29_brand_alive(brand):
+    """v1.78 검색어를 바꾸는 29CM 브랜드(r29_q — 수부)의 '판매처 모두 없음' 전 확인 — 받아 둔 그 브랜드 29CM 값(이전 값 아님 · _RETAIL_CANARY r29 중 그 브랜드) 품번 2개까지를
+    같은 검색어 꼴로 검색해 그 상품이 나와야 살아 있음 · 받아 둔 값이 없거나 못 찾거나 오류면 이번 실행은 모름('없음'을 답 없음으로 — 29CM이 여러 낱말 검색을 바꿔도 그 브랜드 품번이
+    모두 '국내 공식 판매 없음'이 되지 않게 · 다른 브랜드 검색이 상품을 돌려준 것(_RETAIL_SEEN)으로는 그 꼴이 살아 있는지 모름 · 독립 검토 12/23)"""
+    with _RA_LOCK:
+        if brand not in _R29B_ALIVE:
+            ok = False
+            for b, q in [x for x in (_RETAIL_CANARY.get("r29") or []) if x[0] == brand][:2]:
+                try:
+                    ok = bool(_r29_search(b, q)[0])
+                except Exception:
+                    ok = False
+                if ok:
+                    break
+            _R29B_ALIVE[brand] = ok
+        return _R29B_ALIVE[brand]
 
 
 _OFF_SEEN = {}      # v1.56 브랜드 → 이번 실행에 공식몰(카페24 — 컨버스·락포트) 검색으로 값을 읽었는지
@@ -6037,7 +6059,8 @@ def _retail_guard(res, cnt):
         g_ = r_.get("got") if isinstance(r_.get("got"), dict) else None
         if g_ and g_.get("__rnone__"):
             h_ = SKU_BRANDS.get(k_[0]) or {}
-            if not all(_RETAIL_SEEN.get(x) or _RETAIL_ALIVE.get(x) for x in _kr_srcs(h_)) or (h_.get("kr_official") and not (_OFF_SEEN.get(k_[0]) or _OFF_ALIVE.get(k_[0]))):
+            if (not all(_RETAIL_SEEN.get(x) or _RETAIL_ALIVE.get(x) for x in _kr_srcs(h_)) or (h_.get("kr_official") and not (_OFF_SEEN.get(k_[0]) or _OFF_ALIVE.get(k_[0])))
+                    or ("r29" in _kr_srcs(h_) and h_.get("r29_q") and not _R29B_ALIVE.get(k_[0]))):   # v1.78 검색어를 바꾸는 브랜드(수부)는 그 브랜드 꼴 검색 확인도
                 r_["got"] = dict({"__noans__": set(g_["__rnone__"])}, **{k: g_[k] for k in ("__model__", "__mixed__") if k in g_})   # v1.68 판매처 모델 단위 값(찾은 값)은 그대로
                 cnt["none"] -= int(not r_.get("partial") and "__model__" not in g_)
 
@@ -6077,7 +6100,7 @@ def _kr_retail(brand, q, codes):
     if err is not None:
         raise err
     if RETAIL_NONE and clean and ans is not None:
-        if not all(_retail_alive(x) for x in srcs):
+        if not all(_retail_alive(x) for x in srcs) or ("r29" in srcs and h.get("r29_q") and not _r29_brand_alive(brand)):   # v1.78 검색어를 바꾸는 브랜드(수부 — 브랜드 이름 + 품번)는 그 브랜드 꼴 검색이 살아 있는지도
             return {"__noans__": set(codes)}, False   # v1.55 판매처 검색이 살아 있는지 확인 못 함(받아 둔 값 품번으로도 안 나옴·오류) — 답 없음(앞 상태 유지 · 검토 12/15)
         return {"__rnone__": set(codes)}, True   # v1.55 대표 결정 12/15 — 차례의 판매처(29CM·그랜드스테이지·ABC마트·슈마커 플러스 중 그 브랜드 것) 모두 깨끗이 없음 = 국내 정가 없음(분모에서 뺌 · 판매처에 다시 나오면 값이 생겨 상태가 지워짐)
     return ans if ans is not None else ({"__noans__": set(codes)}, False)
@@ -7229,7 +7252,7 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
                 pre_by[(b_, cc_, q_)] = {q_: rep_url[(b_, q_)]}; continue
         want_by[(b_, cc_)].add(q_)
     _GANNI_OK[0] = False   # v1.45
-    _RETAIL_SEEN.clear(); _RETAIL_ALIVE.clear(); _RETAIL_CANARY.clear()   # v1.55
+    _RETAIL_SEEN.clear(); _RETAIL_ALIVE.clear(); _RETAIL_CANARY.clear(); _R29B_ALIVE.clear()   # v1.55 · v1.78
     _OFF_SEEN.clear(); _OFF_ALIVE.clear(); _OFF_CANARY.clear()   # v1.56
     for it_ in old_items.values():   # v1.56 받아 둔 공식몰 한국 값(공식몰 먼저 읽는 브랜드 · 판매처 표시 없음 · 이전 값 아님) — 공식몰 검색이 살아 있는지 볼 품번
         o_ = (it_.get("m") or {}).get("KR") or {}
@@ -7916,8 +7939,10 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     # 실행마다 d(날짜 + 무작위 8자리)를 섞어 만듦 — 어제·같은 날 앞 실행 꼬리표와 이어 볼 수 없게(가짜 꼬리표도 같은 식이라 실제 개수가 드러나지 않음 ·
     # 개수는 실행 기록에도 안 찍음 · ERP는 파일의 d를 그대로 씀 · 검토 11/23)
     d_ = f"{td}.{os.urandom(4).hex()}"
-    tags = {_kr_tag(kkey, f"{d_}|{r}") for (b, c), st_ in krs.items() if st_ == "none" and iid(b, c) not in oid
-            and not (SKU_BRANDS[b].get("mfill") and mcov(b, c)) for r in raws.get((b, c), ())}
+    tags = {_kr_tag(kkey, f"{d_}|{r}") for (b, c), st_ in krs.items() if st_ == "none"
+            and not (SKU_BRANDS[b].get("mfill") and mcov(b, c)) for r in raws.get((b, c), ())
+            if iid(b, c) not in oid or r != c}   # v1.78 모델 단위 브랜드(언더아머 등 — 파일 상품 code = 모델 번호)는 파일에 남은 모델 상품의 kr_status "none"을 ERP가 목록 색상 품번(모델 번호-색상)으로
+    # 맞출 길이 없어(ERP 규칙 ①은 code가 같아야 · ②는 한국 모델 단위 값이 있어야) 그 색상 품번도 꼬리표로 — 목록 품번이 곧 파일 code인 것은 예전처럼 kr_status만(두 신호가 겹치지 않게 · 12/23 임시 시험 124차)
     npad = max(KR_NONE_PAD, -(-len(tags) // KR_NONE_PAD) * KR_NONE_PAD) - len(tags)
     if test or len(_sku_token()) >= KR_NONE_MIN_TOK:
         meta["kr_none"] = {"v": 1, "d": d_, "kc": _kr_tag(kkey, f"{d_}|check"),
