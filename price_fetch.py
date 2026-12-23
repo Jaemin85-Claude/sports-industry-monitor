@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.75: (12/23 대표 지시 '브랜드 갯수 늘리기'·'열린 4곳 먼저 시험') 해외 정가 대표 상품에 새 브랜드 3곳 20개 — 캠퍼 8(본사 몰 camper.com 나라 경로 · 한국 ko_KR = 국내 공식 수입사 비엔에프통상과 함께 운영하는 한국 몰 · 미국·영국·독일 + 일본 3개 — 일본은 사이즈 값이 빈 상품이 많아 읽힌 것만) · 스투시 6(나라별 공식몰 kr·www·uk·eu·jp.stussy.com 쇼피파이 · 한국 = 코리아트라이브 · 독일 칸 = 유럽 공통 eu.stussy.com 유로 · 상시 베이직 라인 블랙) · 아미 6(브랜드 공식몰 amiparis.com 쇼피파이 마켓 — 나라 경로마다 그 나라 통화 · 국내 수입사 삼성물산 SSF샵은 robots.txt가 막아 국내 SKU v1.45와 같은 한국 경로 · 아미 드 꾀흐 상시 라인) · 캠퍼 읽는 법 = 국내 SKU의 camper_price(상품 자료 productSheet 사이즈별 할인 전 값 — 통화 cur · 독일은 기호 € → CAMPER_CUR · fetch_one에서 www.camper.com이면 이것) · 스투시·아미 = 쇼피파이 상품 .json(shopify_price — 변형 품번 · 통화 칸 확인 · compare_at) · 임시 시험 116차(26개 브랜드 해외 공식몰 첫 화면 — 지금 이름·11-23 전 이름 모두 · robots.txt 준수)·118차(나라별 상품 목록 같은 품번 대조 — 캠퍼 한국 926개 중 527개가 해외 2곳 이상 · 스투시 한국 391 스타일 중 356 · 아미 810개 모두)·119차(정가 읽기 — 브랜드 안 '한국 ÷ 현지 × 환율'이 고름 · PRODUCTS 주석) · 새 브랜드 3곳은 네이버 감시 브랜드가 아니라 해외 정가 화면에서 '판정 없음'(build_dashboard v33.49 — 브랜드 묶음 줄을 누르는 곳으로 만들지 않음) · 쇼피파이 요청 줄(PACE shopify — .json 주소는 저절로)에 전체 받기 날 약 60번(약 90초 · 한국만 받는 날 12번) 더함 · 안 넣은 곳: 클락스(PRODUCTS 끝 주석 — 한국 칸 a-rt·해외 할인 전 칸 읽는 법 필요) · 해외 공식몰이 우리 봇을 막음(116차 — 아디다스·뉴발란스·노스페이스·어그·호카·아식스·컨버스·반스·팀버랜드·라코스테·리바이스 미국·영국·독일(반스·팀버랜드·컨버스·라코스테·리바이스는 일본 몰만 열림) · 멜리사 브라질 몰은 지금 이름만 막음 — 막힌 것으로 봄) · 파타고니아(화면 스크립트로만 그림)
 v1.74: (12/22 대표 지시 '국내 SKU 계속 늘려주세요') 뮬라웨어 국내 SKU — 브랜드 국내 공식몰(www.mulawear.co.kr 카페24 · 브랜드 회사 주식회사 뮬라 직접 운영 · robots.txt 검색·상품 페이지 허용) 품번 검색(CAFE24_SKU — 컨버스·락포트·도이터와 같은 길) → 상품 정보 칸 '모델명' 값이 모두 이 품번이고 상품 이름에도 이 품번이 낱말로 있을 때만 카페24 정가(mula_price — 소비자가 칸이 이 상품 판매가와 짝일 때만 · 짝을 확인 못 하면 안 씀) · 다른 상품이면 검색 결과의 다음 상품을 봄 · 이 품번의 묶음·세트·혜택 상품(옷 묶음 표시 MULA_BUNDLE '[3PACK]'·'2-PACK'·'2P'·'2EA'·'3장'·'3족'·'2개입'·세트 · '+'로 이은 세트 · 이름에 다른 품번 — 셋업 자켓·UPF50+는 낱개 · 가격 칸 둘레 '세트상품'·'세트 할인')은 건너뛰고 검색 결과 앞 상품들에서 낱개 상품을 찾음(_C24Skip · 묶음만 있으면 미확인) · 옵션마다 붙는 값(+n원·카페24 옵션 자료)이 있으면 안 씀 · 카페24 공용 요청 줄(PACE_EXTRA) · 검색에 없으면 답 없음(앞 상태 유지 — 도이터와 같게) · 임시 시험 109~112차(GitHub 서버 · ERP 품번·결과는 암호화): 몰 상품 250쪽 모두 모델명 칸(영문 6 + 숫자 3) · 공개 대조: AWNETS709 소비자가 49,000 · 판매가 20,900 · AWWEBR002 소비자가 칸 짝 확인 못 함(안 씀) · AWNFBS701 '[3PACK]'(안 씀) · 시험해 보고 안 넣은 곳: 잔스포츠 국내 몰(jansport.co.kr · 무신사 운영 — 상품 페이지 '스타일' 칸 = 품번에서 '-'를 뺀 꼴이나 몰 검색이 같은 모델 색상을 다 보여 주지 않고 목록 화면 품번(사진 이름)도 552개 중 100개뿐이라 상품 페이지 552쪽 품번 지도가 필요 — 날마다 목록 70여 쪽과 상품 페이지를 받아야 해 지금은 안 넣음 · 여러 서버에서 동시에 읽을 때 한 서버가 HTTP 403) · 하이드로플라스크 국내 공식몰(에버루트 — 상품 페이지에 글로벌 품번 없음 · 사이트맵은 3월 것이라 옛 상품 주소 404 · 액세서리 하나만 상세 그림 이름에 품번) · 29CM 하이드로플라스크(에버루트)·캅카(스트로베리 키친 웍스)·이뮤(포스팀)·오로라(어뮤즈맨)·챔피온·샤카웨어(무신사)·베어파우(베어파우코리아) 브랜드관 상품 이름·고시 칸에 브랜드 품번 없음(베어파우는 국내 K코드) · 베어파우 국내 공식몰(베어파우코리아 — 국내 K코드만) · 디키즈 국내 몰(dickieskr.com 무신사 — 상품 페이지에 품번 없음) · 캉골 국내 몰(해외 접속을 막는 화면 — 우회 안 함) · 그랜드스테이지·ABC마트·슈마커 플러스 품번 검색 0건(베어파우·챔피온·이뮤·트로엔토프·디키즈·잔스포츠·캉골·뮬라웨어) · 29CM 검색 주소에 page 값을 붙여도 늘 첫 48개.
 v1.73: (12/22 SKU 13차 · 정기 차례) 대표 상품 정리·추가 — 못 받던 값 정리: 푸마 디비에이트 나이트로 엘리트 트레일 여성·포에버런 나이트로 2 여성 독일 뺌(독일 몰 404·가격 데이터 없음 · 독일 사이트맵에 없음) · 우포스 Roam Thermo 남성 미국 뺌(미국 몰에서 남성 블랙이 빠짐 — 한국 값은 그대로) · 크록스 인모션 미국(변형 없음)·라이트라이드 360 영국·독일(모든 변형 품절) 뺌 · 온러닝 클라우드몬스터 1(한국 몰에서 빠짐) → 클라우드틸트 문(5개 나라) · 늘림: 크록스 퀵 트레일 로우(→ 20) · 오니츠카타이거 +5(→ 10 · 사이트맵이 /sitemaps/sitemap-index.xml로 바뀜) · 미즈노 +6(→ 13 · 한국 상품 주소는 Firecrawl 검색 4번 8크레딧 — 페이지는 우리 봇) · 블프 검사 모두 브랜드 가운데값의 0.85~1.18배 · 접속 막힌 사이트(브룩스 한국 연결 안 됨 · 언더아머 한국·영국·독일 봇 확인 화면 · 푸마 일본 403)는 지금 이름·OLD_UA 둘 다 그대로 막힘 · 상품 281 → 293
 v1.72: (12/21 대표 지시 '국내 SKU 계속 늘려주세요'·'ugg, hoka 먼저 집중적으로' · 대표 결정 12/21 '굿러너만 사용') 호카 국내 정가 — 호카 공식몰(hoka.co.kr · 옛 수입사 조이웍스)은 본사 계약 해지로 11/12 닫힘(12/21 GitHub 서버 시험: 도메인 조회 안 됨) · 새 수입사 이랜드 공식몰은 2027년 1분기 예정 · 슈마커 플러스 호카는 26개뿐이라 국내 판매처 차례 끝에 러닝 전문점 굿러너컴퍼니(goodrunner.co.kr 카페24 · '호카 공식 입점' 표시 · robots.txt 상품·분류 화면 허용 · 지금 이름·11-23 전 이름 모두 열림)를 더함(KR_RETAIL gr · 슈마커 플러스 다음) — 굿러너 검색은 같은 모델 색상을 다 보여 주지 않아(12/21 임시 시험 99차: 본디 9 여성 2색 중 1색) 호카 분류 목록(/category/hoka/77/ · 쪽마다 20개 · 6쪽 113개) → 상품 페이지 '상품코드' 칸 품번 지도(PM_GR · prices.json 최상위 gr_pages — 굿러너 공개 상품 목록이라 공개 · ERP 품번과 상관없음 · 화면 자료에서는 뺌 — build_dashboard v33.48)를 메종키츠네·멜리사와 같은 일꾼(_pm_crawl — 한 실행 GR_CRAWL_MAX 60쪽 · GR_RECHECK 6일마다 다시 읽음 · 8일 넘게 못 다시 읽은 칸이 있으면 다 모이지 않음)으로 만들고 묻는 품번은 지도에서 찾아 그 상품 페이지(같은 상품코드 · 브랜드 HOKA)의 카페24 정가(cafe24_full — 소비자가 칸 · 할인판매가는 지금 값)로 · 색상 단위 = 상품코드가 같은 페이지(GR_DUP 3개까지 정가가 모두 같을 때만) · 모델 단위(판매처 모델 단위 채우기 _kr_model · 색상 없는 품번) = 지도가 다 모인 날 그 모델 상품코드 페이지를 모두(GR_MODEL_MAX 8개까지) 열어 소비자가가 모두 같을 때만(갈리면 _Mixed) · 지도가 다 모인 날 지도에 없는 품번은 깨끗한 '없음'(같은 모델 다른 색상만 있어도 — 호카 색상 코드는 표기가 같음 · 그 모델은 모델 단위 채우기가 물음) · 지도가 덜 모였으면 답 없음(앞 상태 유지 — 국내 상태가 날마다 엇갈리지 않게) · 브랜드는 상품 정보 표 '브랜드' 칸(상품 JSON-LD가 없는 페이지도 있음) · 값 m.KR.src "retail" · shop "goodrunner"(ERP에 알림) · 판매처 정가 재확인(audit_retail)에 굿러너 상품 페이지 대조(상품코드 칸·소비자가)와 슈마커 플러스 대조 · 12/21 임시 시험 96차(GitHub 서버 · ERP 품번·결과는 암호화)로 ERP 판매 중 호카 품번이 굿러너에 같은 품번·같은 모델 색상(소비자가 모두 같음)으로 있음을 확인(수는 대화로만) · ② 어그·호카 집중(KR_FRESH — 12/29까지): 지난번 '없음' 품번도 새로 묻기 뒤로 밀지 않고 판매처 모델 단위 채우기를 매일(SKU_MFILL_DAYS 7일 대신) — 이미 넣은 모델 단위 값(어그 29CM·그랜드스테이지 7개)이 12/26까지 나눠 들어오던 것을 다음 실행에 · 시험해 보고 안 넣은 곳(임시 시험 91~100차): 온더스팟(에이비씨마트 코리아 — 어그 24개 · 상품 페이지 가격·품번을 화면 스크립트로만 그림 · 지금 '없음' 품번 중 1개뿐) · 폴더(에이비씨마트 코리아 — 주소의 브랜드·상품 번호와 상관없이 같은 화면을 줌) · 신세계V(어그 공식 수입사 신세계인터내셔날 — GitHub 서버에서 연결 시간 초과 · 상품 페이지에 수입사 자체 품번) · K.VILLAGE·더카트(호카 병행수입·입점 판매자) · 플릿러너·마브서울(대표 결정 '굿러너만').
@@ -681,6 +682,24 @@ def _keen(kr, h, jp=True, gb=None, de=True):   # 킨 — 한국 LF 공식몰(고
 
 def _oofos(kr, h):   # 우포스 — 한국 LF 공식몰(고도몰) + 미국 쇼피파이 .json(영국·독일·일본·멕시코는 공식 온라인몰 없음 — 소매점 판매)
     return {"KR": f"https://www.oofos.co.kr/goods/goods_view.php?goodsNo={kr}", "US": f"https://www.oofos.com/products/{h}.json"}
+
+
+def _camper(g, model, code, cc=("KR", "US", "GB", "DE")):   # v1.75 캠퍼 — 본사 몰 camper.com의 나라 경로(한국 ko_KR = 국내 공식 수입사 비엔에프통상과 함께 운영하는 한국 몰 · 원화) ·
+    # 상품 주소 꼴 /{나라}/{men|women}/shoes/{모델}/camper-{모델}-{품번}(독일은 herren|damen/schuhe — 12/23 나라별 상품 사이트맵 products.xml에서 같은 품번 주소 확인)
+    loc = {"KR": "ko_KR", "US": "en_US", "GB": "en_GB", "DE": "de_DE", "JP": "ja_JP"}
+    return {c: (f"https://www.camper.com/{loc[c]}/{ {'men': 'herren', 'women': 'damen'}[g]}/schuhe/{model}/camper-{model}-{code}" if c == "DE"
+                else f"https://www.camper.com/{loc[c]}/{g}/shoes/{model}/camper-{model}-{code}") for c in cc}
+
+
+STUSSY = {"KR": "https://kr.stussy.com", "US": "https://www.stussy.com", "GB": "https://uk.stussy.com", "DE": "https://eu.stussy.com", "JP": "https://jp.stussy.com"}   # v1.75 스투시 나라별 공식몰(쇼피파이 · 한국 = 코리아트라이브 · 독일 칸 = 유럽 공통 eu.stussy.com 유로)
+
+
+def _stussy(h, cc=("KR", "US", "GB", "DE", "JP")):   # v1.75 스투시 — 나라마다 같은 상품 주소(handle = 스타일-이름-색상) · 상품 .json 변형 품번 '스타일-색상-사이즈'
+    return {c: f"{STUSSY[c]}/products/{h}.json" for c in cc}
+
+
+def _ami(h):   # v1.75 아미 — 브랜드 공식몰 amiparis.com 한 곳(쇼피파이 마켓 — 나라 경로마다 그 나라 통화 · 한국 ko-kr 원화 · 국내 수입사 삼성물산 SSF샵은 robots.txt가 막음 — 국내 SKU v1.45와 같은 길)
+    return {c: f"https://www.amiparis.com/{m}/products/{h}.json" for c, m in (("KR", "ko-kr"), ("US", "en-us"), ("GB", "en-gb"), ("DE", "de-de"), ("JP", "ja-jp"))}
 
 
 PRODUCTS = [
@@ -2002,6 +2021,34 @@ PRODUCTS = [
     #   네오 젠 2 남성(일본 J1GC2686 ¥17,600 OK · 한국 같은 품번 페이지를 더 찾음 · 미국 남성 411559 할인 전 $160)
     #   (v1.73: 리벨리온 플래시 3은 한국 11323 페이지 품번 J1GC2536으로 넣음 — 예전 메모의 J1GC2535·미국 411524가 J1GC2536과 같은 상품인지는 미국 칸을 넣을 때 확인) · 웨이브 호라이즌 9(J1GC2626 · 일본 attgrp 404 · 미국 411564 $180 · 한국에 안 보임)
     #   한국 이름 미확인 품번: J1GC2650(12205·11836·11837) · J1GC2600(11369) · J1GM2680(12206) · J1GM2683(12204) · J1GU2612·J1GM2612(12186~12188) — 상품 페이지로 이름 확인
+    # v1.75 (12/23 대표 지시 '열린 4곳 먼저 시험' — 해외 정가 새 브랜드) 캠퍼·스투시·아미 — 임시 시험 118·119차(GitHub 서버 · 우리 봇 · 지금 이름) 나라별 공식몰 상품 목록에서 같은 품번 대조 →
+    #   price_fetch 정가 읽기 확인한 나라만 · 블프 검사 대신(새 브랜드라 기준이 없음) 상품끼리 '한국 정가 ÷ (현지 정가 × 환율)'이 브랜드 안에서 고른지 봄(캠퍼 미국 1.26~1.44 · 영국 1.24~1.60 · 독일 1.35~1.70 · 일본 1.34~1.64 /
+    #   스투시 미국 1.25~1.30 · 영국 0.88~1.02 · 독일 0.99~1.11 · 일본 0.88~1.05 / 아미 미국 0.99~1.18 · 영국 1.14~1.34 · 독일 1.31~1.58 · 일본 1.06~1.25)
+    # 캠퍼 — 상품 자료(productSheet)의 사이즈별 할인 전 값(camper_price) · 12/23 한국 30~50% 겨울 세일 중(할인 전 값 = 정가) · 일본은 사이즈 값이 비는 상품(품절 사이즈만)이 많아 읽힌 3개만
+    {"id": "camper-peu-cami", "cat": "shoe", "brand": "캠퍼", "name": "페우 카미(남성)", "code": "K100249-012", "src": "page", "urls": _camper("men", "peu", "K100249-012", ("KR", "US", "GB", "DE", "JP"))},   # 328,000원 · $195 · £155 · 170€ · ¥29,700
+    {"id": "camper-right-nina", "cat": "shoe", "brand": "캠퍼", "name": "라이트 니나(여성)", "code": "21595-242", "src": "page", "urls": _camper("women", "right", "21595-242", ("KR", "US", "GB", "DE", "JP"))},   # 328,000원 · $170 · £120 · 135€ · ¥24,200
+    {"id": "camper-runner", "cat": "shoe", "brand": "캠퍼", "name": "러너(남성)", "code": "K100226-017", "src": "page", "urls": _camper("men", "runner", "K100226-017", ("KR", "US", "GB", "DE", "JP"))},   # 328,000원 · $175 · £120 · 135€ · ¥25,300
+    {"id": "camper-pelotas-xlite", "cat": "shoe", "brand": "캠퍼", "name": "펠로타스 XLite(남성)", "code": "K100752-001", "src": "page", "urls": _camper("men", "pelotas_xlite", "K100752-001")},   # 358,000원 · $199 · £145 · 160€ (일본 사이즈 값 없음)
+    {"id": "camper-pelotas-flota", "cat": "shoe", "brand": "캠퍼", "name": "펠로타스 플로타(남성)", "code": "K100938-001", "src": "page", "urls": _camper("men", "pelotas_flota", "K100938-001")},   # 318,000원 · $185 · £125 · 150€
+    {"id": "camper-drift-trail", "cat": "shoe", "brand": "캠퍼", "name": "드리프트 트레일 비브람(남성)", "code": "K100864-007", "src": "page", "urls": _camper("men", "drift_trail_vibram", "K100864-007")},   # 378,000원 · $205 · £155 · 170€
+    {"id": "camper-brutus-sandal", "cat": "sandal", "brand": "캠퍼", "name": "브루투스 샌들(남성)", "code": "K100775-014", "src": "page", "urls": _camper("men", "brutus_sandal", "K100775-014")},   # 308,000원 · $165 · £130 · 140€
+    {"id": "camper-karst-w", "cat": "shoe", "brand": "캠퍼", "name": "카르스트(여성)", "code": "K201439-005", "src": "page", "urls": _camper("women", "karst", "K201439-005")},   # 368,000원 · $199 · £160 · 175€
+    # 스투시 — 상시 베이직 라인(같은 스타일 번호가 다섯 나라 몰에 모두 있는 것 · 블랙) · 상시 상품도 해마다 스타일 번호가 바뀔 수 있음(주 1회 SKU 차례에서 새 번호로)
+    {"id": "stussy-basic-tee", "cat": "top", "brand": "스투시", "name": "베이직 스투시 반팔 티(블랙)", "code": "1905000-BLAC", "src": "page", "urls": _stussy("1905000-basic-stussy-tee-black")},   # 75,000원 · $45 · £50 · 50€ · ¥9,900
+    {"id": "stussy-basic-ls-tee", "cat": "top", "brand": "스투시", "name": "베이직 스투시 긴팔 티(블랙)", "code": "1995000-BLAC", "src": "page", "urls": _stussy("1995000-basic-stussy-ls-tee-black")},   # 95,000원 · $55 · £60 · 60€ · ¥11,000
+    {"id": "stussy-thermal", "cat": "wear", "brand": "스투시", "name": "베이직 스투시 서멀(본)", "code": "1140356-BONE", "src": "page", "urls": _stussy("1140356-basic-stussy-thermal-bone")},   # 139,000원 · $80 · £80 · 90€ · ¥18,700
+    {"id": "stussy-basic-cap", "cat": "top", "brand": "스투시", "name": "베이직 스투시 캡(블랙)", "code": "1311232-BLAC", "src": "page", "urls": _stussy("1311232-basic-stussy-cap-canvas-black")},   # 75,000원 · $45 · £45 · 50€ · ¥9,900
+    {"id": "stussy-cuff-beanie", "cat": "top", "brand": "스투시", "name": "스톡 커프 비니(블랙)", "code": "1321020-BLAC", "src": "page", "urls": _stussy("1321020-cuff-beanie-stock-black")},   # 75,000원 · $45 · £45 · 50€ · ¥8,800
+    {"id": "stussy-bucket", "cat": "top", "brand": "스투시", "name": "스톡 버킷햇(블랙)", "code": "1321290-BLAC", "src": "page", "urls": _stussy("1321290-stock-bucket-hat-black")},   # 85,000원 · $50 · £50 · 55€ · ¥11,000
+    # 아미 — 아미 드 꾀흐(하트 로고) 상시 라인 · 마켓마다 같은 상품 주소(handle) · 변형 품번 '스타일.원단.색상'(국내 SKU 목록은 '-' 꼴이라 따로 읽음)
+    {"id": "ami-coeur-tee", "cat": "top", "brand": "아미", "name": "아미 드 꾀흐 패치 티셔츠(화이트)", "code": "UTS427.726.185", "src": "page", "urls": _ami("white-cotton-t-shirt-ami-de-coeur-patch-uts427726185")},   # 337,000원 · $250 · £170 · 180€ · ¥38,500
+    {"id": "ami-coeur-zip-sweat", "cat": "wear", "brand": "아미", "name": "아미 드 꾀흐 집업 스웨트셔츠(화이트)", "code": "USW813.JE0271.185", "src": "page", "urls": _ami("white-zipped-sweatshirt-with-ami-de-coeur-usw813je0271185")},   # 695,000원 · $500 · £350 · 360€ · ¥77,000
+    {"id": "ami-coeur-hoodie", "cat": "wear", "brand": "아미", "name": "아미 드 꾀흐 엠보싱 후디(블랙)", "code": "USW756.749.001", "src": "page", "urls": _ami("black-cotton-hoodie-with-embossed-ami-de-coeur-usw756749001")},   # 779,000원 · $560 · £360 · 370€ · ¥81,400
+    {"id": "ami-coeur-cardigan", "cat": "wear", "brand": "아미", "name": "아미 드 꾀흐 패치 울 가디건(화이트)", "code": "UKC408.KN0150.185", "src": "page", "urls": _ami("white-wool-cardigan-with-patch-ami-de-coeur-ukc408kn0150185")},   # 995,000원 · $750 · £510 · 530€ · ¥110,000
+    {"id": "ami-coeur-sweater", "cat": "wear", "brand": "아미", "name": "아미 드 꾀흐 울 크루넥 스웨터(블랙)", "code": "UKS838.018.012", "src": "page", "urls": _ami("black-crewneck-wool-sweater-with-ami-de-coeur-uks838018012")},   # 868,000원 · $550 · £380 · 390€ · ¥88,000
+    {"id": "ami-coeur-beanie", "cat": "top", "brand": "아미", "name": "아미 드 꾀흐 울 비니(블랙)", "code": "UBO006.018.012", "src": "page", "urls": _ami("black-wool-beanie-with-ami-de-coeur-ubo006018012")},   # 295,000원 · $190 · £130 · 130€ · ¥28,600
+    # 클락스(판정 브랜드)는 다음 차례 — 해외(clarks.com 미국·영국·독일 · clarks.co.jp)는 열리나 ① 한국 공식 온라인 판매처가 네이버 브랜드스토어(robots.txt가 막음 · 2026-11 개설 보도)·
+    #   ABC마트(a-rt — 12/23 왈라비·왈라비 GTX 8색뿐 · 모두 할인 중)라 대표 상품 한국 칸을 a-rt로 읽는 길이 필요 ② clarks.com JSON-LD는 할인 중이면 판매가뿐(영국 왈라비 GTX £133 · 할인 전 wasPrice £190) — 이 상품 할인 전 칸을 확실히 읽는 법 필요
 ]
 # v1.23 분류 cat(화면 착지 무게·관세 — build_dashboard LAND.cat과 같은 이름) — 새 상품은 반드시 넣음(빠지면 불러오기에서 멈춤 → check-files 실패)
 CATS = ("shoe", "boot", "sandal", "top", "wear", "bag")   # 신발 · 부츠 · 샌들류(샌들·슬리퍼·클로그 · 킨 유니크 포함) · 반팔·민소매 · 옷(후디·집업·바지·재킷) · 가방
@@ -3049,6 +3096,10 @@ def fetch_one(prod, cc):
     if urllib.parse.urlsplit(url).netloc in OT_LIST:   # v1.27 오니츠카타이거 몰 — 이 상품 화면 데이터로만(넘겨진 최종 주소의 품번도 확인)
         return ot_price(r.text, cur, code, r.url), url
     host = urllib.parse.urlsplit(url).netloc
+    if host == "www.camper.com":   # v1.75 캠퍼 — JSON-LD는 품절 페이지에 값이 없고 할인 땐 판매가뿐 → 이 상품 자료(productSheet · code = 품번)의 사이즈별 할인 전 값(camper_price — 국내 SKU와 같은 함수)
+        full, extra, _nm = camper_price(r.text, code, cur)
+        extra["by"] = "품번"
+        return (full, extra), url
     if host in CROCS:   # v1.27 크록스 — JSON-LD 가격은 지금 판매가 하나뿐 → 화면 데이터의 이 상품 변형 정가(crocs_list)
         return crocs_list(r.text, code, cur), url
     full, extra = page_price(r.text, prod.get("hint") or code, cur, [code] + prod.get("alt", []))   # 나이키 상품은 hint 없음(품번으로만 찾음)
@@ -4525,9 +4576,12 @@ def gm_price(html, url):
     return full, {"cur_price": v, "lst": full > v * 1.005}, _clean_name(ps[0].get("name"))
 
 
-def camper_price(html, code):
+CAMPER_CUR = {"€": "EUR", "$": "USD", "£": "GBP", "¥": "JPY", "₩": "KRW"}   # v1.75 캠퍼 상품 자료 통화 칸 — 독일(de_DE)은 기호(€), 나머지 나라는 통화 코드
+
+
+def camper_price(html, code, cur="KRW"):
     """v1.51 캠퍼 국내 공식몰 상품 페이지 → (정가, extra, 이름) — 페이지 상품 자료 productSheet(code = 이 품번 · exists)의 사이즈별 가격(sizes[].price —
-    current = 지금 값 · previous = 할인 전, 없으면 null · 통화 KRW) · 사이즈마다 정가(previous 또는 current)가 모두 같고 지금 값도 모두 같을 때만 · 같은 자료의 다른 상품(brandProducts —
+    current = 지금 값 · previous = 할인 전, 없으면 null · 통화 KRW — v1.75 대표 상품 해외 나라는 cur(독일은 기호 € → CAMPER_CUR)) · 사이즈마다 정가(previous 또는 current)가 모두 같고 지금 값도 모두 같을 때만 · 같은 자료의 다른 상품(brandProducts —
     가격 칸 이름이 prices)은 보지 않음 · JSON-LD(sku = 품번)에 값이 있으면 지금 값과 같아야 함(품절이면 JSON-LD 값이 없음 — 12/13 시험 15개 중 9개)"""
     dec = json.JSONDecoder()
     sheet = None
@@ -4545,8 +4599,8 @@ def camper_price(html, code):
         pr = (sz or {}).get("price") if isinstance(sz, dict) else None
         if not isinstance(pr, dict):
             continue
-        if pr.get("currency") != "KRW":
-            raise RuntimeError("원화 값이 아님")
+        if CAMPER_CUR.get(str(pr.get("currency")), str(pr.get("currency"))) != cur:   # v1.75 대표 상품 해외 나라(미국·영국·독일·일본) — 그 나라 통화만
+            raise RuntimeError(f"{cur} 값이 아님(통화 {pr.get('currency')})")
         c_, p_ = num(pr.get("current")), num(pr.get("previous"))
         if not c_:
             continue
@@ -4559,7 +4613,7 @@ def camper_price(html, code):
     ps = [n for n in _ld_nodes(html) if "product" in _types(n) and str(n.get("sku") or "").upper() == code.upper()]
     for o in (ps[0].get("offers") if ps and isinstance(ps[0].get("offers"), list) else [ps[0].get("offers")] if ps else []):
         if isinstance(o, dict) and num(o.get("price")):
-            if str(o.get("priceCurrency") or "") != "KRW" or abs(num(o.get("price")) - v) > 0.5:
+            if str(o.get("priceCurrency") or "") != cur or abs(num(o.get("price")) - v) > 0.5:
                 raise RuntimeError("JSON-LD 값이 상품 자료 지금 값과 다름")
     nm = _clean_name((ps[0].get("name") if ps else None) or sheet.get("nameBase"))
     return full, {"cur_price": v, "lst": full > v * 1.005}, nm

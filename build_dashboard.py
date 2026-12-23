@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — 단일 HTML 대시보드 빌드
+v33.49: (price_fetch v1.75 · 대표 지시 12/23 '열린 4곳 먼저 시험') 해외 정가에 점검표(네이버 감시 브랜드) 밖 브랜드(캠퍼·스투시·아미)가 생겨 — 브랜드 묶음 줄(pmBhHtml)·펼친 줄 '브랜드 상세' 단추는 점검표 브랜드(brKnown)만 누르는 곳으로, 밖 브랜드는 이름만(전에는 '판정 안 함' + 누르면 빈 화면 '점검표에 없는 브랜드')
 v33.48: (price_fetch v1.72 · 대표 결정 12/21 '굿러너만 사용') prices.json 최상위 gr_pages(굿러너 호카 상품 페이지 품번 지도 — 약 110쪽 · 화면에 안 씀)를 화면 자료에서 뺌(메종키츠네·멜리사 지도와 같게).
 v33.47: (price_fetch v1.66 · 대표 결정 12/19 '권장대로') prices.json 최상위 ml_pages(멜리사 국내 공식몰 상품 페이지 품번 지도 — 약 340쪽 · 화면에 안 씀)를 화면 자료에서 뺌(메종키츠네 mk_pages와 같게).
 v33.46: (price_fetch v1.62 · 대표 지시 12/18 '네 진행해주세요') prices.json 최상위 mk_pages(메종키츠네 한국 상품 페이지 품번 지도 — 약 1,075쪽 · 화면에 안 씀)를 화면 자료에서 뺌(화면 파일 크기 그대로).
@@ -5261,7 +5262,8 @@ const pmCtlHtml=()=>`<div class="pm-ctl" id="pmCtl" role="group" aria-label="보
   +`<div class="pm-seg" role="group" aria-label="가격 기준" data-pmk="base">${[['list','정가'],['now','할인가']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${PM.base===v}" onclick="pmSet({base:'${v}'})">${t}</button>`).join('')}</div>`
   +`<button type="button" class="pm-tgl" id="pmLand" aria-pressed="${PM.land}" onclick="pmSet({land:!PM.land})">${ic(PM.land?'boxck':'box',20)}착지</button><span class="sp"></span>`
   +`<div class="pm-seg" role="group" aria-label="표로 보기 · 카드로 보기" data-pmk="v">${[['table','표로 보기','table'],['card','카드로 보기','cards']].map(([v,t,i])=>`<button type="button" data-v="${v}" aria-pressed="${PM.v===v}" aria-label="${t}" title="${t}" onclick="pmSet({v:'${v}'})">${ic(i,20)}</button>`).join('')}</div></div>`;
-const pmBhHtml=(b,lv)=>`<button type="button" class="pm-bhl" data-brand="${esc(b)}"><b>${esc(b)}</b>${own(lv,b)?vbadge(lv[b]):'<span class="nv">판정 안 함</span>'}<span class="sp"></span>${ic('right',18)}</button>`;   // 브랜드 묶음 줄 → 브랜드 상세
+const pmBhHtml=(b,lv)=>brKnown(b)?`<button type="button" class="pm-bhl" data-brand="${esc(b)}"><b>${esc(b)}</b>${own(lv,b)?vbadge(lv[b]):'<span class="nv">판정 안 함</span>'}<span class="sp"></span>${ic('right',18)}</button>`
+  :`<div class="pm-bhl"><b>${esc(b)}</b></div>`;   // 브랜드 묶음 줄 → 브랜드 상세 · v33.49 점검표(네이버 감시 브랜드)에 없는 브랜드(캠퍼·스투시·아미 — price_fetch v1.75)는 누르는 곳 없이 이름만(빈 브랜드 상세로 가지 않게)
 function pmKrHtml(x,full){   // 한국 줄 — 표는 만원, 카드는 원 · 가장 쌈이면 굵은 밑줄 · 할인가 보기·착지는 한국 지금 판매가와 할인율(착지 마진을 나누는 값) · 이전 값 점
   if(!x.kr) return prMiss(x.it.id).includes('KR')?`한국 <span class="v">값 없음</span>${pmDot('수집 실패 — 이전 값도 없음')}`:'한국 정가 없음';
   const u=!PM.land&&x.lo==='KR', st=x.kr.paused?` <span class="pm-pz" title="${esc(x.kr.paused)} — ${mdTxt(x.kr.stale_since)} 값">${esc(prPz(x.kr))}</span>`:(x.kr.stale_since?pmDot('이전 값 '+mdTxt(x.kr.stale_since)):''), v=PM.land?x.krNow:x.krP;   // v33.32 수집 멈춤은 회색 글
@@ -5306,7 +5308,7 @@ function pmXpHtml(x,id){   // 펼친 줄(표·카드 같은 내용) — 나라�
       +(PR_TGT!=null?`<div class="l2">목표 매입가 · 마진 ${esc(String(PR_TGT))}%(이 기기)<b class="num">${lst(PR_TGT)}</b></div>`:'')
       +(L?`<div class="l2">본전 환율 · 이 환율까지 남음<b class="num">${pmBeFx(x,fc,fee)}</b></div>`:'')+`</div>`;
   }
-  return h+`<div class="pm-xl"><button type="button" class="pm-xlink" data-brand="${esc(b)}">브랜드 상세 · ${esc(b)}${ic('right',18)}</button><span class="code">${[x.it.code?'품번 '+esc(x.it.code):'',L&&x.L.t?`${esc(x.L.t)} ${x.L.kg.toFixed(1)}kg${x.L.duty!==LAND.duty?` · 관세 ${Math.round(x.L.duty*100)}%`:''}`:''].filter(Boolean).join(' · ')}</span></div></div>`;
+  return h+`<div class="pm-xl">${brKnown(b)?`<button type="button" class="pm-xlink" data-brand="${esc(b)}">브랜드 상세 · ${esc(b)}${ic('right',18)}</button>`:''}<span class="code">${[x.it.code?'품번 '+esc(x.it.code):'',L&&x.L.t?`${esc(x.L.t)} ${x.L.kg.toFixed(1)}kg${x.L.duty!==LAND.duty?` · 관세 ${Math.round(x.L.duty*100)}%`:''}`:''].filter(Boolean).join(' · ')}</span></div></div>`;
 }
 /* 표·카드 = 머리(head) + 브랜드 묶음 조각(g = 묶음 HTML을 만드는 함수 · 묶음마다 상품 수 n) + 꼬리(tail) — pmBodyFill이 첫 화면 몫을 먼저 만들어 넣고 나머지는 다음 프레임에(긴 작업 하나를 나눔) */
 let PM_COLS=PR_ORD;   // v33.35 표에 보이는 나라 열(값이 하나도 없는 열은 숨김 — 착지 두바이 등) — pmTableParts가 정함
