@@ -1,12 +1,12 @@
-name: probe-kr118
+name: probe-kr119
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 118차 해외 정가 새 브랜드 후보 목록 대조
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 119차 해외 정가 새 브랜드 후보 정가 읽기
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe118.py
-      - .github/workflows/probe-kr118.yml
+      - probe119.py
+      - .github/workflows/probe-kr119.yml
 
 permissions:
   contents: read
@@ -42,4 +42,4 @@ jobs:
           PYTHONUNBUFFERED: "1"
           PER_Q: "45"
         run: |
-          python probe118.py
+          python probe119.py
