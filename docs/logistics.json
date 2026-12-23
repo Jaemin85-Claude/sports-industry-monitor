@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23 09:03 KST",
+ "generated_at": "2026-12-23 09:04 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35785,6 +35785,13 @@
     "ok": false,
     "blocked": false,
     "at": "12-23 09:04"
+   },
+   {
+    "n": 3,
+    "where": "20.175.x.x · Quebec · AS8075 Microsoft Corporation",
+    "ok": false,
+    "blocked": false,
+    "at": "12-23 09:07"
    }
   ],
   "since": "2026-12-21",
