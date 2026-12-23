@@ -4703,12 +4703,17 @@ def _camper_model(m, idx):
                 continue   # 사이트맵에 남은 없어진 색상 페이지 — 그 색상만 셈에서 뺌(하나 때문에 받아 둔 모델 상품이 이전 값이 되지 않게 · 독립 검토 12/23)
             raise
         d = _camper_sheet(t, k)
+        if d is None and not re.search(r'"productSheet"\s*:', t):
+            return {}   # 상품 자료가 아예 없는 페이지(화면 꼴이 바뀜) — 그날 정하지 않음(정가가 다른 색상을 못 보고 넘기지 않게 · 독립 검토 12/23)
         if d is None or d.get("exists") is False:
-            continue   # 다른 색상 페이지로 넘어감·판매 끝 — 그 색상만 셈에서 뺌
+            continue   # 다른 색상 페이지로 넘어감(다른 품번 상품 자료)·판매 끝 — 그 색상만 셈에서 뺌
+        bps = [bp for bp in d.get("brandProducts") or [] if isinstance(bp, dict)]
+        if bps and not any(re.fullmatch(r"(?:[A-Z]\d{6}|\d{5})-\d{3}", str(bp.get("id") or "").upper()) for bp in bps):
+            return {}   # 같은 브랜드 상품 목록 칸 이름이 바뀜(id = 품번이 아님) — 다른 색상 정가를 못 봐 그날 정하지 않음(독립 검토 12/23)
         if _cp_name(d.get("nameBase")):
             names.add(_cp_name(d.get("nameBase")))
-        for bp in d.get("brandProducts") or []:
-            if not isinstance(bp, dict) or str(bp.get("id") or "").upper().split("-")[0] != m.upper():
+        for bp in bps:
+            if str(bp.get("id") or "").upper().split("-")[0] != m.upper():
                 continue
             pr = bp.get("prices") if isinstance(bp.get("prices"), dict) else {}
             c_, p_ = num(pr.get("current")), num(pr.get("previous"))

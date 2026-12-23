@@ -139,7 +139,44 @@ import datetime
 import contextlib, io
 
 
+def diag(models):
+    ix = pf._camper_index()
+    D = {}
+    for m in models:
+        ks = sorted(k for k in ix if str(k).split("-")[0] == m)
+        rows = []
+        for k in ks[:10]:
+            try:
+                t = pf.get(ix[k][0]).text
+            except Exception as e:
+                rows.append({"k": k, "err": str(e)[:100]}); continue
+            d = pf._camper_sheet(t, k)
+            if d is None:
+                rows.append({"k": k, "sheet": None, "has_ps": bool(re.search(r'"productSheet"\s*:', t))}); continue
+            try:
+                cp = str(pf.camper_price(t, k, mixed_ok=True))[:120]
+            except Exception as e:
+                cp = "EXC " + str(e)[:80]
+            rows.append({"k": k, "nameBase": d.get("nameBase"), "exists": d.get("exists"), "noprice": pf._camper_noprice(t, k), "cp": cp,
+                         "bp": [[bp.get("id"), bp.get("name"), (bp.get("prices") or {}).get("current"), (bp.get("prices") or {}).get("previous"), (bp.get("prices") or {}).get("currency"), (bp.get("prices") or {}).get("pricePerSize")]
+                                for bp in d.get("brandProducts") or [] if isinstance(bp, dict) and str(bp.get("id") or "").upper().split("-")[0] == m][:15],
+                         "bp_n": len(d.get("brandProducts") or []), "bp_keys": sorted({kk for bp in d.get("brandProducts") or [] if isinstance(bp, dict) for kk in bp})})
+        try:
+            r_ = pf._camper_model(m, ix)
+        except Exception as e:
+            r_ = "EXC " + str(e)[:100]
+        D[m] = {"rows": rows, "res": str(r_)[:200], "known": pf._CAMPER_KNOWN.get(m)}
+    return D
+
+
 def main():
+    if TASK == "diag":
+        P = json.load(open("docs/prices.json"))
+        for it_ in P.get("items") or []:
+            o_ = ((it_.get("m") or {}).get("KR")) or {}
+            if it_.get("brand") == "캠퍼" and o_.get("p") and o_.get("lvl") != "model" and "-" in str(it_.get("code") or ""):
+                pf._CAMPER_KNOWN.setdefault(str(it_["code"]).upper().split("-")[0], []).append(float(o_["p"]))
+        enc_out({"diag": diag(["K201643", "K201486", "K201629", "K201253", "21595"])}); return
     t0 = time.time()
     raw, tok = erp_list()
     if not isinstance(raw, list):

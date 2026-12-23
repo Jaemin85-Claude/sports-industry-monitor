@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [x]
+        task: [diag]
     steps:
       - name: Wait for update-dashboard
         if: false
