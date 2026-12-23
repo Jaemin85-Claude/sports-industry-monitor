@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 125차 — 수부 29CM 검색어(받아 둔 품번으로 대조) · 컨버스 국내 상태 판단 길 기록 · 크록스 없는 상품 화면 표시 · 캠퍼 품절 색상의 같은 모델 다른 색상 가격(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 126차 — v1.78 확인: 고친 코드로 SKU 단계 시험(언더아머 꼬리표 · 젠틀몬스터 · 수부 · 컨버스) + 카페24 공식몰 '결과 없음' 표시 대조(받아 둔 품번 — 결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -217,55 +217,22 @@ def smk_dump(b, q):
 def deep(gaps):
     D = {}
     P = json.load(open("docs/prices.json"))
-    # 수부 — 받아 둔 29CM 값 품번(공개)으로 검색어 꼴 대조(맞는 상품이 그대로 나오는지)
-    subu_ok = [str(it.get("code")) for it in P.get("items") or [] if it.get("kind") == "sku" and it.get("brand") == "수부" and ((it.get("m") or {}).get("KR") or {}).get("p")]
-    eng, bno, sellers = pf._r29c("수부")
-    for c in subu_ok + gaps.get("수부", []):
-        for kw in (c, f"수부 {c}", f"SUBU {c}", f"subu {c}"):
+    # 카페24 공식몰 — 받아 둔 공식몰 값 품번(공개)으로 검색: '결과 없음' 표시가 뜨면 안 됨 · 값도 그대로 읽혀야
+    for b, (base, rd) in pf.CAFE24_SKU.items():
+        cs = [it for it in P.get("items") or [] if it.get("kind") == "sku" and it.get("brand") == b and ((it.get("m") or {}).get("KR") or {}).get("p")
+              and not ((it.get("m") or {}).get("KR") or {}).get("shop")]
+        for it in cs[:4]:
+            c = str(it.get("code")); q = pf.SKU_BRANDS[b]["q"](c)
             try:
-                d = pf._json(pf.get(pf.R29_SEARCH.format(urllib.parse.quote(kw))))
-                its = [it for it in (d.get("data") or []) if isinstance(it, dict)]
-                D.setdefault(f"수부|{c}|{'ok' if c in subu_ok else 'gap'}", []).append({"kw": kw, "n": len(its), "hall": [(it.get("itemName"), it.get("consumerPrice")) for it in its if str(it.get("frontBrandNameEng") or "").upper() == eng][:6],
-                                                                                     "brands": collections.Counter(str(it.get("frontBrandNameEng")) for it in its).most_common(5)})
+                r = pf.get(f"{base}/product/search.html?keyword={urllib.parse.quote(q)}")
+                e = {"empty": pf._cafe24_empty(r), "p": ((it.get("m") or {}).get("KR") or {}).get("p")}
+                e["main"] = tryf(pf._sku_fetch_main, b, "KR", q, [c], None)
             except Exception as ex:
-                D.setdefault(f"수부|{c}", []).append({"kw": kw, "err": str(ex)[:150]})
-    # 크록스 — 없는 상품 화면(206121)과 있는 상품 화면(대표 상품 10001) 표시 차이
-    for c, q in [(x, pf._sku_model(x)) for x in gaps.get("크록스", [])] + [("10001-001", "10001")]:
-        try:
-            r = pf.get(f"https://www.crocs.co.kr/p/x/{q}.html"); t = r.text
-            vis = re.sub(r"<(script|style)\b.*?</\1\s*>", " ", t, flags=re.S | re.I)
-            vis = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", vis))
-            D[f"크록스|{c}"] = {"status": getattr(r, "status_code", None), "final": str(r.url)[-80:], "len": len(t),
-                                "ctx": [vis[max(0, m.start() - 120): m.end() + 120] for m in re.finditer(r"찾을 수 없|404|존재하지 않", vis)][:4],
-                                "pid_n": len(re.findall(rf'{pf._JQ}productId{pf._JQ}', t)), "jl_n": len(jl(t, 9)) if isinstance(jl(t, 9), list) else -1,
-                                "title": (re.search(r"<title>(.*?)</title>", t, re.S) or [None, None])[1]}
-        except Exception as ex:
-            D[f"크록스|{c}"] = {"err": str(ex)[:200]}
-    # 캠퍼 — 품절 색상 페이지의 같은 모델 다른 색상(brandProducts) 가격
-    try:
-        cix = pf._camper_index()
-    except Exception as e:
-        cix = None
-    dec = json.JSONDecoder()
-    for c in gaps.get("캠퍼", []):
-        for u in ((cix or {}).get(c) or [])[:1]:
-            try:
-                t = pf.get(u).text
-                for m in re.finditer(r'"productSheet"\s*:\s*', t):
-                    try:
-                        dd, _ = dec.raw_decode(t, m.end())
-                    except ValueError:
-                        continue
-                    if isinstance(dd, dict) and str(dd.get("code") or "").upper() == c.upper():
-                        bp = dd.get("brandProducts")
-                        bps = bp if isinstance(bp, list) else (bp.get("products") if isinstance(bp, dict) else None) or []
-                        D[f"캠퍼|{c}"] = {"bp_type": type(bp).__name__, "bp_keys": sorted(bp.keys())[:20] if isinstance(bp, dict) else None,
-                                         "rows": [{"code": x.get("code") or x.get("id"), "prices": {k: (x.get("prices") or {}).get(k) for k in ("current", "previous", "discount", "currency", "pricePerSize")},
-                                                   "keys": sorted(x.keys())[:30] if i_ == 0 else None} for i_, x in enumerate(bps) if isinstance(x, dict)][:20],
-                                         "same_model_in_ix": sorted(k for k in (cix or {}) if k.split("-")[0] == c.split("-")[0])}
-                        break
-            except Exception as ex:
-                D[f"캠퍼|{c}"] = {"err": str(ex)[:200]}
+                e = {"err": str(ex)[:200]}
+            D[f"c24ok|{b}|{c}"] = e
+    for b in ("컨버스",):
+        for c in gaps.get(b, []):
+            D[f"c24gap|{b}|{c}"] = tryf(pf._sku_fetch_main, b, "KR", c, [c], None)
     return D
 
 
@@ -300,7 +267,6 @@ def main():
             b = pf._SKU_AL.get(pf._SKU_KEY(str(it.get("brand") or "")))
             if b:
                 rawb.setdefault(b, str(it.get("brand")))
-    pf.SKU_BRANDS["젠틀몬스터"]["rx"] = r"^[A-Z][A-Z0-9.]{1,15}(?:-[0-9A-Z]{1,4}){1,2}$"   # 시험: 넓힌 품번 꼴
     test = [{"brand": rawb.get(b, b), "code": c, "status": "selling"} for b, cs in gaps.items() for c in cs if b in pf.SKU_BRANDS]
     os.environ[pf.SKU_ENV_TEST] = json.dumps(test, ensure_ascii=False)
     TR = []
@@ -342,7 +308,7 @@ def main():
                 q = pf.SKU_BRANDS[b]["q"](pf.SKU_BRANDS[b].get("norm", lambda x: x)(cn))
                 mit = byc.get((b, q))
                 st[f"{b}|{c}"] = {"tag": pf._kr_tag(key, f"{d_}|{cn}") in tags, "item": bool(it), "kr_status": (it or {}).get("kr_status"),
-                                  "kr": ((it or {}).get("m") or {}).get("KR"), "model_item": bool(mit), "model_kr": ((mit or {}).get("m") or {}).get("KR")}
+                                  "kr": ((it or {}).get("m") or {}).get("KR"), "model_item": bool(mit), "model_kr": ((mit or {}).get("m") or {}).get("KR"), "model_st": (mit or {}).get("kr_status")}
         o["stage"] = st
     except Exception:
         o["stage_err"] = traceback.format_exc()[-1500:]
