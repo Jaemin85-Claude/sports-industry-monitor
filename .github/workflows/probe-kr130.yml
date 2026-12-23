@@ -1,0 +1,48 @@
+name: probe-kr130
+
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 130차 캠퍼·아크테릭스(암호화)
+on:
+  push:
+    branches: [claude/sports-industry-monitor-update-j2wty5]
+    paths:
+      - probe130.py
+      - probe_kr13.pub
+      - .github/workflows/probe-kr130.yml
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [x]
+    steps:
+      - name: Wait for update-dashboard
+        if: false
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 50); do
+            n=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/update.yml/runs?status=in_progress" | python3 -c "import sys,json;print(json.load(sys.stdin).get('total_count',0))")
+            [ "$n" = "0" ] && break
+            echo "update-dashboard 진행 중 — 기다림"; sleep 30
+          done
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Probe
+        env:
+          PROBE_TASK: ${{ matrix.task }}
+          PYTHONUNBUFFERED: "1"
+          PER_Q: "45"
+          ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
+          ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
+        run: |
+          python probe130.py
