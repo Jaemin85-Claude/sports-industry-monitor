@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23 17:55 KST",
+ "generated_at": "2026-12-23 18:09 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35777,6 +35777,13 @@
     "ok": false,
     "blocked": false,
     "at": "12-23 17:57"
+   },
+   {
+    "n": 2,
+    "where": "3.41.x.x",
+    "ok": false,
+    "blocked": true,
+    "at": "12-23 18:09"
    }
   ],
   "keys": [
