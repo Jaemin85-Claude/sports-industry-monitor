@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23 10:00 KST",
+ "generated_at": "2026-12-23 11:40 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -29627,7 +29627,8 @@
    "odd_seen": []
   },
   "fetched": "2026-12-23",
-  "label": "관세청 국가별 수출 물동량"
+  "label": "관세청 국가별 수출 물동량",
+  "stale_since": "2026-12-23"
  },
  "busan_calls": {
   "days": [
@@ -35756,45 +35757,32 @@
    "항만 입항",
    "적출 거점 입항",
    "전 세계 정시율",
-   "관세청 국가별 수입 물동량",
-   "관세청 국가별 수출 물동량"
+   "관세청 국가별 수입 물동량"
   ],
   "kept": [
    "관세청 해상 수입",
    "관세청 해상 수출",
    "관세청 항공 수입",
+   "관세청 국가별 수출 물동량",
    "부산 입항 선박"
   ],
   "failed": []
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "51211104819",
+  "run": "51230016195",
   "tries": [
    {
     "n": 1,
-    "where": "3.41.x.x · Virginia · AS14618 Amazon.com, Inc.",
-    "ok": false,
-    "blocked": true,
-    "at": "12-23 09:46"
-   },
-   {
-    "n": 2,
-    "where": "64.236.x.x · Illinois · AS8075 Microsoft Corporation",
+    "where": "52.165.x.x · Iowa · AS8075 Microsoft Corporation",
     "ok": false,
     "blocked": false,
-    "at": "12-23 09:59"
-   },
-   {
-    "n": 3,
-    "where": "20.125.x.x · Illinois · AS8075 Microsoft Corporation",
-    "ok": false,
-    "blocked": false,
-    "at": "12-23 10:01"
+    "at": "12-23 11:43"
    }
   ],
   "since": "2026-12-21",
   "keys": [
+   "vol_out",
    "busan_calls"
   ]
  },
