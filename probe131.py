@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 130차 — 캠퍼 품절 색상의 같은 모델 다른 색상 페이지 상품 자료(이 품번 가격) · 아크테릭스 한국 공개 기획전 페이지 상품 이미지로 모델 상품 번호 찾기(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 131차 — price_fetch v1.79 캠퍼 모델 단위 채우기 SKU 단계 시험(캠퍼 빈칸 품번)(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -136,73 +136,7 @@ def count(P, raw, key):
 
 
 import datetime
-
-
-def sheets(html):
-    dec = json.JSONDecoder(); out = []
-    for m in re.finditer(r'"productSheet"\s*:\s*', html):
-        try:
-            d, _ = dec.raw_decode(html, m.end())
-        except ValueError:
-            continue
-        if isinstance(d, dict):
-            out.append(d)
-    return out
-
-
-def camper(gaps):
-    D = {}
-    ix = pf._camper_index()
-    for c in gaps.get("캠퍼", []):
-        m = c.split("-")[0]
-        sib = sorted(k for k in ix if k.split("-")[0] == m and k != c)
-        e = {"in_ix": c in ix, "sib": sib, "own": None, "from_sib": []}
-        if c in ix:
-            t = pf.get(ix[c][0]).text
-            sh = [x for x in sheets(t) if str(x.get("code") or "").upper() == c]
-            e["own"] = {"prices": (sh[0].get("prices") if sh else "?"), "n_sizes": len((sh[0].get("sizes") or [])) if sh else None}
-        for k in sib[:4]:
-            try:
-                t = pf.get(ix[k][0]).text
-                for x in sheets(t):
-                    if str(x.get("code") or "").upper() != k:
-                        continue
-                    own_sz = {(str(((s or {}).get("price") or {}).get("current")), str(((s or {}).get("price") or {}).get("previous"))) for s in (x.get("sizes") or []) if isinstance(s, dict)}
-                    bp = x.get("brandProducts") or []
-                    hit = [{"code": y.get("code"), "prices": y.get("prices"), "keys": sorted(y.keys())} for y in bp if isinstance(y, dict) and str(y.get("code") or "").upper() == c]
-                    e["from_sib"].append({"sib": k, "sib_sizes": sorted(own_sz)[:4], "sib_bp_codes": [y.get("code") for y in bp if isinstance(y, dict)][:12], "hit": hit,
-                                          "read_sib": str(pf.camper_price(t, k)) if True else None})
-                    break
-            except Exception as ex:
-                e["from_sib"].append({"sib": k, "err": str(ex)[:200]})
-        D[c] = e
-    return D
-
-
-def arc(gaps):
-    D = {"pages": [], "found": {}}
-    want = {pf._arc_norm(c) for c in gaps.get("아크테릭스", [])}
-    D["want"] = sorted(want)
-    base = "https://arcteryx.co.kr"
-    try:
-        t = pf.get(base + "/").text
-    except Exception as ex:
-        D["home_err"] = str(ex)[:200]; return D
-    links = sorted(set(re.findall(r'href="(/lp/[^"#?]+)"', t)) | set(re.findall(r'href="https://arcteryx\.co\.kr(/lp/[^"#?]+)"', t)))
-    D["lp_links"] = links[:60]
-    seen = {}
-    for l_ in links[:40]:
-        try:
-            tt = pf.get(base + l_).text
-        except Exception as ex:
-            D["pages"].append([l_, "ERR " + str(ex)[:80]]); continue
-        hits = re.findall(r'products/(\d{5,7})/[A-Z0-9]{2,4}_X0*(\d{3,6})', tt)
-        D["pages"].append([l_, len(tt), len(hits)])
-        for pid, mdl in hits:
-            seen.setdefault(str(int(mdl)), set()).add(pid)
-    D["n_models"] = len(seen)
-    D["found"] = {m: sorted(seen[m]) for m in want if m in seen}
-    return D
+import contextlib, io
 
 
 def main():
@@ -213,13 +147,71 @@ def main():
     key = hashlib.pbkdf2_hmac("sha256", tok.encode(), b"kr-none|v1", pf.KR_NONE_ITER, 32)
     P = json.load(open("docs/prices.json"))
     r = count(P, raw, key)
-    gaps = {b: cs for b, cs in (r.get("unc") or {}).items() if "|" not in b and not b.startswith("?")}
-    o = {"gaps": {b: gaps.get(b) for b in ("캠퍼", "아크테릭스")}}
-    for nm, fn in (("camper", camper), ("arc", arc)):
+    gaps = {b: cs for b, cs in (r.get("unc") or {}).items() if b == "캠퍼"}
+    o = {"gaps": gaps, "tot": r["tot"]}
+    rawb = {}
+    for it in raw:
+        if isinstance(it, dict):
+            b = pf._SKU_AL.get(pf._SKU_KEY(str(it.get("brand") or "")))
+            if b:
+                rawb.setdefault(b, str(it.get("brand")))
+    test = [{"brand": rawb.get(b, b), "code": c, "status": "selling"} for b, cs in gaps.items() for c in cs]
+    os.environ[pf.SKU_ENV_TEST] = json.dumps(test, ensure_ascii=False)
+    TR = []
+    def wrap(name):
+        f0 = getattr(pf, name)
+        def w(*a, **k):
+            try:
+                r_ = f0(*a, **k)
+                TR.append([name, [str(x)[:60] for x in a[:4] if not isinstance(x, (dict,)) or len(str(x)) < 60], str(r_)[:300]])
+                return r_
+            except Exception as e:
+                TR.append([name, [str(x)[:60] for x in a[:4] if not isinstance(x, dict) or len(str(x)) < 60], "EXC " + type(e).__name__ + ": " + str(e)[:200]])
+                raise
+        setattr(pf, name, w)
+    for n_ in ("_sku_fetch", "_sku_fetch_main", "_camper_model"):
+        wrap(n_)
+    f_cp, f_np = pf.camper_price, pf._camper_noprice
+    def cp(html, code, *a, **k):
         try:
-            o[nm] = fn(gaps)
-        except Exception:
-            o[nm + "_err"] = traceback.format_exc()[-1200:]
+            r_ = f_cp(html, code, *a, **k)
+            TR.append(["camper_price", [code, str(k)], str(r_)[:200]]); return r_
+        except Exception as e:
+            TR.append(["camper_price", [code, str(k)], "EXC " + str(e)[:200]]); raise
+    def npf(html, code):
+        r_ = f_np(html, code)
+        TR.append(["_camper_noprice", [code], str(r_)]); return r_
+    pf.camper_price, pf._camper_noprice = cp, npf
+    o["trace"] = TR
+    rep_codes = collections.defaultdict(set)
+    for p in pf.PRODUCTS:
+        rep_codes[p["brand"]].add(pf._sku_norm(p["code"]))
+    rep_items = [it for it in P.get("items") or [] if it.get("kind") != "sku"]
+    now = datetime.datetime.now(pf.KST); today = now.date()
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+            items, meta = pf.sku_stage(P, time.time(), today, today.isoformat(), rep_codes, rep_items)[:2]
+        kn = meta.get("kr_none") or {}
+        tags, d_ = set(kn.get("tags") or []), kn.get("d") or ""
+        st = {}
+        byc = {(it.get("brand"), pf._sku_norm(it.get("code"))): it for it in items}
+        for b, cs in gaps.items():
+            for c in cs:
+                cn = pf._sku_norm(c)
+                it = byc.get((b, cn))
+                m = pf._mq(b, cn)
+                mit = byc.get((b, m))
+                st[f"{b}|{c}"] = {"tag": pf._kr_tag(pf._kr_none_key(True), f"{d_}|{cn}") in tags, "item": bool(it), "kr_status": (it or {}).get("kr_status"),
+                                  "kr": ((it or {}).get("m") or {}).get("KR"), "model_item": bool(mit), "model_id": (mit or {}).get("id"), "model_code": (mit or {}).get("code"),
+                                  "model_kr": ((mit or {}).get("m") or {}).get("KR"), "model_st": (mit or {}).get("kr_status"), "model_name": (mit or {}).get("name"), "model_cat": (mit or {}).get("cat")}
+        o["stage"] = st
+        o["n_items"] = len(items)
+        o["wait"] = bool(meta.get("kr_wait"))
+    except Exception:
+        o["stage_err"] = traceback.format_exc()[-1500:]
+    lg = buf.getvalue().splitlines()
+    o["log"] = [l[:400] for l in lg if any(x in l for x in ("SKU", "KR", "한국", "모델", "없음", "못", "보류", "실패", "오류", "캠퍼"))][-300:]
     o["secs"] = int(time.time() - t0)
     enc_out(o)
 

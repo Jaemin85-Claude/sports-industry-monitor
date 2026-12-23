@@ -1,13 +1,14 @@
-name: probe-kr130
+name: probe-kr131
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 130차 캠퍼·아크테릭스(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 131차 캠퍼 모델 단위 채우기 단계(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe130.py
+      - probe131.py
+      - price_fetch.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr130.yml
+      - .github/workflows/probe-kr131.yml
 
 permissions:
   contents: read
@@ -45,4 +46,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe130.py
+          python probe131.py
