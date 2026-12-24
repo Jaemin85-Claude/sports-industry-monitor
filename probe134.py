@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 133차 — 브랜드별 빈칸·국내 공식 판매 없음 색상 중 같은 모델 국내 정가가 파일에 있는 것 세기(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 134차 — 나이키·리바이스 같은 모델 국내 정가가 파일에 있는 국내 공식 판매 없음 색상 진단(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -147,63 +147,50 @@ def main():
     raw, tok = erp_list()
     if not isinstance(raw, list):
         enc_out({"err": "목록 못 받음"}); return
-    key = hashlib.pbkdf2_hmac("sha256", tok.encode(), b"kr-none|v1", pf.KR_NONE_ITER, 32)
     P = json.load(open("docs/prices.json"))
-    r = count(P, raw, key)
     items = P.get("items") or []
-    kn = P.get("kr_none") or {}
-    d_, tags = kn.get("d") or "", set(kn.get("tags") or [])
-    # 파일의 국내 색상 정가(모델 단위 값 빼고) — 브랜드·모델별
     known = collections.defaultdict(lambda: collections.defaultdict(list))
-    models = collections.defaultdict(set)
-    krst = {}
     for it in items:
         kr = ((it.get("m") or {}).get("KR") or {})
         b, c = it.get("brand"), str(it.get("code") or "").upper()
-        if kr.get("p") and kr.get("cur", "KRW") == "KRW":
-            if kr.get("lvl") == "model":
-                models[b].add(c)
-            elif re.search(r"[-.]", c):
-                known[b][seg_m(c)].append([c, kr.get("p"), kr.get("shop") or kr.get("src") or "", bool(kr.get("stale_since"))])
-        if it.get("kind") == "sku" and it.get("kr_status"):
-            krst[(b, pf._sku_norm(c))] = it["kr_status"]
-    out = collections.defaultdict(lambda: collections.Counter())
-    ex = collections.defaultdict(list)
+        if b in ("나이키", "리바이스") and kr.get("p") and kr.get("lvl") != "model" and "-" in c:
+            known[b][seg_m(c)].append([c, kr.get("p"), kr.get("stale_since"), kr.get("obs_date")])
+    want = collections.defaultdict(set)
     for it in raw:
         if not isinstance(it, dict) or str(it.get("status") or "").lower() == "planned":
             continue
-        rb = str(it.get("brand") or "?")
-        b = pf._SKU_AL.get(pf._SKU_KEY(rb))
-        if not b:
-            continue
-        rc = str(it.get("code") or "").upper()
-        c = pf._sku_norm(rc)
-        if not c:
-            continue
-        m = seg_m(rc)
-        none = (hmac.new(key, f"{d_}|{c}".encode(), hashlib.sha256).hexdigest()[:16] in tags) or krst.get((b, c)) == "none"
-        erp = (b, rc) in {(x.get("brand"), str(x.get("code") or "").upper()) for x in ()} 
-        e = out[b]
-        # 매칭 여부(규칙 ①②③ — count()와 같게 간단히)
-        k1 = any(str(x.get("code") or "").upper() == rc and ((x.get("m") or {}).get("KR") or {}).get("p") for x in items if x.get("brand") == b and x.get("kind") == "sku")
-        k2 = m in models[b]
-        k3 = any(((x.get("m") or {}).get("KR") or {}).get("p") and rc.startswith(pf._sku_norm(x.get("code") or "")) for x in items if x.get("brand") == b and x.get("kind") != "sku")
-        if k1 or k2 or k3:
-            e["matched"] += 1; continue
-        st = "none" if none else "gap"
-        e[st] += 1
-        if m == rc:
-            e[st + ":nomodel"] += 1; continue
-        kv = known[b].get(m) or []
-        if not kv:
-            e[st + ":nokn"] += 1; continue
-        ps = sorted({round(float(x[1])) for x in kv})
-        agree = len(ps) == 1 or max(ps) <= min(ps) * 1.005
-        e[st + (":kn_same" if agree else ":kn_diff")] += 1
-        if len(ex[b]) < 40:
-            ex[b].append([rc, st, ps, len(kv), sorted({x[2] for x in kv})])
-    o = {"tot": r["tot"], "by": {b: dict(v) for b, v in out.items()}, "ex": dict(ex),
-         "mfill": sorted(b for b, h in pf.SKU_BRANDS.items() if h.get("mfill") or h.get("model")), "secs": int(time.time() - t0)}
+        b = pf._SKU_AL.get(pf._SKU_KEY(str(it.get("brand") or "")))
+        rc = pf._sku_norm(str(it.get("code") or "").upper())
+        if b in ("나이키", "리바이스") and rc and seg_m(rc) in known[b] and not any(x[0] == rc for x in known[b][seg_m(rc)]):
+            want[(b, seg_m(rc))].add(rc)
+    o = {"known": {f"{b}|{m}": v for (b, m) in want for v in [known[b][m]]}, "res": {}}
+    lix = None
+    for (b, m), cs in sorted(want.items()):
+        e = {"codes": sorted(cs)}
+        try:
+            if b == "나이키":
+                mk, l, _ = pf.MK["KR"]
+                d = pf._json(pf.get(pf.NIKE_STYLE.format(m=mk, l=l, s=m)))
+                rows = []
+                for ob in d.get("objects") or []:
+                    for pi in ob.get("productInfo") or []:
+                        mp, mer = pi.get("merchPrice") or {}, pi.get("merchProduct") or {}
+                        rows.append([mer.get("styleColor"), mp.get("fullPrice"), mp.get("currentPrice"), mp.get("currency"), mer.get("status")])
+                e["nike_rows"] = rows[:30]; e["n_obj"] = len(d.get("objects") or [])
+                g, n = pf._sku_fetch_main(b, "KR", m, sorted(cs), None)
+                e["got"] = {k: (sorted(v) if isinstance(v, set) else str(v)[:120]) for k, v in g.items()}
+            else:
+                if lix is None:
+                    lix = pf._sku_index(b, "KR")
+                e["partial"] = bool(getattr(lix, "partial", False))
+                e["ix"] = str(lix.get(m))[:1500]
+                e["nosku"] = sorted(getattr(lix, "nosku_st", set()) or [])[:20] if hasattr(lix, "nosku_st") else None
+                g, n = pf._sku_fetch_main(b, "KR", m, sorted(cs), lix)
+                e["got"] = {k: (sorted(v) if isinstance(v, set) else str(v)[:160]) for k, v in g.items()}
+        except Exception as ex:
+            e["err"] = traceback.format_exc()[-600:]
+        o["res"][f"{b}|{m}"] = e
+    o["secs"] = int(time.time() - t0)
     enc_out(o)
 
 
