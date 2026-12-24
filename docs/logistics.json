@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25 08:42 KST",
+ "generated_at": "2026-12-25 08:44 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35784,24 +35784,30 @@
     "ok": false,
     "blocked": false,
     "at": "12-25 08:43"
+   },
+   {
+    "n": 3,
+    "where": "20.120.x.x · Washington · AS8075 Microsoft Corporation",
+    "ok": false,
+    "blocked": false,
+    "at": "12-25 08:44"
    }
   ],
   "since": "2026-12-23",
   "keys": [
-   "kcs_air_import",
    "busan_calls"
   ]
  },
  "gap_told": {
-  "kcs_air_import:": {
-   "since": "2026-10-29",
-   "at": "2026-11-09"
-  },
   "kcs_sea_import:": {
    "since": "2026-10-29",
    "at": "2026-11-09"
   },
   "kcs_sea_export:": {
+   "since": "2026-10-29",
+   "at": "2026-11-09"
+  },
+  "kcs_air_import:": {
    "since": "2026-10-29",
    "at": "2026-11-09"
   }
