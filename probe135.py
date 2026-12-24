@@ -294,6 +294,42 @@ def emu(codes):
     return o
 
 
+def barbour2(codes):
+    base = "https://www.barbour.kr"
+    o = {}
+    h = T(base + "/")
+    t = h.get("t") or ""
+    cats = list(dict.fromkeys(re.findall(r'goods_list\.php\?cateCd=(\d+)', t)))
+    o["cats"] = cats[:20]
+    gl = list(dict.fromkeys(re.findall(r'goods_view\.php\?goodsNo=(\d+)', t)))
+    o["home_goods"] = len(gl)
+    pages = []
+    for c in cats[:2]:
+        x = T(f"{base}/goods/goods_list.php?cateCd={c}")
+        tt = x.get("t") or ""
+        g2 = list(dict.fromkeys(re.findall(r'goods_view\.php\?goodsNo=(\d+)', tt)))
+        pages.append({"cate": c, "st": x.get("st"), "err": x.get("err"), "n": len(g2), "pag": re.findall(r'page=(\d+)', tt)[-3:],
+                      "glob": sorted(set(re.findall(r"\b[LM][A-Z]{2}\d{4}[A-Z]{2}\d{2}\b", tt)))[:10]})
+        gl += g2
+    o["lists"] = pages
+    gl = list(dict.fromkeys(gl))
+    o["prod"] = []
+    for g in gl[:4]:
+        y = T(f"{base}/goods/goods_view.php?goodsNo={g}")
+        tt = y.get("t") or ""
+        txt = re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", tt)))
+        fld = [txt[m.start():m.start() + 70] for m in re.finditer(r"상품코드|모델명|품번|자체상품코드|스타일", txt)][:5]
+        o["prod"].append({"g": g, "st": y.get("st"), "err": y.get("err"), "title": title(tt), "fld": fld,
+                          "glob": sorted(set(re.findall(r"\b[LM][A-Z]{2}\d{4}[A-Z]{2}\d{2}\b", tt)))[:8],
+                          "glob_loose": sorted(set(re.findall(r"\b[LM][A-Z]{2}\d{4}\b", tt)))[:8],
+                          "fixed": re.findall(r"set_goods_fixedPrice[^0-9]{0,40}([\d.]+)", tt)[:2], "price": re.findall(r"set_goods_price[^0-9]{0,40}([\d.]+)", tt)[:2],
+                          "ld": [{k: n.get(k) for k in ("sku", "mpn", "productID")} for n in pf._ld_nodes(tt) if "product" in pf._types(n)][:2]})
+    sm = T(base + "/robots.txt")
+    o["robots"] = (sm.get("t") or "")[:600]
+    o["found_in_lists"] = has_codes(" ".join(str(x) for x in pages), [re.sub(r"-", "", c) for c in codes])
+    return o
+
+
 def main():
     t0 = time.time()
     raw, tok = erp_list()
@@ -314,14 +350,7 @@ def main():
             rawname[k] = str(it.get("brand"))
     o = {"n": {k: len(v) for k, v in codes.items()}, "shapes": {k: collections.Counter(shape(c) for c in v).most_common(6) for k, v in codes.items()},
          "codes": dict(codes), "raw": rawname, "res": {}}
-    jobs = [("ddm", lambda: ddm(codes["ddm"])), ("popmart", lambda: popmart(codes["popmart"])),
-            ("barbour", lambda: {"home": simple("https://www.barbour.kr/", codes["barbour"]), "search": godo_search("https://www.barbour.kr", codes["barbour"])}),
-            ("skechers", lambda: skechers(codes["skechers"])),
-            ("champion", lambda: {"home": simple("https://www.championkorea.com/", codes["champion"]), "search": godo_search("https://www.championkorea.com", codes["champion"])}),
-            ("eastpak", lambda: {"home": simple("https://eastpak.co.kr/", codes["eastpak"]), "search": c24_search("https://eastpak.co.kr", codes["eastpak"])}),
-            ("kapka", lambda: simple("https://kapka.co.kr/", codes["kapka"])), ("emu", lambda: emu(codes["emu"])),
-            ("romand", lambda: simple("https://romand.co.kr/", codes["romand"])), ("fitflop", lambda: simple("https://www.fitflop.co.kr/", codes["fitflop"])),
-            ("bensimon", lambda: simple("https://bensimonseoul.co.kr/", codes["bensimon"]))]
+    jobs = [("barbour2", lambda: barbour2(codes["barbour"]))]
     for k, f in jobs:
         try:
             o["res"][k] = f()
