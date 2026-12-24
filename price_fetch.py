@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.79: (12/23 대표 지시 '국내 SKU 계속 늘려주세요' · 대표 결정 11/23 '2가' — 같은 모델 다른 색상의 국내 정가) 캠퍼 국내 모델 단위 채우기 — 임시 시험 130·131차(GitHub 서버 · ERP 품번·결과는 암호화): 캠퍼 국내 빈칸은 전 사이즈 품절 색상(상품 자료에 사이즈·가격 없음)이거나 한국 사이트맵에 없는 색상 → 그 색상 값이 이렇게 없으면(_sku_fetch mq · 캠퍼는 __unread__·__smiss__) 한국 사이트맵 색인의 같은 모델 색상 페이지를 모두(CAMPER_MDL_MAX 10개까지) 받아(_camper_model) ① 그 색상 상품 자료 정가(camper_price — 일부 사이즈만 할인이어도 정가는 한 가지) ② 페이지 상품 자료의 같은 모델 다른 색상(brandProducts — id = 품번 · 원화 · 사이즈별 가격 아님 · 할인 전 값) ③ 받아 둔 국내 색상 정가(_CAMPER_KNOWN — 대표 상품·SKU · 이전 값 포함)가 모두 같고(0.5% 안) 상품 이름(품절 색상 포함)이 한 가지일 때 모델 상품(id s-camper-model-모델 · code = 모델 · m.KR.lvl "model" — ERP 규칙 ②) · 정가가 갈리거나 이름이 둘 이상이면 안 씀(같은 모델 번호에 이름·정가가 다른 색상이 있음 — 131차 진단: 한 모델 번호 안에 다른 상품 줄(이름이 다름)이 섞이고 정가도 다름 · 품절 색상만 이름이 다른 모델은 그 색상을 채우지 않음) · 전 사이즈 품절·판매 끝·없어진 페이지(넘김 없이 404·410)·다른 색상으로 넘어간 페이지는 값 셈에서 뺌 · 제대로 읽은 색상 페이지가 하나도 없거나 덜 끝난 색인·색상 10개 넘음이면 그날 안 정함 · 값은 있는데 정가를 확실히 못 읽는 색상(원화 아님·사이즈별 가격 포함)이 있으면 안 씀 · 같은 일감에서 받은 페이지는 다시 받지 않음 · 모델 차례는 12/30까지 매일(mfill_until — 첫 채우기를 빨리 · 그 뒤는 SKU_MFILL_DAYS 7일 · 모델 상품이 생기면 그 상품 차례로만 다시 받음) · 전 사이즈 품절 색상 페이지는 미확인(국내 몰에 있음 — 전에는 오류로 앞 상태) · 사이트맵 7일 확인은 그대로(모델 값이 덮는 색상은 꼬리표·상태를 달지 않음 — 예전 모델 단위와 같게 · 7일 확인의 색인 확인 품번에서 모델 상품은 뺌 — 색상 품번 색인이라) · 독립 검토 12/23 반영.
 v1.78: (12/23 대표 지시 '국내 SKU 계속 늘려주세요') 임시 시험 123~127차(GitHub 서버 · ERP 품번·결과는 암호화)로 읽는 브랜드 남은 빈칸을 품번별로 다시 진단 — ① 모델 단위 브랜드(언더아머 — 파일 상품 code = 모델 번호)는 파일에 남은 모델 상품의 kr_status "none"을 ERP가 목록 색상 품번(모델 번호-색상)으로 맞출 길이 없어(ERP 규칙 ① code 같음 · ②는 한국 모델 단위 값이 있을 때만) '국내 공식 판매 없음'인 품번이 빈칸으로 셈 → 그 색상 품번도 kr_none 꼬리표로(목록 품번이 곧 파일 code인 것은 예전처럼 kr_status만) · ② 젠틀몬스터 품번 꼴에 모델 이름 속 '-'('모델-번호-색상' 꼴 — 사이트맵 주소 이름은 기호를 뺀 글자로 대조)도 — 전에는 '품번 모양이 다름'으로 묻지 않음(임시 시험 124차: 국내 공식몰 정가 읽힘) · ③ 수부 29CM 검색어에 브랜드 이름('수부 품번' — 품번만으로는 다른 브랜드 상품 48개로 쪽이 꽉 차 '없음'을 못 정함 · 받아 둔 29CM 값 품번은 그대로 찾음 · '판매처 모두 없음' 전에 받아 둔 수부 품번 2개까지 같은 꼴로 검색해 나와야 — _r29_brand_alive · 수부 검색 결과는 29CM 품번 검색 확인(_RETAIL_SEEN·_retail_alive)에 안 씀 · 독립 검토 12/23) · 시험해 보고 안 바꾼 것: 캠퍼 품절 색상(상품 자료에 사이즈·가격 없음 — 같은 모델 다른 색상 정가는 같은 페이지 brandProducts에 있으나 캠퍼 모델 단위 채우기는 다음 차례) · 팀버랜드 상품 주소 404(robots.txt 사이트맵이 localhost · 검색은 품번과 상관없는 목록 — 미확인 그대로) · 크록스 모델 페이지에 상품 자료가 없는 화면(없는 상품인지 화면 꼴 바뀜인지 못 가름 — 답 없음 그대로) · 반스 29CM 이름 품번 끝 한 글자 다름(같은 상품인지 몰라 미확인) · 라코스테 같은 색상이 두 시즌 정가(모델 값 안 씀 그대로) · 컨버스 공식몰 검색 '결과 없음' 글은 숨김 칸에 늘 있음(결과 고리가 없을 때만 깨끗한 결과 없음 — 그대로)
 v1.77: (12/23 대표 지시 '원인 확인' — 브룩스 일본 HTTP 401) 브룩스 일본 공식몰(brooksrunning.co.jp 쇼피파이)을 수집 멈춤(PAUSED)에 넣음 — 임시 시험 121차(GitHub 서버 · 지금 이름·11-23 전 이름 같은 결과): 첫 화면·상품 페이지·목록이 /password(쇼피파이 비밀번호 화면)로 넘어가고 상품 .json·products.json은 HTTP 401 · 화면 글 'BROOKS公式オンラインストアは、現在リニューアル準備のため一時クローズしております。2027年2月上旬頃の再オープンを予定しております' — 리뉴얼 준비로 임시 휴점(2027년 2월 초 다시 열 예정) · 우리 봇 차단 아님(robots.txt 'User-agent: * Allow: /') · 12/22부터 일본 값 4개 HTTP 401 → 한국 몰도 수집 멈춤이라 브룩스 값이 하나도 없어 12/23 다시 받기 날 '해외 정가 다시 받기도 못 받음(6/6 · 브룩스 전부)' 빨간 X · 브룩스 한국과 같은 처리(대표 결정 11/10 '리뉴얼 표시 + 알림 끔' — 요청 안 함 · 이전 값(12-18 받은 값) 그대로 + paused · 셈·21일 알림에서 뺌 · 화면 꼬리표 '리뉴얼 중') · 주 1회 SKU 차례에서 다시 열렸는지 확인(2월 초 — 열리면 상품 주소·품번을 확인하고 여기서 뺌).
 v1.76: (12/23 대표 지시 '묶음 늘리기 시험') 해외 정가 동시 묶음 6 → 8(LANES) + 시작 순서에 플랫폼 줄 몫(LINE_EST) — 전체 받기 날은 쇼피파이 줄(여러 몰이 함께 쓰는 1.5초 한 줄 · 값 329 + 사이트 robots.txt 19 = 348번 ≈ 522초)이 끝나야 단계가 끝남(묶음 수와 상관없는 바닥) · 6묶음은 쇼피파이 값 99개인 톰브라운 묶음이 예상 시간(est) 8번째라 171초에 늦게 시작해 쇼피파이 줄이 처음 2분 동안 거의 비어 625초 · 8묶음만으로는 톰브라운이 예상 시간 8위 안일 때만 효과라(나이키 값 5개만 늘어도 9위 → 625초 · 시뮬레이터) 예상 시간에 플랫폼 줄(쇼피파이·카페24·고도몰 등 PACE) 값 × GAP × 0.5를 더함(LINE_EST — 톰브라운 3위 · 시뮬레이터: 8묶음 521초가 묶음 예상 시간 ±25% 흔들림·플랫폼 밖 응답 1.5배 느려짐에도 그대로 · 6묶음은 응답이 느리면 555~579초) · 브랜치 시험 12/23 2번(price_force): v1.75 + price_lanes 8 → 521초 · v1.76(기본 8 + LINE_EST) → 521초(한도 780초의 67% — 시뮬레이터 예측과 같음 · 톰브라운 처음부터 338초 · 맨 늦게 끝난 묶음 킨+우포스 521초) · 받음 1136/1143(못 받음은 예전 6 + 푸마 스웨이드 한국 404 1 — 두 시험 모두 · 묶음 수와 상관없음) · 403·429·430 없음 · 사이트·플랫폼별 요청 빠르기는 그대로(한 사이트는 늘 한 묶음 · 플랫폼 줄은 묶음을 넘어 한 줄 — 동시에 요청하는 사이트만 6 → 8곳) · 10묶음 넘게는 효과 없음(시뮬레이터 — 쇼피파이 줄 바닥) · 로그 '해외 정가 묶음' 줄은 끝난 시각 순(맨 앞 = 단계 끝 · 안 끝난 묶음이 맨 앞) · 늦게 시작한 묶음은 'n초부터' · 시작 못 한 묶음은 '안 시작함' · 전체 받기 날은 끝에 '쇼피파이 줄 n번 ≈ m초(바닥)'(값 + 사이트 robots.txt — 해외 값을 더 늘릴 때 이것으로 봄: 쇼피파이 값 1개 1.5초 · 새 쇼피파이 몰 1곳 robots.txt 1.5초 + 값마다 1.5초 · 다시 받기 날은 안 찍음 — 받지 않는 값까지 셈이라) · SKU 단계(SKU_LANES 6)는 그대로 — 전체 받기 날 SKU 단계 시간 1분 47초 → 4분 4초(두 번째 차례까지) · 독립 검토 12/23 반영.
@@ -3540,7 +3541,7 @@ SKU_BRANDS = {
     "락포트": {"slug": "rockport", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{4,5}(?:-[A-Z]{1,2})?$", "kr_official": True, "art": "ROCKPORT", "smk": "ROCKPORT", "smk_cut": True},   # v1.56 공식 수입사몰 → 그랜드스테이지·ABC마트 → 슈마커 플러스
     "젠틀몬스터": {"slug": "gm", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z][A-Z0-9.]{1,15}(?:-[0-9A-Z]{1,4}){1,2}$", "idx": True, "smwait": "kr"},   # v1.78 모델 이름에 '-'가 든 꼴('모델-번호-색상' — 사이트맵 열쇠는 기호를 뺀 글자 · 12/23 임시 시험 124차)도
     # v1.51 캠퍼 = 국내 공식몰 한국 상품 사이트맵(_camper_index · camper_price) · 팀버랜드 = 국내 공식몰 /product/{품번}(timberland_price)
-    "캠퍼": {"slug": "camper", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]\d{6}|\d{5})-\d{3}$", "idx": True, "smwait": "kr"},
+    "캠퍼": {"slug": "camper", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]\d{6}|\d{5})-\d{3}$", "idx": True, "smwait": "kr", "mfill": True, "mq": _sku_model, "mfill_until": "2026-12-30"},   # v1.79 모델 단위 채우기 — 그 색상이 품절(가격 자료 없음)·사이트맵에 없으면 같은 모델 국내 색상 정가(사이트맵의 다른 색상 페이지 · 페이지 상품 자료 brandProducts)가 모두 같을 때 모델 값(_camper_model · ERP 규칙 ②)
     "팀버랜드": {"slug": "timberland", "cc": ("KR",), "q": lambda c: c, "rx": r"^TB[0-9A-Z]{10}$"},
     # v1.65 MLB = 국내 공식몰 한국 상품 사이트맵 색인(_mlb_index) → /product-detail/{품번}(mlb_page — 색상이 붙은 품번만 · 사이트맵에 없으면 7일 확인) · 클락스 = 그랜드스테이지·ABC마트(a-rt 품번 검색 · 공식 총판)
     "MLB": {"slug": "mlb", "cc": ("KR",), "q": lambda c: c, "rx": r"^\d{1,2}[A-Z]{2,4}[0-9A-Z]{4,6}-\d{2}[A-Z]{1,3}$", "idx": True, "smwait": "kr"},   # 사이트맵 품번 꼴 6가지(9AA9A9999-99AAA 등)·옛 2자리 연도 꼴 모두 — 검토 12/19
@@ -3663,7 +3664,8 @@ def _kr_fresh(b, day=None):
 
 def _mfill_days(b, day=None):
     """v1.72 판매처 모델 단위 채우기 주기 — 집중 기간 브랜드는 매일(1) · 그 밖은 SKU_MFILL_DAYS"""
-    return 1 if _kr_fresh(b, day) else SKU_MFILL_DAYS
+    u = SKU_BRANDS.get(b, {}).get("mfill_until")   # v1.79 캠퍼 — 배포 뒤 이 날(단계의 한국 날짜)까지 매일(첫 채우기를 빨리 · 정가가 갈리는 모델을 날마다 다시 받지 않게 그 뒤는 SKU_MFILL_DAYS — 독립 검토 12/23)
+    return 1 if _kr_fresh(b, day) or (u and (day or _SKU_DAY[0] or datetime.date.today()).isoformat() <= u) else SKU_MFILL_DAYS
 
 
 SKU_MFILL_DAYS = 7   # v1.68 국내에 없는 색상의 같은 모델을 판매처에 묻는 주기(모델 번호 해시로 정한 날 — 요청을 늘리지 않게 · 받아 둔 모델 상품은 그 상품 차례로 다시 받음)
@@ -4637,6 +4639,105 @@ def camper_price(html, code, cur="KRW", mixed_ok=False):
                 raise RuntimeError("JSON-LD 값이 상품 자료 지금 값과 다름")
     nm = _clean_name((ps[0].get("name") if ps else None) or sheet.get("nameBase"))
     return full, {"cur_price": v, "lst": full > v * 1.005}, nm
+
+
+def _camper_sheet(html, code):
+    """v1.79 캠퍼 상품 페이지의 이 품번 상품 자료(productSheet — code = 이 품번) 또는 None"""
+    dec = json.JSONDecoder()
+    for m in re.finditer(r'"productSheet"\s*:\s*', html):
+        try:
+            d, _ = dec.raw_decode(html, m.end())
+        except ValueError:
+            continue
+        if isinstance(d, dict) and str(d.get("code") or "").upper() == code.upper():
+            return d
+    return None
+
+
+def _camper_noprice(html, code):
+    """v1.79 이 품번 상품 자료는 있는데(exists가 거짓이 아님) 값 있는 사이즈가 하나도 없고 상품 가격 칸(prices)도 비었음 — 전 사이즈 품절(가격을 안 보여 줌 · 12/23 임시 시험 124차:
+    상품 자료 sizes 0개 · prices null · JSON-LD 값 없음) · 다른 상품 자료·꼴이 다르면 거짓(예전처럼 camper_price가 판단)"""
+    d = _camper_sheet(html, code)
+    if d is None or d.get("exists") is False or d.get("prices"):
+        return False
+    for sz in d.get("sizes") or []:
+        pr = (sz or {}).get("price") if isinstance(sz, dict) else None
+        if isinstance(pr, dict) and num(pr.get("current")):
+            return False
+    ps = [n for n in _ld_nodes(html) if "product" in _types(n) and str(n.get("sku") or "").upper() == code.upper()]
+    return not any(isinstance(o, dict) and num(o.get("price")) for p_ in ps for o in (p_.get("offers") if isinstance(p_.get("offers"), list) else [p_.get("offers")]))
+
+
+CAMPER_MDL_MAX = 10   # v1.79 캠퍼 모델 단위 채우기 — 사이트맵의 같은 모델 색상 페이지를 이만큼까지 받음(넘으면 그날 모델 값을 정하지 않음)
+_CAMPER_KNOWN = {}   # v1.79 받아 둔 캠퍼 국내 색상 정가(SKU·대표 상품 — 모델 단위 값 빼고 · 이전 값 포함) {모델: [정가]} — sku_stage가 채움 · 모델 값은 이 값들과도 같아야(오늘 품절이라 못 본 색상의 다른 정가 — 독립 검토 12/23)
+
+
+def _cp_name(x):
+    """v1.79 캠퍼 상품 이름 비교용(대소문자·빈칸 무시)"""
+    return re.sub(r"\s+", " ", str(x or "")).strip().lower()
+
+
+def _camper_model(m, idx):
+    """v1.79 캠퍼 모델 단위 국내 정가(대표 결정 11/23 '2가' — 같은 모델 다른 색상의 국내 정가) — 한국 상품 사이트맵(색인)에서 이 모델 번호로 시작하는 색상 페이지를 모두(CAMPER_MDL_MAX개까지)
+    받아 ① 그 색상 상품 자료의 정가(camper_price — 사이즈별 할인 전 값 한 가지 · 일부 사이즈만 할인이어도 정가는 한 가지) ② 페이지 상품 자료의 같은 모델 다른 색상(brandProducts — id = 품번 ·
+    원화 · 사이즈별 가격 아님 · 할인 전 값 previous, 없으면 current) ③ 받아 둔 국내 색상 정가(_CAMPER_KNOWN)가 모두 같고(0.5% 안) 상품 이름(상품 자료 nameBase · brandProducts name — 품절 색상 포함)이
+    한 가지일 때 {"__model__": (정가, extra, 이름, "shoe", 주소, "model")} · 같은 모델 번호에 이름·정가가 다른 색상이 있음(12/23 임시 시험 131차) — 정가가 갈리거나 이름이 둘 이상이거나
+    값이 있는데 정가를 확실히 못 읽는 색상(원화 아님·사이즈별 가격 포함)이 있으면 {"__mixed__": n}(모델 값 안 씀 · 받아 둔 모델 상품도 뺌) · 전 사이즈 품절 색상(가격 자료 없음)·판매 끝(exists 거짓)·
+    없어진 페이지(넘김 없이 404·410)·다른 색상 페이지로 넘어감은 값 셈에서 뺌(값이 다른지 알 수 없는 색상 — 국내 몰에서 지금 팔지 않는 색상과 같게 · 이름은 셈) · 덜 끝난 색인·색상이
+    CAMPER_MDL_MAX 넘음·제대로 읽은 색상 페이지가 하나도 없으면 {} · 못 받음(연결·막힘·5xx 등)은 그대로 오류"""
+    if not isinstance(idx, dict) or getattr(idx, "partial", False):
+        return {}
+    ks = sorted(k for k in idx if str(k).split("-")[0] == m)
+    if not ks or len(ks) > CAMPER_MDL_MAX:
+        return {}
+    cache = getattr(_TL, "cp", None) or {}
+    vals, bad, name, url, names = list(_CAMPER_KNOWN.get(m) or ()), 0, None, None, set()
+    for k in ks:
+        u = (idx.get(k) or [None])[0]
+        if not u:
+            continue
+        try:
+            t = cache.get(u) or get(u).text
+        except RuntimeError as e:
+            if re.fullmatch(r"(?:넘겨진 주소: )?HTTP 4(?:04|10)", str(e)):
+                continue   # 사이트맵에 남은 없어진 색상 페이지 — 그 색상만 셈에서 뺌(하나 때문에 받아 둔 모델 상품이 이전 값이 되지 않게 · 독립 검토 12/23)
+            raise
+        d = _camper_sheet(t, k)
+        if d is None and not re.search(r'"productSheet"\s*:', t):
+            return {}   # 상품 자료가 아예 없는 페이지(화면 꼴이 바뀜) — 그날 정하지 않음(정가가 다른 색상을 못 보고 넘기지 않게 · 독립 검토 12/23)
+        if d is None or d.get("exists") is False:
+            continue   # 다른 색상 페이지로 넘어감(다른 품번 상품 자료)·판매 끝 — 그 색상만 셈에서 뺌
+        bps = [bp for bp in d.get("brandProducts") or [] if isinstance(bp, dict)]
+        if bps and not any(re.fullmatch(r"(?:[A-Z]\d{6}|\d{5})-\d{3}", str(bp.get("id") or "").upper()) for bp in bps):
+            return {}   # 같은 브랜드 상품 목록 칸 이름이 바뀜(id = 품번이 아님) — 다른 색상 정가를 못 봐 그날 정하지 않음(독립 검토 12/23)
+        if _cp_name(d.get("nameBase")):
+            names.add(_cp_name(d.get("nameBase")))
+        for bp in bps:
+            if str(bp.get("id") or "").upper().split("-")[0] != m.upper():
+                continue
+            pr = bp.get("prices") if isinstance(bp.get("prices"), dict) else {}
+            c_, p_ = num(pr.get("current")), num(pr.get("previous"))
+            if not c_:
+                continue   # 값 없음(품절 색상)
+            if CAMPER_CUR.get(str(pr.get("currency")), str(pr.get("currency"))) != "KRW" or pr.get("pricePerSize"):
+                bad += 1; continue   # 값은 있는데 원화 한 가지가 아님 — 이 색상 정가를 확실히 몰라 모델 값을 정하지 않음(독립 검토 12/23)
+            vals.append(p_ or c_)
+            if _cp_name(bp.get("name")):
+                names.add(_cp_name(bp.get("name")))
+        if _camper_noprice(t, k):
+            continue
+        try:
+            full, ex, nm = camper_price(t, k, mixed_ok=True)
+        except RuntimeError:
+            bad += 1; continue   # 값은 있는데 정가를 확실히 못 읽는 색상 — 값이 다를 수 있어 모델 값을 정하지 않음(크록스와 같게)
+        vals.append(full); name = name or nm; url = url or u
+    if bad or len(names) > 1:
+        return {"__mixed__": -1}
+    if url is None or not vals:
+        return {}
+    if max(vals) > min(vals) * 1.005:
+        return {"__mixed__": len(vals)}
+    return {"__model__": (vals[0], {"lst": True}, name, "shoe", url, "model")}
 
 
 def _camper_index(stop=None):
@@ -6135,18 +6236,21 @@ def _sku_fetch(brand, cc, q, codes, idx):
     h = SKU_BRANDS[brand]
     if cc == "KR" and h.get("mq"):   # v1.68 판매처 모델 단위 채우기(어그·호카)
         m = h["mq"](q)
+        mfn = (lambda m_: _camper_model(m_, idx)) if brand == "캠퍼" else (lambda m_: _kr_model(brand, m_))   # v1.79 캠퍼는 국내 공식몰 사이트맵의 같은 모델 색상 페이지
+        _TL.cp = {}   # v1.79 이 일감에서 받은 캠퍼 페이지(같은 일감의 모델 채우기만 다시 씀 — 앞 일감 것은 안 씀)
         if not codes:
             _MF_SEEN.add((brand, m))
-            return _kr_model(brand, m), False   # 받아 둔 모델 상품 다시 받기(그 상품 차례 — 색상 품번 없음)
+            return mfn(m), False   # 받아 둔 모델 상품 다시 받기(그 상품 차례 — 색상 품번 없음)
         res = _sku_fetch_main(brand, cc, q, codes, idx)
         got, none_ = res
+        empty_ = (set(got) == {"__rnone__"}) if brand != "캠퍼" else (bool(got) and set(got) <= {"__unread__", "__smiss__"})   # v1.79 캠퍼 — 이 색상 값이 없음(전 사이즈 품절 · 사이트맵에 없음)
         # 이 색상이 판매처 모두에 깨끗이 없을 때만(있는데 정가를 못 읽음·답 없음은 아님) · 같은 모델은 한 실행에 한 번 · 모델마다 SKU_MFILL_DAYS일에 하루(요청을 늘리지 않게 · 단계의 한국 날짜) ·
         # 모델 값을 쓸 목록 색상(_MF_ASK — 받아 둔 국내 값 없음 · ERP 규칙 ②로 덮이는 꼴)이 있을 때만(버릴 답을 묻지 않게 · 검토 12/21)
-        if (m != q and set(got) == {"__rnone__"} and (brand, m) not in _MF_SEEN and any((brand, c) in _MF_ASK and h["mq"](c) == m for c in codes)
+        if (m != q and empty_ and (brand, m) not in _MF_SEEN and any((brand, c) in _MF_ASK and h["mq"](c) == m for c in codes)
                 and _sku_slot(f"{brand}|{m}|KR|mfill", _mfill_days(brand), _SKU_DAY[0] or datetime.date.today())):   # v1.72 집중 기간은 매일
             _MF_SEEN.add((brand, m))
             try:
-                mg = _kr_model(brand, m)
+                mg = mfn(m)
             except Exception:
                 if _STOP.is_set():
                     raise
@@ -6493,10 +6597,17 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
         us = (idx or {}).get(q) or []
         if not us:   # 사이트맵에 없음 — 늦게 바뀔 수 있어 그날만으로는 '국내 공식몰에 없음'이 아님(v1.60 사이트맵 7일 확인 __smiss__ · 덜 끝난 사이트맵이면 답 없음)
             return {("__noans__" if getattr(idx, "partial", False) else "__smiss__"): set(codes)}, False
-        vals = []
+        vals, nop = [], 0
         for u in us[:GM_DUP]:
-            full, ex, nm = camper_price(get(u).text, q)
+            t_ = get(u).text
+            if isinstance(getattr(_TL, "cp", None), dict):
+                _TL.cp[u] = t_   # v1.79 같은 일감의 모델 단위 채우기(_camper_model)가 이 페이지를 다시 받지 않게(독립 검토 12/23)
+            if _camper_noprice(t_, q):
+                nop += 1; continue   # v1.79 이 품번 상품 자료는 있는데 사이즈·가격이 하나도 없음(전 사이즈 품절 — 12/23 임시 시험 124·130차) — 국내 몰에 있음(미확인 · 같은 모델 채우기는 _sku_fetch)
+            full, ex, nm = camper_price(t_, q)
             vals.append((full, ex, nm, u))
+        if not vals:
+            return {"__unread__": set(codes)}, False
         if max(v[0] for v in vals) > min(v[0] for v in vals) * 1.005:
             raise RuntimeError(f"같은 품번 상품 페이지 {len(vals)}개의 정가가 다름 — 어느 것이 정가인지 몰라 안 씀")
         full, ex, nm, u = vals[0]
@@ -7300,6 +7411,11 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     # 물을 수 있는 색상 = 판매 중·예정 · 받아 둔 국내 값 없음 · 모델 번호가 품번과 다름 / 묻지 않는 모델 = 받아 둔 모델 상품(그 상품 차례의 모델 번호 일감만 — 차례가 아닌 날 색상 응답으로는 안 바꿈) ·
     # 목록 품번 자체가 모델 번호인 일감(호카 색상 없는 품번 — 그 일감이 같은 모델 단위로 읽음) · 국내 값이 있는 모델 번호 품번(그 상품이 모델 값 — 모델 상품을 따로 안 만듦)
     _MF_SEEN.clear(); _MF_ASK.clear()
+    _CAMPER_KNOWN.clear()   # v1.79 받아 둔 캠퍼 국내 색상 정가(SKU·대표 상품 · 모델 단위 값 빼고 · 이전 값 포함)
+    for it_ in list(old_items.values()) + list(rep_items):
+        o_ = (((it_.get("m") or {}).get("KR")) or {}) if isinstance(it_, dict) else {}
+        if o_ and it_.get("brand") == "캠퍼" and o_.get("p") and o_.get("cur", "KRW") == "KRW" and o_.get("lvl") != "model" and "-" in str(it_.get("code") or ""):
+            _CAMPER_KNOWN.setdefault(str(it_["code"]).upper().split("-")[0], []).append(float(o_["p"]))
     kr0_ = lambda i: bool(((((old_items.get(i) or {}).get("m") or {}).get("KR")) or {}).get("p"))
     for (b_, c_), st_ in tgt.items():
         h_ = SKU_BRANDS[b_]
@@ -7526,7 +7642,8 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
         return [a_.isoformat(), l_.isoformat(), e[2], e[3]]
     def canary(b):   # 받아 둔 국내 값 품번(최근 KR_WAIT_CANARY개 · 이전 값 빼고) + 그 브랜드 대표 상품 한국 값
         qf = SKU_BRANDS[b]["q"]
-        ok_ = lambda it: isinstance(it, dict) and it.get("brand") == b and ((it.get("m") or {}).get("KR") or {}).get("p") and not ((it.get("m") or {}).get("KR") or {}).get("stale_since") and it.get("code")
+        ok_ = lambda it: (isinstance(it, dict) and it.get("brand") == b and ((it.get("m") or {}).get("KR") or {}).get("p") and not ((it.get("m") or {}).get("KR") or {}).get("stale_since") and it.get("code")
+                          and not (SKU_BRANDS[b].get("mq") and ((it.get("m") or {}).get("KR") or {}).get("lvl") == "model"))   # v1.79 캠퍼 모델 상품(code = 모델 번호)은 색상 품번 색인에 없음 — 확인 품번에서 뺌(독립 검토 12/23)
         xs = sorted((it for it in old_items.values() if ok_(it)), key=lambda it: str(it["m"]["KR"].get("obs_date") or it["m"]["KR"].get("seen") or ""), reverse=True)
         return [qf(str(it["code"])) for it in xs[:KR_WAIT_CANARY]] + [qf(str(it["code"])) for it in rep_items if ok_(it) and it.get("kind") != "sku"][:KR_WAIT_CANARY]
     def wix(b):   # 끝까지 받은 오늘 색인(없거나 덜 끝났으면 None)
