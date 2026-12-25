@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25 08:44 KST",
+ "generated_at": "2026-12-26 08:27 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -6040,7 +6040,7 @@
    ]
   ],
   "latest": "2026-12-21",
-  "fetched": "2026-12-25",
+  "fetched": "2026-12-26",
   "label": "KCCI 부산발 운임"
  },
  "choke": {
@@ -8566,7 +8566,7 @@
     "last_date": "2026-12-20"
    }
   ],
-  "fetched": "2026-12-25",
+  "fetched": "2026-12-26",
   "label": "해협 통과"
  },
  "ports": {
@@ -11092,7 +11092,7 @@
     "last_date": "2026-12-18"
    }
   ],
-  "fetched": "2026-12-25",
+  "fetched": "2026-12-26",
   "label": "항만 입항"
  },
  "hubs": {
@@ -18650,7 +18650,7 @@
     "last_date": "2026-12-18"
    }
   ],
-  "fetched": "2026-12-25",
+  "fetched": "2026-12-26",
   "label": "적출 거점 입항"
  },
  "glp": {
@@ -18810,7 +18810,7 @@
   "fmt_skip": {
    "https://www.sea-intelligence.com/press-room/268-global-schedule-reliability-dropped-back-to-january-2024-levels": 2
   },
-  "fetched": "2026-12-25",
+  "fetched": "2026-12-26",
   "label": "전 세계 정시율"
  },
  "vol_in": {
@@ -24218,7 +24218,7 @@
    },
    "odd_seen": []
   },
-  "fetched": "2026-12-25",
+  "fetched": "2026-12-26",
   "label": "관세청 국가별 수입 물동량"
  },
  "vol_out": {
@@ -29626,7 +29626,7 @@
    },
    "odd_seen": []
   },
-  "fetched": "2026-12-25",
+  "fetched": "2026-12-26",
   "label": "관세청 국가별 수출 물동량"
  },
  "busan_calls": {
@@ -35769,28 +35769,14 @@
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "51686138139",
+  "run": "51863967903",
   "tries": [
    {
     "n": 1,
-    "where": "172.169.x.x · Iowa · AS8075 Microsoft Corporation",
-    "ok": false,
-    "blocked": true,
-    "at": "12-25 08:31"
-   },
-   {
-    "n": 2,
-    "where": "20.171.x.x · Arizona · AS8075 Microsoft Corporation",
+    "where": "134.33.x.x · Arizona · AS8075 Microsoft Corporation",
     "ok": false,
     "blocked": false,
-    "at": "12-25 08:43"
-   },
-   {
-    "n": 3,
-    "where": "20.120.x.x · Washington · AS8075 Microsoft Corporation",
-    "ok": false,
-    "blocked": false,
-    "at": "12-25 08:44"
+    "at": "12-26 08:30"
    }
   ],
   "since": "2026-12-23",
