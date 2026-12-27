@@ -161,6 +161,15 @@ def compact(t, u):
         o["c24_err"] = str(e)[:80]
     o["imgs"] = list(dict.fromkeys(x.rsplit("/", 1)[-1][:80] for x in re.findall(r'(?:src|ec-data-src|data-src)="([^"]+\.(?:jpg|jpeg|png|webp))"', t)))[:25]
     o["text"] = vis_text(t, 3000)
+    vt = vis_text(t, 80000)
+    i = vt.find("상품코드")
+    if i < 0:
+        m = re.search(r"판매가|소비자가|정상가", vt[2000:])
+        i = (m.start() + 2000) if m else -1
+    o["around"] = vt[max(0, i - 1600): i + 900] if i >= 0 else ""
+    o["heads"] = [re.sub(r"\s+", " ", unescape(re.sub(r"(?s)<[^>]+>", " ", x))).strip()[:160] for x in re.findall(r"(?is)<h[1-3][^>]*>(.*?)</h[1-3]>", t)][:12]
+    o["named"] = [re.sub(r"\s+", " ", unescape(re.sub(r"(?s)<[^>]+>", " ", x))).strip()[:160]
+                  for x in re.findall(r'(?is)<(?:p|div|span|strong|em|dd|li)[^>]+class="[^"]*(?:name|tit|title|price|cost|color|code)[^"]*"[^>]*>(.{1,400}?)</(?:p|div|span|strong|em|dd|li)>', t)][:40]
     return o
 
 
