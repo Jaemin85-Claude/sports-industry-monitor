@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [erp, vw, kolon, shaka, hk, popmart]
+        task: [kolon]
     steps:
       - name: Wait for update-dashboard
         if: false

@@ -272,7 +272,16 @@ def main():
         items, err, cut = read_pages(urls, 600, stop)
         o.update({"robots_sitemaps": sms, "sitemap_err": serr, "n_urls": len(urls), "items": items, "err": err, "cut": cut})
     elif TASK == "kolon":
-        for key, path in (("ddm", "/Brands/DROLEDEMONSIEUR"), ("reqins", "/Brands/REQINS/List/133020162314")):
+        found = []
+        for hp in ("/Brands/DROLEDEMONSIEUR", "/Brands/DROLEDEMONSIEUR/Intro"):
+            try:
+                ht = kget(pf.KOLON + hp).text
+                found += re.findall(r'/Brands/DROLEDEMONSIEUR/List/\d+', ht)
+            except Exception as e:
+                o.setdefault("ddm_home_err", []).append(f"{hp}: {type(e).__name__}: {str(e)[:120]}")
+        found = list(dict.fromkeys(found))
+        o["ddm_lists"] = found
+        for key, path in ([("ddm", found[0])] if found else []) + ([("ddm2", found[1])] if len(found) > 1 else []):
             try:
                 it, total, e = kolon_list(path, stop)
                 o[key] = {"items": it, "total": total, "err": e}
@@ -280,7 +289,7 @@ def main():
                 o[key] = {"err": f"{type(e).__name__}: {str(e)[:160]}"}
             # 상품 페이지 몇 개(상품정보고시·이름·색상)
             pages = []
-            for x in (o[key].get("items") or [])[:6]:
+            for x in (o[key].get("items") or [])[:80]:
                 try:
                     pages.append(compact(kget(x["u"]).text, x["u"]))
                 except Exception as e:
