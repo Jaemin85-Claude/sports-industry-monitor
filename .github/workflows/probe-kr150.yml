@@ -1,0 +1,38 @@
+name: probe-kr150
+
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 150차 logistics_fetch v1.13(해수부 선박입출항 다시 요청)을 GitHub 서버 3대에서 실제로 돌려 봄(저장·커밋 안 함)
+on:
+  push:
+    branches: [claude/sports-industry-monitor-update-j2wty5]
+    paths:
+      - .github/workflows/probe-kr150.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [a, b, c]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Logistics (v1.13, attempt 1/1)
+        env:
+          PYTHONUNBUFFERED: "1"
+          LOGI_ATTEMPT: "1"
+          LOGI_ATTEMPTS: "1"
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+        run: |
+          start=$(date +%s)
+          python logistics_fetch.py 2>&1 | tee logi.log
+          echo "logistics seconds: $(( $(date +%s) - start ))"
+          echo "=== busan lines ==="
+          grep -n "부산 입항\|해수부\|공공데이터포털 연결\|실패 표시\|수집 결과" logi.log || true
