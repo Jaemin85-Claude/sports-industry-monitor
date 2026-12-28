@@ -12,11 +12,12 @@ v1.14: (대표 지시 2026-12-28 'PortWatch 429 원인 확인' → '건너뛰기
          질의 꼴 q(조건·칸·전쟁 전 기간·판 PW_SIG_V — 항만 번호·기간을 바꾸면 다시 물음 · 옛 항목은 블록 칸·기준 기간이 같을 때만)가 같음 ·
          건수 질의(returnCountOnly — 분당 한도에도 받음)로 본 원본 행 수가 받을 때 수(cnt)와 같음(못 받으면 갱신 시각만으로 · 연결 안 됨·요청 제한이면 그 실행은 건수 확인 그만) ·
          로그 '원본이 m-d 갱신 뒤로 그대로 — n곳은 받아 둔 값이 최신(다시 묻지 않음)' · 그 밖(원본 새로 갱신·행 수 달라짐·이전 값 항목·레이어 정보를 못 읽음)은 예전처럼 물음(429면 예전 규칙)
-      ③ 원본 갱신 멈춤(PortWatch 공지: 2027년 초 AIS 공급사 교체로 갱신 잠시 멈춤): 원본이 그대로인데 항목 최신 날짜가 21일(PW_DATA_DAYS — 평소 9~16일) 넘게 지나면
-         값 질의 없이 이전 값으로 표시(조용한 줄 '원본 갱신 멈춤' · 이전 값 날짜 = 멈춤으로 본 전날 — 그날까지는 원본과 같은 값을 확인함) → 기존 PortWatch 규칙대로 7일 넘는 날 한 번만
-         '오래된 이전 값' 실패 표시(까닭 'PortWatch 원본 갱신 멈춤(최신 날짜 m-d)' — 그 항목이 멈춤일 때만 · 7일은 주간 갱신이 한 번 빠진 것만으로 알리지 않게),
-         그 뒤 값이 돌아올 때까지 조용히(v1.9 · 블록 줄도 '(PortWatch 원본 갱신 멈춤)') ·
-         다시 물어도(레이어 정보를 못 읽은 날·건수가 달라진 날·LOGI_PW_FORCE) 받아 둔 값과 같은 옛 날짜면 같은 처리(이전 값 날짜 그대로 · 30일 넘음 '실패' 줄도 없음 — pw_frozen) ·
+      ③ 원본 갱신 멈춤(PortWatch 공지: 2027년 초 AIS 공급사 교체로 갱신 잠시 멈춤): 층 원본(레이어 정보 갱신 시각)이 10일(PW_SRC_DAYS — 평소 주 1회) 넘게 그대로면
+         그 층의 받아 둔 항목을 값 질의 없이 이전 값으로 표시(조용한 줄 '원본 갱신 멈춤' · 층 단위라 해협·항만이 같은 날 · 이전 값 날짜 = 멈춤으로 본 전날) →
+         v1.9 규칙대로 7일 넘는 날 한 번만 '오래된 이전 값' 실패 표시(까닭 'PortWatch 원본 갱신 멈춤(최신 날짜 m-d)' — 그 항목이 멈춤일 때만 · 블록들이 한 실행에 함께),
+         그 뒤 값이 돌아올 때까지 조용히(블록 줄도 '(PortWatch 원본 갱신 멈춤)') · 다시 물어도(레이어 정보를 못 읽은 날·건수가 달라진 날·LOGI_PW_FORCE) 받아 둔 멈춤 값과 같은
+         옛 날짜이고 원본이 그사이 갱신되지 않았으면 멈춤을 이어 감(pw_frozen) · 층은 갱신되는데 한 항목만 새 날짜가 없으면 멈춤이 아님 — v1.13대로 30일 넘으면 '실패'(PwOld) ·
+         못 쓴 답을 받은 시각 chk·행 수를 남겨 원본이 그 뒤로 그대로면 다음 실행은 묻지 않고 같은 '실패' 줄(pw_fresh 'same' — 이미 알렸으면 조용히) ·
          원본 갱신 멈춤·이미 알린 항목뿐인 PortWatch 블록은 '물류 자료 8개 중 4개 못 받음' 셈에서 뺌(블록 pw_quiet · 알림 끝 '원본 갱신 멈춤·이미 알린 PortWatch n개 뺌' · 항목 freeze = 최신 날짜)
       ④ 값 질의를 거의 안 하는 날도 'PortWatch 질의 n번 모두 못 받음'(질의·주소 바뀜 의심) 경고가 잘못 나지 않게 받아 둔 값을 쓴 항목이 있으면 실행 전체 규칙은 빼고 층 규칙만
       ⑤ 환경 변수 LOGI_PW_FORCE=1이면 원본 갱신 확인 없이 모두 물음(브랜치 시험용) · 레이어 정보는 5·10초 제한(앞 층이 연결 안 되면 다음 층은 건너뜀) ·
@@ -258,7 +259,9 @@ PW_FRESH_N = [0]               # v1.14 이번 실행에서 값 질의 없이 둔
 PW_FREEZE = {}                 # v1.14 블록 → {항목 이름: 최신 날짜} 원본 갱신 멈춤으로 이전 값 표시한 항목(pw_block이 항목 freeze 칸에 — '오래된 이전 값' 알림의 까닭 · main이 비움)
 PW_PREV = [{}]                 # v1.14 이전 파일(main이 둠) — 다시 물어 받은 값이 받아 둔 값과 같은 옛 날짜면 원본 갱신 멈춤(pw_frozen)
 PW_CNT_OFF = [""]              # v1.14 받아 둔 값 확인용 건수 질의를 그 실행에서 그만둔 까닭(연결 안 됨·요청 제한 — 갱신 시각만으로 · main이 비움)
-PW_DATA_DAYS = 21              # v1.14 원본이 그대로인데 항목 최신 날짜가 이 일수 넘게 지나면 원본 갱신 멈춤(이전 값 표시 — 평소 9~16일 · 한 주 빠지면 약 23일 전에)
+PW_SRC_DAYS = 10               # v1.14 층 원본(레이어 정보 갱신 시각)이 이 일수 넘게 그대로면 원본 갱신 멈춤(이전 값 표시 — 평소 주 1회 · 한 번 3일 넘게 늦으면 · 층 단위라
+                               # 해협·항만이 같은 날 · 한 항만만 멈춘 것은 멈춤이 아님 — v1.13처럼 30일 넘으면 '실패')
+PW_OLD_DAYS = 30               # v1.14 받은 값의 최신 날짜가 이 일수 넘게 지나면 못 씀(pw_item PwOld — v1.13 '한 달 넘게 새 값 없음' 그대로)
 PW_CACHE_SEC = 3600            # v1.14 받은 시각이 원본 갱신 시각보다 이만큼 뒤여야 '그 갱신을 받은 값'(레이어 정보·응답 캐시 max-age 3600 · 임시 시험 151차)
 PW_SIG_V = 1                   # v1.14 질의 꼴 판(pw_item·weekly 계산을 바꾸면 올림 — 받아 둔 값을 다시 물음)
 PW_DUR = {}                    # v1.6 질의(층, 조건) → 이번 실행에서 마지막으로 걸린 초 — 다시 받기에서 남은 시간에 못 끝낼 질의는 그만(main이 비움)
@@ -1004,7 +1007,7 @@ def pw_item(layer, wheres, fields, label):
     if len(rows) < 60:
         raise RuntimeError(f"{label}: 일별 값 {len(rows)}개뿐")
     last = max(pw_date(a.get("date")) for a in rows)
-    if (today_kst() - last).days > 30:
+    if (today_kst() - last).days > PW_OLD_DAYS:
         raise PwOld(f"{label}: 최신 날짜 {last} — 한 달 넘게 새 값 없음", last)
     it = {"weeks": weekly(rows, fields), "base": [period_avg(rows, f, BASE_FROM, BASE_TO) for f in fields],
           "last_date": last.isoformat()}
@@ -1046,8 +1049,10 @@ def pw_once(kind, iid, name, st):
         st["n"] += 1
         it = pw_item(layer, where(iid), fields, name)
     except Exception as e:
-        if isinstance(e, PwOld) and pw_freeze_chk(kind, iid, name, st, e.last):   # v1.14 받아 둔 값과 같은 옛 날짜 — 원본 갱신 멈춤('실패' 없이)
-            return False
+        if isinstance(e, PwOld):   # v1.14 받은 답(못 쓸 만큼 묵음) — 확인한 시각(다음 실행은 원본이 그대로면 묻지 않음 · pw_fresh 'same')
+            if pw_freeze_chk(kind, iid, name, st, e.last):   # 받아 둔 멈춤 값과 같은 옛 날짜 — 원본 갱신 멈춤을 이어 감('실패' 없이)
+                return False
+            pw_mark_chk(kind, iid, st)
         st["err"], st["busy"], st["gap"] = str(e)[:150], isinstance(e, PwBusy), isinstance(e, PwGap)
         st["down"] = isinstance(e, NetError) and e.__cause__ is not None   # v1.9 연결 안 됨 — err가 오류 원문(…Error · 조용한 줄엔 갈래만)
         if isinstance(e, PwStop) and e.layer:   # 그 층에 권한·토큰 필요 — 다른 층(해협 ↔ 항만)은 계속
@@ -1066,20 +1071,31 @@ def pw_once(kind, iid, name, st):
 
 
 def pw_frozen(kind, iid, last):
-    """v1.14 받은 값(또는 한 달 넘어 못 쓴 값)의 최신 날짜 last가 받아 둔 이 항목(질의 꼴 같음 · 옛 항목은 q 없음)의 최신 날짜와 같고
-    PW_DATA_DAYS일 넘게 지났으면 그 날짜 — 원본 갱신 멈춤(레이어 정보를 못 읽은 날·건수가 달라진 날·LOGI_PW_FORCE에 다시 물어도 같은 값) · 아니면 None"""
+    """v1.14 받아 둔 이 항목이 원본 갱신 멈춤(freeze 칸 · 질의 꼴 같음)이고 다시 물어 받은 값(또는 한 달 넘어 못 쓴 값)의 최신 날짜 last가 받아 둔 값과 같고
+    층 원본 갱신 시각을 모르거나(레이어 정보를 못 읽은 날) PW_SRC_DAYS일 넘게 그대로면 그 날짜 — 멈춤을 이어 감(이전 값 날짜·한 번 알림 그대로) · 아니면 None
+    (원본이 그사이 갱신됐으면 멈춤이 아님 — 이 항목만 묵은 값은 v1.13 규칙)"""
     blk = PW_PREV[0].get(kind) if isinstance(PW_PREV[0], dict) else None
     its = blk.get("items") if isinstance(blk, dict) and isinstance(blk.get("items"), list) else []
     o = next((x for x in its if isinstance(x, dict) and x.get("id") == iid), None)
-    if o is None or not isinstance(o.get("weeks"), list) or not o["weeks"] or o.get("q") not in (None, pw_sig(kind, iid)):
+    if (o is None or not o.get("freeze") or not isinstance(o.get("weeks"), list) or not o["weeks"]
+            or o.get("q") not in (None, pw_sig(kind, iid))):
         return None
     try:
         lo = datetime.date.fromisoformat(str(o.get("last_date"))[:10])
     except ValueError:
         return None
-    if str(last)[:10] != lo.isoformat() or (today_kst() - lo).days <= PW_DATA_DAYS:
+    e = PW_SRC.get(pw_spec(kind)[0])
+    if str(last)[:10] != lo.isoformat() or (e is not None and datetime.datetime.now(datetime.timezone.utc) - e <= datetime.timedelta(days=PW_SRC_DAYS)):
         return None
     return lo
+
+
+def pw_mark_chk(kind, iid, st):
+    """v1.14 이번 실행에 값 질의가 답했지만 못 쓴 항목 — 그 시각(chk)과 원본 행 수(cnt) · pw_block이 이전 값 항목에 남김"""
+    sp = pw_stamp(kind, iid)
+    st["chk"] = sp["got"]
+    if "cnt" in sp:
+        st["cnt_now"] = sp["cnt"]
 
 
 def pw_freeze_chk(kind, iid, name, st, last):
@@ -1089,6 +1105,7 @@ def pw_freeze_chk(kind, iid, name, st, last):
         return False
     st.update(res=None, err=f"PortWatch 원본 갱신 멈춤 — 최신 날짜 {fz} 뒤로 새 값 없음(다시 물어도 받아 둔 값과 같음)",
               freeze=True, busy=False, gap=False, down=False)
+    pw_mark_chk(kind, iid, st)
     PW_FREEZE.setdefault(kind, {})[name] = fz.isoformat()
     return True
 
@@ -1178,9 +1195,11 @@ def pw_now_count(layer, wheres):
 
 
 def pw_fresh(kind, iid, prev, prev_all=None):
-    """v1.14 받아 둔 이 항목 값이 원본과 같으면 ("fresh", 값 — id·이름·stale_since 뺌 · got·q·cnt), 원본은 그대로인데 최신 날짜가 PW_DATA_DAYS일 넘게 지났으면
-    ("freeze", 최신 날짜 — 원본 갱신 멈춤), 아니면 None(물음). 같음 = 원본 갱신 시각을 읽음 · 받아 둔 주별 값이 있음 · 질의 꼴(q — 옛 항목은 블록 칸·기준 기간)이 같음 ·
-    받은 시각 got(옛 항목은 마지막으로 받은 날 00:00 한국 시각)이 원본 갱신 시각 + PW_CACHE_SEC 뒤이고 지금보다 앞 · 건수 질의로 본 원본 행 수가 받을 때(cnt)와 같음(모르면 시각만)"""
+    """v1.14 받아 둔 이 항목을 물을 일이 없으면 ("fresh", 값 — id·이름·stale_since·freeze·chk 뺌 · got·q·cnt) · ("freeze", 최신 날짜 — 층 원본이
+    PW_SRC_DAYS일 넘게 그대로: 원본 갱신 멈춤) · ("same", 최신 날짜 — 지난 확인(chk)에서 못 쓴 값이었고 원본이 그 뒤로 그대로: v1.13처럼 '실패'), 아니면 None(물음).
+    물을 일 없음 = 원본 갱신 시각을 읽음 · 받아 둔 주별 값이 있음 · 질의 꼴(q — 옛 항목은 블록 칸·기준 기간)이 같음 · 마지막으로 실제로 물은 시각(받은 시각 got
+    — 옛 항목은 마지막으로 받은 날 00:00 한국 시각 — 과 못 쓴 답의 시각 chk 중 늦은 것)이 원본 갱신 시각 + PW_CACHE_SEC 뒤이고 지금보다 앞 ·
+    건수 질의로 본 원본 행 수가 그때(cnt)와 같음(모르면 시각만) · fresh는 최신 날짜가 PW_OLD_DAYS일 안일 때만(넘으면 물어서 v1.13처럼 가름)"""
     layer, fields, _, where = pw_spec(kind)
     e = PW_SRC.get(layer)
     blk = prev if isinstance(prev, dict) else {}
@@ -1194,8 +1213,10 @@ def pw_fresh(kind, iid, prev, prev_all=None):
     if q is None and (blk.get("fields") != fields or (prev_all or {}).get("base_period") != [BASE_FROM, BASE_TO]):
         return None   # 옛 항목(v1.13까지) — 칸·전쟁 전 기간이 같을 때만
     got = pw_ts(o.get("got")) or pw_ts(pw_since(prev, iid)[:10])
+    chk = pw_ts(o.get("chk"))
+    seen = max([t for t in (got, chk) if t], default=None)
     now = datetime.datetime.now(datetime.timezone.utc)
-    if got is None or got > now + datetime.timedelta(minutes=5) or got < e + datetime.timedelta(seconds=PW_CACHE_SEC):
+    if seen is None or seen > now + datetime.timedelta(minutes=5) or seen < e + datetime.timedelta(seconds=PW_CACHE_SEC):
         return None
     try:
         last = datetime.date.fromisoformat(str(o.get("last_date"))[:10])
@@ -1205,9 +1226,13 @@ def pw_fresh(kind, iid, prev, prev_all=None):
     c_now = pw_now_count(layer, where(iid))
     if c_old is not None and c_now is not None and c_now != c_old:
         return None   # 원본 행 수가 달라짐 — 갱신 시각이 안 바뀌어도 다시 물음
-    if (today_kst() - last).days > PW_DATA_DAYS:
-        return ("freeze", last)
-    res = {k: v for k, v in o.items() if k not in ("id", "name", "stale_since")}
+    if now - e > datetime.timedelta(days=PW_SRC_DAYS):
+        return ("freeze", last)   # 층 원본이 오래 그대로 — 그 층 모든 항목이 같은 날(해협·항만 층은 몇 분 차이로 갱신)
+    if chk and (got is None or chk > got):
+        return ("same", last)     # 지난 확인에서 못 쓴 값(한 달 넘게 묵음) — 원본이 그 뒤로 그대로
+    if (today_kst() - last).days > PW_OLD_DAYS:
+        return None
+    res = {k: v for k, v in o.items() if k not in ("id", "name", "stale_since", "freeze", "chk")}
     res.update(got=got.strftime("%Y-%m-%dT%H:%MZ"), q=pw_sig(kind, iid))
     if c_now is not None:
         res["cnt"] = c_now
@@ -1238,13 +1263,14 @@ def pw_first_items(kind, items, sts, prev=None, prev_all=None):
             chk[iid] = None
     nf = sum(1 for v in chk.values() if v and v[0] == "fresh")
     fz = [v[1] for v in chk.values() if v and v[0] == "freeze"]
-    if nf or fz:
+    ns = sum(1 for v in chk.values() if v and v[0] == "same")
+    if nf or fz or ns:
         e = PW_SRC[layer].astimezone(KST)
-        log(f"  원본이 {e:%m-%d %H:%M} 갱신 뒤로 그대로 — "
-            + (f"{nf}곳은 받아 둔 값이 최신(다시 묻지 않음)" if nf else "")
-            + (" · " if nf and fz else "")
-            + (f"{len(fz)}곳은 최신 날짜({max(fz):%m-%d})가 {PW_DATA_DAYS}일 넘게 지나 이전 값으로 표시(원본 갱신 멈춤 · 다시 묻지 않음)" if fz else "")
-            + ("" if nf + len(fz) == len(items) else f" · 나머지 {len(items) - nf - len(fz)}곳은 물음"))
+        parts = ([f"{nf}곳은 받아 둔 값이 최신(다시 묻지 않음)"] if nf else []) + (
+            [f"{len(fz)}곳은 원본 갱신이 {PW_SRC_DAYS}일 넘게 없어 이전 값으로 표시(원본 갱신 멈춤 · 최신 날짜 {max(fz):%m-%d} · 다시 묻지 않음)"] if fz else []) + (
+            [f"{ns}곳은 지난 확인에서 한 달 넘게 묵은 값 그대로(다시 묻지 않음)"] if ns else [])
+        log(f"  원본이 {e:%m-%d %H:%M} 갱신 뒤로 그대로 — " + " · ".join(parts)
+            + ("" if nf + len(fz) + ns == len(items) else f" · 나머지 {len(items) - nf - len(fz) - ns}곳은 물음"))
     for iid, name in items:
         st = sts[kind][iid] = {"res": None, "err": "", "n": 0, "busy": False, "gap": False}
         c = chk.get(iid)
@@ -1256,6 +1282,12 @@ def pw_first_items(kind, items, sts, prev=None, prev_all=None):
             st.update(err=f"PortWatch 원본 갱신 멈춤 — 최신 날짜 {c[1]} 뒤로 새 값 없음(다시 묻지 않음)", freeze=True)
             PW_FREEZE.setdefault(kind, {})[name] = c[1].isoformat()
             PW_FRESH_N[0] += 1
+            continue
+        if c and c[0] == "same":   # v1.14 지난 확인과 같은 못 쓴 값 — 묻지 않고 v1.13처럼 '실패'(이미 알렸으면 pw_block이 조용히)
+            st.update(err=f"{name}: 최신 날짜 {c[1]} — 한 달 넘게 새 값 없음(원본이 지난 확인 뒤로 그대로 · 다시 묻지 않음)", same=True)
+            PW_FRESH_N[0] += 1
+            if not pw_told(kind, iid):
+                log(f"  {name}: 실패 — {st['err']}")
             continue
         if not PW_DOWN and time_left() < PW_RESERVE and not pw_cached(kind, iid):   # 뒤 자료 시간을 남김 — 이 항목은 실행 끝에
             st.update(err="뒤 자료 시간을 남기려고 처음에 묻지 않음", busy=True, defer=True)
@@ -1558,7 +1590,9 @@ def pw_block(kind, st_k, prev):
             except PwGap as e:   # v1.7 받아 둔 답이 '원본에 자료 없음'
                 st.update(err=str(e)[:150], busy=False, gap=True)
             except PwOld as e:
-                pw_freeze_chk(kind, iid, name, st, e.last)
+                if not pw_freeze_chk(kind, iid, name, st, e.last):
+                    pw_mark_chk(kind, iid, st)
+                    st["err"] = str(e)[:150]
             except Exception:
                 pass
         if st["res"] is not None:   # v1.14 값을 받은 항목은 got·q·cnt(pw_stamp) · 받아 둔 값을 쓴 항목은 그 값에 이미 있음
@@ -1607,6 +1641,10 @@ def pw_block(kind, st_k, prev):
             o.pop("freeze", None)
             if st.get("freeze"):   # v1.14 원본 갱신 멈춤 — 최신 날짜(다시 받기 차례에도 '오래된 이전 값' 알림 까닭이 남게)
                 o["freeze"] = PW_FREEZE.get(kind, {}).get(name) or str(o.get("last_date") or "")[:10]
+            if st.get("chk"):   # v1.14 값 질의가 답했지만 못 쓴 시각·원본 행 수(원본이 그 뒤로 그대로면 다음 실행은 묻지 않음 — pw_fresh)
+                o["chk"] = st["chk"]
+                if st.get("cnt_now") is not None:
+                    o["cnt"] = st["cnt_now"]
             out.append(o)
             kept.append(name)
         else:
@@ -1620,7 +1658,7 @@ def pw_block(kind, st_k, prev):
                  "PortWatch 원본에 자료 없음" if qg and len(qg) == len(qa) else f"{oth}·원본에 자료 없음" if qg else oth)
         e.gap = gap
         e.quiet = isinstance(e, PwKept) and all(x in frz or x in tkl for x in qa)   # v1.14 원본 갱신 멈춤·이미 알림뿐 — '절반 이상'에서 뺌(main · 블록 pw_quiet)
-        e.freeze = {o["id"]: o["freeze"] for o in out if o.get("freeze")}   # v1.14 이전 값 블록의 항목 freeze 칸(run_block)
+        e.upd = {o["id"]: {k: o.get(k) for k in ("freeze", "chk", "cnt")} for o in out}   # v1.14 이전 값 블록 항목의 freeze·chk·cnt 칸(run_block — 없으면 지움)
         raise e
     blk = {"fields": fields, "items": out, "kept": kept, "failed": bad}
     if gap:
@@ -2234,10 +2272,10 @@ def run_block(key, label, fn, prev_all, out, status, fails, defer=False, head=Tr
                 blk["items"] = []   # 손상된 이전 값
             blk["stale_since"] = prev.get("stale_since") or prev.get("fetched") or today
             blk.pop("pw_quiet", None)
-            fzm = getattr(e, "freeze", None)
-            if isinstance(fzm, dict) and isinstance(blk.get("items"), list):   # v1.14 PortWatch 원본 갱신 멈춤 항목 — 최신 날짜(알림 까닭 · 멈춤이 아니면 지움)
-                blk["items"] = [{**{a: b for a, b in x.items() if a != "freeze"}, **({"freeze": fzm[x.get("id")]} if x.get("id") in fzm else {})}
-                                if isinstance(x, dict) else x for x in blk["items"]]
+            upd = getattr(e, "upd", None)
+            if isinstance(upd, dict) and isinstance(blk.get("items"), list):   # v1.14 PortWatch 항목 freeze(원본 갱신 멈춤 최신 날짜)·chk·cnt — 값이 없으면 칸을 지움
+                blk["items"] = [{**{a: b for a, b in x.items() if a not in upd[x["id"]]}, **{a: b for a, b in upd[x["id"]].items() if b is not None}}
+                                if isinstance(x, dict) and x.get("id") in upd else x for x in blk["items"]]
             if getattr(e, "quiet", False):   # v1.14 PortWatch 원본 갱신 멈춤·이미 알린 항목뿐 — '절반 이상'에서 뺌(다시 받기 차례도 이 기록으로)
                 blk["pw_quiet"] = True
             if isinstance(getattr(e, "gap", None), list):   # v1.7 원본에 자료 없는 항목 — 이전 값 블록에도 이번 실행 기준으로
