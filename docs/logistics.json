@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28 20:32 KST",
+ "generated_at": "2026-12-28 20:55 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35846,14 +35846,14 @@
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "52285686271",
+  "run": "52289296799",
   "tries": [
    {
     "n": 1,
-    "where": "20.59.x.x · Illinois · AS8075 Microsoft Corporation",
+    "where": "134.33.x.x · Arizona · AS8075 Microsoft Corporation",
     "ok": true,
     "blocked": false,
-    "at": "12-28 20:38"
+    "at": "12-28 20:59"
    }
   ]
  },
