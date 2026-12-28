@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 157차 — 12/28 ERP 매칭 수 다시 세기 + 빈칸 까닭 나눔(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 158차 — 읽는 브랜드 빈칸의 사이트맵 7일 확인 진행(암호화)(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -135,7 +135,7 @@ def count(P, raw, key):
             if st == "sell":
                 rs = "notread" if b not in pf.SKU_BRANDS else ("file_" + str(krst.get((b, c)) or ("kr" if (b, c) in sku_c else "nost")) if (b, c) in allf else "absent")
                 gr[b][rs] += 1
-            if st == "sell" and len(unc[b]) < 40:
+            if st == "sell" and len(unc[b]) < 200:
                 unc[b].append(raw_c)
     return {"kc_ok": kc_ok, "tot": dict(tot), "srcs": dict(srcs), "by": {b: dict(v) for b, v in by.items()}, "unc": dict(unc), "gr": {b: dict(v) for b, v in gr.items()}}
 
@@ -148,18 +148,46 @@ def main():
     if not isinstance(raw, list):
         enc_out({"err": "목록 못 받음"}); return
     key = hashlib.pbkdf2_hmac("sha256", tok.encode(), b"kr-none|v1", pf.KR_NONE_ITER, 32)
-    o = {"n_raw": len(raw), "snaps": {}}
-    for nm, sha in SNAPS:
-        P = snap(sha)
-        r = count(P, raw, key)
-        o["snaps"][nm] = {"tot": r["tot"], "kc_ok": r["kc_ok"], "srcs": r["srcs"], "by": r["by"]}
-        if nm == LAST:
-            o["gr"] = r["gr"]
-            o["unc_n"] = {b: len(v) for b, v in r["unc"].items()}
+    P = snap(SNAPS[-1][1])
+    r = count(P, raw, key)
+    wst = pf._kr_wait_open(key, P.get("kr_wait"))
+    o = {"wst_ok": wst is not None, "wst_n": len(wst or {}), "today": str(datetime.date.today())}
+    o["state"] = {k: v for k, v in (wst or {}).items() if k[:3] in ("cn:", "sz:", "hv:") and ("melissa" in k or "kitsune" in k or "maison" in k)}
+    o["state_keys"] = sorted({k.split(":")[0] + ":" + k.split(":")[1] for k in (wst or {}) if k[:3] in ("cn:", "sz:", "hv:")})
+    mk = ((P.get("mk_pages") or {}).get("p") or {})
+    mk_codes = {v.split("|")[0] for v in mk.values()}
+    per = {}
+    for b, codes in r["unc"].items():
+        if b.startswith("?") or "|" in b:
+            continue
+        h = pf.SKU_BRANDS.get(b) or {}
+        rows = []
+        for raw_c in codes:
+            c = pf._sku_norm(raw_c)
+            cands = {c}
+            try:
+                cands.add(h["q"](c))
+            except Exception:
+                pass
+            rec = None
+            for cc in cands:
+                e = (wst or {}).get(pf._kr_tag(key, f"wait|{b}|{cc}"))
+                if e: rec = e; break
+            row = {"c": raw_c, "rec": rec}
+            if b == "멜리사":
+                row["ms"] = bool(re.match(pf.ML_RX, c))
+            if b == "메종키츠네":
+                st = c.split("-")[0]
+                row["st_in_map"] = any(x.startswith(st) for x in mk_codes)
+                row["c_in_map"] = c in mk_codes
+            rows.append(row)
+        per[b] = rows
+    o["per"] = per
     o["secs"] = int(time.time() - t0)
     enc_out(o)
 
 
+import datetime
 if __name__ == "__main__":
     try:
         main()
