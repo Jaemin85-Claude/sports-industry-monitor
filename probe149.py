@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 148차 — 해양수산부 선박입출항 오픈 API(PORT-MIS 15006353) 연결 끊김 원인 확인 — 서버 4대 · 요청 방식·주소 바꿔 보기(인증키는 가림 · 결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 149차 — 해양수산부 선박입출항 오픈 API 연결 끊김: 요청 모양 vs 빠른 연속 요청(인증키는 가림 · 결과는 암호화)
 import base64, json, os, re, socket, subprocess, tempfile, time, urllib.parse, urllib.robotparser, zlib
 from urllib.parse import quote, quote_plus
 import requests
@@ -44,8 +44,8 @@ def tcp(host, port=443):
         return f"{type(e).__name__} {time.time() - t0:.1f}s"
 
 
-def call(url, params, headers=None, timeout=25):
-    p = dict(params); p["serviceKey"] = KEY
+def call(url, params, headers=None, timeout=25, key_first=False):
+    p = ({"serviceKey": KEY, **params} if key_first else {**params, "serviceKey": KEY})
     t0 = time.time()
     try:
         r = requests.get(url, params=p, headers={**UA, **(headers or {})}, timeout=timeout)
@@ -68,35 +68,24 @@ def main():
     d7 = time.strftime("%Y%m%d", time.gmtime(time.time() - 8 * 86400))
     base = "https://apis.data.go.kr/1192000/VsslEtrynd5/Info5"
     one = {"prtAgCd": "020", "sde": d1, "ede": d1, "numOfRows": "1", "pageNo": "1"}
-    tests = [("customs_control", "https://apis.data.go.kr/1220000/cntyperetprgtqtyacrs/getCntyPerEtprGtqtyAcrs", {"strtYymm": "202611", "endYymm": "202611", "numOfRows": "1", "pageNo": "1"}, None),
-             ("pm_1day_1row", base, one, None),
-             ("pm_7day_50", base, {"prtAgCd": "020", "sde": d7, "ede": d1, "numOfRows": "50", "pageNo": "1"}, None),
-             ("pm_conn_close", base, one, {"Connection": "close"}),
-             ("pm_json", base, {**one, "_type": "json"}, None),
-             ("pm_http", base.replace("https://", "http://"), one, None),
-             ("pm_port030", base, {**one, "prtAgCd": "030"}, None),
-             ("pm_noparams", base, {}, None),
-             ("pm_wrong_op", "https://apis.data.go.kr/1192000/VsslEtrynd5/InfoX", one, None),
-             ("pm_other_mof", "https://apis.data.go.kr/1192000/CtnrOtrtrnInfo/Info", one, None)]
-    o["tests"] = []
-    for name, u, p, h in tests:
-        o["tests"].append({"name": name, **call(u, p, h)})
-        time.sleep(2)
-    if o["tcp"]["www.data.go.kr"].startswith("ok"):
-        try:
-            rp = urllib.robotparser.RobotFileParser()
-            rp.parse(requests.get("https://www.data.go.kr/robots.txt", headers=UA, timeout=20).text.splitlines())
-            pg = "https://www.data.go.kr/data/15006353/openapi.do"
-            if rp.can_fetch(UA["User-Agent"], pg):
-                t = requests.get(pg, headers=UA, timeout=30).text
-                vt = re.sub(r"\s+", " ", re.sub(r"(?s)<[^>]+>", " ", re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", t)))
-                o["page"] = {"kb": len(t) // 1000, "apis": list(dict.fromkeys(re.findall(r"https?://apis\.data\.go\.kr/1192000/[A-Za-z0-9_/]+", t)))[:20],
-                             "dates": re.findall(r"(?:수정일|등록일|변경|갱신|이력)[^0-9]{0,24}(\d{4}-\d{2}-\d{2})", vt)[:12],
-                             "notice": [vt[max(0, m.start() - 150): m.end() + 220] for m in re.finditer(r"폐기|종료|중단|이관|점검|장애|변경|신규|버전", vt)][:10]}
-            else:
-                o["page"] = "robots.txt가 막음"
-        except Exception as e:
-            o["page_err"] = M(f"{type(e).__name__}: {str(e)[:160]}")
+    seq = []
+    def run(name, gap, n, params=one, headers=None, key_first=False, pages=False):
+        for i in range(n):
+            p = dict(params)
+            if pages:
+                p["pageNo"] = str(i + 1)
+            r = call(base, p, headers, key_first=key_first)
+            seq.append({"seq": name, "i": i, "st": r.get("st"), "s": r.get("s"), "err": (r.get("err") or "")[:90],
+                        "code": (re.search(r"<resultCode>(\d+)</resultCode>", r.get("body") or "") or [None, None])[1],
+                        "total": (re.search(r"<totalCount>(\d+)</totalCount>", r.get("body") or "") or [None, None])[1]})
+            time.sleep(gap)
+    run("close_fresh", 0, 1, headers={"Connection": "close"}); time.sleep(30)
+    run("json_fresh", 0, 1, params={**one, "_type": "json"}); time.sleep(30)
+    run("burst_0.2s", 0.2, 6); time.sleep(30)
+    run("prod_keyfirst_7d_pages_0.2s", 0.2, 4, params={"prtAgCd": "020", "sde": d7, "ede": d1, "numOfRows": "50", "pageNo": "1"}, key_first=True, pages=True); time.sleep(30)
+    run("prod_keyfirst_7d_pages_3s", 3, 4, params={"prtAgCd": "020", "sde": d7, "ede": d1, "numOfRows": "50", "pageNo": "1"}, key_first=True, pages=True); time.sleep(10)
+    run("slow_5s", 5, 4)
+    o["seq"] = seq
     enc_out(o)
 
 

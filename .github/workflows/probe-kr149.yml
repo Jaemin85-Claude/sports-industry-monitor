@@ -1,12 +1,12 @@
-name: probe-kr148
+name: probe-kr149
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 148차 해수부 선박입출항 오픈 API 연결 끊김 원인 확인(서버 4대 · 인증키 가림 · 암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 149차 해수부 선박입출항 오픈 API — 요청 모양 vs 빠른 연속 요청(인증키 가림 · 암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe148.py
-      - .github/workflows/probe-kr148.yml
+      - probe149.py
+      - .github/workflows/probe-kr149.yml
 
 permissions:
   contents: read
@@ -14,7 +14,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -31,4 +31,4 @@ jobs:
           PYTHONUNBUFFERED: "1"
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
         run: |
-          python probe148.py
+          python probe149.py
