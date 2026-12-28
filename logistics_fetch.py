@@ -2,15 +2,19 @@
 """
 sports-industry-monitor — Phase 10: 물류 (운임·운송기간)
 v1.13: (대표 지시 2026-12-28 '요청 방식·주소를 바꿔 진단해서 원인 확인 · 해수부 장애면 PortWatch·관세청처럼 한 번만') 부산 입항 선박(해수부 PORT-MIS 15006353)이
-      12/23부터 매일 RemoteDisconnected로 못 받음(새 서버 2대도 같음 · 같은 apis.data.go.kr의 관세청 오픈 API는 정상) → 임시 시험 147~149차(GitHub 서버 4대 ·
-      인증키 가림 · 결과 암호화): 주소(1192000/VsslEtrynd5/Info5 — 포털 목록 그대로 · 폐지 안내 없음)·요청 모양(Connection: close · _type=json · 인자 순서 · http)·
-      요청 간격(0.2~30초)과 상관없이 해수부 서버가 요청의 약 25~30%를 약 10초 뒤 응답 없이 끊음(받은 요청은 1~4초 · 결과 코드 00) — 우리 요청 방식 문제가 아니라
-      해수부 서버 쪽 간헐 장애. 한 실행에 최근 7일만 약 14쪽이라 쪽마다 2번(5초 쉬고)이면 거의 매일 한 쪽은 두 번 다 끊겨 그 기관 남은 자료를 건너뜀(DGK_DOWN)
-      ① 해수부 선박입출항 쪽은 6번까지(PM_TRIES · 2초 쉬고 · 실행 시간 RUN_LIMIT 안) · 쪽 사이 1초(전에는 0.2초) · 로그 '해수부 서버가 끊은 요청 n번 — 다시 요청해 받음'
-      ② 그래도 연결 오류로 못 받고 같은 실행에서 관세청 오픈 API(국가별 물동량)는 받았으면(모든 서버가 연결 시험에서 막힌 날 빼고) 해수부 서버 쪽 장애로 보고 한 장애에 한 번만:
-         서버를 다 바꿔도 못 받은 둘째 날 한 번 '공공데이터포털 연결 오류 n일째 … · 해수부 서버 쪽 문제로 보임 …' 실패 표시 + 기록 logistics.json dgk_conn.told {since, at} →
-         그 뒤 같은 장애(since)면 받을 때까지 조용히(항목 줄 '[WARN] … 실패' 대신 '… m-d에 알린 장애 그대로' · '연결 오류 n일째'·'오래된 이전 값' 실패 표시 없음) ·
-         받으면 since와 함께 지움(새 장애는 다시 한 번) · 관세청 오픈 API도 못 받은 날(포털 쪽)·모든 서버가 연결 시험에서 막힌 날은 예전처럼 매일
+      12/23부터 매일 RemoteDisconnected로 못 받음(새 서버 2대도 같음 · 같은 apis.data.go.kr의 관세청 오픈 API는 정상) → 임시 시험 147~150차(GitHub 서버 ·
+      인증키 가림): 주소(1192000/VsslEtrynd5/Info5 — 포털 목록 그대로 · 폐지 안내 없음)·요청 모양(Connection: close · _type=json · 인자 순서 · http)·
+      요청 간격(0.2~30초)과 상관없이 해수부 서버가 요청의 약 25~40%를 약 10초 뒤 응답 없이 끊음(받은 요청은 1~4초 · 결과 코드 00) — 우리 요청 방식 문제가 아니라
+      해수부 서버 쪽 간헐 장애. 한 실행에 최근 7일만 약 15쪽이라 쪽마다 2번(5초 쉬고)이면 거의 매일 한 쪽은 두 번 다 끊겨 그 기관 남은 자료를 건너뜀(DGK_DOWN)
+      ① 해수부 선박입출항 쪽은 빨리 끊긴 요청(연결 끊김이 20초 안)이면 6번까지(PM_TRIES · 2초 쉬고) · 시간 초과·5xx·느린 끊김은 예전처럼 2번까지 · 읽기 시간 초과 30초
+         (전에는 90초 — 받은 쪽은 1~4초) · 응답 중 끊김(ChunkedEncodingError)도 다시 요청 · 쪽 사이 1초(전에는 0.2초) · 로그 '해수부 서버가 끊은 요청 n번 — 다시 요청해 받음' ·
+         PortWatch 처음 받기가 남기는 시간 PW_RESERVE 150 → 240초(부산 최근 7일이 끊김을 다시 요청하며 약 1~3분 — 12/28 임시 시험 150차 실측 약 200초)
+      ② 그래도 마지막 차례까지 연결 오류로 못 받고, 같은 포털의 관세청 오픈 API(국가별 물동량)는 연결 오류 없이 답했고, 다른 공공데이터포털 자료는 연결 오류가 없고,
+         모든 서버가 연결 시험에서 막힌 날이 아니면 해수부 서버 쪽 장애로 보고 한 장애에 한 번만 — 기록 logistics.json dgk_conn.mof {since: 이 장애에서 처음 마지막 차례까지
+         못 받은 날, at: 알린 날}: 첫날은 조용히('내일도 못 받으면 한 번 알림') · 둘째 날 한 번 '공공데이터포털 연결 오류 n일째 … 해수부 서버 쪽 문제로 보임 …' 실패 표시 ·
+         그 뒤 받을 때까지 조용히('… m-d에 알린 장애 그대로') — 이 장애 동안은 부산 입항 선박 '오래된 이전 값·값 없음' 실패 표시도 없음 · 항목 줄([WARN])은 알릴지 정한 뒤
+         실행 끝에(MOF_ERR) · 부산 입항 선박을 물어 받았거나 연결 오류가 아니면 기록을 지움(새 장애는 다시 한 번) · 그 밖(포털 쪽·모두 막힘)은 예전처럼 매일 ·
+         지난 날 채우기의 연결 오류 줄은 오류 원문 대신 갈래만(12:23 점검이 …Error 낱말을 알림으로 읽음)
 v1.12: (대표 지시 2026-11-23 '봇 이름에서 저장소 주소 빼주세요' · '봇 이름도 일반 이름으로 바꿔주세요') 접속 이름(User-Agent)을 'market-monitor logistics'로 — 저장소 주소·저장소 이름을 뺌.
 v1.11: (대표 지시 2026-11-11 '추천 순서대로' 3번) 관세청 운송비용 파일 3개 — 공공데이터포털 화면 개편(KRDS · 10/29 무렵)으로 화면에 내려받기 번호(FILE_…)가 없고
       내려받기는 화면 스크립트 함수(fileDetailObj.fn_fileDataDown)로만 됨 → 화면 내부 스크립트는 쓰지 않고 공식 오픈 API(파일데이터 자동변환 — 명세
@@ -214,8 +218,9 @@ PW_DOWN = ""                   # 이번 실행에서 PortWatch를 그만 물을 
 PW_TRIES = 4                   # v1.6 PortWatch 항목마다 한 실행 최대 시도(처음 1번 + 실행 끝에 다시 3번까지 — 남은 시간 안에서)
 PW_MIN_LEFT = 20               # v1.6 이번 실행에 남은 시간이 이보다 적으면 PortWatch 다시 받기를 시작하지 않음(초)
 PW_GAP_SAME = 10               # v1.6 같은 항목을 다시 물을 때 앞 요청 시작부터 최소 간격(초) — 남은 항목이 적을 때 잇달아 보내지 않게
-PW_RESERVE = 150               # v1.6 처음 받기에서 남은 시간이 이보다 적으면 남은 항목은 묻지 않고 실행 끝으로 — 뒤 자료(정시율·물동량·
-                               # 부산 선박 · 10/29 약 40초 + 부산 지난 날 채우기 90초)를 위해(느린 504·읽기 시간 초과가 이어져도 v1.5처럼 뒤 자료를 지킴)
+PW_RESERVE = 240               # v1.6 처음 받기에서 남은 시간이 이보다 적으면 남은 항목은 묻지 않고 실행 끝으로 — 뒤 자료(정시율·물동량·
+                               # 부산 선박 · 10/29 약 40초 + 부산 지난 날 채우기 90초)를 위해(느린 504·읽기 시간 초과가 이어져도 v1.5처럼 뒤 자료를 지킴) ·
+                               # v1.13 150 → 240: 부산 최근 7일이 해수부 서버의 끊김을 다시 요청하며 약 1~3분(12/28 브랜치 실측 약 200초)
 PW_ROWS = {}                   # v1.6 이번 실행에서 받은 PortWatch 질의(층, 조건) → 일별 행 — 더하는 항만은 받은 쪽을 다시 묻지 않음(main이 비움)
 PW_KINDS = ("choke", "ports", "hubs")   # v1.6 PortWatch 블록(해협·항만·적출 거점)
 PW_NREQ = [0]                  # v1.6 이번 실행에서 PortWatch에 보낸 요청 수(로그 요약 — main이 비움)
@@ -346,13 +351,16 @@ PM_BACK_SEC = 90               # 한 실행에서 빈 날을 거슬러 받는 �
 PM_STAY_CAP = 96               # 체류시간이 이보다 길면 이 값으로(수리·장기 대기 배가 평균을 흔들지 않게)
 PM_MIN_DAY = 40                # 받은 묶음의 입항(모든 배)이 하루 평균 이 값의 절반보다 적으면 응답 이상으로 봄(부산은 하루 약 100척)
 PM_KEEP_DAYS = 400             # 하루 값 보관 기간(일) — 1년 전 같은 때 비교 + 여유
-PM_TRIES = 6                   # v1.13 쪽 하나를 이만큼까지 요청 — 해수부 서버가 요청의 약 25~30%를 약 10초 뒤 응답 없이 끊음(12/23~ · 임시 시험 148·149차 —
-PM_RETRY_GAP = 2               #       요청 모양·간격과 상관없음) · 다시 요청 전 쉬는 초 · 6번 모두 끊길 확률은 약 0.1%
+PM_TRIES = 6                   # v1.13 빨리 끊긴 요청(연결 끊김이 PM_QUICK초 안)은 쪽마다 이만큼까지 — 해수부 서버가 요청의 약 25~40%를 약 10초 뒤 응답 없이 끊음
+PM_QUICK = 20                  #       (12/23~ · 임시 시험 148~150차 — 요청 모양·간격과 상관없음 · 6번 모두 끊길 확률 약 0.5%) · 시간 초과·5xx·느린 끊김은 예전처럼 2번까지
+PM_RETRY_GAP = 2               # v1.13 다시 요청 전 쉬는 초
 PM_PAGE_GAP = 1.0              # v1.13 쪽 사이 쉬는 초(전에는 0.2 — 다시 요청이 늘어 서버에 덜 몰리게)
-PM_DROP = [0]                  # v1.13 이번 실행에서 해수부 서버가 끊은 요청 수(다시 요청함 · main이 비움)
-MOF_KEYS = ("busan_calls",)    # v1.13 해수부(기관 1192000) 자료 — 이것만 연결 오류이고 같은 포털의 관세청 오픈 API(MOF_PEERS)는 받은 날 = 해수부 서버 쪽 장애
+PM_TIMEOUT = (15, 30)          # v1.13 해수부 선박입출항 (연결, 읽기) 초 — 받은 쪽은 1~4초(전에는 다른 오픈 API와 같은 90초 · 다시 요청이 실행 시간을 다 쓰지 않게)
+PM_DROP = [0, 0]               # v1.13 이번 실행 해수부 선박입출항 다시 요청 — [빨리 끊긴 요청, 그 밖(시간 초과·5xx·느린 끊김)](main이 비움)
+MOF_KEYS = ("busan_calls",)    # v1.13 해수부(기관 1192000) 자료 — 이것만 연결 오류이고 같은 포털의 관세청 오픈 API(MOF_PEERS)는 답한 날 = 해수부 서버 쪽 장애(한 번만 알림)
 MOF_PEERS = ("vol_in", "vol_out")
-MOF_TOLD = ""                  # v1.13 이 해수부 장애(dgk_conn.since)를 이미 알린 날 — 마지막 차례 항목 줄을 조용히(main이 정함)
+MOF_DEFER = False              # v1.13 마지막 차례 — 해수부 자료 연결 오류의 [WARN] 줄은 알릴지 정한 뒤 실행 끝에 씀(main이 정함)
+MOF_ERR = {}                   # v1.13 미룬 줄 — 블록 → (이름, 오류 글(인증키 가림), 이전 값 있음)(main이 비움)
 
 
 def log(msg):
@@ -451,17 +459,21 @@ def dgk_precheck(attempt):
         log(f"  연결 시험 {h}: {'막힘' if h in DGK_BLOCKED else '정상'}")
 
 
-def http(url, params=None, data=None, timeout=TIMEOUT, tries=2, mask=None, gap=5, stat=None):
-    """GET(또는 data가 있으면 POST) — 연결 오류·5xx는 gap초(기본 5초) 뒤 다시, 모두 tries번(기본 2번) 안 되면 NetError. 4xx는 바로 RuntimeError.
+def http(url, params=None, data=None, timeout=TIMEOUT, tries=2, mask=None, gap=5, stat=None, quick=0):
+    """GET(또는 data가 있으면 POST) — 연결 오류·5xx는 gap초(기본 5초) 뒤 다시, tries번(기본 2번) 모두 안 되면 NetError. 4xx는 바로 RuntimeError.
     실행 시간(RUN_LIMIT)이 거의 다 되면 보내지 않고 NetError, 남은 시간보다 길게 기다리지 않음.
-    mask = 오류 글에서 비밀값을 가리는 함수(v1.2 — 자르기 전에 가림: 잘린 키 조각이 남지 않게) · stat = [수] — 연결 오류·5xx 난 요청마다 1 더함(v1.13)"""
-    err = None
+    mask = 오류 글에서 비밀값을 가리는 함수(v1.2 — 자르기 전에 가림: 잘린 키 조각이 남지 않게).
+    v1.13 quick > 0(해수부 선박입출항): quick초 안에 온 연결 끊김(응답 중 끊김 포함)만 tries번까지 — 시간 초과·5xx·느린 끊김은 2번이면 멈춤 ·
+    stat = [빨리 끊김 수, 그 밖 수] — 다시 요청할 만한 오류마다 1 더함"""
+    err, slow = None, 0
+    errs = (requests.ConnectionError, requests.Timeout, requests.HTTPError) + ((requests.exceptions.ChunkedEncodingError,) if quick else ())
     for k in range(tries):
         left = time_left()
         if left < 5:
             raise NetError(f"시간 초과 — 이번 실행의 물류 수집 시간({RUN_LIMIT // 60}분)을 다 씀")
         to = timeout if isinstance(timeout, tuple) else (timeout, timeout)
         to = (min(to[0], left), min(to[1], left))
+        t0 = time.monotonic()
         try:
             if data is None:
                 r = requests.get(url, params=params, headers=UA, timeout=to)
@@ -473,10 +485,14 @@ def http(url, params=None, data=None, timeout=TIMEOUT, tries=2, mask=None, gap=5
                 body = clean(r.text)
                 raise RuntimeError(f"HTTP {r.status_code} {(mask(body) if mask else body)[:120]}".rstrip())
             return r
-        except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as e:
+        except errs as e:
             err = e
+            fast = bool(quick) and not isinstance(e, (requests.Timeout, requests.HTTPError)) and time.monotonic() - t0 < quick
             if stat is not None:
-                stat[0] += 1
+                stat[0 if fast else 1] += 1
+            slow += 0 if fast else 1
+            if quick and slow >= 2:   # v1.13 시간 초과·5xx·느린 끊김은 예전처럼 2번까지(서버가 멈춘 날 한 쪽이 실행 시간을 다 쓰지 않게)
+                break
             if k + 1 < tries and time_left() > 15:
                 time.sleep(gap)
     raise NetError(f"{type(err).__name__}: {(mask(str(err)) if mask else str(err))[:150]}") from err
@@ -1238,13 +1254,16 @@ def customs_told_prev(prev_all, fs_old, told0):
     return out
 
 
-def mof_told_load(pc):
-    """v1.13 지난 실행의 dgk_conn.told — {"since": 날짜, "at": 날짜} 모양이 맞을 때만(손상된 기록은 버림 — 다시 한 번 알릴 뿐)"""
-    t = pc.get("told") if isinstance(pc, dict) else None
+def mof_load(pc):
+    """v1.13 지난 실행의 dgk_conn.mof — {"since": 날짜, "at": 날짜(알렸으면)} 모양이 맞을 때만(손상된 기록은 버림 — 다시 한 번 알릴 뿐)"""
+    t = pc.get("mof") if isinstance(pc, dict) else None
     day = re.compile(r"\d{4}-\d{2}-\d{2}")
-    if isinstance(t, dict) and all(isinstance(t.get(f), str) and day.fullmatch(t[f]) for f in ("since", "at")):
-        return {"since": t["since"], "at": t["at"]}
-    return {}
+    if not (isinstance(t, dict) and isinstance(t.get("since"), str) and day.fullmatch(t["since"])):
+        return {}
+    out = {"since": t["since"]}
+    if isinstance(t.get("at"), str) and day.fullmatch(t["at"]):
+        out["at"] = t["at"]
+    return out
 
 
 def calm(e):
@@ -1508,10 +1527,10 @@ def dgk_org(url):
     return m.group(1) if m else url
 
 
-def dgk_root(url, params, label, empty_codes=(), tries=2, gap=5, stat=None):
+def dgk_root(url, params, label, empty_codes=(), tries=2, gap=5, stat=None, quick=0, timeout=(15, 90)):
     """오픈 API 한 번 — XML 뿌리. 연결 오류·5xx·시간 초과는 NetError(그 기관의 남은 자료는 이번 실행에서 건너뜀 — DGK_DOWN,
     기관이 다르면 계속 물음), 인증키 오류는 DGK_AUTH에 남기고 RuntimeError(키가 없으면 DGK_NOKEY), 결과 코드가 '00'이 아니면 RuntimeError.
-    empty_codes의 결과 코드(예: '03' 자료 없음)는 오류가 아니라 None(빈 결과) · tries·gap·stat은 http에 그대로(v1.13 해수부 선박입출항만 6번)"""
+    empty_codes의 결과 코드(예: '03' 자료 없음)는 오류가 아니라 None(빈 결과) · tries·gap·stat·quick·timeout은 http에 그대로(v1.13 해수부 선박입출항)"""
     global DGK_NOKEY
     org = dgk_org(url)
     key = os.environ.get(DGK_KEY_ENV, "").strip()
@@ -1523,7 +1542,7 @@ def dgk_root(url, params, label, empty_codes=(), tries=2, gap=5, stat=None):
     if org in DGK_DOWN:
         raise NetError(f"{DGK_DOWN[org]}에서 같은 기관 서버 연결 안 됨 — 이번 실행은 건너뜀")
     try:
-        r = http(url, params={"serviceKey": key, **params}, timeout=(15, 90), mask=dgk_mask, tries=tries, gap=gap, stat=stat)
+        r = http(url, params={"serviceKey": key, **params}, timeout=timeout, mask=dgk_mask, tries=tries, gap=gap, stat=stat, quick=quick)
     except NetError as e:
         DGK_DOWN[org] = label
         raise NetError(dgk_mask(e)) from None
@@ -1730,14 +1749,14 @@ class Budget(Exception):
 def pm_items(d0, d1, deadline=None):
     """부산 입항일 d0~d1(포함) 모든 배 — 50건씩 쪽을 넘겨 받음(쪽당 최대 50건). 받은 건수가 총 건수와 다르면 RuntimeError.
     결과 코드 03(자료 없음)은 0척. deadline(time.monotonic 기준)을 넘으면 다음 쪽을 받지 않고 Budget.
-    v1.13 쪽마다 PM_TRIES번까지(해수부 서버가 요청 일부를 응답 없이 끊음 — 끊긴 수는 PM_DROP) · 쪽 사이 PM_PAGE_GAP초"""
+    v1.13 빨리 끊긴 요청은 쪽마다 PM_TRIES번까지(해수부 서버가 요청 일부를 응답 없이 끊음 — 센 수는 PM_DROP) · 쪽 사이 PM_PAGE_GAP초"""
     out, page, total = [], 1, 0
     while True:
         if deadline is not None and page > 1 and time.monotonic() > deadline:
             raise Budget(f"{d0}~{d1}: 시간 상한 — {page - 1}쪽까지만 받음")
         root = dgk_root(PM_URL, {"prtAgCd": PM_PORT, "sde": d0.strftime("%Y%m%d"), "ede": d1.strftime("%Y%m%d"),
                                  "numOfRows": "50", "pageNo": str(page)}, LABELS["busan_calls"], empty_codes=("03",),
-                        tries=PM_TRIES, gap=PM_RETRY_GAP, stat=PM_DROP)
+                        tries=PM_TRIES, gap=PM_RETRY_GAP, stat=PM_DROP, quick=PM_QUICK, timeout=PM_TIMEOUT)
         if root is None:   # NODATA — 첫 쪽이면 그 기간 자료 없음, 둘째 쪽부터면 덜 받은 것(오류 — 일부만 저장하지 않게)
             if page == 1:
                 return [], 0
@@ -1752,6 +1771,12 @@ def pm_items(d0, d1, deadline=None):
     if len(out) < total:
         raise RuntimeError(f"{d0}~{d1}: 총 {total}건 중 {len(out)}건만 받음")
     return out, total
+
+
+def pm_drop_txt(a=0, b=0):
+    """v1.13 이번 실행 해수부 선박입출항 다시 요청 수(앞에서 센 a·b는 빼고) — 로그 꼬리 글(12:23 점검 낱말 없이)"""
+    q, o = PM_DROP[0] - a, PM_DROP[1] - b
+    return (f" · 해수부 서버가 끊은 요청 {q}번" if q else "") + (f" · 시간 초과·서버 응답 오류로 다시 요청 {o}번" if o else "")
 
 
 def pm_is_box(it):
@@ -1826,8 +1851,8 @@ def fetch_portmis(prev):
     log(f"  부산 입항 선박: 최근 {PM_RECENT}일({r0}~{yday}) 모든 배 {total}척 · 컨테이너선 {n7}척(하루 {n7 / PM_RECENT:.0f}) · 직전 출항지 "
         + ", ".join(f"{c} {k}" for c, k in sorted(cc7.items(), key=lambda x: -x[1])[:8])
         + (f" · 체류 평균 {sum(v[2] for v in st) / sum(v[3] for v in st):.0f}시간" if st else "")
-        + (f" · 해수부 서버가 끊은 요청 {PM_DROP[0]}번 — 다시 요청해 받음" if PM_DROP[0] else ""))
-    drop7 = PM_DROP[0]
+        + (pm_drop_txt() + " — 다시 요청해 받음" if any(PM_DROP) else ""))
+    drop7 = list(PM_DROP)
     # 빈 날 채우기 — 1년 전 같은 때(화면 '1년 전 같은 7일' 비교 · 앞뒤 1주)를 먼저, 그다음 최근 쪽부터 최대 7일 묶음(연속한 빈 날만)
     back_end, n_back, new_pend = time.monotonic() + PM_BACK_SEC, 0, None
     spd, learned = per_day, False   # 하루치 받는 시간(초) 어림 — 최근 7일 속도로 시작, 지난 날 묶음을 받을 때마다 느린 쪽으로 고침
@@ -1859,8 +1884,8 @@ def fetch_portmis(prev):
         except Budget as ex:   # 어림보다 느림(쪽 사이에서 멈춤) — 이 묶음은 저장 안 함
             log(f"  부산 입항 선박: {str(ex)[:120]} — 나머지는 다음 실행에서")
             break
-        except NetError as ex:
-            log(f"  부산 입항 선박 지난 날({s}~{e}) 연결 안 됨 — 다음 실행에서: {str(ex)[:150]}")
+        except NetError as ex:   # v1.13 오류 원문(…Error) 대신 갈래만 — 블록은 받았으니 12:23 점검이 알릴 일이 아님
+            log(f"  부산 입항 선박 지난 날({s}~{e}) 연결 안 됨 — 다음 실행에서: {net_why(ex)}{pm_drop_txt(*drop7)}")
             break
         except Exception as ex:   # 그 묶음만 이상(XML·결과 코드·건수) — 하루씩 다시 받아 문제 있는 날만 비움(뒤 묶음이 막히지 않게)
             n_bad += 1
@@ -1878,7 +1903,8 @@ def fetch_portmis(prev):
             try:
                 tot2 = pm_items(chk, chk)[1]
             except Exception as ex:
-                log(f"  부산 입항 선박 {s}~{e} 0척 — 확인 요청 실패, 다음 실행에서: {str(ex)[:120]}")
+                log(f"  부산 입항 선박 {s}~{e} 0척 — 확인 요청 "
+                    + (f"못 받음({net_why(ex)}), 다음 실행에서" if isinstance(ex, NetError) else f"실패, 다음 실행에서: {str(ex)[:120]}"))
                 continue
             if tot2 == 0 and pend and min(days, default="9999") >= pend:   # 지난 실행에서도 경계 후보(그사이 더 앞 날이 들어오지 않음) → 여기부터 자료 없음 · 다시 안 물음
                 no_before = (e + datetime.timedelta(days=1)).isoformat()
@@ -1906,7 +1932,7 @@ def fetch_portmis(prev):
     miss_n = sum(1 for k in range((yday - f0).days + 1) if (f0 + datetime.timedelta(days=k)).isoformat() not in days)   # 아직 빈 날(시작일~어제)
     if n_back or miss_n:
         log(f"  부산 입항 선박: 이번에 지난 날 {n_back}일 채움 · 아직 빈 날 {miss_n}일 · 모은 날 {len(keep)}일({keep[0]}~{keep[-1]})"
-            + (f" · 지난 날 받는 중 끊긴 요청 {PM_DROP[0] - drop7}번" if PM_DROP[0] > drop7 else ""))
+            + (" · 지난 날 받는 중" + pm_drop_txt(*drop7) if PM_DROP != drop7 else ""))
     out = {"days": [[k] + days[k] for k in keep], "from": keep_lo, "missing": miss_n, "stay_cap": PM_STAY_CAP}
     if no_before:
         out["no_data_before"] = no_before
@@ -1946,10 +1972,9 @@ def run_block(key, label, fn, prev_all, out, status, fails, defer=False, head=Tr
             log(f"  {label}: 이번 실행 모두 못 받음({getattr(e, 'why', 'PortWatch 서버 오류')}) · {'이전 값 유지' if prev else '값 없음'}")
         elif dgk_net and NET_QUIET:   # v1.3 알릴 때가 아님(다시 받기가 남음·막힌 첫날) — [WARN]·'실패'·오류 원문(…Error) 없이 갈래만
             log(f"  {label}: 공공데이터포털 {net_why(e)} — {NET_QUIET} · {'이전 값 유지' if prev else '값 없음'}")
-        elif dgk_net and key in MOF_KEYS and MOF_TOLD and any(LABELS[k] in status["ok"] for k in MOF_PEERS):
-            # v1.13 해수부 서버 쪽 장애 — 이 장애(since)는 이미 알림: 받을 때까지 [WARN]·'실패'·오류 원문 없이
-            log(f"  {label}: 해수부 서버 {net_why(e)} — {MOF_TOLD[5:10]}에 알린 장애 그대로(관세청 오픈 API는 받음) · 받을 때까지 다시 알리지 않음 · "
-                f"{'이전 값 유지' if prev else '값 없음'}")
+        elif dgk_net and key in MOF_KEYS and MOF_DEFER:   # v1.13 마지막 차례 해수부 자료 — 알릴지는 다른 자료 결과까지 본 뒤 실행 끝에(main · MOF_ERR)
+            MOF_ERR[key] = (label, str(e)[:200], bool(prev))
+            log(f"  {label}: 해수부 서버 {net_why(e)}{pm_drop_txt()} — 알릴지는 실행 끝에 정함 · {'이전 값 유지' if prev else '값 없음'}")
         elif key in ONCE_KEYS and not dgk_net and not str(e).startswith("인증키 오류") and customs_quiet(key, prev, fs_old):
             # v1.10 관세청 자료 — 기준일 안이거나 이 기간에 이미 알림: '실패'·[WARN] 없이(알리는 날·연결 오류·인증키 오류는 그대로)
             log(f"  {label}: 이번 실행 못 받음 — {calm(e)} · {customs_quiet(key, prev, fs_old)}")
@@ -2004,7 +2029,7 @@ def env_int(name, default):
 
 
 def main():
-    global T_END, PW_DOWN, DGK_NOKEY, RUNNER, NET_QUIET, MOF_TOLD
+    global T_END, PW_DOWN, DGK_NOKEY, RUNNER, NET_QUIET, MOF_DEFER
     T_END = time.monotonic() + RUN_LIMIT
     PW_DOWN, DGK_NOKEY = "", False
     PW_ROWS.clear()
@@ -2027,7 +2052,8 @@ def main():
     DGK_AUTH.clear()
     DGK_BLOCKED.clear()
     NETFAIL.clear()
-    PM_DROP[0] = 0
+    PM_DROP[:] = [0, 0]
+    MOF_ERR.clear()
     # v1.3 몇 번째 차례인지(update.yml: 1차 작업 1/3 → 새 서버 다시 받기 2/3·3/3). 환경 변수가 없으면 1/1(혼자 실행 — 경고를 바로 셈)
     attempt, attempts = env_int("LOGI_ATTEMPT", 1), env_int("LOGI_ATTEMPTS", 1)
     attempts = max(attempts, attempt)
@@ -2061,9 +2087,7 @@ def main():
     # 연결 오류 줄의 [WARN]은 알릴 때만 — 다음 차례가 다시 받거나, 마지막 차례라도 막힌 첫날(내일도 막히면 그때 알림)
     NET_QUIET = ("새 서버에서 다시 받기 예정" if not final else
                  "" if since0 and since0 < today_kst().isoformat() else "서버를 바꿔도 안 됨 — 내일도 안 되면 알림")
-    # v1.13 해수부 서버 쪽 장애를 이미 알린 기록(dgk_conn.told — since가 같을 때만) → 마지막 차례의 해수부 자료 줄을 조용히(run_block)
-    ct0 = mof_told_load(pc)
-    MOF_TOLD = ct0["at"] if final and since0 and ct0.get("since") == since0 and since0 < today_kst().isoformat() else ""
+    MOF_DEFER = final   # v1.13 마지막 차례 — 해수부 자료 연결 오류 줄은 알릴지 정한 뒤 실행 끝에
     fs0 = prev_all.get("failed_since")
     fs_old = {k: v for k, v in fs0.items() if isinstance(v, str)} if isinstance(fs0, dict) else {}
     told0 = gap_told_load(prev_all)   # v1.8 이미 알린 PortWatch 항목(지난 실행 기록 · v1.9 까닭과 상관없이)
@@ -2167,20 +2191,34 @@ def main():
     out["dgk_conn"] = conn
     retry = bool(net) and not final
     allb = all(t.get("blocked") is True for t in tries)
-    # v1.13 해수부(PORT-MIS)만 연결 오류이고 같은 포털의 관세청 오픈 API는 받은 실행(모든 서버가 연결 시험에서 막힌 날 빼고) = 해수부 서버 쪽 장애 —
-    # 한 장애(since)에 한 번만: 서버를 다 바꿔도 못 받은 둘째 날(nd ≥ 1) 마지막 차례에 알리고 기록(dgk_conn.told) · 그 뒤 같은 since면 조용히 ·
-    # 기록은 since가 같은 동안 이어 감(다시 받기 차례 포함 — 마지막 차례가 읽음) · 받으면 since와 함께 없어짐
-    ct = mof_told_load(pc)
-    mof = bool(net) and set(net) <= set(MOF_KEYS) and not allb and any(LABELS[k] in status["ok"] for k in MOF_PEERS)
-    try:
-        nd_conn = (today - datetime.date.fromisoformat(since)).days if since else 0
-    except ValueError:   # 손상된 날짜 — 알리는 쪽(예전 v1.3 줄과 같은 날 수 셈이 안 되면 둘째 날로 봄)
-        nd_conn = 1
-    mof_at = ct["at"] if since and ct.get("since") == since else ""   # 이 장애를 이미 알린 날
-    mof_tell = mof and final and bool(since) and nd_conn >= 1 and not mof_at   # 오늘 한 번 알림
-    mof_hush = mof and final and bool(mof_at or mof_tell)   # 이 실행은 해수부 자료의 '오래된 이전 값·값 없음'을 따로 알리지 않음(연결 알림 하나로)
-    if since and (mof_at or mof_tell):
-        conn["told"] = {"since": since, "at": mof_at or today.isoformat()}
+    # v1.13 해수부 선박입출항 장애 기록 dgk_conn.mof {since: 이 장애에서 처음 마지막 차례까지 못 받은 날, at: 알린 날} — 이번 차례에 물었는데 연결 오류가 아니면
+    # (받음·다른 오류) 지움 · 묻지 않은 차례(다른 자료만 다시 받기)·마지막이 아닌 차례는 그대로 넘김(마지막 차례가 정함) · 공공데이터포털 연결 기록(since)이 없으면 지움.
+    # 해수부 서버 쪽 장애(mof) = 마지막 차례에 연결 오류가 해수부 자료뿐 · 같은 포털의 관세청 오픈 API가 연결 오류 없이 답함(이번 또는 앞 차례) · 모든 서버가 연결 시험에서
+    # 막힌 날 아님 → 첫날 조용히, 둘째 날 한 번 알림, 그 뒤 받을 때까지 조용히(이 장애 동안 해수부 자료의 '오래된 이전 값·값 없음'도 따로 알리지 않음)
+    pm0 = mof_load(pc)
+    m_net = [k for k in MOF_KEYS if k in net]
+    m_ran = any(not retry_keys or k in retry_keys for k in MOF_KEYS)
+    peer_ok = not DGK_NOKEY and any(k not in net for k in MOF_PEERS)
+    mof = bool(m_net) and final and set(net) <= set(MOF_KEYS) and not allb and peer_ok
+    mrec = pm0 if (m_net or not m_ran) else {}
+    mof_tell = mof_day1 = False
+    nd_m = 0
+    if m_net and final:
+        mrec = {"since": pm0.get("since") or today.isoformat()}
+        if pm0.get("at"):
+            mrec["at"] = pm0["at"]
+        try:
+            nd_m = (today - datetime.date.fromisoformat(mrec["since"])).days
+        except ValueError:
+            nd_m = 1
+        if mof and not mrec.get("at"):
+            mof_tell, mof_day1 = nd_m >= 1, nd_m < 1
+            if mof_tell:
+                mrec["at"] = today.isoformat()
+    if not since and not (m_net and not final):
+        mrec = {}
+    if mrec:
+        conn["mof"] = mrec
     defer = set(net) if retry else set()   # 다음 차례가 다시 받을 자료 — 이번 차례에서는 경고를 셈하지 않음
 
     def days_since(d):
@@ -2235,7 +2273,7 @@ def main():
     for key, blk in out.items():
         if key not in STALE_ALERT or not isinstance(blk, dict) or not judged(key):
             continue
-        if key in MOF_KEYS and mof_hush:   # v1.13 해수부 서버 쪽 장애 — 연결 알림(한 번)이 맡음
+        if key in MOF_KEYS and mof:   # v1.13 해수부 서버 쪽 장애 — 연결 알림(둘째 날 한 번)이 맡음
             continue
         its = [x for x in (blk.get("items") if isinstance(blk.get("items"), list) else []) if isinstance(x, dict)]
         pw = key in PW_KINDS
@@ -2271,7 +2309,7 @@ def main():
                        + (f" · 이미 알린 {len(hid)}곳 뺌" if hid else "") + ")")
     for k, d in sorted(fails[1].items()):
         key, _, item = k.partition(":")
-        if not judged(key) or (key in MOF_KEYS and mof_hush):   # v1.13 해수부 서버 쪽 장애 — 연결 알림(한 번)이 맡음
+        if not judged(key) or (key in MOF_KEYS and mof):   # v1.13 해수부 서버 쪽 장애 — 연결 알림(둘째 날 한 번)이 맡음
             continue
         n, lim = days_since(d), STALE_ALERT.get(key, 7)
         g = [] if item else gaps(key)   # v1.7 블록째 값 없음 — 원본에 자료 없는 항목 이름을 함께(PW_BLK_GAP)
@@ -2308,10 +2346,21 @@ def main():
     wh = "; ".join(t.get("where") or "IP 확인 못 함" for t in tries)
     why_net = ((f"GitHub 서버 {len(tries)}대 모두 막힘" if len(tries) > 1 else "GitHub 서버에서 막힘") + f"({wh})" if allb else
                f"연결 오류·서버 오류(5xx)·시간 초과(GitHub 서버 {len(tries)}대에서 시도: {wh}) — 포털 쪽 문제일 수 있음")
+    why_mof = (f"해수부 서버(선박입출항) 연결 끊김·시간 초과(GitHub 서버 {len(tries)}대에서 시도: {wh}) — 같은 포털의 관세청 오픈 API는 받음 · "
+               "해수부 서버 쪽 문제로 보임")
     if net:
         log(f"공공데이터포털 연결 오류로 못 받음: {', '.join(LABELS[k] for k in net)} — "
-            + (f"새 서버에서 다시 받기({attempt + 1}/{attempts})" if retry else f"{why_net} · {since}부터")
-            + (f" · 해수부 서버 쪽 장애로 봄 — {mof_at[5:10]}에 알림, 받을 때까지 다시 알리지 않음" if mof and final and mof_at else ""))
+            + (f"새 서버에서 다시 받기({attempt + 1}/{attempts})" if retry else
+               f"{why_mof} · {mrec.get('since')}부터"
+               + (f" · {mrec['at'][5:10]}에 알림 — 받을 때까지 다시 알리지 않음" if mrec.get("at") and not mof_tell else
+                  " · 내일도 못 받으면 한 번 알림" if mof_day1 else "") if mof else f"{why_net} · {since}부터"))
+    for key, (lb, err, had) in MOF_ERR.items():   # v1.13 미룬 해수부 자료 줄 — 해수부 서버 쪽 장애로 알리지 않는 날은 [WARN]·'실패'·오류 원문 없이
+        if mof and not mof_tell:
+            log(f"  {lb}: 해수부 서버 연결 끊김·시간 초과 — "
+                + (f"{mrec['at'][5:10]}에 알린 장애 그대로 · 받을 때까지 다시 알리지 않음" if mrec.get("at") else "내일도 못 받으면 한 번 알림")
+                + f" · {'이전 값 유지' if had else '값 없음'}")
+        else:
+            log(f"  [WARN] {lb} 실패 — {err}" + (" · 이전 값 유지" if had else " · 값 없음"))
     if not retry:
         # 한 실행 '절반 이상' — 기존 8개(오픈 API 3개 빼고), 다시 받기가 끝난 차례에서 합친 상태로 셈(1차 결과 + 다시 받은 자료).
         # v1.3 이 서버가 연결 시험에서 막혀 못 받은 관세청 파일은 뺌(연결 알림이 따로 · 분모는 8 그대로) — 5xx·요청 중 오류는 셈
@@ -2333,13 +2382,17 @@ def main():
         soft_fail(f"공공데이터포털 인증키 없음 — GitHub Secrets {DGK_KEY_ENV} 등록과 update.yml 물류 단계 env 줄 확인")
     elif DGK_AUTH:   # v1.2 인증키 오류는 기다려도 안 풀림 — 바로 알림(공공데이터포털 마이페이지에서 활용신청·기간 확인)
         soft_fail("공공데이터포털 인증키 오류(" + ", ".join(dict.fromkeys(DGK_AUTH)) + ") — 마이페이지 활용신청 상태·기간 확인")
-    if net and final and since:   # v1.3 서버를 다 바꿔도 막힌 날이 이틀째 — 하루는 운이 나쁠 수 있어 기다림
-        nd = nd_conn
-        if nd >= 1 and not (mof and mof_at):   # 머리말은 화면(수집 상태)과 같게 — 모두 막힘이면 '연결 안 됨', 아니면 '연결 오류'
+    if mof_tell:   # v1.13 해수부 서버 쪽 장애 — 이 장애에 한 번만(그 뒤 받을 때까지 조용히)
+        soft_fail(f"공공데이터포털 연결 오류 {nd_m + 1}일째({mrec['since']}부터) — 오늘 {why_mof} · 이전 값 유지: "
+                  f"{', '.join(LABELS[k] for k in m_net)} · 받을 때까지 다시 알리지 않음")
+    if net and final and since and not mof:   # v1.3 서버를 다 바꿔도 막힌 날이 이틀째 — 하루는 운이 나쁠 수 있어 기다림
+        try:
+            nd = (today - datetime.date.fromisoformat(since)).days
+        except ValueError:   # v1.13 손상된 날짜 — 알리는 쪽
+            nd = 1
+        if nd >= 1:   # 머리말은 화면(수집 상태)과 같게 — 모두 막힘이면 '연결 안 됨', 아니면 '연결 오류'
             soft_fail(f"공공데이터포털 연결 {'안 됨' if allb else '오류'} {nd + 1}일째({since}부터) — 오늘 {why_net} · "
-                      f"이전 값 유지: {', '.join(LABELS[k] for k in net)}"
-                      + (" · 해수부 서버 쪽 문제로 보임(같은 포털의 관세청 오픈 API는 받음 · 해수부 서버가 요청 일부를 응답 없이 끊음) — "
-                         "받을 때까지 다시 알리지 않음" if mof_tell else ""))
+                      f"이전 값 유지: {', '.join(LABELS[k] for k in net)}")
 
     if old:
         soft_fail("오래된 이전 값·값 없음: " + ", ".join(old))
