@@ -1,0 +1,33 @@
+name: probe-kr152
+
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 152차 logistics_fetch v1.14(PortWatch 원본이 그대로면 값 질의 건너뜀)를 GitHub 서버 1대에서 실제로(저장·커밋 안 함)
+on:
+  push:
+    branches: [claude/sports-industry-monitor-update-j2wty5]
+    paths:
+      - .github/workflows/probe-kr152.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Logistics (v1.14, attempt 1/1)
+        env:
+          PYTHONUNBUFFERED: "1"
+          LOGI_ATTEMPT: "1"
+          LOGI_ATTEMPTS: "1"
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+        run: |
+          start=$(date +%s)
+          python logistics_fetch.py 2>&1 | tee logi.log
+          echo "logistics seconds: $(( $(date +%s) - start ))"
+          python -c "import json; d=json.load(open('docs/logistics.json')); print('pw_src', d.get('pw_src')); print('status', d.get('status')); [print(k, d[k].get('fetched'), d[k].get('stale_since'), [x.get('got') for x in d[k]['items']][:3]) for k in ('choke','ports','hubs')]"
