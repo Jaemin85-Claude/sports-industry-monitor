@@ -1,0 +1,29 @@
+name: probe-kr156
+
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 156차 네이버 데이터랩 검색어 트렌드가 지금도 'errorCode 500'인지 한 번만(저장·커밋 안 함)
+on:
+  push:
+    branches: [claude/sports-industry-monitor-update-j2wty5]
+    paths:
+      - .github/workflows/probe-kr156.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Naver trend (once, not saved)
+        env:
+          PYTHONUNBUFFERED: "1"
+          NCP_APIGW_API_KEY_ID: ${{ secrets.NCP_APIGW_API_KEY_ID }}
+          NCP_APIGW_API_KEY: ${{ secrets.NCP_APIGW_API_KEY }}
+        run: |
+          python naver_trend.py 2>&1 | grep -E "재시도|ERROR|WARN|saved|받음|기간|요청|실패" | head -40 || true
