@@ -13,8 +13,9 @@ v1.14: (대표 지시 2026-12-28 'PortWatch 429 원인 확인' → '건너뛰기
          건수 질의(returnCountOnly — 분당 한도에도 받음)로 본 원본 행 수가 받을 때 수(cnt)와 같음(못 받으면 갱신 시각만으로 · 연결 안 됨·요청 제한이면 그 실행은 건수 확인 그만) ·
          로그 '원본이 m-d 갱신 뒤로 그대로 — n곳은 받아 둔 값이 최신(다시 묻지 않음)' · 그 밖(원본 새로 갱신·행 수 달라짐·이전 값 항목·레이어 정보를 못 읽음)은 예전처럼 물음(429면 예전 규칙)
       ③ 원본 갱신 멈춤(PortWatch 공지: 2027년 초 AIS 공급사 교체로 갱신 잠시 멈춤): 원본이 그대로인데 항목 최신 날짜가 21일(PW_DATA_DAYS — 평소 9~16일) 넘게 지나면
-         값 질의 없이 이전 값으로 표시(조용한 줄 '원본 갱신 멈춤' · 이전 값 날짜 = 그 값을 실제로 받은 날 got — 받아 둔 값을 다시 쓴 마지막 날이 아님) → 그날 한 번
-         '오래된 이전 값' 실패 표시(까닭 'PortWatch 원본 갱신 멈춤(최신 날짜 m-d)' — 그 항목이 멈춤일 때만), 그 뒤 값이 돌아올 때까지 조용히(v1.9 · 블록 줄도 '(PortWatch 원본 갱신 멈춤)') ·
+         값 질의 없이 이전 값으로 표시(조용한 줄 '원본 갱신 멈춤' · 이전 값 날짜 = 멈춤으로 본 전날 — 그날까지는 원본과 같은 값을 확인함) → 기존 PortWatch 규칙대로 7일 넘는 날 한 번만
+         '오래된 이전 값' 실패 표시(까닭 'PortWatch 원본 갱신 멈춤(최신 날짜 m-d)' — 그 항목이 멈춤일 때만 · 7일은 주간 갱신이 한 번 빠진 것만으로 알리지 않게),
+         그 뒤 값이 돌아올 때까지 조용히(v1.9 · 블록 줄도 '(PortWatch 원본 갱신 멈춤)') ·
          다시 물어도(레이어 정보를 못 읽은 날·건수가 달라진 날·LOGI_PW_FORCE) 받아 둔 값과 같은 옛 날짜면 같은 처리(이전 값 날짜 그대로 · 30일 넘음 '실패' 줄도 없음 — pw_frozen) ·
          원본 갱신 멈춤·이미 알린 항목뿐인 PortWatch 블록은 '물류 자료 8개 중 4개 못 받음' 셈에서 뺌(블록 pw_quiet · 알림 끝 '원본 갱신 멈춤·이미 알린 PortWatch n개 뺌' · 항목 freeze = 최신 날짜)
       ④ 값 질의를 거의 안 하는 날도 'PortWatch 질의 n번 모두 못 받음'(질의·주소 바뀜 의심) 경고가 잘못 나지 않게 받아 둔 값을 쓴 항목이 있으면 실행 전체 규칙은 빼고 층 규칙만
@@ -1064,12 +1065,6 @@ def pw_once(kind, iid, name, st):
     return True
 
 
-def pw_got_day(o):
-    """v1.14 항목 값을 실제로 받은 날(got의 한국 날짜) — 없으면 None"""
-    t = pw_ts(o.get("got")) if isinstance(o, dict) else None
-    return t.astimezone(KST).date().isoformat() if t else None
-
-
 def pw_frozen(kind, iid, last):
     """v1.14 받은 값(또는 한 달 넘어 못 쓴 값)의 최신 날짜 last가 받아 둔 이 항목(질의 꼴 같음 · 옛 항목은 q 없음)의 최신 날짜와 같고
     PW_DATA_DAYS일 넘게 지났으면 그 날짜 — 원본 갱신 멈춤(레이어 정보를 못 읽은 날·건수가 달라진 날·LOGI_PW_FORCE에 다시 물어도 같은 값) · 아니면 None"""
@@ -1610,8 +1605,6 @@ def pw_block(kind, st_k, prev):
             o = dict(old[iid])
             o["stale_since"] = o.get("stale_since") or (prev or {}).get("fetched") or today_kst().isoformat()
             o.pop("freeze", None)
-            if st.get("freeze") and not old[iid].get("stale_since") and pw_got_day(old[iid]):   # v1.14 원본 갱신 멈춤 — 이전 값 날짜 = 그 값을 실제로 받은 날
-                o["stale_since"] = min(o["stale_since"], pw_got_day(old[iid]))                   # (받아 둔 값을 다시 쓴 마지막 날이 아님)
             if st.get("freeze"):   # v1.14 원본 갱신 멈춤 — 최신 날짜(다시 받기 차례에도 '오래된 이전 값' 알림 까닭이 남게)
                 o["freeze"] = PW_FREEZE.get(kind, {}).get(name) or str(o.get("last_date") or "")[:10]
             out.append(o)
@@ -1628,7 +1621,6 @@ def pw_block(kind, st_k, prev):
         e.gap = gap
         e.quiet = isinstance(e, PwKept) and all(x in frz or x in tkl for x in qa)   # v1.14 원본 갱신 멈춤·이미 알림뿐 — '절반 이상'에서 뺌(main · 블록 pw_quiet)
         e.freeze = {o["id"]: o["freeze"] for o in out if o.get("freeze")}   # v1.14 이전 값 블록의 항목 freeze 칸(run_block)
-        e.since = min((str(o["stale_since"]) for o in out if o.get("freeze") and o.get("stale_since")), default=None)   # v1.14 블록 이전 값 날짜(run_block)
         raise e
     blk = {"fields": fields, "items": out, "kept": kept, "failed": bad}
     if gap:
@@ -2240,8 +2232,7 @@ def run_block(key, label, fn, prev_all, out, status, fails, defer=False, head=Tr
             blk = dict(prev)
             if "items" in blk and not isinstance(blk["items"], list):
                 blk["items"] = []   # 손상된 이전 값
-            sn = [x for x in (getattr(e, "since", None), prev.get("fetched")) if x]   # v1.14 원본 갱신 멈춤 — 그 값을 실제로 받은 날이 더 앞
-            blk["stale_since"] = prev.get("stale_since") or (min(sn) if sn else today)
+            blk["stale_since"] = prev.get("stale_since") or prev.get("fetched") or today
             blk.pop("pw_quiet", None)
             fzm = getattr(e, "freeze", None)
             if isinstance(fzm, dict) and isinstance(blk.get("items"), list):   # v1.14 PortWatch 원본 갱신 멈춤 항목 — 최신 날짜(알림 까닭 · 멈춤이 아니면 지움)
