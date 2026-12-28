@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28 15:29 KST",
+ "generated_at": "2026-12-28 20:32 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -6693,7 +6693,10 @@
      68.0,
      11.9
     ],
-    "last_date": "2026-12-20"
+    "last_date": "2026-12-20",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='chokepoint6' AND year>=2025#n_total,n_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2911
    },
    {
     "id": "chokepoint4",
@@ -7322,7 +7325,10 @@
      35.2,
      6.0
     ],
-    "last_date": "2026-12-20"
+    "last_date": "2026-12-20",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='chokepoint4' AND year>=2025#n_total,n_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2911
    },
    {
     "id": "chokepoint1",
@@ -7951,7 +7957,10 @@
      40.2,
      8.9
     ],
-    "last_date": "2026-12-20"
+    "last_date": "2026-12-20",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='chokepoint1' AND year>=2025#n_total,n_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2911
    },
    {
     "id": "chokepoint7",
@@ -8580,12 +8589,14 @@
      87.7,
      20.2
     ],
-    "last_date": "2026-12-20"
+    "last_date": "2026-12-20",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='chokepoint7' AND year>=2025#n_total,n_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2911
    }
   ],
   "fetched": "2026-12-28",
-  "label": "해협 통과",
-  "stale_since": "2026-12-28"
+  "label": "해협 통과"
  },
  "ports": {
   "fields": [
@@ -9220,7 +9231,10 @@
      52.1,
      31.0
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port1065' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    },
    {
     "id": "Jebel Ali",
@@ -9849,7 +9863,10 @@
      25.4,
      13.2
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port744' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    },
    {
     "id": "Khor Fakkan",
@@ -10478,7 +10495,10 @@
      0.9,
      0.1
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port561' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    },
    {
     "id": "Fujairah",
@@ -11107,12 +11127,14 @@
      10.0,
      0.0
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port362' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    }
   ],
   "fetched": "2026-12-28",
-  "label": "항만 입항",
-  "stale_since": "2026-12-28"
+  "label": "항만 입항"
  },
  "hubs": {
   "fields": [
@@ -11747,7 +11769,10 @@
      41.2,
      33.4
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port474' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    },
    {
     "id": "Rotterdam",
@@ -12376,7 +12401,10 @@
      79.7,
      16.6
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port1114' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    },
    {
     "id": "Jebel Ali",
@@ -13005,7 +13033,10 @@
      25.4,
      13.2
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port744' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    },
    {
     "id": "Antwerp",
@@ -13634,7 +13665,10 @@
      55.2,
      12.4
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port57' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    },
    {
     "id": "Shanghai",
@@ -14263,7 +14297,10 @@
      126.2,
      49.3
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port1188' AND year>=2025|portid='port2027' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 5818
    },
    {
     "id": "Singapore",
@@ -14892,7 +14929,10 @@
      128.3,
      40.0
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port1201' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    },
    {
     "id": "Ningbo",
@@ -15521,7 +15561,10 @@
      55.1,
      33.9
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port824' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    },
    {
     "id": "Shenzhen",
@@ -16150,7 +16193,10 @@
      20.1,
      18.5
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port1414' AND year>=2025|portid='port1189' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 5818
    },
    {
     "id": "Qingdao",
@@ -16779,7 +16825,10 @@
      32.0,
      22.3
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port1069' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    },
    {
     "id": "Los Angeles-Long Beach",
@@ -17408,7 +17457,10 @@
      9.3,
      5.2
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port664' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    },
    {
     "id": "Port Klang",
@@ -18037,7 +18089,10 @@
      34.8,
      20.1
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port960' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    },
    {
     "id": "Hamburg",
@@ -18666,12 +18721,14 @@
      15.6,
      8.4
     ],
-    "last_date": "2026-12-18"
+    "last_date": "2026-12-18",
+    "got": "2026-12-27T15:00Z",
+    "q": "portid='port446' AND year>=2025#portcalls,portcalls_container#2026-01-01~2026-02-27#v1",
+    "cnt": 2909
    }
   ],
   "fetched": "2026-12-28",
-  "label": "적출 거점 입항",
-  "stale_since": "2026-12-28"
+  "label": "적출 거점 입항"
  },
  "glp": {
   "months": [
@@ -35687,10 +35744,10 @@
    ],
    [
     "2026-12-23",
-    31,
+    30,
     {
      "CN": 10,
-     "JP": 9,
+     "JP": 8,
      "KR": 5,
      "RU": 2,
      "US": 2,
@@ -35698,24 +35755,24 @@
      "HK": 1,
      "SG": 1
     },
-    910.0,
-    31
+    891.0,
+    30
    ],
    [
     "2026-12-24",
-    38,
+    39,
     {
      "CN": 19,
      "KR": 9,
-     "JP": 5,
+     "JP": 6,
      "CA": 1,
      "SG": 1,
      "TW": 1,
      "RU": 1,
      "US": 1
     },
-    1227.7,
-    38
+    1244.2,
+    39
    ],
    [
     "2026-12-25",
@@ -35743,8 +35800,8 @@
      "US": 1,
      "TW": 1
     },
-    999.3,
-    33
+    1048.8,
+    34
    ],
    [
     "2026-12-27",
@@ -35759,7 +35816,7 @@
      "VN": 1,
      "RU": 1
     },
-    757.3,
+    765.8,
     23
    ]
   ],
@@ -35772,6 +35829,9 @@
  "status": {
   "ok": [
    "KCCI 부산발 운임",
+   "해협 통과",
+   "항만 입항",
+   "적출 거점 입항",
    "전 세계 정시율",
    "관세청 국가별 수입 물동량",
    "관세청 국가별 수출 물동량",
@@ -35780,23 +35840,20 @@
   "kept": [
    "관세청 해상 수입",
    "관세청 해상 수출",
-   "관세청 항공 수입",
-   "해협 통과",
-   "항만 입항",
-   "적출 거점 입항"
+   "관세청 항공 수입"
   ],
   "failed": []
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "52239555538",
+  "run": "52285686271",
   "tries": [
    {
     "n": 1,
-    "where": "4.155.x.x · Washington · AS8075 Microsoft Corporation",
+    "where": "20.59.x.x · Illinois · AS8075 Microsoft Corporation",
     "ok": true,
     "blocked": false,
-    "at": "12-28 15:33"
+    "at": "12-28 20:38"
    }
   ]
  },
