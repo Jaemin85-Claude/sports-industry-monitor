@@ -13,9 +13,13 @@ v1.14: (대표 지시 2026-12-28 'PortWatch 429 원인 확인' → '건너뛰기
          건수 질의(returnCountOnly — 분당 한도에도 받음)로 본 원본 행 수가 받을 때 수(cnt)와 같음(못 받으면 갱신 시각만으로 · 연결 안 됨·요청 제한이면 그 실행은 건수 확인 그만) ·
          로그 '원본이 m-d 갱신 뒤로 그대로 — n곳은 받아 둔 값이 최신(다시 묻지 않음)' · 그 밖(원본 새로 갱신·행 수 달라짐·이전 값 항목·레이어 정보를 못 읽음)은 예전처럼 물음(429면 예전 규칙)
       ③ 원본 갱신 멈춤(PortWatch 공지: 2027년 초 AIS 공급사 교체로 갱신 잠시 멈춤): 원본이 그대로인데 항목 최신 날짜가 21일(PW_DATA_DAYS — 평소 9~16일) 넘게 지나면
-         값 질의 없이 이전 값으로 표시('원본 갱신 멈춤' · 조용한 줄) → 기존 PortWatch 규칙대로 7일 넘는 날 한 번만 '오래된 이전 값' 실패 표시(까닭 'PortWatch 원본 갱신 멈춤(최신 날짜 m-d)')
+         값 질의 없이 이전 값으로 표시(조용한 줄 '원본 갱신 멈춤' · 이전 값 날짜 = 그 값을 실제로 받은 날 got — 받아 둔 값을 다시 쓴 마지막 날이 아님) → 그날 한 번
+         '오래된 이전 값' 실패 표시(까닭 'PortWatch 원본 갱신 멈춤(최신 날짜 m-d)' — 그 항목이 멈춤일 때만), 그 뒤 값이 돌아올 때까지 조용히(v1.9 · 블록 줄도 '(PortWatch 원본 갱신 멈춤)') ·
+         다시 물어도(레이어 정보를 못 읽은 날·건수가 달라진 날·LOGI_PW_FORCE) 받아 둔 값과 같은 옛 날짜면 같은 처리(이전 값 날짜 그대로 · 30일 넘음 '실패' 줄도 없음 — pw_frozen) ·
+         원본 갱신 멈춤·이미 알린 항목뿐인 PortWatch 블록은 '물류 자료 8개 중 4개 못 받음' 셈에서 뺌(블록 pw_quiet · 알림 끝 '원본 갱신 멈춤·이미 알린 PortWatch n개 뺌' · 항목 freeze = 최신 날짜)
       ④ 값 질의를 거의 안 하는 날도 'PortWatch 질의 n번 모두 못 받음'(질의·주소 바뀜 의심) 경고가 잘못 나지 않게 받아 둔 값을 쓴 항목이 있으면 실행 전체 규칙은 빼고 층 규칙만
-      ⑤ 환경 변수 LOGI_PW_FORCE=1이면 원본 갱신 확인 없이 모두 물음(브랜치 시험용) · 값 질의가 주 1회 수준으로 줄어듦 ·
+      ⑤ 환경 변수 LOGI_PW_FORCE=1이면 원본 갱신 확인 없이 모두 물음(브랜치 시험용) · 레이어 정보는 5·10초 제한(앞 층이 연결 안 되면 다음 층은 건너뜀) ·
+         남은 시간이 PW_RESERVE + 20초 밑이면 레이어 정보, PW_RESERVE 밑이면 건수 확인을 안 함(뒤 자료 시간) · 값 질의가 주 1회 수준으로 줄어듦 ·
          Hub CSV 통째 내려받기는 IMF 이용약관(허락 없는 자동 대량 내려받기 금지)이라 쓰지 않음
 v1.13: (대표 지시 2026-12-28 '요청 방식·주소를 바꿔 진단해서 원인 확인 · 해수부 장애면 PortWatch·관세청처럼 한 번만') 부산 입항 선박(해수부 PORT-MIS 15006353)이
       12/23부터 매일 RemoteDisconnected로 못 받음(새 서버 2대도 같음 · 같은 apis.data.go.kr의 관세청 오픈 API는 정상) → 임시 시험 147~150차(GitHub 서버 ·
@@ -250,7 +254,8 @@ PW_LAYER_KO = {"Daily_Chokepoints_Data": "해협", "Daily_Ports_Data": "항만·
 PW_SRC = {}                    # v1.14 층 → 원본 마지막 갱신 시각(UTC · 레이어 정보 editingInfo.dataLastEditDate — 못 읽으면 없음 · main이 비움)
 PW_QAT = {}                    # v1.14 (층, 질의 조건) → 이번 실행에서 그 값 질의를 받은 시각(UTC — 항목 got · main이 비움)
 PW_FRESH_N = [0]               # v1.14 이번 실행에서 값 질의 없이 둔 항목 수(받아 둔 값이 최신 · 원본 갱신 멈춤 — main이 비움)
-PW_FREEZE = {}                 # v1.14 블록 → 원본 갱신 멈춤으로 이전 값 표시한 항목들의 최신 날짜(가장 늦은 것 · '오래된 이전 값' 알림의 까닭 · main이 비움)
+PW_FREEZE = {}                 # v1.14 블록 → {항목 이름: 최신 날짜} 원본 갱신 멈춤으로 이전 값 표시한 항목(pw_block이 항목 freeze 칸에 — '오래된 이전 값' 알림의 까닭 · main이 비움)
+PW_PREV = [{}]                 # v1.14 이전 파일(main이 둠) — 다시 물어 받은 값이 받아 둔 값과 같은 옛 날짜면 원본 갱신 멈춤(pw_frozen)
 PW_CNT_OFF = [""]              # v1.14 받아 둔 값 확인용 건수 질의를 그 실행에서 그만둔 까닭(연결 안 됨·요청 제한 — 갱신 시각만으로 · main이 비움)
 PW_DATA_DAYS = 21              # v1.14 원본이 그대로인데 항목 최신 날짜가 이 일수 넘게 지나면 원본 갱신 멈춤(이전 값 표시 — 평소 9~16일 · 한 주 빠지면 약 23일 전에)
 PW_CACHE_SEC = 3600            # v1.14 받은 시각이 원본 갱신 시각보다 이만큼 뒤여야 '그 갱신을 받은 값'(레이어 정보·응답 캐시 max-age 3600 · 임시 시험 151차)
@@ -410,6 +415,13 @@ class PwStop(RuntimeError):
     def __init__(self, msg, layer=""):
         super().__init__(msg)
         self.layer = layer
+
+
+class PwOld(RuntimeError):
+    """v1.14 받은 값의 최신 날짜가 한 달 넘게 지남(pw_item) — last = 그 날짜(받아 둔 값과 같으면 원본 갱신 멈춤으로 · pw_freeze_chk)"""
+    def __init__(self, msg, last):
+        super().__init__(msg)
+        self.last = last
 
 
 class PwKept(RuntimeError):
@@ -992,7 +1004,7 @@ def pw_item(layer, wheres, fields, label):
         raise RuntimeError(f"{label}: 일별 값 {len(rows)}개뿐")
     last = max(pw_date(a.get("date")) for a in rows)
     if (today_kst() - last).days > 30:
-        raise RuntimeError(f"{label}: 최신 날짜 {last} — 한 달 넘게 새 값 없음")
+        raise PwOld(f"{label}: 최신 날짜 {last} — 한 달 넘게 새 값 없음", last)
     it = {"weeks": weekly(rows, fields), "base": [period_avg(rows, f, BASE_FROM, BASE_TO) for f in fields],
           "last_date": last.isoformat()}
     if gaps:   # v1.7 일부만 원본에 없음 — 있는 항만만(다시 생기면 다음 실행부터 원래대로 더함 · 항목을 새로 만들어 partial 없음)
@@ -1033,6 +1045,8 @@ def pw_once(kind, iid, name, st):
         st["n"] += 1
         it = pw_item(layer, where(iid), fields, name)
     except Exception as e:
+        if isinstance(e, PwOld) and pw_freeze_chk(kind, iid, name, st, e.last):   # v1.14 받아 둔 값과 같은 옛 날짜 — 원본 갱신 멈춤('실패' 없이)
+            return False
         st["err"], st["busy"], st["gap"] = str(e)[:150], isinstance(e, PwBusy), isinstance(e, PwGap)
         st["down"] = isinstance(e, NetError) and e.__cause__ is not None   # v1.9 연결 안 됨 — err가 오류 원문(…Error · 조용한 줄엔 갈래만)
         if isinstance(e, PwStop) and e.layer:   # 그 층에 권한·토큰 필요 — 다른 층(해협 ↔ 항만)은 계속
@@ -1044,7 +1058,43 @@ def pw_once(kind, iid, name, st):
             if isinstance(e, PwStop):
                 log(f"  [WARN] {e} — 이번 실행의 남은 PortWatch는 묻지 않음")
         return False
+    if pw_freeze_chk(kind, iid, name, st, it["last_date"]):   # v1.14 다시 물어도 받아 둔 값과 같은 옛 날짜 — 이전 값 기간·한 번 알림을 이어 감
+        return False
     st.update(res=it, err="", busy=False, gap=False, **pw_stamp(kind, iid))
+    return True
+
+
+def pw_got_day(o):
+    """v1.14 항목 값을 실제로 받은 날(got의 한국 날짜) — 없으면 None"""
+    t = pw_ts(o.get("got")) if isinstance(o, dict) else None
+    return t.astimezone(KST).date().isoformat() if t else None
+
+
+def pw_frozen(kind, iid, last):
+    """v1.14 받은 값(또는 한 달 넘어 못 쓴 값)의 최신 날짜 last가 받아 둔 이 항목(질의 꼴 같음 · 옛 항목은 q 없음)의 최신 날짜와 같고
+    PW_DATA_DAYS일 넘게 지났으면 그 날짜 — 원본 갱신 멈춤(레이어 정보를 못 읽은 날·건수가 달라진 날·LOGI_PW_FORCE에 다시 물어도 같은 값) · 아니면 None"""
+    blk = PW_PREV[0].get(kind) if isinstance(PW_PREV[0], dict) else None
+    its = blk.get("items") if isinstance(blk, dict) and isinstance(blk.get("items"), list) else []
+    o = next((x for x in its if isinstance(x, dict) and x.get("id") == iid), None)
+    if o is None or not isinstance(o.get("weeks"), list) or not o["weeks"] or o.get("q") not in (None, pw_sig(kind, iid)):
+        return None
+    try:
+        lo = datetime.date.fromisoformat(str(o.get("last_date"))[:10])
+    except ValueError:
+        return None
+    if str(last)[:10] != lo.isoformat() or (today_kst() - lo).days <= PW_DATA_DAYS:
+        return None
+    return lo
+
+
+def pw_freeze_chk(kind, iid, name, st, last):
+    """v1.14 pw_frozen이면 st를 원본 갱신 멈춤으로(값 없음 · 이전 값 — pw_block이 조용히) · True"""
+    fz = pw_frozen(kind, iid, last)
+    if fz is None:
+        return False
+    st.update(res=None, err=f"PortWatch 원본 갱신 멈춤 — 최신 날짜 {fz} 뒤로 새 값 없음(다시 물어도 받아 둔 값과 같음)",
+              freeze=True, busy=False, gap=False, down=False)
+    PW_FREEZE.setdefault(kind, {})[name] = fz.isoformat()
     return True
 
 
@@ -1087,10 +1137,13 @@ def pw_src_check():
     if os.environ.get("LOGI_PW_FORCE", "").strip().lower() in ("1", "true", "yes"):
         log("[PortWatch 원본 갱신] 확인 안 함 — LOGI_PW_FORCE: 모두 물음")
         return
-    now, out = datetime.datetime.now(datetime.timezone.utc), []
+    now, out, down = datetime.datetime.now(datetime.timezone.utc), [], ""
     for layer, ko in PW_LAYER_KO.items():
+        if down or time_left() < PW_RESERVE + 20:   # 뒤 자료 시간을 지킴(값 질의 처음 받기와 같은 기준) · 앞 층이 연결 안 되면 같은 서버
+            out.append(f"{ko} 확인 안 함({down or '뒤 자료 시간을 남김'} — 이 층은 모두 물음)")
+            continue
         try:
-            d = http(PW_INFO.format(layer), params={"f": "json"}, timeout=(15, 30), tries=1).json()
+            d = http(PW_INFO.format(layer), params={"f": "json"}, timeout=(5, 10), tries=1).json()
             if isinstance(d, dict) and "error" in d:
                 raise ValueError(f"오류 응답 {str((d.get('error') or {}).get('code', ''))[:10]}")
             ms = ((d.get("editingInfo") if isinstance(d, dict) else None) or {}).get("dataLastEditDate")
@@ -1103,13 +1156,15 @@ def pw_src_check():
             out.append(f"{ko} {e.astimezone(KST):%m-%d %H:%M}")
         except Exception as ex:
             out.append(f"{ko} 못 읽음({calm(ex)[:60]} — 이 층은 모두 물음)")
+            if isinstance(ex, NetError) and ex.__cause__ is not None:
+                down = "앞 층 연결 안 됨"
     log(f"[PortWatch 원본 갱신] {' · '.join(out)}(한국 시각)" + (" — 이 뒤에 받아 둔 값은 다시 묻지 않음" if PW_SRC else ""))
 
 
 def pw_now_count(layer, wheres):
     """v1.14 받아 둔 값 확인용 원본 행 수 합(pw_count — 분당 한도에도 받는 가벼운 질의 · 실행에 한 번씩) · 하나라도 모르면 None ·
     연결 안 됨·요청 제한이면 그 실행은 건수 확인을 그만(PW_CNT_OFF — 갱신 시각만으로)"""
-    if PW_CNT_OFF[0]:
+    if PW_CNT_OFF[0] or time_left() < PW_RESERVE:   # 남은 시간이 적으면 건수 확인 없이 갱신 시각만으로(뒤 자료 시간)
         return None
     tot = 0
     for w in wheres:
@@ -1195,8 +1250,6 @@ def pw_first_items(kind, items, sts, prev=None, prev_all=None):
             + (" · " if nf and fz else "")
             + (f"{len(fz)}곳은 최신 날짜({max(fz):%m-%d})가 {PW_DATA_DAYS}일 넘게 지나 이전 값으로 표시(원본 갱신 멈춤 · 다시 묻지 않음)" if fz else "")
             + ("" if nf + len(fz) == len(items) else f" · 나머지 {len(items) - nf - len(fz)}곳은 물음"))
-    if fz:
-        PW_FREEZE[kind] = max(fz).isoformat()
     for iid, name in items:
         st = sts[kind][iid] = {"res": None, "err": "", "n": 0, "busy": False, "gap": False}
         c = chk.get(iid)
@@ -1206,6 +1259,7 @@ def pw_first_items(kind, items, sts, prev=None, prev_all=None):
             continue
         if c and c[0] == "freeze":   # 값 질의 없이 이전 값(pw_block — 실패 줄 없이 · 7일 넘는 날 한 번 '오래된 이전 값')
             st.update(err=f"PortWatch 원본 갱신 멈춤 — 최신 날짜 {c[1]} 뒤로 새 값 없음(다시 묻지 않음)", freeze=True)
+            PW_FREEZE.setdefault(kind, {})[name] = c[1].isoformat()
             PW_FRESH_N[0] += 1
             continue
         if not PW_DOWN and time_left() < PW_RESERVE and not pw_cached(kind, iid):   # 뒤 자료 시간을 남김 — 이 항목은 실행 끝에
@@ -1215,6 +1269,8 @@ def pw_first_items(kind, items, sts, prev=None, prev_all=None):
         st["at"] = time.monotonic()
         if pw_once(kind, iid, name, st):
             log(pw_line(name, st["res"]))
+        elif st.get("freeze"):   # v1.14 다시 물어도 받아 둔 값과 같은 옛 날짜
+            log(f"  {name}: 이번 실행 못 받음 — {st['err']} · 이전 값")
         elif st["busy"]:
             st["defer"] = True
             log(f"  {name}: {st['err']} — 실행 끝에 다시")
@@ -1282,6 +1338,8 @@ def pw_retry(sts, prev_all):
             if ok:
                 got += 1
                 log(pw_line(names[k][i], st["res"]) + f" · {st['n']}번째에 받음")
+            elif st.get("freeze"):
+                log(f"  {names[k][i]}: 이번 실행 못 받음 — {st['err']} · 이전 값")
             elif st["busy"] and st["n"] < PW_TRIES:
                 nxt.append((k, i))
             time.sleep(0.5)
@@ -1289,7 +1347,9 @@ def pw_retry(sts, prev_all):
             todo = nxt
     for k, i, (lk, li) in follow:
         src, st = sts[lk][li], sts[k][i]
-        if src["res"] is not None:
+        if src["res"] is not None and pw_freeze_chk(k, i, names[k][i], st, src["res"].get("last_date")):
+            log(f"  {names[k][i]}: 이번 실행 못 받음 — {st['err']} · 이전 값 · {names[lk][li]}와 같은 질의")
+        elif src["res"] is not None:
             st.update(res=src["res"], err="", busy=False, **pw_stamp(k, i))
             got += 1
             log(pw_line(names[k][i], st["res"]) + f" · {names[lk][li]}와 같은 질의")
@@ -1489,17 +1549,21 @@ def pw_block(kind, st_k, prev):
     _, fields, items, _ = pw_spec(kind)
     items0 = (prev or {}).get("items")
     old = {x.get("id"): x for x in (items0 if isinstance(items0, list) else []) if isinstance(x, dict)}
-    out, bad, kept, quiet, gap, told_bad, frz = [], [], [], [], [], [], []
+    out, bad, kept, quiet, gap, told_bad, frz, tkl = [], [], [], [], [], [], [], []
     layer = pw_spec(kind)[0]
     lim = STALE_ALERT.get(kind, 7)
     for iid, name in items:
         st = st_k.get(iid) or {"res": None, "err": "받지 않음", "n": 0, "busy": False}
         if st["res"] is None and pw_cached(kind, iid) and not st.get("freeze"):   # 같은 질의를 다른 항목이 받아 둠(제벨알리 = 두바이) — 요청 없이
             try:
-                st.update(res=pw_item(layer, pw_spec(kind)[3](iid), fields, name), err="", busy=False, gap=False, **pw_stamp(kind, iid))
-                log(pw_line(name, st["res"]) + " · 받아 둔 같은 질의로")
+                it = pw_item(layer, pw_spec(kind)[3](iid), fields, name)
+                if not pw_freeze_chk(kind, iid, name, st, it["last_date"]):   # v1.14 받아 둔 값과 같은 옛 날짜면 원본 갱신 멈춤
+                    st.update(res=it, err="", busy=False, gap=False, **pw_stamp(kind, iid))
+                    log(pw_line(name, st["res"]) + " · 받아 둔 같은 질의로")
             except PwGap as e:   # v1.7 받아 둔 답이 '원본에 자료 없음'
                 st.update(err=str(e)[:150], busy=False, gap=True)
+            except PwOld as e:
+                pw_freeze_chk(kind, iid, name, st, e.last)
             except Exception:
                 pass
         if st["res"] is not None:   # v1.14 값을 받은 항목은 got·q·cnt(pw_stamp) · 받아 둔 값을 쓴 항목은 그 값에 이미 있음
@@ -1508,8 +1572,11 @@ def pw_block(kind, st_k, prev):
             continue
         tk = pw_told(kind, iid)
         if tk:   # v1.8 이미 알림(같은 이전 값 기간) — 12:23 점검이 다시 알리지 않게 '실패'·[WARN] 없이 · 실패 표시에서도 뺌(main)
+            tkl.append(name)
             if st.get("gap"):
                 gap.append(name)
+            if st.get("freeze"):   # v1.14 알린 뒤에도 까닭은 원본 갱신 멈춤
+                frz.append(name)
             why = "PortWatch 연결 안 됨" if st.get("down") else st["err"]   # v1.9 오류 원문(…Error)은 12:23 점검이 오류로 읽어 갈래만
             if st.get("defer") and not st.get("gap"):   # 서버 오류로 끝까지 못 받음(원본 자료 없음으로 못 가린 날)
                 why += f" ({st['n']}번 시도)" if st["n"] else " (묻지 못함)"
@@ -1542,6 +1609,11 @@ def pw_block(kind, st_k, prev):
         if iid in old:
             o = dict(old[iid])
             o["stale_since"] = o.get("stale_since") or (prev or {}).get("fetched") or today_kst().isoformat()
+            o.pop("freeze", None)
+            if st.get("freeze") and not old[iid].get("stale_since") and pw_got_day(old[iid]):   # v1.14 원본 갱신 멈춤 — 이전 값 날짜 = 그 값을 실제로 받은 날
+                o["stale_since"] = min(o["stale_since"], pw_got_day(old[iid]))                   # (받아 둔 값을 다시 쓴 마지막 날이 아님)
+            if st.get("freeze"):   # v1.14 원본 갱신 멈춤 — 최신 날짜(다시 받기 차례에도 '오래된 이전 값' 알림 까닭이 남게)
+                o["freeze"] = PW_FREEZE.get(kind, {}).get(name) or str(o.get("last_date") or "")[:10]
             out.append(o)
             kept.append(name)
         else:
@@ -1554,6 +1626,9 @@ def pw_block(kind, st_k, prev):
         e.why = ("PortWatch 원본 갱신 멈춤" if frz and len(frz) == len(qa) else   # v1.14 모두 원본 갱신 멈춤
                  "PortWatch 원본에 자료 없음" if qg and len(qg) == len(qa) else f"{oth}·원본에 자료 없음" if qg else oth)
         e.gap = gap
+        e.quiet = isinstance(e, PwKept) and all(x in frz or x in tkl for x in qa)   # v1.14 원본 갱신 멈춤·이미 알림뿐 — '절반 이상'에서 뺌(main · 블록 pw_quiet)
+        e.freeze = {o["id"]: o["freeze"] for o in out if o.get("freeze")}   # v1.14 이전 값 블록의 항목 freeze 칸(run_block)
+        e.since = min((str(o["stale_since"]) for o in out if o.get("freeze") and o.get("stale_since")), default=None)   # v1.14 블록 이전 값 날짜(run_block)
         raise e
     blk = {"fields": fields, "items": out, "kept": kept, "failed": bad}
     if gap:
@@ -2165,7 +2240,15 @@ def run_block(key, label, fn, prev_all, out, status, fails, defer=False, head=Tr
             blk = dict(prev)
             if "items" in blk and not isinstance(blk["items"], list):
                 blk["items"] = []   # 손상된 이전 값
-            blk["stale_since"] = prev.get("stale_since") or prev.get("fetched") or today
+            sn = [x for x in (getattr(e, "since", None), prev.get("fetched")) if x]   # v1.14 원본 갱신 멈춤 — 그 값을 실제로 받은 날이 더 앞
+            blk["stale_since"] = prev.get("stale_since") or (min(sn) if sn else today)
+            blk.pop("pw_quiet", None)
+            fzm = getattr(e, "freeze", None)
+            if isinstance(fzm, dict) and isinstance(blk.get("items"), list):   # v1.14 PortWatch 원본 갱신 멈춤 항목 — 최신 날짜(알림 까닭 · 멈춤이 아니면 지움)
+                blk["items"] = [{**{a: b for a, b in x.items() if a != "freeze"}, **({"freeze": fzm[x.get("id")]} if x.get("id") in fzm else {})}
+                                if isinstance(x, dict) else x for x in blk["items"]]
+            if getattr(e, "quiet", False):   # v1.14 PortWatch 원본 갱신 멈춤·이미 알린 항목뿐 — '절반 이상'에서 뺌(다시 받기 차례도 이 기록으로)
+                blk["pw_quiet"] = True
             if isinstance(getattr(e, "gap", None), list):   # v1.7 원본에 자료 없는 항목 — 이전 값 블록에도 이번 실행 기준으로
                 blk.pop("gap", None)
                 if e.gap:
@@ -2258,6 +2341,7 @@ def main():
     if not isinstance(prev_all, dict):
         log(f"[WARN] 이전 {OUT} 형식이 다름 — 이전 값 없이 받음")
         prev_all = {}
+    PW_PREV[0] = prev_all   # v1.14 다시 물어 받은 값이 받아 둔 값과 같은 옛 날짜인지(pw_frozen)
     run_id = os.environ.get("GITHUB_RUN_ID", "")
     pc = prev_all.get("dgk_conn") if isinstance(prev_all.get("dgk_conn"), dict) else {}
     if retry_keys and run_id and pc.get("run") != run_id:
@@ -2490,7 +2574,8 @@ def main():
             old.append(f"{LABELS[key]}({first}부터 · 기준 {lim}일" + (f" · PortWatch 원본에 자료 없음: {'·'.join(why)}" if why else "")
                        + (f" · {'그 밖 ' if why else ''}이전 값: {'·'.join(etc)}" if etc else "")
                        + (f" · 이미 알린 {len(hid)}곳 뺌" if hid else "")
-                       + (f" · PortWatch 원본 갱신 멈춤(최신 날짜 {PW_FREEZE[key][5:10]})" if key in PW_FREEZE else "") + ")")
+                       + (f" · PortWatch 원본 갱신 멈춤(최신 날짜 {max(fzd)[5:10]})" if (fzd := [str(x.get("freeze")) for x in its
+                          if pw and x.get("freeze") and x.get("name") in why + etc]) else "") + ")")
     for k, d in sorted(fails[1].items()):
         key, _, item = k.partition(":")
         if not judged(key) or (key in MOF_KEYS and mof):   # v1.13 해수부 서버 쪽 장애 — 연결 알림(둘째 날 한 번)이 맡음
@@ -2552,16 +2637,20 @@ def main():
         skip = {LABELS[k] for k in net if k not in DGK_BLOCKS} if urlsplit(KCS_PAGE).hostname in DGK_BLOCKED else set()
         known = {LABELS[k] for k in ONCE_KEYS if f"{k}:" in told and k not in DGK_BLOCKS}   # v1.10 기록이 있는 관세청 자료(이미 알렸거나 오늘 '오래된 이전 값'으로 알림)
         skip |= known
+        pq = {LABELS[k] for k in PW_KINDS if isinstance(out.get(k), dict) and out[k].get("pw_quiet")}   # v1.14 원본 갱신 멈춤·이미 알린 PortWatch 블록
+        skip |= pq
         whole = [x for x in status["kept"] + status["failed"] if "(" not in x]
         n_all, n_bad = len(base), len([x for x in whole if x in base and x not in skip])
         if n_bad * 2 >= n_all:   # 8개 중 4개 이상(v1의 7개 중 '절반 넘게'와 같은 4개)
             bad_all = status["kept"] + status["failed"]
             extra = [x for x in bad_all if x.split("(")[0] not in base or x in skip]   # 기준 밖 — 따로 적음
-            extra = [x for x in extra if x not in known]   # v1.10 이미 알린 관세청 자료는 이름 대신 개수만
+            extra = [x for x in extra if x not in known and x not in pq]   # v1.10 이미 알린 관세청 자료는 이름 대신 개수만(v1.14 PortWatch도)
             nk = len([x for x in bad_all if x in known])
-            soft_fail(f"물류 자료 {n_all}개 중 {n_bad}개 못 받음 — " + ", ".join(x for x in bad_all if x not in extra and x not in known)
+            npq = len([x for x in bad_all if x in pq])
+            soft_fail(f"물류 자료 {n_all}개 중 {n_bad}개 못 받음 — " + ", ".join(x for x in bad_all if x not in extra and x not in known and x not in pq)
                       + (f" (기준 밖 공공데이터포털도 못 받음: {', '.join(extra)})" if extra else "")
-                      + (f" · 이미 알린 관세청 자료 {nk}개 뺌" if nk else ""))
+                      + (f" · 이미 알린 관세청 자료 {nk}개 뺌" if nk else "")
+                      + (f" · 원본 갱신 멈춤·이미 알린 PortWatch {npq}개 뺌" if npq else ""))
     if DGK_NOKEY:   # v1.2 키가 이 단계에 안 넘어옴 — 저장소 설정 문제(포털 문제 아님)
         soft_fail(f"공공데이터포털 인증키 없음 — GitHub Secrets {DGK_KEY_ENV} 등록과 update.yml 물류 단계 env 줄 확인")
     elif DGK_AUTH:   # v1.2 인증키 오류는 기다려도 안 풀림 — 바로 알림(공공데이터포털 마이페이지에서 활용신청·기간 확인)
