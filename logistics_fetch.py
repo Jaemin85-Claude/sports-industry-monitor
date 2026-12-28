@@ -11,7 +11,7 @@ v1.14: (대표 지시 2026-12-28 'PortWatch 429 원인 확인' → '건너뛰기
       ② 받아 둔 항목은 마지막으로 실제로 물은 시각(값을 받은 시각 got · 못 쓴 답을 받은 시각 chk 중 늦은 것 — UTC · 값 질의가 답한 때, 건너뛴 날은 안 옮김 · 없는 옛 항목은
          마지막으로 받은 날 00:00 한국 시각으로 조심스럽게)이 원본 갱신 시각 + 1시간(레이어 정보·응답 캐시 max-age 3600) 뒤이고 · 질의 꼴 q(조건·칸·전쟁 전 기간·판 PW_SIG_V —
          항만 번호·기간을 바꾸면 다시 물음 · 옛 항목은 블록 칸·기준 기간이 같을 때만)가 같고 · 건수 질의(returnCountOnly — 분당 한도에도 받음)로 본 원본 행 수가 그때(cnt)와 같으면
-         값 질의 없이 지난번 결과 그대로(pw_fresh — 건수를 못 받으면 갱신 시각만으로 · 연결 안 됨·요청 제한이면 그 실행은 건수 확인 그만 · 그 실행 PortWatch를 그만뒀거나
+         값 질의 없이 지난번 결과 그대로(pw_fresh — 건수를 못 받으면 갱신 시각만으로 · 연결 안 됨·요청 제한이면 그 실행은 건수 확인 그만 · 이번 실행에 받은 건수는 늘 씀 · 그 실행 PortWatch를 그만뒀거나
          (PW_DOWN·층 권한 오류) 남은 시간이 PW_RESERVE 밑이면 건수 확인 안 함):
          · 받아 둔 값 — 최신 날짜가 30일(PW_OLD_DAYS) 안이면 '최신'(이전 값 표시 없음 · 로그 '원본이 m-d 갱신 뒤로 그대로 — n곳은 받아 둔 값이 최신(다시 묻지 않음)') ·
            30일 넘으면 물어서 v1.13처럼 가름('한 달 넘게 새 값 없음' 실패 — 원본 갱신이 오래 멈추면(PortWatch 공지: 2027년 초 AIS 공급사 교체로 잠시 멈춤) v1.13과 같게
@@ -1130,8 +1130,11 @@ def pw_src_check():
 def pw_now_count(layer, wheres):
     """v1.14 받아 둔 값 확인용 원본 행 수 합(pw_count — 분당 한도에도 받는 가벼운 질의 · 실행에 한 번씩) · 하나라도 모르면 None ·
     연결 안 됨·요청 제한이면 그 실행은 건수 확인을 그만(PW_CNT_OFF — 갱신 시각만으로)"""
+    cs = [PW_COUNT.get((layer, (pw_pid(w) or ("",))[0])) for w in wheres]   # 이번 실행에 이미 받은 건수(같은 질의 — 제벨알리 = 두바이)는 요청 없이 늘 씀
+    if cs and all(isinstance(c, int) and not isinstance(c, bool) for c in cs):
+        return sum(cs)
     if PW_CNT_OFF[0] or PW_DOWN or layer in PW_LAYER_STOP or time_left() < PW_RESERVE:   # 그 실행 PortWatch를 그만뒀거나(요청 제한·연결 안 됨·권한)
-        return None                                                                        # 남은 시간이 적으면 건수 확인 없이 갱신 시각만으로
+        return None                                                                        # 남은 시간이 적으면 새 건수 질의 없이 갱신 시각만으로
     tot = 0
     for w in wheres:
         try:
