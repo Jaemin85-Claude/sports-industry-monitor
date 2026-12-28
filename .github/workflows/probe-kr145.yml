@@ -1,0 +1,33 @@
+name: probe-kr145
+
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 145차 국내 공식 판매처 다시 확인(지금 이름·11-23 전 이름 · 암호화)
+on:
+  push:
+    branches: [claude/sports-industry-monitor-update-j2wty5]
+    paths:
+      - probe145.py
+      - .github/workflows/probe-kr145.yml
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [a, b]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Probe
+        env:
+          PROBE_TASK: ${{ matrix.task }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python probe145.py
