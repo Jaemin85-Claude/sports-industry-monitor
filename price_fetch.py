@@ -3562,7 +3562,8 @@ SKU_BRANDS = {
              "smk_col": {"CHE": "CHESTNUT", "BLK": "BLACK", "SAN": "SAND", "ESP": "ESPRESSO", "NAT": "NATURAL"},   # v1.58 슈마커 플러스 품번 칸은 색상 이름(1122550-CHESTNUT = 목록 1122550-CHE)
              "smk_cm": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$"},
     "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{2}-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",)), "r29_q": lambda q: f"수부 {q}"},   # v1.78 29CM 검색어에 브랜드 이름(품번만으로는 다른 브랜드 상품 48개로 쪽이 꽉 차 '없음'을 못 정함 — '수부 품번'은 그 브랜드관 상품만 · 받아 둔 29CM 값 품번은 그대로 찾음 · 12/23 임시 시험 125차)
-    "리바이스": {"slug": "levis", "cc": ("KR",), "q": _seg1, "rx": r"^\d{5}-\d{4}$", "idx": True, "mfill": True},   # v1.68 국내 공식몰 같은 스타일 색상 정가가 모두 같으면 모델 단위(아미와 같은 길 · 원단 판단 없음)
+    "리바이스": {"slug": "levis", "cc": ("KR",), "q": _seg1, "rx": r"^\d{5}-\d{4}$", "idx": True, "mfill": True},
+    "톰브라운": {"slug": "thombrowne", "cc": ("KR",), "q": _seg1, "rx": r"^[A-Z]{3}\d{3}[A-Z]-[0-9A-Z]{5}-[A-Z]{2,3}$", "idx": True},   # v1.83 브랜드 한국 몰(쇼피파이 ko-kr) 목록 값 — 목록 품번 '스타일-원단-색상 약자'(MKT027A-Y1005-NV) = 변형 품번 '스타일-원단-색상 숫자-사이즈'의 색상 이름(TB_COL) · 색상 단위 · 원단이 다르면 다른 상품(모델 단위 채우기 없음)   # v1.68 국내 공식몰 같은 스타일 색상 정가가 모두 같으면 모델 단위(아미와 같은 길 · 원단 판단 없음)
     "락포트": {"slug": "rockport", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{4,5}(?:-[A-Z]{1,2})?$", "kr_official": True, "art": "ROCKPORT", "smk": "ROCKPORT", "smk_cut": True},   # v1.56 공식 수입사몰 → 그랜드스테이지·ABC마트 → 슈마커 플러스
     "젠틀몬스터": {"slug": "gm", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z][A-Z0-9.]{1,15}(?:-[0-9A-Z]{1,4}){1,2}$", "idx": True, "smwait": "kr"},   # v1.78 모델 이름에 '-'가 든 꼴('모델-번호-색상' — 사이트맵 열쇠는 기호를 뺀 글자 · 12/23 임시 시험 124차)도
     # v1.51 캠퍼 = 국내 공식몰 한국 상품 사이트맵(_camper_index · camper_price) · 팀버랜드 = 국내 공식몰 /product/{품번}(timberland_price)
@@ -3825,7 +3826,8 @@ CONVERSE_DUP = 3   # 같은 품번 상품 페이지가 여럿이면 이만큼까
 CAFE24_MDL_MAX = 8   # v1.67 모델 단위 카페24 몰(도이터) — 모델 번호 검색 결과 상품이 이보다 많으면 모든 색상 페이지를 봤는지 몰라 모델 값을 정하지 않음
 # v1.45 감시 브랜드 밖 국내 공식 온라인몰 — (몰, 나라 경로, 쪽 크기): 스투시 한국 robots.txt가 '.*?limit=' 꼴로 쪽 크기 지정을 막으려 함(형식은 틀렸지만 뜻을 지킴 —
 #   몰 기본 쪽 크기 30개 · 11/24 1,211개 = 41쪽) · 아미는 한국 경로(/ko-kr)의 목록이 원화(11/24 GitHub 서버 시험)
-SHOP_KR = {"스투시": ("https://kr.stussy.com", "", None), "아미": ("https://www.amiparis.com", "/ko-kr", 250), "리바이스": ("https://levi.co.kr", "", 250)}   # v1.50 리바이스 국내 공식몰
+SHOP_KR = {"스투시": ("https://kr.stussy.com", "", None), "아미": ("https://www.amiparis.com", "/ko-kr", 250), "리바이스": ("https://levi.co.kr", "", 250),
+           "톰브라운": ("https://www.thombrowne.com", "/ko-kr", 250, 30)}   # v1.83 톰브라운 브랜드 한국 몰(쇼피파이 ko-kr · 원화 — 12/29 임시 시험 175차 상품 4,909개 · 쪽 한도 30 = 7,500개)   # v1.50 리바이스 국내 공식몰
 SHOP_KR_SKU = {"리바이스": lambda s: f"{s[:5]}-{s[5:9]}" if re.fullmatch(r"[0-9A-Z]{9}(?:\d{4}|\d{1,2}-?|[A-Z]{2}-?)", s) else ""}   # v1.61 영문이 섞인 PC9 + 사이즈 4자리(A588100017676 = A5881-0001) · 소품 사이즈 OS(007ZH0000OS- = 007ZH-0000)·한 자리(007YM00011-) 꼴도 — 12/18 임시 시험 48·50차: 국내 몰 상품 968개 중 500개가 이 꼴이라 목록이 늘 덜 끝남으로 잡힘   # v1.59 PC9 + 사이즈 2자리(+'-') 꼴도(29945003680- = 29945-0036 · 008C5000585- = 008C5-0005 — 12/17 임시 시험 45차: 목록 968개 중 13자리 꼴은 92개뿐)   # v1.50 변형 품번 → 목록 품번 꼴(리바이스 0050101347276 = PC9 00501-0134 + 사이즈 7276 · 12/13 시험) — 없으면 그대로
 DEUTER_KR = "https://www.deuterkorea.co.kr"   # v1.67 도이터 국내 공식몰(카페24 · 디케이크리에이션 — deuter.com 나라별 공식 수입사 목록과 같음) — 모델 번호 검색 → 상품 페이지
 ROCKPORT_KR = "https://rockportkorea.com"   # v1.50 락포트 국내 공식 수입사몰(카페24 · 브랜드웍스코리아) — 품번 검색 → 상품 페이지(컨버스와 같은 길)
@@ -3839,6 +3841,19 @@ CAMPER_SM = CAMPER_KR + "/ko_KR/products.xml"
 CAMPER_CODE = re.compile(r"-((?:[A-Z]\d{6}|\d{5})-\d{3})$")   # 상품 주소 끝 품번(…-K######-### · …-#####-### 꼴)
 TIMBERLAND_KR = "https://www.timberland.co.kr"   # v1.51 팀버랜드 국내 공식몰(브이에프코리아) — /product/{품번}
 SHOP_KR_PAGES = 80   # 쪽 크기를 정하지 않을 때 쪽 한도(넘으면 덜 끝난 색인)
+TB_COL = {"화이트": "WH", "네이비": "NV", "블랙": "BK"}   # v1.83 톰브라운 한국 몰 색상 이름 → ERP 색상 약자(확실한 것만 — 그 밖 색상은 '#숫자'로 두어 맞추지 않음 · 같은 이름이 숫자 둘(네이비 415·461)이면 두 값이 같을 때만 정가)
+
+
+def _tb_var(v):
+    """v1.83 톰브라운 한국 몰 변형 하나 → 목록 품번 꼴 '스타일-원단-색상 약자'(MKT027A-Y1005-415-0 · 색상 네이비 → MKT027A-Y1005-NV) ·
+    변형 품번 꼴이 다르면 ''(품번 없는 상품 — 덜 끝난 색인 · '없음'을 정하지 않음) · 표에 없는 색상 이름은 '#색상 숫자'(이 스타일·원단이 국내 몰에 있다는 표시만)"""
+    m = re.fullmatch(r"([A-Z]{3}\d{3}[A-Z])-([0-9A-Z]{5})-(\d{3})(?:-[0-9A-Z.]{1,6})?", _sku_norm(v.get("sku")))
+    if not m:
+        return ""
+    return f"{m.group(1)}-{m.group(2)}-{TB_COL.get(str(v.get('option1') or '').strip()) or '#' + m.group(3)}"
+
+
+SHOP_KR_VAR = {"톰브라운": _tb_var}   # v1.83 변형 품번 + 색상 이름으로 목록 품번 꼴을 만드는 몰
 _NIKE_KR_OK = [False]   # v1.52 이번 실행에서 나이키 한국 상품 정보(스타일 조회)가 상품을 하나라도 돌려줬는지 — 하나도 없으면 그날 나이키 한국 '없음'(__nnone__)을 답 없음으로 돌림(검토 12/13)
 NIKE_SC = re.compile(r"[0-9A-Z]{6}-[0-9A-Z]{3}")   # v1.52 나이키 스타일·색상 꼴 — 이 꼴만 '국내 공식몰에 없음'으로 봄
 _GANNI_OK = [False]   # v1.45 이번 실행에서 가니 한국 상품 페이지를 제대로 읽었는지 — 하나도 못 읽었으면 그날 가니 '없음'(404·분류 화면 — __gnone__)을 답 없음으로 돌림
@@ -4942,8 +4957,8 @@ def _keen_kr_index(want=None, stop=None):
 def _shop_kr_index(brand, stop=None):
     """v1.45 한국 쇼피파이 몰(스투시·아미) 상품 목록 → {스타일(품번 첫 '-'·'.' 앞): [{url, title, vs: [(품번, 판매가, compare_at)]}]} — 요청은 목록 쪽만
     (정가는 목록 값 — 상품마다 다시 받지 않음) · 목록에는 통화 칸이 없어 첫 상품 .json의 통화(price_currency)·값이 목록과 같아야 씀(쇼피파이 마켓이 서버 나라 통화로 보여 주지 않게)"""
-    base, pre, lim = SHOP_KR[brand]
-    ps = _shop_all(base + pre, pages=12 if lim else SHOP_KR_PAGES, lim=lim, stop=stop)
+    base, pre, lim = SHOP_KR[brand][:3]
+    ps = _shop_all(base + pre, pages=(SHOP_KR[brand][3] if len(SHOP_KR[brand]) > 3 else 12) if lim else SHOP_KR_PAGES, lim=lim, stop=stop)   # v1.83 몰마다 쪽 한도(톰브라운 30)
     p0 = next((p for p in ps if p.get("handle") and any(isinstance(v, dict) and num(v.get("price")) for v in p.get("variants") or [])), None)   # 값이 있는 첫 상품(0원 사은품 등은 건너뜀 · 검토 11/24)
     if p0 is None:
         raise RuntimeError("상품 목록이 비어 있음")
@@ -4959,7 +4974,8 @@ def _shop_kr_index(brand, stop=None):
         if not h:
             continue
         tr = SHOP_KR_SKU.get(brand) or (lambda s_: s_)   # v1.50 리바이스 — 변형 품번(PC9 + 사이즈)을 목록 품번 꼴로
-        vs = [(tr(_sku_norm(v.get("sku"))), num(v.get("price")), num(v.get("compare_at_price"))) for v in p.get("variants") or [] if isinstance(v, dict)]
+        trv = SHOP_KR_VAR.get(brand) or (lambda v_: tr(_sku_norm(v_.get("sku"))))   # v1.83 톰브라운 — 변형 품번 + 색상 이름
+        vs = [(trv(v), num(v.get("price")), num(v.get("compare_at_price"))) for v in p.get("variants") or [] if isinstance(v, dict)]
         vs0 = list(vs)   # v1.61 주소 이름 확인 전 품번(품번 없는 상품의 스타일 — nosku_st)
         if brand in SHOP_KR_SKU:   # v1.50 바꾼 품번의 스타일(첫 '-' 앞)이 상품 주소·이름 숫자에 있을 때만(13자리 바코드를 품번으로 잘못 읽지 않게 — 못 맞으면 품번 없는 상품으로 · 검토 12/13)
             hz = re.sub(r"[^0-9]", "", f"{h} {p.get('title') or ''}")
@@ -5018,6 +5034,8 @@ def _shop_kr_pick(brand, q, codes, ents, idx=None):
     for c in codes:
         m = [(x, e) for x, e in vs_all if key(x[0]) == key(c)]
         if not m:
+            if brand in SHOP_KR_VAR and any(x[0].startswith(c.rsplit("-", 1)[0] + "-") for x, _ in vs_all):
+                got.setdefault("__unread__", set()).add(c)   # v1.83 톰브라운 — 같은 스타일·원단이 국내 몰에 있는데 색상 이름이 표(TB_COL)에 없거나 달라 맞출 수 없음 — '없음'이 아님(미확인)
             continue   # 국내 몰(목록 전체)에 이 스타일은 있는데 이 색상은 없음
         v = _shop_kr_val([x for x, _ in m])
         if v:
