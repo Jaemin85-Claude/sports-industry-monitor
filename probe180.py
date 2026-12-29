@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 178차 — 톰브라운 한국 몰 읽기(v1.83 브랜치 코드) 확인(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 180차 — 톰브라운 한국 몰 읽기(v1.83 고친 코드 · 검토 반영) 확인 + 대표 상품 품번 색인 확인(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -72,6 +72,13 @@ def main():
         except Exception as e:
             res[c] = f"{type(e).__name__}: {str(e)[:200]}"
     o["res"] = res
+    reps = [x for x in pf.PRODUCTS if x.get("brand") == b]
+    o["rep_in_idx"] = sum(1 for x in reps if pf._sm_find(b, idx, pf._tb_key(x["code"])))
+    o["rep_n"] = len(reps)
+    o["alive"] = pf._sm_alive(b, idx, [pf._tb_key(x["code"]) for x in reps])
+    import collections as _c
+    o["round_bad"] = sum(1 for k, es in idx.items() for e in es for x in e["vs"] if x[1] and round(max(x[1] or 0, x[2] or 0)) % 1000)
+    o["vs_n"] = sum(len(e["vs"]) for es in idx.values() for e in es)
     o["secs"] = int(time.time() - t0)
     enc_out(o)
 
