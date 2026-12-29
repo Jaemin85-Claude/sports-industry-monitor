@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29 17:40 KST",
+ "generated_at": "2026-12-29 23:14 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -18733,12 +18733,6 @@
  "glp": {
   "months": [
    [
-    "2024-05",
-    55.8,
-    5.1,
-    "https://www.sea-intelligence.com/press-room/272-global-schedule-reliability-increases-to-highest-ytd-level"
-   ],
-   [
     "2024-06",
     54.4,
     5.19,
@@ -18881,9 +18875,17 @@
     46.6,
     6.34,
     "https://www.sea-intelligence.com/press-room/425-global-schedule-reliability-drops-3-7-pp-m-m-in-october-2026"
+   ],
+   [
+    "2026-11",
+    48.2,
+    5.86,
+    "https://www.sea-intelligence.com/press-room/432-global-schedule-reliability-improves-marginally-in-nov-2026"
    ]
   ],
-  "skip": [],
+  "skip": [
+   "https://www.sea-intelligence.com/press-room/272-global-schedule-reliability-increases-to-highest-ytd-level"
+  ],
   "fmt_skip": {
    "https://www.sea-intelligence.com/press-room/268-global-schedule-reliability-dropped-back-to-january-2024-levels": 2
   },
@@ -24296,7 +24298,8 @@
    "odd_seen": []
   },
   "fetched": "2026-12-29",
-  "label": "관세청 국가별 수입 물동량"
+  "label": "관세청 국가별 수입 물동량",
+  "stale_since": "2026-12-29"
  },
  "vol_out": {
   "dataset": "15151809",
@@ -29704,7 +29707,8 @@
    "odd_seen": []
   },
   "fetched": "2026-12-29",
-  "label": "관세청 국가별 수출 물동량"
+  "label": "관세청 국가별 수출 물동량",
+  "stale_since": "2026-12-29"
  },
  "busan_calls": {
   "days": [
@@ -35825,7 +35829,8 @@
   "missing": 0,
   "stay_cap": 96,
   "fetched": "2026-12-29",
-  "label": "부산 입항 선박"
+  "label": "부산 입항 선박",
+  "stale_since": "2026-12-29"
  },
  "status": {
   "ok": [
@@ -35833,29 +35838,37 @@
    "해협 통과",
    "항만 입항",
    "적출 거점 입항",
-   "전 세계 정시율",
-   "관세청 국가별 수입 물동량",
-   "관세청 국가별 수출 물동량",
-   "부산 입항 선박"
+   "전 세계 정시율"
   ],
   "kept": [
    "관세청 해상 수입",
    "관세청 해상 수출",
-   "관세청 항공 수입"
+   "관세청 항공 수입",
+   "관세청 국가별 수입 물동량",
+   "관세청 국가별 수출 물동량",
+   "부산 입항 선박"
   ],
   "failed": []
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "52483290091",
+  "run": "52538354059",
   "tries": [
    {
     "n": 1,
-    "where": "172.184.x.x · California · AS8075 Microsoft Corporation",
-    "ok": true,
-    "blocked": false,
-    "at": "12-29 17:43"
+    "where": "3.42.x.x · Oregon · AS16509 Amazon.com, Inc.",
+    "ok": false,
+    "blocked": true,
+    "at": "12-29 23:14"
    }
+  ],
+  "keys": [
+   "kcs_sea_import",
+   "kcs_sea_export",
+   "kcs_air_import",
+   "vol_in",
+   "vol_out",
+   "busan_calls"
   ]
  },
  "gap_told": {
