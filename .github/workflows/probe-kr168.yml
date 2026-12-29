@@ -1,13 +1,13 @@
-name: probe-kr167
+name: probe-kr168
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 167차 새 국내 공식몰 품번 검색(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 168차 v1.82 시험 + 수기 후보 목록(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe167.py
+      - probe168.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr167.yml
+      - .github/workflows/probe-kr168.yml
 
 permissions:
   contents: read
@@ -16,7 +16,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -45,4 +45,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe167.py
+          python probe168.py
