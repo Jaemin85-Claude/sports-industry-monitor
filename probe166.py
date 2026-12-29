@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 165차 — 아크테릭스 한국 공식몰 페이지 한국 품번·정가(공개 상품 번호)(암호화)(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 166차 — 아크테릭스 한국 페이지 안 모델 번호 자리(공개 상품 번호)(암호화)(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -27,29 +27,18 @@ def enc_out(obj):
 
 import datetime
 
-VIDS = [686350, 685286, 686349, 686345, 686721, 686702, 684502, 686939]
-
 
 def main():
-    out = []
-    for vid in VIDS:
-        u = pf.ARC_KR_VIEW.format(vid)
-        row = {"vid": vid}
-        try:
-            r = pf.get(u)
-            ks = sorted({str(n.get("sku") or "").upper() for n in pf._ld_nodes(r.text) if pf._types(n) & {"product", "productgroup"}})
-            row["skus"] = ks; row["name"] = pf._ld_name(r.text); row["season"] = pf._arc_season(r.text); row["final"] = r.url
-            for k in ks:
-                try:
-                    full, ex = pf.page_price(r.text, k, "KRW", [k.lower()])
-                    row.setdefault("price", {})[k] = [full, ex.get("lst"), ex.get("sale") if isinstance(ex, dict) else None]
-                except Exception as e:
-                    row.setdefault("perr", {})[k] = f"{type(e).__name__}: {str(e)[:120]}"
-            row["models"] = sorted(set(re.findall(r"X0000(\d{4,5})", r.text)))[:20]
-        except Exception as e:
-            row["err"] = f"{type(e).__name__}: {str(e)[:150]}"
-        out.append(row)
-    enc_out({"arc": out, "today": str(datetime.date.today())})
+    out = {}
+    for vid, mods in ((686721, ("10065", "10979")), (686702, ("06756",))):
+        r = pf.get(pf.ARC_KR_VIEW.format(vid))
+        t = r.text
+        o = {"len": len(t), "snip": {}}
+        for m in mods:
+            o["snip"][m] = [t[max(0, i.start() - 260):i.start() + 160] for i in re.finditer(m, t)][:12]
+        o["colors"] = re.findall(r'"color(?:_name|Name)?"\s*:\s*"([^"]{1,40})"', t)[:40]
+        out[vid] = o
+    enc_out({"arc2": out, "today": str(datetime.date.today())})
 
 
 if __name__ == "__main__":
