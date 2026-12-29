@@ -24298,8 +24298,7 @@
    "odd_seen": []
   },
   "fetched": "2026-12-29",
-  "label": "관세청 국가별 수입 물동량",
-  "stale_since": "2026-12-29"
+  "label": "관세청 국가별 수입 물동량"
  },
  "vol_out": {
   "dataset": "15151809",
@@ -29707,8 +29706,7 @@
    "odd_seen": []
   },
   "fetched": "2026-12-29",
-  "label": "관세청 국가별 수출 물동량",
-  "stale_since": "2026-12-29"
+  "label": "관세청 국가별 수출 물동량"
  },
  "busan_calls": {
   "days": [
@@ -35821,7 +35819,7 @@
      "AU": 1,
      "US": 1
     },
-    1050.7,
+    1057.3,
     38
    ]
   ],
@@ -35829,8 +35827,7 @@
   "missing": 0,
   "stay_cap": 96,
   "fetched": "2026-12-29",
-  "label": "부산 입항 선박",
-  "stale_since": "2026-12-29"
+  "label": "부산 입항 선박"
  },
  "status": {
   "ok": [
@@ -35838,15 +35835,15 @@
    "해협 통과",
    "항만 입항",
    "적출 거점 입항",
-   "전 세계 정시율"
+   "전 세계 정시율",
+   "관세청 국가별 수입 물동량",
+   "관세청 국가별 수출 물동량",
+   "부산 입항 선박"
   ],
   "kept": [
    "관세청 해상 수입",
    "관세청 해상 수출",
-   "관세청 항공 수입",
-   "관세청 국가별 수입 물동량",
-   "관세청 국가별 수출 물동량",
-   "부산 입항 선박"
+   "관세청 항공 수입"
   ],
   "failed": []
  },
@@ -35867,15 +35864,18 @@
     "ok": false,
     "blocked": true,
     "at": "12-29 23:26"
+   },
+   {
+    "n": 3,
+    "where": "172.193.x.x · Virginia · AS8075 Microsoft Corporation",
+    "ok": false,
+    "blocked": false,
+    "at": "12-29 23:31"
    }
   ],
+  "since": "2026-12-29",
   "keys": [
-   "kcs_sea_import",
-   "kcs_sea_export",
-   "kcs_air_import",
-   "vol_in",
-   "vol_out",
-   "busan_calls"
+   "kcs_air_import"
   ]
  },
  "gap_told": {
