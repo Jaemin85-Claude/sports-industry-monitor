@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 168차 — v1.82 단톤·아크테릭스 읽는 길 실제 ERP 품번 시험 + 수기 후보 목록(메듀즈·더디엠·페이유에·멜리사)(암호화)(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 169차 — v1.82 아크테릭스 사진 모델 길 실제 ERP 품번 시험(암호화)(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -54,7 +54,7 @@ def run_brand(raw, erp_brand, b, only_q=None):
     rx = re.compile(pf.SKU_BRANDS[b]["rx"]); qf = pf.SKU_BRANDS[b]["q"]
     by = {}
     for it in raw:
-        if not isinstance(it, dict) or str(it.get("brand") or "").strip().upper() != erp_brand:
+        if not isinstance(it, dict) or pf._SKU_AL.get(pf._SKU_KEY(it.get("brand"))) != b:
             continue
         c = norm(it.get("code"))
         if not c:
@@ -136,42 +136,10 @@ def main():
     if not isinstance(raw, list):
         enc_out({"err": "목록 못 받음"}); return
     out = {"n_raw": len(raw)}
-    for nm, fn in (("danton", lambda: run_brand(raw, "DANTON", "단톤")), ("arc", lambda: run_brand(raw, "ARCTERYX", "아크테릭스", only_q="10065"))):
-        try:
-            out[nm] = fn()
-        except Exception:
-            out[nm] = {"err": traceback.format_exc()[-1500:]}
-    out["erp"] = {b: [{"c": it.get("code"), "n": it.get("name")} for it in raw if isinstance(it, dict) and str(it.get("brand") or "").strip().upper() == b]
-                  for b in ("MEDUSE", "DERDM", "FEIYUE", "MELISSA", "ARCTERYX")}
-    out["erp"]["ARCTERYX"] = [x for x in out["erp"]["ARCTERYX"] if str(x["c"]).startswith(("6796", "10065"))]
-    cat = {}
-    for key, base, paths in (("meduse", "https://toebox.com", ["/category/meduse/737/", "/category/meduse/738/"]),
-                             ("feiyue", "https://unitedlabels.co.kr", ["/category/feiyue/83/"]),
-                             ("derdm", "https://derdm.com", None), ("melissa", "https://shopmelissa.kr", None)):
-        try:
-            ps = paths or cat_links(base)
-            lst = []
-            for p in ps[:14]:
-                lst += [dict(x, cat=p) for x in cards(base, p)]
-                if time.time() - t0 > 1000:
-                    break
-            seen, uniq = set(), []
-            for x in lst:
-                if x.get("no") and x["no"] in seen:
-                    continue
-                seen.add(x.get("no")); uniq.append(x)
-            cat[key] = {"paths": ps[:14], "items": uniq}
-            if key in ("meduse", "feiyue", "derdm"):
-                cat[key]["pages"] = []
-                for x in uniq[:45]:
-                    if x.get("u") and time.time() - t0 < 1150:
-                        try:
-                            cat[key]["pages"].append(pagefull(base, x["u"]))
-                        except Exception as e:
-                            cat[key]["pages"].append({"u": x["u"], "err": f"{type(e).__name__}: {str(e)[:100]}"})
-        except Exception as e:
-            cat[key] = {"err": f"{type(e).__name__}: {str(e)[:200]}"}
-    out["cat"] = cat
+    try:
+        out["arc"] = run_brand(raw, None, "아크테릭스", only_q="10065")
+    except Exception:
+        out["arc"] = {"err": traceback.format_exc()[-1500:]}
     out["secs"] = int(time.time() - t0)
     enc_out(out)
 
