@@ -1,0 +1,14 @@
+[
+{
+"t": "grep",
+"rx": "/((?:running-)?(?:wave-)?(?:sky-prime|hyperwarp|rebellion-flash|neo-zen|neo-vista|inspire-22|sky-9|prophecy)[^/]*)/?$",
+"sites": {
+"US": {
+"host": "usa.mizuno.com"
+}
+},
+"max_maps": 30,
+"per_host": 240,
+"show": 60
+}
+]
