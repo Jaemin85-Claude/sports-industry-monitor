@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29 12:03 KST",
+ "generated_at": "2026-12-29 17:40 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -35801,25 +35801,24 @@
      "VN": 1,
      "RU": 1
     },
-    766.4,
+    768.4,
     23
    ],
    [
     "2026-12-28",
-    40,
+    39,
     {
      "CN": 14,
      "JP": 11,
      "KR": 7,
      "SG": 2,
      "TW": 2,
-     "AU": 1,
      "VN": 1,
-     "US": 1,
-     "RU": 1
+     "AU": 1,
+     "US": 1
     },
-    1025.2,
-    39
+    1050.7,
+    38
    ]
   ],
   "from": "2025-11-23",
@@ -35848,28 +35847,14 @@
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "52435056691",
+  "run": "52483290091",
   "tries": [
    {
     "n": 1,
-    "where": "52.252.x.x · Illinois · AS8075 Microsoft Corporation",
-    "ok": false,
-    "blocked": false,
-    "at": "12-29 11:48"
-   },
-   {
-    "n": 2,
-    "where": "3.42.x.x · Oregon · AS16509 Amazon.com, Inc.",
-    "ok": false,
-    "blocked": true,
-    "at": "12-29 12:02"
-   },
-   {
-    "n": 3,
-    "where": "172.210.x.x · Virginia · AS8075 Microsoft Corporation",
+    "where": "172.184.x.x · California · AS8075 Microsoft Corporation",
     "ok": true,
     "blocked": false,
-    "at": "12-29 12:03"
+    "at": "12-29 17:43"
    }
   ]
  },
