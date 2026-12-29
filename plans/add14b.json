@@ -1,0 +1,92 @@
+[
+{
+"t": "codes",
+"key": "camper",
+"rx": "-((?:[A-Z]\\d{6}|\\d{5})-\\d{3})$",
+"base": "KR",
+"show": 0,
+"max_maps": 3,
+"per_host": 120,
+"sites": {
+"KR": {
+"host": "www.camper.com",
+"path": "/ko_KR/",
+"start": [
+"https://www.camper.com/ko_KR/products.xml"
+]
+},
+"US": {
+"host": "www.camper.com",
+"path": "/en_US/",
+"start": [
+"https://www.camper.com/en_US/products.xml"
+]
+},
+"GB": {
+"host": "www.camper.com",
+"path": "/en_GB/",
+"start": [
+"https://www.camper.com/en_GB/products.xml"
+]
+},
+"DE": {
+"host": "www.camper.com",
+"path": "/de_DE/",
+"start": [
+"https://www.camper.com/de_DE/products.xml"
+]
+},
+"JP": {
+"host": "www.camper.com",
+"path": "/ja_JP/",
+"start": [
+"https://www.camper.com/ja_JP/products.xml"
+]
+}
+}
+},
+{
+"t": "try",
+"key": "camper",
+"brand": "캠퍼",
+"ccs": [
+"KR",
+"US",
+"GB",
+"DE",
+"JP"
+],
+"cands": [
+{
+"code": "18751-048",
+"name": "비틀",
+"hint": "beetle"
+},
+{
+"code": "K100360-032",
+"name": "픽스",
+"hint": "pix"
+},
+{
+"code": "A500002-002",
+"name": "밀 1978(여성)",
+"hint": "mil"
+},
+{
+"code": "K100633-029",
+"name": "트윈스",
+"hint": "twins"
+},
+{
+"code": "K100633-019",
+"name": "월든",
+"hint": "walden"
+},
+{
+"code": "K100885-004",
+"name": "페우 패스",
+"hint": "peu path"
+}
+]
+}
+]

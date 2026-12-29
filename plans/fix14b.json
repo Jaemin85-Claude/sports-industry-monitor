@@ -1,0 +1,50 @@
+[
+{
+"t": "codes",
+"key": "puma",
+"rx": "/(\\d{6})(?:\\.html)?$",
+"base": "KR",
+"show": 25,
+"row_rx": "suede|스웨이드",
+"max_maps": 40,
+"per_host": 200,
+"sites": {
+"KR": {
+"host": "kr.puma.com"
+},
+"US": {
+"host": "us.puma.com",
+"path": "/us/en/"
+},
+"GB": {
+"host": "uk.puma.com",
+"path": "/uk/en/"
+},
+"DE": {
+"host": "eu.puma.com",
+"path": "/de/de/",
+"kid_pref": [
+"/de/"
+]
+}
+}
+},
+{
+"t": "grep",
+"rx": "/((?:running-)?(?:wave-)?(?:sky-prime|hyperwarp|rebellion-flash|neo-zen|neo-vista|inspire-22|sky-9|prophecy)[^/]*)/?$",
+"sites": {
+"US": {
+"host": "usa.mizuno.com",
+"start": [
+"https://usa.mizuno.com/xmlsitemap.php"
+],
+"kid_pref": [
+"product"
+]
+}
+},
+"max_maps": 30,
+"per_host": 240,
+"show": 60
+}
+]
