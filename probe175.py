@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 173차 — 읽는 브랜드 남은 빈칸 하나씩 · 톰브라운 한국 몰 목록 · 막힌 국내 몰 다시 확인(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 175차 — 읽는 브랜드 남은 빈칸 하나씩 · 톰브라운 한국 몰 목록(173차 다시 · 진행 줄)(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -96,17 +96,19 @@ def diag(raw, P):
         if b in SKIP or b not in pf.SKU_BRANDS:
             continue
         h = pf.SKU_BRANDS[b]
+        print(f"단계 {len(det) + 1} 시작 · {int(time.time() - T0)}초", flush=True)
         d = {"rows": rows, "res": {}}
         rx = re.compile(h.get("rx") or r"^$")
         idx = None
         if h.get("idx"):
             try:
                 t1 = time.time()
-                idx = pf._sku_index(b, "KR", stop=time.time() + 240)
+                idx = pf._sku_index(b, "KR", stop=time.time() + 180)
                 d["idx"] = {"n": len(idx), "partial": bool(getattr(idx, "partial", False)), "secs": int(time.time() - t1)}
             except Exception as e:
                 d["idx_err"] = f"{type(e).__name__}: {str(e)[:200]}"
-        for r in rows:
+        for ri, r in enumerate(rows):
+            print(f"  {ri + 1}/{len(rows)} · {int(time.time() - T0)}초", flush=True)
             c = r["c"]
             cc = h["norm"](c) if h.get("norm") else c
             if not rx.match(cc):
@@ -145,9 +147,10 @@ def tb_kr(raw):
     o = {"codes": codes}
     t1 = time.time()
     try:
-        ls = pf._shop_all("https://www.thombrowne.com/ko-kr", pages=40, lim=250)
+        ls = pf._shop_all("https://www.thombrowne.com/ko-kr", pages=40, lim=250, stop=time.time() + 600)
     except Exception as e:
         o["err"] = f"{type(e).__name__}: {str(e)[:200]}"; return o
+    print(f"목록 {len(ls)}개 · {int(time.time() - t1)}초", flush=True)
     o["n"] = len(ls); o["partial"] = bool(getattr(ls, "partial", False)); o["secs"] = int(time.time() - t1)
     tab = collections.Counter()
     sku_ex = []
@@ -230,6 +233,9 @@ def site_pass(ua):
     return res
 
 
+T0 = time.time()
+
+
 def main():
     t0 = time.time()
     if TASK == "sites":
@@ -241,7 +247,7 @@ def main():
         enc_out({"err": "목록 못 받음"}); return
     P = prices()
     out = {"n_raw": len(raw), "shapes": shapes(raw)}
-    for nm, fn in (("tb", lambda: tb_kr(raw)), ("diag", lambda: diag(raw, P))):
+    for nm, fn in ((("tb", lambda: tb_kr(raw)),) if TASK == "tb" else (("diag", lambda: diag(raw, P)),)):
         try:
             out[nm] = fn()
         except Exception:
