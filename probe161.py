@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 160차 — 수기 입력 후보 4차: 29CM 브랜드관 상품 목록(이름·정가·지금 값·판매자·주소) + ERP 목록 품번·이름(결과는 암호화 · 대표 결정 12/27 · 12/29 29CM 후보)
+# 임시 시험(병합 안 함 · PR 전에 지움): 161차 — 수기 입력 후보 4차 2(검색어는 시험 서버 안에서 ERP 목록으로 만듦 — 파일·로그에 안 남김): 29CM 브랜드관 상품 목록(이름·정가·지금 값·판매자·주소) + ERP 목록 품번·이름(결과는 암호화 · 대표 결정 12/27 · 12/29 29CM 후보)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, urllib.request, zlib
 from html import unescape
@@ -93,47 +93,53 @@ def page(no):
     return {"no": no, "name": unescape(str(nodes[0].get("name") or "")) if nodes else None, "offers": sorted(offers), "lists": sorted(lists),
             "seller": sm.group(1) if sm else None, "notice": notice, "sku": [str(n.get("sku") or n.get("mpn") or "") for n in nodes][:3]}
 
+def kws_from(rows, eng):
+    out = []
+    for r in rows:
+        t = re.split(r"[\s/_,()\[\]-]+", str(r.get("name") or "").strip())
+        t = [x for x in t if x]
+        if not t: continue
+        for kw in (" ".join(t[:2]), eng + " " + t[0], t[0]):
+            if len(kw) >= 2 and kw not in out: out.append(kw)
+    return out[:40]
+
 def main():
     o = {"task": TASK}
-    if TASK == "erp":
-        raw = erp_list()
-        if not isinstance(raw, list):
-            enc_out({"err": "목록 못 받음"}); return
-        g = collections.defaultdict(list)
-        for it in raw:
-            if isinstance(it, dict) and bkey(it.get("brand")):
-                g[bkey(it.get("brand"))].append({"code": it.get("code"), "name": it.get("name"), "status": it.get("status")})
-        o["erp"] = dict(g); o["n"] = {k: len(v) for k, v in g.items()}
-    else:
-        for bk in ("b", "c", "a"):   # 한 작업에서 차례로(29CM에 여러 서버가 동시에 묻지 않게)
-            bno, kws = HALL[bk]
-            items, qlog = {}, []
-            for kw in kws + [kws[0] + " " + x for x in EXTRA]:
-                if left() < 300: break
-                try:
-                    its, res = search(kw)
-                except Exception as e:
-                    qlog.append([kw, "ERR " + type(e).__name__ + ": " + str(e)[:80]]); continue
-                n_h = 0
-                for it in its:
-                    if isinstance(it, dict) and str(it.get("frontBrandNo")) == bno and re.fullmatch(r"\d{1,12}", str(it.get("itemNo") or "")):
-                        n_h += 1
-                        items.setdefault(str(it["itemNo"]), {k: v for k, v in it.items() if isinstance(v, (str, int, float, bool)) or v is None})
-                qlog.append([kw, res, len(its), n_h])
-                time.sleep(1.5)
-            o[bk] = {"qlog": qlog, "items": items}
-            pages, perr = [], {}
-            for no in list(items)[:220]:
-                if left() < 90: o[bk]["cut"] = True; break
-                try:
-                    pages.append(page(no))
-                except Exception as e:
-                    perr[no] = type(e).__name__ + ": " + str(e)[:100]
-                    if "www.29cm.co.kr" in pf._BLOCKED: o[bk]["blocked"] = True; break
-            o[bk]["pages"] = pages; o[bk]["perr"] = perr
+    raw = erp_list()
+    if not isinstance(raw, list):
+        enc_out({"err": "목록 못 받음"}); return
+    g = collections.defaultdict(list)
+    for it in raw:
+        if isinstance(it, dict) and bkey(it.get("brand")):
+            g[bkey(it.get("brand"))].append(it)
+    for bk in ("b", "c", "a"):
+        bno, kws0 = HALL[bk]
+        items, qlog = {}, []
+        for kw in kws_from(g.get(bk, []), kws0[0]):
+            if left() < 200: break
+            try:
+                its, res = search(kw)
+            except Exception as e:
+                qlog.append([kw, "ERR " + type(e).__name__]); continue
+            n_h = 0
+            for it in its:
+                if isinstance(it, dict) and str(it.get("frontBrandNo")) == bno and re.fullmatch(r"\d{1,12}", str(it.get("itemNo") or "")):
+                    n_h += 1
+                    items.setdefault(str(it["itemNo"]), {k: v for k, v in it.items() if isinstance(v, (str, int, float, bool)) or v is None})
+            qlog.append([kw, res, len(its), n_h])
+            time.sleep(1.5)
+        o[bk] = {"qlog": qlog, "items": items}
+        pages, perr = [], {}
+        for no in list(items)[:120]:
+            if left() < 90: o[bk]["cut"] = True; break
+            try:
+                pages.append(page(no))
+            except Exception as e:
+                perr[no] = type(e).__name__ + ": " + str(e)[:100]
+                if "www.29cm.co.kr" in pf._BLOCKED: o[bk]["blocked"] = True; break
+        o[bk]["pages"] = pages; o[bk]["perr"] = perr
     o["secs"] = int(time.time() - T0)
     enc_out(o)
-
 
 if __name__ == "__main__":
     try:
