@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
+v1.81: (12/29 SKU 14차 · 정기 차례) 접속 막힌 사이트 다시 확인 — 브룩스 한국(연결 안 됨)·언더아머 한국·영국·독일(봇 확인 화면)·푸마 일본(403) 지금 이름·OLD_UA 그대로 막힘 · 브룩스 일본은 그대로 임시 휴점(HTTP 401 · 2월 초 다시 열 예정) · 못 받던 값 정리: 헌터 원더러 숏 일본·킨 원더 일본·우포스 Roam Thermo 여성 미국 뺌(그 나라 몰 목록에서 빠짐 — 12/22~23부터 HTTP 404) · 푸마 스웨이드 클래식 한국은 사이트맵에 그대로 있는데 페이지 404(12/23부터 — 다음 차례에 다시 · 한국 사이트맵의 다른 스웨이드는 해외에 없음) · 늘림: 오니츠카타이거 +2(멕시코 66 파라티·론쉽 3.0 → 12) · 캠퍼 +1(픽스 → 9 · 한국 정가가 읽힌 것만) · 미즈노 미국 칸 +4(스카이 9 여성·인스파이어 22 여성·하이퍼워프 프로·엘리트 — 미국 스타일 번호 cc_code) · 리벨리온 플래시 3 이름에서 '(남성)'을 뺌(한국 J1GC2536은 사이즈 22.5부터 — 남성 품번인지 확인 안 됨) · 블프 검사 모두 브랜드 가운데값의 0.93~1.18배 → 상품 313 → 316 · 값 +14 · −3 · 예상 시간: 오니츠카 묶음 값 30 → 36(약 400초 — 쇼피파이 줄 바닥 약 521초 안 · 쇼피파이 값은 안 늘림) · 상품 설정이 바뀌어 병합 뒤 첫 실행은 해외 정가 전체 받기
 v1.80: (12/28 대표 지시 '국내 SKU 계속 늘려주세요') 메종키츠네 품번 꼴 넓힘 — 임시 시험 157·158차(GitHub 서버 · ERP 품번·결과는 암호화): 읽는 브랜드 남은 빈칸 중 메종키츠네 일부는 가운데가 CF + 영문 2자인 카페 키츠네 꼴(스타일 = 영문 2 + 숫자 3 + CF + 영문 2 + 숫자 4)이라 SKU_BRANDS rx(가운데 영문 2자)에 안 맞아 '품번 모양이 다름'으로 한 번도 묻지 않았음 → 가운데 CF를 더 받음((?:CF)? — 국내 공식몰 상품 페이지 품번 지도 mk_pages에 있는 꼴만 · 지도 예 OM051CFKT1181-P190 · OW481CFWW9000-P100 · 지도 품번 중 새로 맞는 것은 이 꼴 5개뿐 · 지도에 없는 꼴(가운데 영문 3자·CF 아닌 4자)은 예전처럼 묻지 않음 — 독립 검토 12/28) · 묻는 길·지도·사이트맵 7일 확인은 그대로(지도에 이 스타일 페이지가 있으면 그 정가, 지도·사진·주소 이름 어디에도 없으면 7일 확인 — 7일째 국내 공식 판매 없음) · 옛 길(지도가 다 모이지 않은 날)의 '그림 이름에 품번 꼴이 없는 상품' 판단(_mk_index)은 그대로 둠(넓히면 옛 길 모델 단위 값을 더 빨리 정하는 쪽이라 — 옛 길은 없는 색상을 늘 답 없음으로 · 이 꼴 그림은 일반 꼴(스타일-색상)로 이미 스타일을 읽음)
 v1.79: (12/23 대표 지시 '국내 SKU 계속 늘려주세요' · 대표 결정 11/23 '2가' — 같은 모델 다른 색상의 국내 정가) 캠퍼 국내 모델 단위 채우기 — 임시 시험 130·131차(GitHub 서버 · ERP 품번·결과는 암호화): 캠퍼 국내 빈칸은 전 사이즈 품절 색상(상품 자료에 사이즈·가격 없음)이거나 한국 사이트맵에 없는 색상 → 그 색상 값이 이렇게 없으면(_sku_fetch mq · 캠퍼는 __unread__·__smiss__) 한국 사이트맵 색인의 같은 모델 색상 페이지를 모두(CAMPER_MDL_MAX 10개까지) 받아(_camper_model) ① 그 색상 상품 자료 정가(camper_price — 일부 사이즈만 할인이어도 정가는 한 가지) ② 페이지 상품 자료의 같은 모델 다른 색상(brandProducts — id = 품번 · 원화 · 사이즈별 가격 아님 · 할인 전 값) ③ 받아 둔 국내 색상 정가(_CAMPER_KNOWN — 대표 상품·SKU · 이전 값 포함)가 모두 같고(0.5% 안) 상품 이름(품절 색상 포함)이 한 가지일 때 모델 상품(id s-camper-model-모델 · code = 모델 · m.KR.lvl "model" — ERP 규칙 ②) · 정가가 갈리거나 이름이 둘 이상이면 안 씀(같은 모델 번호에 이름·정가가 다른 색상이 있음 — 131차 진단: 한 모델 번호 안에 다른 상품 줄(이름이 다름)이 섞이고 정가도 다름 · 품절 색상만 이름이 다른 모델은 그 색상을 채우지 않음) · 전 사이즈 품절·판매 끝·없어진 페이지(넘김 없이 404·410)·다른 색상으로 넘어간 페이지는 값 셈에서 뺌 · 제대로 읽은 색상 페이지가 하나도 없거나 덜 끝난 색인·색상 10개 넘음이면 그날 안 정함 · 값은 있는데 정가를 확실히 못 읽는 색상(원화 아님·사이즈별 가격 포함)이 있으면 안 씀 · 같은 일감에서 받은 페이지는 다시 받지 않음 · 모델 차례는 12/30까지 매일(mfill_until — 첫 채우기를 빨리 · 그 뒤는 SKU_MFILL_DAYS 7일 · 모델 상품이 생기면 그 상품 차례로만 다시 받음) · 전 사이즈 품절 색상 페이지는 미확인(국내 몰에 있음 — 전에는 오류로 앞 상태) · 사이트맵 7일 확인은 그대로(모델 값이 덮는 색상은 꼬리표·상태를 달지 않음 — 예전 모델 단위와 같게 · 7일 확인의 색인 확인 품번에서 모델 상품은 뺌 — 색상 품번 색인이라) · 독립 검토 12/23 반영.
 v1.78: (12/23 대표 지시 '국내 SKU 계속 늘려주세요') 임시 시험 123~127차(GitHub 서버 · ERP 품번·결과는 암호화)로 읽는 브랜드 남은 빈칸을 품번별로 다시 진단 — ① 모델 단위 브랜드(언더아머 — 파일 상품 code = 모델 번호)는 파일에 남은 모델 상품의 kr_status "none"을 ERP가 목록 색상 품번(모델 번호-색상)으로 맞출 길이 없어(ERP 규칙 ① code 같음 · ②는 한국 모델 단위 값이 있을 때만) '국내 공식 판매 없음'인 품번이 빈칸으로 셈 → 그 색상 품번도 kr_none 꼬리표로(목록 품번이 곧 파일 code인 것은 예전처럼 kr_status만) · ② 젠틀몬스터 품번 꼴에 모델 이름 속 '-'('모델-번호-색상' 꼴 — 사이트맵 주소 이름은 기호를 뺀 글자로 대조)도 — 전에는 '품번 모양이 다름'으로 묻지 않음(임시 시험 124차: 국내 공식몰 정가 읽힘) · ③ 수부 29CM 검색어에 브랜드 이름('수부 품번' — 품번만으로는 다른 브랜드 상품 48개로 쪽이 꽉 차 '없음'을 못 정함 · 받아 둔 29CM 값 품번은 그대로 찾음 · '판매처 모두 없음' 전에 받아 둔 수부 품번 2개까지 같은 꼴로 검색해 나와야 — _r29_brand_alive · 수부 검색 결과는 29CM 품번 검색 확인(_RETAIL_SEEN·_retail_alive)에 안 씀 · 독립 검토 12/23) · 시험해 보고 안 바꾼 것: 캠퍼 품절 색상(상품 자료에 사이즈·가격 없음 — 같은 모델 다른 색상 정가는 같은 페이지 brandProducts에 있으나 캠퍼 모델 단위 채우기는 다음 차례) · 팀버랜드 상품 주소 404(robots.txt 사이트맵이 localhost · 검색은 품번과 상관없는 목록 — 미확인 그대로) · 크록스 모델 페이지에 상품 자료가 없는 화면(없는 상품인지 화면 꼴 바뀜인지 못 가름 — 답 없음 그대로) · 반스 29CM 이름 품번 끝 한 글자 다름(같은 상품인지 몰라 미확인) · 라코스테 같은 색상이 두 시즌 정가(모델 값 안 씀 그대로) · 컨버스 공식몰 검색 '결과 없음' 글은 숨김 칸에 늘 있음(결과 고리가 없을 때만 깨끗한 결과 없음 — 그대로)
@@ -1089,8 +1090,7 @@ PRODUCTS = [
     # v1.25 SKU 2차 — 코오롱몰 목록 화면 품번(상품 이름 끝) ∩ 일본 쇼피파이(11/21 정가 읽기 확인 · 미국·영국 몰은 새 시즌 상품을 새 품번 HF…·HA…로 바꿔 같은 품번 없음 · 영국은 MFS9135WWU만)
     # 블프 검사(한국 정가 ÷ (현지 정가 × 11/20 환율)): 일본 0.87~1.14(기존 헌터 가운데값 0.93의 0.94~1.23배) · 영국 0.93(가운데값 0.95) — 모두 1.25배 안
     {"id": "hunter-wandershort", "cat": "boot", "brand": "헌터", "name": "인트레피드 원더러 숏 스노 부츠", "code": "UFS7119WWU", "src": "page", "hint": "ufs7119wwublk", "urls": {
-        "KR": "https://www.kolonmall.com/Brands/HUNTER/Product/K1792133875939070BK01",
-        "JP": "https://hunterboots.co.jp/products/ufs7119wwu-blk.json"}},
+        "KR": "https://www.kolonmall.com/Brands/HUNTER/Product/K1792133875939070BK01"}},   # v1.81 JP 뺌: 일본 몰에서 빠짐(12/23부터 HTTP 404 · 12/29 일본 products.json에 원더러 없음)
     {"id": "hunter-wandertall", "cat": "boot", "brand": "헌터", "name": "인트레피드 원더러 톨 스노 부츠", "code": "UFT7120WWU", "src": "page", "hint": "uft7120wwublk", "urls": {
         "KR": "https://www.kolonmall.com/Brands/HUNTER/Product/K1792133666918092BK01",
         "JP": "https://hunterboots.co.jp/products/uft7120wwu-blk.json"}},
@@ -1387,8 +1387,7 @@ PRODUCTS = [
     {"id": "keen-wander", "cat": "shoe", "brand": "킨(KEEN)", "name": "원더(남성 · 블랙)", "code": "1033146", "src": "page", "hint": "wander", "urls": {
         "KR": "https://www.keenfootwear.kr/goods/goods_view.php?goodsNo=1000000860",
         "GB": "https://www.keenfootwear.co.uk/products/mens-wander-black-magnet.json",
-        "DE": "https://www.keenfootwear.de/en/products/mens-wander-black-magnet.json",
-        "JP": "https://www.keenfootwear.jp/products/mens-wander-black-magnet.json"}},   # 미국 140달러는 비율 1.279(가운데값 1.005의 1.27배 · 할인 표시 없음) — 블프 할인가로 보여 뺌, 블프 뒤 차례에(11/21)
+        "DE": "https://www.keenfootwear.de/en/products/mens-wander-black-magnet.json"}},   # v1.81 JP 뺌: 일본 몰에서 남성 블랙/마그넷이 빠짐(12/22부터 HTTP 404 · 12/29 일본 목록에 남성 원더는 사파리/블랙뿐 — 색이 다름) · 미국 140달러는 비율 1.279(가운데값 1.005의 1.27배 · 할인 표시 없음) — 블프 할인가로 보여 뺌, 블프 뒤 차례에(11/21)
     {"id": "keen-roamwp", "cat": "shoe", "brand": "킨(KEEN)", "name": "롬 워터프루프(남성 · 블랙)", "code": "1032758", "src": "page", "hint": "roam waterproof",
      "urls": _keen("1000000890", "mens-roam-waterproof-black-black")},
     {"id": "keen-seek", "cat": "shoe", "brand": "킨(KEEN)", "name": "시크(남성 · 사파리/블랙)", "code": "1032315", "src": "page", "hint": "seek",
@@ -1441,8 +1440,8 @@ PRODUCTS = [
      "urls": _oofos("1000000148", "mens-oocoozie-thermo-mule-black")},   # 11/21 미국 할인 중($119.95 → $95.96)
     {"id": "oofos-roamthermo", "cat": "shoe", "brand": "우포스", "name": "Roam Thermo 방한화(남성 · 블랙)", "code": "5388", "cc_code": {"KR": "5388 Black"}, "src": "page", "hint": "roam thermo",
      "urls": {"KR": _oofos("1000000145", "mens-roam-thermo-black")["KR"]}},   # v1.73 US 뺌: 미국 몰에서 남성 블랙이 빠짐(12/15부터 HTTP 404 · 12/22 미국 목록에 남성은 알파인 모스 5388BKALPMO뿐 — 한국 블랙과 색이 다름)
-    {"id": "oofos-roamthermow", "cat": "shoe", "brand": "우포스", "name": "Roam Thermo 방한화(여성 · 블랙)", "code": "5378", "cc_code": {"KR": "5378 Black", "US": "5378BLACK"}, "src": "page", "hint": "roam thermo",
-     "urls": _oofos("1000000149", "womens-roam-thermo-black")},   # 여성은 모델 번호가 다름(남성 5388) · 11/21 미국 할인 중($139.95 → $111.96)
+    {"id": "oofos-roamthermow", "cat": "shoe", "brand": "우포스", "name": "Roam Thermo 방한화(여성 · 블랙)", "code": "5378", "cc_code": {"KR": "5378 Black"}, "src": "page", "hint": "roam thermo",
+     "urls": {"KR": _oofos("1000000149", "womens-roam-thermo-black")["KR"]}},   # 여성은 모델 번호가 다름(남성 5388) · v1.81 US 뺌: 미국 몰에서 여성 Roam Thermo가 빠짐(12/22부터 HTTP 404 · 12/29 미국 목록에 Roam은 남성 Thermo 알파인 모스·Ripstop뿐)
     {"id": "oofos-posh", "cat": "sandal", "brand": "우포스", "name": "OOmega Posh 뮬(여성 · 블랙)", "code": "5374", "cc_code": {"KR": "5374 Black", "US": "5374BLACK"}, "src": "page", "hint": "posh",
      "urls": _oofos("1000000153", "womens-oomega-posh-mule-black")},   # 11/21 미국 할인 중($139.95 → $111.96)
     {"id": "oofos-sherpa", "cat": "sandal", "brand": "우포스", "name": "OOcoozie Sherpa 뮬(여성 · 블랙)", "code": "5277", "cc_code": {"KR": "5277 Black", "US": "5277BLACK"}, "src": "page", "hint": "sherpa",
@@ -1956,6 +1955,15 @@ PRODUCTS = [
         "KR": "https://www.onitsukatiger.com/kr/ko-kr/product/tai-chi-nm/1183a913.100",
         "GB": "https://www.onitsukatiger.com/gb/en-gb/tai-chi-nm/p/1183a913-100.html",
         "DE": "https://www.onitsukatiger.com/de/de-de/tai-chi-nm/p/1183a913-100.html"}},   # 340,000원 · £275 · €300
+    # v1.81 SKU 14차(12/29) — 오니츠카 +2(→ 12): 12/22 13차 후보 중 정가 읽기 OK였던 둘(12/29 GitHub 서버 다시 확인) · 블프 검사 오니츠카 가운데값 대비 영국 1.02·1.17배 · 독일 1.02·1.18배
+    {"id": "ot-mexico66paraty", "cat": "shoe", "brand": "오니츠카타이거", "name": "멕시코 66 파라티", "code": "1183A437.200", "src": "page", "hint": "mexico 66 paraty", "urls": {
+        "KR": "https://www.onitsukatiger.com/kr/ko-kr/product/mexico-66-paraty/1183a437.200",
+        "GB": "https://www.onitsukatiger.com/gb/en-gb/mexico-66-paraty/p/1183a437-200.html",
+        "DE": "https://www.onitsukatiger.com/de/de-de/mexico-66-paraty/p/1183a437-200.html"}},   # 160,000원 · £120 · €130
+    {"id": "ot-lawnship3", "cat": "shoe", "brand": "오니츠카타이거", "name": "론쉽 3.0", "code": "1183A568.100", "src": "page", "hint": "lawnship 3.0", "urls": {
+        "KR": "https://www.onitsukatiger.com/kr/ko-kr/product/lawnship-3.0/1183a568.100",
+        "GB": "https://www.onitsukatiger.com/gb/en-gb/lawnship-3.0/p/1183a568-100.html",
+        "DE": "https://www.onitsukatiger.com/de/de-de/lawnship-3.0/p/1183a568-100.html"}},   # 200,000원 · £130 · €140
     # 미즈노 SKU 4차(11/21) — +5
     # 미즈노(SKU 4차 11/21 · 판정 브랜드 첫 해외 정가 · 감시 브랜드 '미즈노' · CHK_CUR JPY): 한국 kor.mizuno.com(카페24) · 일본 jpn.mizuno.com · 미국 usa.mizuno.com(빅커머스)
     # 읽기: 한국 = JSON-LD sku가 카페24 번호라 이름(hint) + 페이지 '모델' 칸 글로벌 품번(code_in_page) · 블프 판매가면 v1.27 cafe24_id_list(소비자가 칸 span_product_price_custom
@@ -2006,21 +2014,29 @@ PRODUCTS = [
     # v1.73 SKU 13차(12/22) — 미즈노 +6(→ 13): 한국 상품 번호는 Firecrawl 검색으로 주소만 찾음(검색 4번 · 8크레딧 · 한국몰 검색 결과·분류 화면은 화면 스크립트라 상품 번호가 HTML에 없음) ·
     #   한국 페이지 '모델' 칸 품번(code_in_page)·일본 attgrp/{품번} GitHub 서버 정가 읽기 · 한국은 기간 할인 중(12/07~1/1 — v1.49 C24_DISC로 소비자가 칸) ·
     #   블프 검사 미즈노 한국↔일본 가운데값 대비 0.85~1.07배 · 미국은 빅커머스 스타일 번호를 확인 못 해 뺌(스카이 프라임 남성 411625 $200 — 다음 차례에 확인)
-    {"id": "mizuno-rebellionflash3", "cat": "shoe", "brand": "미즈노", "name": "웨이브 리벨리온 플래시 3(남성)", "code": "J1GC2536", "src": "page", "hint": "wave rebellion flash 3", "code_in_page": True, "urls": {
+    #   v1.81 SKU 14차(12/29) 미국 칸 +4(스카이 9 여성·인스파이어 22 여성·하이퍼워프 프로·하이퍼워프 엘리트): 미국 사이트맵(xmlsitemap.php)의 상품 주소 → 페이지 JSON-LD 스타일 번호(cc_code) ·
+    #     GitHub 서버 정가 읽기(빅커머스 할인 전 칸 · 모두 할인 중) · 블프 검사 미즈노 한국↔미국 가운데값 0.80 대비 0.93~1.05배 ·
+    #     리벨리온 플래시 3은 일본에 같은 이름 품번이 셋(J1GC2535 사이즈 24.5부터 · J1GC2536 22.5부터 · J1GC2537)이라 미국 남성 411524는 J1GC2535와 짝으로 보이고(사이즈로 짐작) 한국 J1GC2536과 같은 상품인지 확인 안 돼 미국 칸 안 넣음 ·
+    #     스카이 프라임은 미국 사이트맵에 없음 · 네오 젠 2는 미국에 라이프스타일 팩 페이지뿐
+    {"id": "mizuno-rebellionflash3", "cat": "shoe", "brand": "미즈노", "name": "웨이브 리벨리온 플래시 3", "code": "J1GC2536", "src": "page", "hint": "wave rebellion flash 3", "code_in_page": True, "urls": {
         "KR": "https://kor.mizuno.com/product/wave-rebellion-flash-3/11323/",
         "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GC2536/"}},   # 199,000원(지금 159,200) · ¥20,900
-    {"id": "mizuno-wavesky9w", "cat": "shoe", "brand": "미즈노", "name": "웨이브 스카이 9(여성)", "code": "J1GD2502", "src": "page", "hint": "wave sky 9", "code_in_page": True, "urls": {
+    {"id": "mizuno-wavesky9w", "cat": "shoe", "brand": "미즈노", "name": "웨이브 스카이 9(여성)", "code": "J1GD2502", "cc_code": {"US": "411532"}, "src": "page", "hint": "wave sky 9", "code_in_page": True, "urls": {
         "KR": "https://kor.mizuno.com/product/wave-sky-9-w/11350/",
-        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GD2502/"}},   # 189,000원(지금 151,200) · ¥19,800
-    {"id": "mizuno-inspire22w", "cat": "shoe", "brand": "미즈노", "name": "웨이브 인스파이어 22(여성)", "code": "J1GD2644", "src": "page", "hint": "wave inspire 22", "code_in_page": True, "urls": {
+        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GD2502/",
+        "US": "https://usa.mizuno.com/running-wave-sky-9-womens"}},   # 189,000원(지금 151,200) · ¥19,800 · v1.81 미국 $180(지금 $124.95) — 여성 보통 폭 411532(D 폭은 다른 페이지) · 미국 페이지 이름·성별로 대응 · 한국·일본·미국 정가가 남성과 같음
+    {"id": "mizuno-inspire22w", "cat": "shoe", "brand": "미즈노", "name": "웨이브 인스파이어 22(여성)", "code": "J1GD2644", "cc_code": {"US": "411558"}, "src": "page", "hint": "wave inspire 22", "code_in_page": True, "urls": {
         "KR": "https://kor.mizuno.com/product/wave-inspire-22-w/11363/",
-        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GD2644/"}},   # 169,000원(지금 135,200) · ¥16,500
-    {"id": "mizuno-hyperwarppro", "cat": "shoe", "brand": "미즈노", "name": "하이퍼워프 프로", "code": "J1GC2689", "src": "page", "hint": "hyperwarp pro", "code_in_page": True, "urls": {
+        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GD2644/",
+        "US": "https://usa.mizuno.com/running-wave-inspire-22-womens"}},   # 169,000원(지금 135,200) · ¥16,500 · v1.81 미국 $150(지금 $104.95) — 여성 보통 폭 411558(D 폭은 다른 페이지) · 미국 페이지 이름·성별로 대응 · 한국·일본·미국 정가가 남성과 같음
+    {"id": "mizuno-hyperwarppro", "cat": "shoe", "brand": "미즈노", "name": "하이퍼워프 프로", "code": "J1GC2689", "cc_code": {"US": "411588"}, "src": "page", "hint": "hyperwarp pro", "code_in_page": True, "urls": {
         "KR": "https://kor.mizuno.com/product/hyperwarp-pro/12337/",
-        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GC2689/"}},   # 249,000원(지금 199,200) · ¥30,800
-    {"id": "mizuno-hyperwarpelite", "cat": "shoe", "brand": "미즈노", "name": "하이퍼워프 엘리트", "code": "J1GC2671", "src": "page", "hint": "hyperwarp elite", "code_in_page": True, "urls": {
+        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GC2689/",
+        "US": "https://usa.mizuno.com/running-hyperwarp-pro-unisex"}},   # 249,000원(지금 199,200) · ¥30,800 · v1.81 미국 $250(지금 $199.95) — 공용 411588
+    {"id": "mizuno-hyperwarpelite", "cat": "shoe", "brand": "미즈노", "name": "하이퍼워프 엘리트", "code": "J1GC2671", "cc_code": {"US": "411591"}, "src": "page", "hint": "hyperwarp elite", "code_in_page": True, "urls": {
         "KR": "https://kor.mizuno.com/product/hyperwarp-elite/11319/",
-        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GC2671/"}},   # 279,000원(지금 223,200) · ¥29,700
+        "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GC2671/",
+        "US": "https://usa.mizuno.com/running-hyperwarp-elite-unisex"}},   # 279,000원(지금 223,200) · ¥29,700 · v1.81 미국 $275(지금 $219.95) — 공용 411591(엘리트 2 411637은 다른 상품)
     {"id": "mizuno-skyprime", "cat": "shoe", "brand": "미즈노", "name": "미즈노 스카이 프라임(남성)", "code": "J1GM2650", "src": "page", "hint": "sky prime", "code_in_page": True, "urls": {
         "KR": "https://kor.mizuno.com/product/mizuno-sky-prime/12357/",
         "JP": "https://jpn.mizuno.com/ec/disp/attgrp/J1GM2650/"}},   # 239,000원(지금 191,200) · ¥24,200
@@ -2042,6 +2058,10 @@ PRODUCTS = [
     {"id": "camper-drift-trail", "cat": "shoe", "brand": "캠퍼", "name": "드리프트 트레일 비브람(남성)", "code": "K100864-007", "src": "page", "urls": _camper("men", "drift_trail_vibram", "K100864-007")},   # 378,000원 · $205 · £155 · 170€
     {"id": "camper-brutus-sandal", "cat": "sandal", "brand": "캠퍼", "name": "브루투스 샌들(남성)", "code": "K100775-014", "src": "page", "urls": _camper("men", "brutus_sandal", "K100775-014")},   # 308,000원 · $165 · £130 · 140€
     {"id": "camper-karst-w", "cat": "shoe", "brand": "캠퍼", "name": "카르스트(여성)", "code": "K201439-005", "src": "page", "urls": _camper("women", "karst", "K201439-005")},   # 368,000원 · $199 · £160 · 175€
+    # v1.81 SKU 14차(12/29) — 캠퍼 +1(→ 9): 나라별 products.xml 같은 품번(한국 926 · 다섯 나라 모두 184) 중 대표 모델 6개 정가 읽기 시험 → 한국 정가가 읽힌 픽스만
+    #   (비틀 18751-048 · 밀 1978 A500002-002 · 트윈스 K100633-029 · 월든 K100633-019 · 페우 패스 K100885-004는 한국 사이즈별 값이 없거나 여러 가지 — 겨울 세일 뒤 다시) ·
+    #   한국 정가 ÷ 현지 정가 × 환율: 미국 1.40 · 영국 1.47 · 독일 1.58(캠퍼 가운데값 1.38·1.44·1.55의 1.02배) · 일본은 사이즈 값 없음
+    {"id": "camper-pix", "cat": "shoe", "brand": "캠퍼", "name": "픽스(남성)", "code": "K100360-032", "src": "page", "urls": _camper("men", "pix", "K100360-032")},   # 338,000원(지금 236,600) · $180 · £135 · 150€
     # 스투시 — 상시 베이직·스톡 라인(같은 스타일 번호가 다섯 나라 몰에 모두 있는 것 · 블랙 5 · 서멀은 본) · 상시 상품도 해마다 스타일 번호가 바뀔 수 있음(주 1회 SKU 차례에서 새 번호로)
     {"id": "stussy-basic-tee", "cat": "top", "brand": "스투시", "name": "베이직 스투시 반팔 티(블랙)", "code": "1905000-BLAC", "src": "page", "urls": _stussy("1905000-basic-stussy-tee-black")},   # 75,000원 · $45 · £50 · 50€ · ¥9,900
     {"id": "stussy-basic-ls-tee", "cat": "wear", "brand": "스투시", "name": "베이직 스투시 긴팔 티(블랙)", "code": "1995000-BLAC", "src": "page", "urls": _stussy("1995000-basic-stussy-ls-tee-black")},   # 95,000원 · $55 · £60 · 60€ · ¥11,000
