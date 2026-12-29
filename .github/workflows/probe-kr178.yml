@@ -1,13 +1,13 @@
-name: probe-kr177
+name: probe-kr178
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 177차 톰브라운 변형 품번 꼴(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 178차 톰브라운 한국 몰 읽기 확인(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe177.py
+      - probe178.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr177.yml
+      - .github/workflows/probe-kr178.yml
 
 permissions:
   contents: read
@@ -45,4 +45,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe177.py
+          python probe178.py
