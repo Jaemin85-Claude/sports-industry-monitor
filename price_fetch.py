@@ -3571,7 +3571,7 @@ SKU_BRANDS = {
              "smk_cm": r"^\d{4,7}[A-Z]?-[A-Z]{2,5}$"},
     "수부": {"slug": "subu", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z]{2}-\d{2,3}$", "r29": ("SUBU", "7815", ("29CM",)), "r29_q": lambda q: f"수부 {q}"},   # v1.78 29CM 검색어에 브랜드 이름(품번만으로는 다른 브랜드 상품 48개로 쪽이 꽉 차 '없음'을 못 정함 — '수부 품번'은 그 브랜드관 상품만 · 받아 둔 29CM 값 품번은 그대로 찾음 · 12/23 임시 시험 125차)
     "리바이스": {"slug": "levis", "cc": ("KR",), "q": _seg1, "rx": r"^\d{5}-\d{4}$", "idx": True, "mfill": True},   # v1.68 국내 공식몰 같은 스타일 색상 정가가 모두 같으면 모델 단위(아미와 같은 길 · 원단 판단 없음)
-    "톰브라운": {"slug": "thombrowne", "cc": ("KR",), "q": _tb_key, "rx": r"^[A-Z]{3,4}\d{2,3}[A-Z]-[0-9A-Z]{5}-[A-Z]{2,3}$", "idx": True, "smwait": "kr"},   # v1.83 브랜드 한국 몰(쇼피파이 ko-kr) 목록 값 — 묻는 열쇠 = 스타일-원단(_tb_key) · 목록 품번 '스타일-원단-색상 약자'(MKC160A-00014-NV) = 변형 품번 '스타일-원단-색상 숫자-사이즈'의 색상 이름(TB_COL) · 색상 단위 · 원단이 다르면 다른 상품(모델 단위 채우기 없음) · 스타일-원단이 목록 전체에 없으면 사이트맵 7일 확인(단톤·이자벨마랑과 같게 · 독립 검토 12/29)
+    "톰브라운": {"slug": "thombrowne", "cc": ("KR",), "q": _tb_key, "rx": r"^[A-Z]{3,4}\d{2,3}[A-Z]-[0-9A-Z]{5}-[A-Z]{2,3}$", "idx": True, "smwait": "kr"},   # v1.83 브랜드 한국 몰(쇼피파이 ko-kr) 목록 값 — 묻는 열쇠 = 스타일-원단(_tb_key) · 목록 품번 '스타일-원단-색상 약자'(ABC123A-00000-NV 꼴) = 변형 품번 '스타일-원단-색상 숫자-사이즈'의 색상 이름(TB_COL) · 색상 단위 · 원단이 다르면 다른 상품(모델 단위 채우기 없음) · 스타일-원단이 목록 전체에 없으면 사이트맵 7일 확인(단톤·이자벨마랑과 같게 · 독립 검토 12/29)
     "락포트": {"slug": "rockport", "cc": ("KR",), "q": _sku_model, "rx": r"^[A-Z]{1,2}\d{4,5}(?:-[A-Z]{1,2})?$", "kr_official": True, "art": "ROCKPORT", "smk": "ROCKPORT", "smk_cut": True},   # v1.56 공식 수입사몰 → 그랜드스테이지·ABC마트 → 슈마커 플러스
     "젠틀몬스터": {"slug": "gm", "cc": ("KR",), "q": lambda c: c, "rx": r"^[A-Z][A-Z0-9.]{1,15}(?:-[0-9A-Z]{1,4}){1,2}$", "idx": True, "smwait": "kr"},   # v1.78 모델 이름에 '-'가 든 꼴('모델-번호-색상' — 사이트맵 열쇠는 기호를 뺀 글자 · 12/23 임시 시험 124차)도
     # v1.51 캠퍼 = 국내 공식몰 한국 상품 사이트맵(_camper_index · camper_price) · 팀버랜드 = 국내 공식몰 /product/{품번}(timberland_price)
@@ -3853,7 +3853,7 @@ TB_COL = {("100", "화이트"): "WH", ("415", "네이비"): "NV", ("001", "블�
 
 
 def _tb_var(v):
-    """v1.83 톰브라운 한국 몰 변형 하나 → 목록 품번 꼴 '스타일-원단-색상 약자'(MKC160A-00014-415-2 · 색상 네이비 → MKC160A-00014-NV — 대표 상품 품번 꼴) ·
+    """v1.83 톰브라운 한국 몰 변형 하나 → 목록 품번 꼴 '스타일-원단-색상 약자'(ABC123A-00000-415-2 · 색상 네이비 → ABC123A-00000-NV — 꼴 보기) ·
     변형 품번 꼴이 다르면 ''(품번 없는 상품 — 덜 끝난 색인 · '없음'을 정하지 않음) · 표에 없는 색상 이름은 '#색상 숫자'(이 스타일·원단이 국내 몰에 있다는 표시만)"""
     m = re.fullmatch(r"([A-Z]{3,4}\d{2,3}[A-Z])-([0-9A-Z]{5})-(\d{3})(?:-[0-9A-Z./()-]{1,24})?", _sku_norm(v.get("sku")))   # 사이즈 O/S·7-8HOX(35-36) 꼴 · 스타일 FDSF77C 꼴도(12/29 임시 시험 177차 — 한국 몰 4,909개 중 802개가 이 꼴)
     if not m:
@@ -3869,15 +3869,15 @@ SHOP_KR_ROUND = {"톰브라운": 1000}   # v1.83 한국 가격표 값은 1,000�
 def _tb_cat(t):
     """v1.83 톰브라운 쇼피파이 product_type(MFCS-SNEAKER · MRWP-SPORT COAT …) → 분류"""
     t = str(t or "").upper()
-    if re.search(r"BOOT", t):
+    if re.search(r"\bBOOTS?\b", t):
         return "boot"
     if re.search(r"SNEAKER|SHOE|LOAFER|DERBY|OXFORD|BROGUE|BALLERINA|MULE|SLIPPER", t):
         return "shoe"
     if re.search(r"SANDAL|SLIDE", t):
         return "sandal"
-    if re.search(r"BAG|TOTE|BACKPACK|POUCH|WALLET|CARD|CASE|LUGGAGE|BRIEFCASE", t):
+    if re.search(r"BAG|TOTE|BACKPACK|POUCH|WALLET|CARD(?!IGAN)|\bCASE|LUGGAGE|BRIEFCASE", t):   # 카디건(CARDIGAN)은 옷(독립 검토 12/29)
         return "bag"
-    if re.search(r"\bHAT\b|CAP|BEANIE", t):
+    if re.search(r"\bHATS?\b|\bCAPS?\b|BEANIE", t):
         return "hat"
     return "wear"
 
@@ -4984,7 +4984,7 @@ def _keen_kr_index(want=None, stop=None):
 
 
 def _shop_kr_index(brand, stop=None):
-    """v1.45 한국 쇼피파이 몰(스투시·아미) 상품 목록 → {스타일(품번 첫 '-'·'.' 앞): [{url, title, vs: [(품번, 판매가, compare_at)]}]} — 요청은 목록 쪽만
+    """v1.45 한국 쇼피파이 몰(스투시·아미) 상품 목록 → {스타일(품번 첫 '-'·'.' 앞 — v1.83 톰브라운은 스타일-원단 SHOP_KR_KEY): [{url, title, vs: [(품번, 판매가, compare_at)], type}]} — 요청은 목록 쪽만
     (정가는 목록 값 — 상품마다 다시 받지 않음) · 목록에는 통화 칸이 없어 첫 상품 .json의 통화(price_currency)·값이 목록과 같아야 씀(쇼피파이 마켓이 서버 나라 통화로 보여 주지 않게)"""
     base, pre, lim = SHOP_KR[brand][:3]
     ps = _shop_all(base + pre, pages=(SHOP_KR[brand][3] if len(SHOP_KR[brand]) > 3 else 12) if lim else SHOP_KR_PAGES, lim=lim, stop=stop)   # v1.83 몰마다 쪽 한도(톰브라운 30)
