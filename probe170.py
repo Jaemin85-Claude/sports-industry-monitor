@@ -1,4 +1,4 @@
-# 임시 시험(병합 안 함 · PR 전에 지움): 169차 — v1.82 아크테릭스 사진 모델 길 실제 ERP 품번 시험(암호화)(결과는 암호화)
+# 임시 시험(병합 안 함 · PR 전에 지움): 170차 — v1.82 검토 반영 뒤 단톤·아크테릭스 실제 ERP 품번 시험(암호화)(결과는 암호화)
 # 우리 봇 이름(price_fetch get) · robots.txt 준수 · 봇 확인 화면이면 멈춤(우회 없음) · 결과는 암호화해서만 찍음(ERP 품번·브랜드 구성이 공개 로그에 남지 않게)
 import base64, collections, json, os, re, subprocess, sys, tempfile, time, traceback, urllib.parse, zlib
 import price_fetch as pf
@@ -136,10 +136,12 @@ def main():
     if not isinstance(raw, list):
         enc_out({"err": "목록 못 받음"}); return
     out = {"n_raw": len(raw)}
-    try:
-        out["arc"] = run_brand(raw, None, "아크테릭스", only_q="10065")
-    except Exception:
-        out["arc"] = {"err": traceback.format_exc()[-1500:]}
+    for nm, fn in (("danton", lambda: run_brand(raw, None, "단톤")), ("arc", lambda: run_brand(raw, None, "아크테릭스", only_q="10065")),
+                   ("arc_all", lambda: run_brand(raw, None, "아크테릭스"))):
+        try:
+            out[nm] = fn()
+        except Exception:
+            out[nm] = {"err": traceback.format_exc()[-1500:]}
     out["secs"] = int(time.time() - t0)
     enc_out(out)
 

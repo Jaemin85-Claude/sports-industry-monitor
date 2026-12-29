@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 sports-industry-monitor — Phase 11: 해외 정가 (나라별 브랜드 대표 상품 소비자가)
-v1.82: (12/29 대표 지시 '국내 SKU 계속 늘려주세요') 임시 시험 163~168차(GitHub 서버 · ERP 품번·결과는 암호화) — ① 단톤 국내 SKU(새 브랜드 · ERP 표기 DANTON) = 브랜드 한국 경로(danton.com/en-kr 쇼피파이 · 원화 — 국내 공식 판매처 표 D · 이자벨마랑과 같은 길) 상품 목록 전체(_dt_index · 12/29 상품 193개 · 끝까지 받음)의 상품 설명 속 스타일 품번('#DT-A0702 WLX' 꼴 — DT-글자 1 + 숫자 4 · 옛 꼴 JD-2540) · 목록 품번 = 스타일 + '-' + 색상 약자(DT-A0702-BK 꼴) → 색상 약자 표 DT_COL(BK=Black·IR=Iron·OW=Oyster White·SBG=Sand Beige 등 확실한 약자만)의 색상을 가진 상품의 목록 값(_dt_pick — 그 색상 사이즈 정가가 모두 같고 · 같은 스타일 품번 상품이 여럿(원단이 다른 상품 — 12/29 DT-A0702 = 578,000 · 562,000 · DT-B0282 = 242,000 3개 · 227,000)이면 그 색상을 가진 상품이 하나이거나 정가가 모두 같을 때만) · 세일 상품(태그 Sale_… — 이 몰은 할인 전 값 compare_at 없이 세일가만 보임 · 12/29 23개)·스타일 품번이 여럿인 상품이 그 색상을 가지면 미확인 · 모르는 약자는 미확인 · 그 스타일 상품에 그 색상도 그 색 낱말이 든 비슷한 이름('Black (White)' 등)도 없으면 국내 공식몰(목록 전체)에 없는 색상 · 목록에 없는 스타일은 사이트맵 7일 확인(smwait "kr" · 스타일 127개라 smmin 60 · 대표 결정 12/17 '7일 연속이면 빼기') · 옷·모자인데 스타일 품번이 없는 상품이 있으면 덜 끝난 색인(가방·잡화 26개는 품번이 없어 뺌 — ERP 가방 품번(이름 꼴)은 품번 모양이 달라 묻지 않음) · 통화(KRW)는 첫 상품 .json으로 확인 · ② 아크테릭스 한국 — 한국 품번(JSON-LD sku)은 다른 모델인데 이 페이지 색상 사진(이 상품 번호 폴더 /images/products/{번호}/…_X0000{모델}_…)이 이 모델 번호이고 색상 추가 금액이 모두 0인 페이지(_arc_img_model — 한국 몰이 글로벌 모델 두 개를 한 페이지에 묶음 · 버드 워드 토크 686721 = 한국 품번 AEQFU10979 · 24K BLACK 사진 F26_X000010065_)도 이 모델 페이지로 · ARC_KR_SEED에 10065 → 686721
+v1.82: (12/29 대표 지시 '국내 SKU 계속 늘려주세요') 임시 시험 163~169차(GitHub 서버 · ERP 품번·결과는 암호화) — ① 단톤 국내 SKU(새 SKU 브랜드) = 브랜드 한국 경로(danton.com/en-kr 쇼피파이 · 원화 — 이자벨마랑과 같은 길) 상품 목록 전체(_dt_index · 12/29 상품 193개 · 끝까지 받음)의 상품 설명 속 스타일 품번('#DT-A0702 WLX' 꼴 — DT-글자 1 + 숫자 4 · 옛 꼴 JD-2540) · 목록 품번 = 스타일 + '-' + 색상 약자(DT-A0702-BK 꼴) · 정가는 그 스타일 품번 상품이 모두 세일 아님·스타일 품번 하나이고 상품마다 정가가 한 가지이며 그 정가가 모두 같고, 색상 약자 표 DT_COL(확실한 약자만)의 색상을 가진 상품이 있을 때만(_dt_pick — 같은 스타일 품번에 원단이 다른 상품이 여럿이고 정가가 다르면(12/29 DT-A0702 = 578,000 · 562,000) 목록 품번에 원단이 없어 어느 상품인지 몰라 미확인) · 모르는 약자·그 색상이 없는 품번도 미확인(색상 이름 표기가 달라 틀릴 수 있어 색상 단위 '국내 공식 판매 없음'은 정하지 않음) · 세일 상품(태그 Sale_·Outlet 등 — 이 몰은 할인 전 값 compare_at 없이 세일가만 보임 · 12/29 23개)은 받아 둔 정가(_DT_KNOWN)가 있고 보이는 값이 그보다 높지 않을 때만 보이는 값을 지금 값으로(할인 가드가 받아 둔 정가를 지킴 · 첫 값은 세일가를 정가로 저장하지 않음) · 목록에 없는 스타일은 사이트맵 7일 확인(smwait "kr" · 스타일 127개라 smmin 60 · 대표 결정 12/17 '7일 연속이면 빼기') · 옷·모자·잡화인데 스타일 품번이 없는 상품이 있으면 덜 끝난 색인 · 품번 없는 가방(상품 종류·이름 — 12/29 26개)이 있으면 잡화 줄(DT-H) 스타일은 목록에 없어도 답 없음(DT_LOOSE) · 통화(KRW)는 첫 상품 .json으로 확인 · ② 아크테릭스 한국 — 한국 품번(JSON-LD sku · 관련 상품 칸 빼고)은 다른 모델인데 이 페이지 색상 사진(이 상품 번호 폴더 /images/products/{번호}/…_X0000{모델}_… · 파일 이름에 모델 번호가 이 모델 하나뿐)이 이 모델이고 같은 폴더에 그 한국 품번 모델 사진도 있고 색상 추가 금액이 모두 0인 페이지(_arc_img_model — 한국 몰이 글로벌 모델 두 개를 한 페이지에 묶음 · 버드 워드 토크 686721 = 한국 품번 AEQFU10979 · 24K BLACK 사진 F26_X000010065_)도 이 모델 페이지로(그 페이지 정가를 못 읽으면 예전처럼 건너뛰고 다음 후보) · ARC_KR_SEED에 10065 → 686721 · 독립 검토 12/29 반영
 v1.81: (12/29 SKU 14차 · 정기 차례) 접속 막힌 사이트 다시 확인 — 브룩스 한국(연결 안 됨)·언더아머 한국·영국·독일(봇 확인 화면)·푸마 일본(403) 지금 이름·OLD_UA 그대로 막힘 · 브룩스 일본은 그대로 임시 휴점(HTTP 401 · 2월 초 다시 열 예정) · 못 받던 값 정리: 헌터 원더러 숏 일본·킨 원더 일본·우포스 Roam Thermo 여성 미국 뺌(그 나라 몰 목록에서 빠짐 — 12/22~23부터 HTTP 404) · 푸마 스웨이드 클래식 한국은 사이트맵에 그대로 있는데 페이지 404(12/23부터 — 다음 차례에 다시 · 한국 사이트맵의 다른 스웨이드는 해외에 없음) · 늘림: 오니츠카타이거 +2(멕시코 66 파라티·론쉽 3.0 → 12) · 캠퍼 +1(픽스 → 9 · 한국 정가가 읽힌 것만) · 미즈노 미국 칸 +4(스카이 9 여성·인스파이어 22 여성·하이퍼워프 프로·엘리트 — 미국 스타일 번호 cc_code) · 리벨리온 플래시 3 이름에서 '(남성)'을 뺌(한국 J1GC2536은 사이즈 22.5부터 — 남성 품번인지 확인 안 됨) · 블프 검사 모두 브랜드 가운데값의 0.93~1.18배 → 상품 313 → 316 · 값 +14 · −3 · 예상 시간: 오니츠카 묶음 값 30 → 36(약 400초 — 쇼피파이 줄 바닥 약 521초 안 · 쇼피파이 값은 안 늘림) · 상품 설정이 바뀌어 병합 뒤 첫 실행은 해외 정가 전체 받기
 v1.80: (12/28 대표 지시 '국내 SKU 계속 늘려주세요') 메종키츠네 품번 꼴 넓힘 — 임시 시험 157·158차(GitHub 서버 · ERP 품번·결과는 암호화): 읽는 브랜드 남은 빈칸 중 메종키츠네 일부는 가운데가 CF + 영문 2자인 카페 키츠네 꼴(스타일 = 영문 2 + 숫자 3 + CF + 영문 2 + 숫자 4)이라 SKU_BRANDS rx(가운데 영문 2자)에 안 맞아 '품번 모양이 다름'으로 한 번도 묻지 않았음 → 가운데 CF를 더 받음((?:CF)? — 국내 공식몰 상품 페이지 품번 지도 mk_pages에 있는 꼴만 · 지도 예 OM051CFKT1181-P190 · OW481CFWW9000-P100 · 지도 품번 중 새로 맞는 것은 이 꼴 5개뿐 · 지도에 없는 꼴(가운데 영문 3자·CF 아닌 4자)은 예전처럼 묻지 않음 — 독립 검토 12/28) · 묻는 길·지도·사이트맵 7일 확인은 그대로(지도에 이 스타일 페이지가 있으면 그 정가, 지도·사진·주소 이름 어디에도 없으면 7일 확인 — 7일째 국내 공식 판매 없음) · 옛 길(지도가 다 모이지 않은 날)의 '그림 이름에 품번 꼴이 없는 상품' 판단(_mk_index)은 그대로 둠(넓히면 옛 길 모델 단위 값을 더 빨리 정하는 쪽이라 — 옛 길은 없는 색상을 늘 답 없음으로 · 이 꼴 그림은 일반 꼴(스타일-색상)로 이미 스타일을 읽음)
 v1.79: (12/23 대표 지시 '국내 SKU 계속 늘려주세요' · 대표 결정 11/23 '2가' — 같은 모델 다른 색상의 국내 정가) 캠퍼 국내 모델 단위 채우기 — 임시 시험 130·131차(GitHub 서버 · ERP 품번·결과는 암호화): 캠퍼 국내 빈칸은 전 사이즈 품절 색상(상품 자료에 사이즈·가격 없음)이거나 한국 사이트맵에 없는 색상 → 그 색상 값이 이렇게 없으면(_sku_fetch mq · 캠퍼는 __unread__·__smiss__) 한국 사이트맵 색인의 같은 모델 색상 페이지를 모두(CAMPER_MDL_MAX 10개까지) 받아(_camper_model) ① 그 색상 상품 자료 정가(camper_price — 일부 사이즈만 할인이어도 정가는 한 가지) ② 페이지 상품 자료의 같은 모델 다른 색상(brandProducts — id = 품번 · 원화 · 사이즈별 가격 아님 · 할인 전 값) ③ 받아 둔 국내 색상 정가(_CAMPER_KNOWN — 대표 상품·SKU · 이전 값 포함)가 모두 같고(0.5% 안) 상품 이름(품절 색상 포함)이 한 가지일 때 모델 상품(id s-camper-model-모델 · code = 모델 · m.KR.lvl "model" — ERP 규칙 ②) · 정가가 갈리거나 이름이 둘 이상이면 안 씀(같은 모델 번호에 이름·정가가 다른 색상이 있음 — 131차 진단: 한 모델 번호 안에 다른 상품 줄(이름이 다름)이 섞이고 정가도 다름 · 품절 색상만 이름이 다른 모델은 그 색상을 채우지 않음) · 전 사이즈 품절·판매 끝·없어진 페이지(넘김 없이 404·410)·다른 색상으로 넘어간 페이지는 값 셈에서 뺌 · 제대로 읽은 색상 페이지가 하나도 없거나 덜 끝난 색인·색상 10개 넘음이면 그날 안 정함 · 값은 있는데 정가를 확실히 못 읽는 색상(원화 아님·사이즈별 가격 포함)이 있으면 안 씀 · 같은 일감에서 받은 페이지는 다시 받지 않음 · 모델 차례는 12/30까지 매일(mfill_until — 첫 채우기를 빨리 · 그 뒤는 SKU_MFILL_DAYS 7일 · 모델 상품이 생기면 그 상품 차례로만 다시 받음) · 전 사이즈 품절 색상 페이지는 미확인(국내 몰에 있음 — 전에는 오류로 앞 상태) · 사이트맵 7일 확인은 그대로(모델 값이 덮는 색상은 꼬리표·상태를 달지 않음 — 예전 모델 단위와 같게 · 7일 확인의 색인 확인 품번에서 모델 상품은 뺌 — 색상 품번 색인이라) · 독립 검토 12/23 반영.
@@ -3574,7 +3574,7 @@ SKU_BRANDS = {
     "이자벨마랑": {"slug": "isabelmarant", "cc": ("KR",), "q": _im_key, "rx": r"^\d{2}[A-Z]{3}[0-9A-Z]{3,8}-?[0-9A-Z]{6,9}-?[0-9A-Z]{4}$", "idx": True, "smwait": "kr"},
     "멜리사": {"slug": "melissa", "cc": ("KR",), "q": lambda c: c, "rx": r"^MS[A-Z]{3}\d[A-Z]{4}\d{2}[A-Z]{3}$", "idx": True, "smwait": "kr", "smmin": 150},   # smmin = ML_MIN(지도 품번 수 하한)
     # v1.82 단톤 = 브랜드 한국 경로(danton.com/en-kr 쇼피파이 · 원화 — 이자벨마랑과 같은 길) 상품 목록 전체(_dt_index — 상품 설명 속 스타일 품번 '#DT-A0702') · 목록에 없는 스타일은 사이트맵 7일 확인 ·
-    #   색상은 목록 품번 색상 약자(DT_COL)로(모르는 약자·세일 상품은 미확인 · 12/29 스타일 127개라 smmin 60)
+    #   정가는 그 스타일 상품 정가가 모두 같을 때만 · 색상은 목록 품번 색상 약자(DT_COL)로(모르는 약자·없는 색상·세일 상품은 미확인 · 12/29 스타일 127개라 smmin 60)
     "단톤": {"slug": "danton", "cc": ("KR",), "q": lambda c: "-".join(c.split("-")[:2]), "rx": r"^(?:DT-[A-Z]|JD-)\d{4}-[A-Z]{2,5}$", "idx": True, "smwait": "kr", "smmin": 60},
     # v1.54 29CM 브랜드관(대표 지시 12/15) — 알레시 = 판매자 공식 수입사 (주)세보코리아(이름 끝 'AAM01 R' 꼴 · 색상 단위) · 브룩스(국내 공식몰 리뉴얼 중·연결 안 됨)·미즈노(국내 공식몰 검색이 품번을 못 찾음) = 29CM 직접 판매
     "알레시": {"slug": "alessi", "cc": ("KR",), "q": lambda c: c, "rx": r"^(?:[A-Z]{1,4}\d{1,4}|\d{3,5})[A-Z]{0,3}$", "r29": ("ALESSI", "11538", ("세보코리아",)), "r29_tok": _alessi_tok, "r29_color": True, "mdl": lambda c: (re.fullmatch(r"((?:[A-Z]{1,4}\d{1,4}|\d{3,5}))([A-Z]{0,3})", c) or [None, None])[1]},
@@ -4395,17 +4395,23 @@ def _arc_season(html):
 def _arc_img_model(html, vid, gx):
     """v1.82 아크테릭스 한국 페이지의 한국 품번(JSON-LD sku)은 다른 모델인데 이 페이지 색상 사진(이 상품 번호 폴더 /images/products/{vid}/…_{gx}_…)이 이 모델 번호(gx = X0000…)인
     페이지 — 한국 몰이 글로벌 모델 두 개를 한 페이지에 묶음(12/29 임시 시험 165·166차: 버드 워드 토크 686721 = 한국 품번 AEQFU10979 · 24K BLACK 색상 사진 F26_X000010065_… ·
-    색상 추가 금액 모두 0) → 그 페이지의 한국 품번 하나(정가는 그 품번 화면 데이터 retail_price) · 색상 추가 금액이 하나라도 0이 아니거나 한국 품번이 여럿·없으면 []"""
-    if not re.search(rf"/images/products/{int(vid)}/[0-9A-Za-z]+_{re.escape(gx)}_", html):
+    다른 색상 사진 F26_X000010979_… · 색상 추가 금액 모두 0) → 그 페이지의 한국 품번 하나(정가는 그 품번 화면 데이터 retail_price) · 조건(검토 12/29): 이 페이지 상품의 JSON-LD
+    한국 품번이 하나(관련·추천 상품 칸 REL은 뺌) · 이 폴더 사진 파일 이름에 모델 번호가 이 모델 하나뿐(여러 모델 착장 사진은 안 셈) · 같은 폴더에 그 한국 품번 모델의 사진도 있음
+    (두 모델을 묶은 페이지라는 근거) · 색상 추가 금액이 모두 0(따옴표·소수 값도) — 아니면 []"""
+    fs = re.findall(rf"/images/products/{int(vid)}/([^\"\\\s?]+)", html)
+    if not any(gx in f and len(re.findall(r"X\d{9}", f)) == 1 for f in fs):
         return []
-    adj = re.findall(r'adjust_price\\*"\s*:\s*(-?\d+)', html)
-    if not adj or any(int(a) for a in adj):
+    adj = re.findall(r'adjust_price\\*"\s*:\s*\\*"?(-?\d+(?:\.\d+)?)', html)
+    if not adj or any(float(a) for a in adj):
         return []   # 색상마다 추가 금액이 있으면 이 모델 색상 정가가 다를 수 있어 안 씀
-    ks = {str(n.get("sku") or "").upper() for n in _ld_nodes(html) if _types(n) & {"product", "productgroup"}}
+    ks = {str(n.get("sku") or "").upper() for n in _ld_nodes(html, REL) if _types(n) & {"product", "productgroup"}}
     ks = sorted(k for k in ks if re.fullmatch(r"[A-Z]{4,6}\d{4,6}", k))
-    return ks if len(ks) == 1 else []
-
-
+    if len(ks) != 1:
+        return []
+    own = "X%09d" % int(re.search(r"(\d+)$", ks[0]).group(1))
+    if own == gx or not any(own in f and len(re.findall(r"X\d{9}", f)) == 1 for f in fs):
+        return []   # 이 페이지 자기 모델 사진이 없음 — 두 모델을 묶은 페이지라는 근거가 없음
+    return ks
 
 
 def mlb_page(html, code):
@@ -5121,7 +5127,8 @@ def _im_pick(q, codes, ents):
 DT_KR = ("https://danton.com", "/en-kr")   # v1.82 단톤 브랜드 한국 경로(쇼피파이 · 원화 — 12/29 임시 시험 164차 상품 193개 · 167개 상품 설명에 '#DT-A0702 WLX' 꼴 스타일 품번)
 DT_PAGES = 8         # v1.82 목록 쪽 한도(250개씩)
 DT_RX = re.compile(r"(?<![0-9A-Z-])#?((?:DT-[A-Z]|JD-)\d{4})(?!\d)")   # 상품 설명·이름 속 스타일 품번(DT-A0702 — 글자 1 + 숫자 4 · 옛 꼴 JD-2540 — 12/29 바지·재킷 6개)
-DT_NOCODE = re.compile(r"\b(?:bag|backpack|goods|pouch|wallet|case)\b", re.I)   # v1.82 스타일 품번이 없는 상품 종류(가방·잡화 — 12/29 26개 모두) — 옷·모자인데 품번이 없으면 덜 끝난 색인
+DT_NOCODE = re.compile(r"\b(?:bags?|backpacks?|pouch(?:es)?|totes?|wallets?|cases?)\b", re.I)   # v1.82 스타일 품번이 없는 가방 종류(12/29 품번 없는 26개 중 24개 — 상품 종류 칸 또는 이름) · 그 밖(옷·모자·잡화)인데 품번이 없으면 덜 끝난 색인
+DT_LOOSE = ("DT-H",)   # v1.82 품번 없는 가방이 있으면 잡화 줄(H — 모자·잡화) 스타일은 목록에 없어도 '없음'으로 세지 않음(그 가방일 수 있음 · 답 없음)
 # v1.82 목록 품번 색상 약자 → 한국 경로 색상 이름(소문자 · 'LT.'·'DK.'는 light·dark로 풂) — 12/29 임시 시험 164차 · 확실한 약자만(그 밖 약자는 미확인 — 체크·스트라이프·두 색 섞임 등)
 DT_COL = {"BK": ("black",), "WH": ("white",), "NY": ("navy",), "IR": ("iron",), "OW": ("oyster white",), "OY": ("oyster",), "SBG": ("sand beige",),
           "GRGE": ("greige",), "BL": ("blue",), "IN": ("indigo",), "LI": ("light indigo",)}
@@ -5148,7 +5155,7 @@ def _dt_index(stop=None):
     if not any(str(v.get("id")) in v1 and v1[str(v.get("id"))].get("price_currency") == "KRW" and num(v.get("price"))
                and num(v1[str(v.get("id"))].get("price")) == num(v.get("price")) for v in p0["variants"] if isinstance(v, dict)):
         raise RuntimeError("목록 값이 원화인지 확인 못 함(첫 상품 .json 통화·값이 다름)")
-    out = _Idx(); out.partial = ps.partial; out.nocode = []
+    out = _Idx(); out.partial = ps.partial; out.nocode = []; out.bags = False
     for p in ps:
         h = p.get("handle")
         if not h:
@@ -5157,8 +5164,12 @@ def _dt_index(stop=None):
         codes = sorted(set(DT_RX.findall(txt.upper())))
         ty = str(p.get("product_type") or "")
         if not codes:
-            if not DT_NOCODE.search(ty) and any(num(v.get("price")) for v in p.get("variants") or [] if isinstance(v, dict)) and "gift" not in str(h).lower():
-                out.nocode.append(str(h).lower()); out.partial = True   # 옷·모자인데 스타일 품번이 없음 — 찾는 스타일일 수 있음(덜 끝난 색인)
+            if not any(num(v.get("price")) for v in p.get("variants") or [] if isinstance(v, dict)) or "gift" in str(h).lower():
+                continue   # 값 없는 상품·기프트 카드
+            if DT_NOCODE.search(ty) or DT_NOCODE.search(str(p.get("title") or "")):
+                out.bags = True   # 품번 없는 가방 — 잡화 줄 스타일(DT_LOOSE)은 '없음'으로 세지 않음
+            else:
+                out.nocode.append(str(h).lower()); out.partial = True   # 옷·모자·잡화인데 스타일 품번이 없음 — 찾는 스타일일 수 있음(덜 끝난 색인 · 검토 12/29)
             continue
         opts = [str(o.get("name") or "").strip().lower() for o in p.get("options") or [] if isinstance(o, dict)]
         ci = opts.index("color") + 1 if "color" in opts else 0
@@ -5167,39 +5178,44 @@ def _dt_index(stop=None):
             if isinstance(v, dict) and ci:
                 cols.setdefault(_dt_colname(v.get(f"option{ci}")), []).append((v.get(f"option{ci}"), num(v.get("price")), num(v.get("compare_at_price"))))
         cat = next((c for rx_, c in DT_CAT if re.search(rx_, ty, re.I)), "wear")
-        sale = any(re.match(r"sale", str(t), re.I) for t in (p.get("tags") or []))
+        tg = p.get("tags") if isinstance(p.get("tags"), list) else str(p.get("tags") or "").split(",")
+        sale = any(re.search(r"(?:^|[_\s-])(?:sale|outlet)(?:$|[_\s-])", str(t).strip(), re.I) for t in tg)   # Sale_26AW · Final Sale · 26SS_Sale · Outlet(검토 12/29)
         for k in codes:
             out.setdefault(k, []).append({"url": f"{base}{pre}/products/{h}", "title": _clean_name(p.get("title")), "cat": cat, "sale": sale,
                                           "multi": len(codes) > 1, "nocol": not ci, "cols": cols})
     return out
 
 
+_DT_KNOWN = {}   # v1.82 받아 둔 단톤 국내 정가 {목록 품번: 정가} — sku_stage가 채움(세일 중에도 받아 둔 정가를 지키게 — 할인 가드)
+
+
 def _dt_pick(q, codes, ents):
-    """v1.82 단톤 — 목록 품번(DT-A0702-BK 꼴)의 색상 약자(DT_COL)와 같은 이름의 색상을 가진 상품의 목록 값(그 색상 사이즈 정가가 모두 같을 때만 · 같은 스타일 품번 상품이 여럿이면
-    — 원단이 다른 상품(12/29 DT-A0702 = 578,000 · 562,000) — 그 색상을 가진 상품이 하나이거나 정가가 모두 같을 때만) ·
-    세일 상품(정가를 모름)·스타일 품번이 여럿인 상품이 그 색상을 가지면 미확인 · 모르는 약자는 미확인 · 그 스타일 상품 어디에도 그 색상이 없고 비슷한 이름(그 색 낱말이 든
-    'Black (White)'·'Black×White' 등)도 없으면 국내 공식몰(목록 전체)에 없는 색상"""
+    """v1.82 단톤 — 목록 품번(DT-A0702-BK 꼴)의 정가는 그 스타일 품번 상품이 모두 세일 아님·스타일 품번 하나이고 상품마다 사이즈·색상 정가가 한 가지이며 그 정가가 모두 같을 때만
+    (원단이 다른 같은 스타일 품번 상품의 정가가 다르면 — 12/29 DT-A0702 = 578,000 · 562,000 — 목록 품번에 원단이 없어 어느 상품인지 몰라 안 씀 · 검토 12/29) · 그 색상(색상 약자 표 DT_COL의
+    이름과 같은 색상)을 가진 상품이 있어야 함 · 모르는 약자·없는 색상은 미확인(색상 이름 표기가 달라 '없음'이 틀릴 수 있어 색상 단위 '없음'은 정하지 않음 · 검토 12/29) ·
+    세일 상품(할인 전 값 없이 세일가만 보임)이 그 색상을 가지면: 받아 둔 정가(_DT_KNOWN)가 있고 보이는 값이 그보다 높지 않을 때만 보이는 값을 지금 값으로 넘겨 할인 가드가 받아 둔 정가를
+    지키게(첫 값은 세일가를 정가로 저장하지 않음 · 검토 12/29) · 그 밖은 미확인"""
     got = {}
-    if any(e.get("nocol") for e in ents):
-        return {"__unread__": set(codes)}, False   # 색상 칸이 없는 상품이 있음 — 색상을 가를 수 없음(미확인)
+    def pval(e):
+        return _shop_kr_val([(None, p_, ca) for xs in e["cols"].values() for _c, p_, ca in xs])
+    clean = all(not e["sale"] and not e["multi"] and not e.get("nocol") for e in ents)
+    pv = [pval(e) for e in ents] if clean else []
+    one = clean and all(pv) and max(v[0] for v in pv) <= min(v[0] for v in pv) * 1.005
     for c in codes:
         nm = DT_COL.get(c.split("-", 2)[2] if c.count("-") >= 2 else "")
-        if not nm:
-            got.setdefault("__unread__", set()).add(c); continue   # 모르는 색상 약자 — 국내 몰에 이 스타일은 있음(미확인)
-        hit = [(e, e["cols"][k]) for e in ents for k in e["cols"] if k in nm]
-        if not hit:
-            near = any(re.search(rf"\b{re.escape(w)}\b", k) for e in ents for k in e["cols"] for n_ in nm for w in n_.split())
-            if near:
-                got.setdefault("__unread__", set()).add(c)   # 그 색 낱말이 든 다른 색상 이름이 있음 — 같은 색상일 수 있어 '없음'이 아님(미확인)
-            continue   # 국내 몰(목록 전체)에 이 스타일은 있는데 이 색상은 없음
-        if any(e["sale"] or e["multi"] for e, _ in hit):
-            got.setdefault("__unread__", set()).add(c); continue   # 세일 중(정가를 모름)이거나 어느 스타일 상품인지 모르는 상품 — 정가를 확실히 못 읽음(미확인)
-        vs = [(c, p_, ca) for _, xs in hit for _c, p_, ca in xs]
-        v = _shop_kr_val(vs)
-        if not v:
-            got.setdefault("__unread__", set()).add(c); continue   # 상품·사이즈마다 정가가 갈림(미확인)
+        hit = [(e, xs) for e in ents for k, xs in e["cols"].items() if nm and k in nm]
+        if not nm or not hit:
+            got.setdefault("__unread__", set()).add(c); continue   # 모르는 색상 약자 · 이 스타일 상품에 그 색상 이름이 없음 — 국내 몰에 이 스타일은 있음(미확인)
         e0 = hit[0][0]
-        got[c] = (v[0], v[1], e0["title"], e0["cat"], e0["url"], None)
+        if one:
+            got[c] = (pv[0][0], pv[0][1], e0["title"], e0["cat"], e0["url"], None)
+            continue
+        kn = _DT_KNOWN.get(c)
+        ps = [p_ for e, xs in hit if e["sale"] and not e["multi"] for _c, p_, _ca in xs if p_]
+        if kn and ps and all(not e["multi"] for e, _ in hit) and max(ps) <= kn * 1.005:
+            got[c] = (min(ps), {"lst": False, "cur_price": min(ps)}, e0["title"], e0["cat"], e0["url"], None)   # 세일 중 — 받아 둔 정가보다 낮은 값(할인 가드가 정가를 지킴)
+            continue
+        got.setdefault("__unread__", set()).add(c)   # 원단이 다른 상품의 정가가 갈림·세일 중(받아 둔 정가 없음)·스타일 품번이 여럿인 상품 — 정가를 확실히 못 읽음(미확인)
     return got, False
 
 
@@ -6538,13 +6554,19 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
                 opened.add(vid)
                 ks = sorted({str(n.get("sku") or "").upper() for n in _ld_nodes(r.text)
                              if _types(n) & {"product", "productgroup"} and krx.match(str(n.get("sku") or "").upper())})
+                img = False
                 if not ks:
-                    ks = _arc_img_model(r.text, vid, gx)   # v1.82 한국 품번은 다른 모델인데 이 페이지 색상 사진(이 상품 번호 폴더)이 이 모델 번호인 페이지
+                    ks = _arc_img_model(r.text, vid, gx); img = bool(ks)   # v1.82 한국 품번은 다른 모델인데 이 페이지 색상 사진(이 상품 번호 폴더)이 이 모델 번호인 페이지
                 if len(ks) != 1:
                     continue   # 이 모델 페이지가 아님(다른 모델·한국 품번이 여럿)
-                full, ex = page_price(r.text, ks[0], "KRW", [ks[0].lower()])
-                if not ex.get("lst"):
-                    raise RuntimeError("화면 데이터 정가(retail_price)를 못 읽음 — 판매가를 정가로 쓰지 않음")
+                try:
+                    full, ex = page_price(r.text, ks[0], "KRW", [ks[0].lower()])
+                    if not ex.get("lst"):
+                        raise RuntimeError("화면 데이터 정가(retail_price)를 못 읽음 — 판매가를 정가로 쓰지 않음")
+                except RuntimeError:
+                    if img:
+                        continue   # v1.82 사진으로만 고른 페이지의 정가를 못 읽음 — 예전처럼 건너뛰고 다음 후보(검토 12/29)
+                    raise
                 pages.append((_arc_season(r.text), full, ex, _ld_name(r.text), r.url if f"/products/view/{vid}" in r.url else u))
             return pages
         pre = (idx or {}).get(q) if isinstance(idx, dict) else None
@@ -6666,7 +6688,8 @@ def _sku_fetch_main(brand, cc, q, codes, idx):
     if brand == "단톤":   # v1.82 한국 경로 목록 전체 — 없는 스타일은 사이트맵 7일 확인 · 덜 끝난 목록이면 답 없음
         ents = (idx or {}).get(q) or []
         if not ents:
-            return {("__noans__" if getattr(idx, "partial", False) else "__smiss__"): set(codes)}, False
+            loose = getattr(idx, "bags", False) and q.startswith(DT_LOOSE)   # 품번 없는 가방이 있음 — 잡화 줄 스타일은 그 가방일 수 있어 답 없음(검토 12/29)
+            return {("__noans__" if getattr(idx, "partial", False) or loose else "__smiss__"): set(codes)}, False
         return _dt_pick(q, codes, ents)
     if brand == "멜리사":   # v1.66 상품 페이지 품번 지도(PM_ML) — 지도가 다 모인 날 지도에 없는 품번만 사이트맵 7일 확인 · 다 안 모였으면 답 없음
         mfull, mby, _ = _pm_view(PM_ML, idx)
@@ -7546,8 +7569,11 @@ def sku_stage(old, t0, today, td, rep_codes, rep_items, reserve=0):
     # 목록 품번 자체가 모델 번호인 일감(호카 색상 없는 품번 — 그 일감이 같은 모델 단위로 읽음) · 국내 값이 있는 모델 번호 품번(그 상품이 모델 값 — 모델 상품을 따로 안 만듦)
     _MF_SEEN.clear(); _MF_ASK.clear()
     _CAMPER_KNOWN.clear()   # v1.79 받아 둔 캠퍼 국내 색상 정가(SKU·대표 상품 · 모델 단위 값 빼고 · 이전 값 포함)
+    _DT_KNOWN.clear()   # v1.82 받아 둔 단톤 국내 정가(이전 값 포함)
     for it_ in list(old_items.values()) + list(rep_items):
         o_ = (((it_.get("m") or {}).get("KR")) or {}) if isinstance(it_, dict) else {}
+        if o_ and it_.get("brand") == "단톤" and o_.get("p") and o_.get("cur", "KRW") == "KRW":
+            _DT_KNOWN[str(it_.get("code") or "").upper()] = float(o_["p"])
         if o_ and it_.get("brand") == "캠퍼" and o_.get("p") and o_.get("cur", "KRW") == "KRW" and o_.get("lvl") != "model" and "-" in str(it_.get("code") or ""):
             _CAMPER_KNOWN.setdefault(str(it_["code"]).upper().split("-")[0], []).append(float(o_["p"]))
     kr0_ = lambda i: bool(((((old_items.get(i) or {}).get("m") or {}).get("KR")) or {}).get("p"))

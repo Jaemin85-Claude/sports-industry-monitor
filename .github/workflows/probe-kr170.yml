@@ -1,13 +1,13 @@
-name: probe-kr169
+name: probe-kr170
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 169차 v1.82 아크테릭스 시험(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 170차 v1.82 검토 반영 시험(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe169.py
+      - probe170.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr169.yml
+      - .github/workflows/probe-kr170.yml
 
 permissions:
   contents: read
@@ -45,4 +45,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe169.py
+          python probe170.py
