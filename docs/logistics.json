@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30 18:06 KST",
+ "generated_at": "2026-12-31 09:33 KST",
  "war_start": "2026-02-28",
  "base_period": [
   "2026-01-01",
@@ -6057,7 +6057,7 @@
    ]
   ],
   "latest": "2026-12-28",
-  "fetched": "2026-12-30",
+  "fetched": "2026-12-31",
   "label": "KCCI 부산발 운임"
  },
  "choke": {
@@ -8619,7 +8619,7 @@
     "cnt": 2918
    }
   ],
-  "fetched": "2026-12-30",
+  "fetched": "2026-12-31",
   "label": "해협 통과"
  },
  "ports": {
@@ -11181,7 +11181,7 @@
     "cnt": 2916
    }
   ],
-  "fetched": "2026-12-30",
+  "fetched": "2026-12-31",
   "label": "항만 입항"
  },
  "hubs": {
@@ -18847,7 +18847,7 @@
     "cnt": 2916
    }
   ],
-  "fetched": "2026-12-30",
+  "fetched": "2026-12-31",
   "label": "적출 거점 입항"
  },
  "glp": {
@@ -19009,7 +19009,7 @@
   "fmt_skip": {
    "https://www.sea-intelligence.com/press-room/268-global-schedule-reliability-dropped-back-to-january-2024-levels": 2
   },
-  "fetched": "2026-12-30",
+  "fetched": "2026-12-31",
   "label": "전 세계 정시율"
  },
  "vol_in": {
@@ -24417,7 +24417,7 @@
    },
    "odd_seen": []
   },
-  "fetched": "2026-12-30",
+  "fetched": "2026-12-31",
   "label": "관세청 국가별 수입 물동량"
  },
  "vol_out": {
@@ -29825,25 +29825,11 @@
    },
    "odd_seen": []
   },
-  "fetched": "2026-12-30",
+  "fetched": "2026-12-31",
   "label": "관세청 국가별 수출 물동량"
  },
  "busan_calls": {
   "days": [
-   [
-    "2025-11-24",
-    28,
-    {
-     "CN": 13,
-     "KR": 6,
-     "JP": 6,
-     "GU": 1,
-     "RU": 1,
-     "CA": 1
-    },
-    772.9,
-    28
-   ],
    [
     "2025-11-25",
     29,
@@ -35925,7 +35911,7 @@
      "AU": 1,
      "US": 1
     },
-    1016.7,
+    1032.0,
     36
    ],
    [
@@ -35939,14 +35925,28 @@
      "US": 1,
      "PH": 1
     },
-    1326.4,
+    1235.4,
     36
+   ],
+   [
+    "2026-12-30",
+    32,
+    {
+     "CN": 20,
+     "JP": 8,
+     "RU": 1,
+     "VN": 1,
+     "KR": 1,
+     "CA": 1
+    },
+    940.3,
+    31
    ]
   ],
-  "from": "2025-11-24",
+  "from": "2025-11-25",
   "missing": 0,
   "stay_cap": 96,
-  "fetched": "2026-12-30",
+  "fetched": "2026-12-31",
   "label": "부산 입항 선박"
  },
  "status": {
@@ -35969,14 +35969,14 @@
  },
  "failed_since": {},
  "dgk_conn": {
-  "run": "52717188255",
+  "run": "52870392619",
   "tries": [
    {
     "n": 1,
-    "where": "20.163.x.x · Arizona · AS8075 Microsoft Corporation",
+    "where": "172.134.x.x · Iowa · AS8075 Microsoft Corporation",
     "ok": true,
     "blocked": false,
-    "at": "12-30 18:10"
+    "at": "12-31 09:37"
    }
   ]
  },
