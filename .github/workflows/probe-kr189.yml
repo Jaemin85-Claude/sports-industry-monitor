@@ -1,13 +1,13 @@
-name: probe-kr188
+name: probe-kr189
 
-# 임시 시험(병합하지 않음 · PR 전에 지움) — 188차 1/2 호카 새 국내 공식몰 상품 페이지·29CM 판매자 칸(암호화)
+# 임시 시험(병합하지 않음 · PR 전에 지움) — 189차 1/2 호카 새 국내 공식몰 상품 목록·29CM·a-rt 뉴발란스(암호화)
 on:
   push:
     branches: [claude/sports-industry-monitor-update-j2wty5]
     paths:
-      - probe188.py
+      - probe189.py
       - probe_kr13.pub
-      - .github/workflows/probe-kr188.yml
+      - .github/workflows/probe-kr189.yml
 
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [hoka, r29]
+        task: [hoka, nb]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -33,4 +33,4 @@ jobs:
           ERP_SKU_URL: ${{ secrets.ERP_SKU_URL }}
           ERP_SKU_TOKEN: ${{ secrets.ERP_SKU_TOKEN }}
         run: |
-          python probe188.py
+          python probe189.py
